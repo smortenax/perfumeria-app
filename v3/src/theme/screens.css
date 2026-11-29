@@ -1281,7 +1281,8 @@ details.unstated[open] dl {
 }
 .ifra-label-exceeds { color: var(--red); }
 .ifra-label-partial,
-.ifra-label-bounded { color: var(--amber); }
+.ifra-label-tight { color: var(--amber); }
+.ifra-label-bounded { color: var(--blue); }
 .ifra-label-within { color: var(--green); }
 .continue-item .ifra-label {
   width: fit-content;

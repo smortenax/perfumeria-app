@@ -1,6 +1,8 @@
 # Estado de la v3
 
-*Actualizado el 2026-11-25. Como máximo 30 líneas: qué está hecho y qué sigue.*
+*Actualizado el 2026-11-29. Como máximo 30 líneas: qué está hecho y qué sigue.*
+
+**IFRA: «acotado con margen» y «acotado justo» (V3-114, 2026-11-29; rama `claude/project-thread-yjd0zd`, PR sin fusionar):** el usuario eligió en la tarjeta «Hasta el 50 % del límite». Un techo acotado cuyo peor caso usa como mucho la mitad del límite es «with margin»; más, «tight» (`src/lib/ifra-bounded.ts`, sin tocar `src/core/`). La etiqueta de la fórmula, la pastilla de la caja de IFRA y el panel lo distinguen; el inicio avisa de las justas. 9 pruebas nuevas; `tsc`, 700 pruebas y build en verde; no visto en el navegador (sin cuenta). **Sigue:** verlo en tu cuenta con una fórmula de Navidad.
 
 **Cuatro arreglos del inventario de sistemas (2026-11-26; rama `claude/sistemas-fixes`, PR sin fusionar):** el usuario: «puedes empezar el plan de fixes en una rama diferente». La fecha de «hoy» en hora local (`today()`, `dayOf()` en `format/numbers.ts`; antes UTC: lo hecho entre las 00:00 y la 01:00 quedaba con el día anterior); una sola lista de diluyentes (`diluentsOf` en `db/material-search.ts`, antes seis copias); el importador de diluciones casa con «My library», como el buscador; y `ui/PercentInput`, la caja de % hermana de `MassInput`, en «Add & weigh», «New dilution», la ficha del frasco y la barra del banco. El inventario entero, en `docs-v3/inventario-sistemas.md` (rama `claude/project-thread-sssz14`). `tsc`, 691 pruebas y build en verde; visto en Chromium con datos de prueba. **Sigue:** errores, descargas, chips y botones (B6-B9); los tokens, con el assessment de diseño.
 
