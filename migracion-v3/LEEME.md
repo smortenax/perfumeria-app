@@ -44,3 +44,17 @@ tenga que ir limpiando el codigo cada tanto». `reglas.test.ts` las vigila
 
 Cada fila lleva un UUID v5 calculado de su clave de la v2 (`lib/ids.ts`): volver a migrar da los
 mismos ids, y una fórmula de la v2 encuentra su material por su id de siempre.
+
+## Restaurar la copia del laboratorio (S-10 de S-RPA)
+
+`perfumeria-lab` guarda cada noche tus 27 tablas de la app en `datos-app/`, un CSV por tabla
+(`herramientas/copia-app/copiar.py`). Si Supabase pierde tus datos, o parte de ellos,
+`restaurar-copia.ts` los devuelve a tu cuenta: primero `--prueba` (carga y deshace), luego sin ella.
+
+    node migracion-v3/restaurar-copia.ts <tu correo> ../Perfumery/datos-app --prueba
+    node migracion-v3/restaurar-copia.ts <tu correo> ../Perfumery/datos-app --nube
+
+Solo añade: lo que tu cuenta ya tiene (por su id) se queda como está, aunque la copia diga otra
+cosa, y no borra nada. Todo en una transacción. No pide aprobación en `aprobadas.csv`: no son datos
+nuevos, son los tuyos como los tenía la app. Probado ida y vuelta contra una base local: copiar,
+vaciar la cuenta, restaurar en una cuenta con otro id y volver a copiar da los mismos bytes.
