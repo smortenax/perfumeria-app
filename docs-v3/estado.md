@@ -1,6 +1,8 @@
 # Estado de la v3
 
-*Actualizado el 2026-11-25. Como máximo 30 líneas: qué está hecho y qué sigue.*
+*Actualizado el 2026-11-29. Como máximo 30 líneas: qué está hecho y qué sigue.*
+
+**IFRA: «acotado con margen» y «acotado justo» (V3-114, 2026-11-29; rama `claude/project-thread-yjd0zd`, PR sin fusionar):** el usuario eligió en la tarjeta «Hasta el 50 % del límite». Un techo acotado cuyo peor caso usa como mucho la mitad del límite es «with margin»; más, «tight» (`src/lib/ifra-bounded.ts`, sin tocar `src/core/`). La etiqueta de la fórmula, la pastilla de la caja de IFRA y el panel lo distinguen; el inicio avisa de las justas. 9 pruebas nuevas; `tsc`, 700 pruebas y build en verde; no visto en el navegador (sin cuenta). **Sigue:** verlo en tu cuenta con una fórmula de Navidad.
 
 **Auditoría IFRA de todos los materiales (V3-113, 2026-11-27; rama `claude/project-thread-wdinop`, PR sin fusionar):** el usuario: «probar que todos los materiales tengan ifra en orden … que no haya el bug de la bergamota». `scripts/auditoria-ifra.test.ts` pone una gota (30 mg en 2 g) de cada material (819; 216 tuyos) y dibuja el panel IFRA. Arreglado: nombres sin CAS que no contaban, solapes entre documentos (ajenjo 102 % de tuyona), isómeros de un material regulado entero, fototóxicos de expresión en destilados (petitgrain, neroli). La bergamota sin bergaptenos: tanda 54 aprobada el 2026-11-27 («Aprobar la tanda 54 (Opella)»); una gota en 2 g, 5-MOP al 0,5 % del límite. Informe en los archivos del proyecto, `auditoria-ifra/`. **Sigue (tú):** fusionar la PR #111.
 
