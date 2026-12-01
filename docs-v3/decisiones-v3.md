@@ -2138,3 +2138,10 @@ reguladora.
 - **La comprobación lo cuenta como un tope de fabricante (P62):** suma la sustancia venga de donde venga y la juzga aparte («Topes aparte de IFRA»), sin decidir las dos lecturas de IFRA. Su carga va siempre como cota, nunca como cifra probada: nunca da «dentro» (V3-7).
 - **La ficha no dice que IFRA le ponga techo:** su estado IFRA sale de lo que dice IFRA (en el m-cresol, por su p-cresol: «por constituyentes»), y el límite orientativo sale en su propia fila, «Guidance (not IFRA)».
 - **Primero, el m-cresol:** 0,027 % en la categoría 4 (tanda 69, antes 68), con la cita de RIFM 2021 (o-cresol, tabla 1) y la lectura por analogía.
+
+## V3-116 · Los datasets de olor entran todos, marcados por licencia (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (tarjeta del hilo «Recopilar datasets de materiales para la app»): ¿qué datasets pueden entrar en la app mientras sea solo tuya? **Respuesta:** el usuario eligió en la tarjeta «Todos, marcando los de uso personal»: «Entran TGSC, Leffingwell, Arctander y los demás, cada uno con su licencia; si la app se abre a otros, los de uso personal se ocultan.»
+
+- **Cada dataset es una fuente con su licencia y un uso:** `producto` (PubChem, OPERA, ClassyFire) o `personal` (TGSC, Leffingwell, Arctander, OlfactionBase, Sigma, PerfuMate…). Abrir la app a otros obliga a ocultar lo `personal`, no a rehacerlo.
+- **Propuesta de la sesión, sin confirmar:** el resto de `docs-v3/tareas/2026-12-01-datasets.md` §3 (eje de votación con los 27 descriptores del FIG, una copia no suma voto, ★ con dos fuentes independientes) y el plan por tandas de §4.

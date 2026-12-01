@@ -59,12 +59,11 @@ for i,n,k,cas,fam in mats:
       tgsc_descripcion=t.get('desc',''),tgsc_fuerza=t.get('s',''),tgsc_horas=t.get('h',''),tgsc_uso_max_pct=t.get('m',''),
       leffingwell_etiquetas=', '.join(ast.literal_eval(l['odor_labels_filtered'])) if l else '',
       arctander=(a['Description'][:120] if a else ''),
-      olfactionbase=(f"{o['Primary Odor']}/{o['Sub Odor']}" if o else ''),
       sigma=(sgd.get(sg.get(c,''),'') if c in sg else ''),
       smiles=smi,grupos_funcionales=fg,clase_estructura=tags)
-    row['n_fuentes']=sum(bool(row[x]) for x in ['fig_descriptores','tgsc_descripcion','leffingwell_etiquetas','arctander','olfactionbase','sigma'])
+    row['n_fuentes']=sum(bool(row[x]) for x in ['fig_descriptores','tgsc_descripcion','leffingwell_etiquetas','arctander','sigma'])
     out.append(row)
 w=csv.DictWriter(open(sys.argv[1],'w',newline='',encoding='utf-8'),fieldnames=list(out[0]));w.writeheader();w.writerows(out)
 print(len(out),collections.Counter(r['n_fuentes'] for r in out))
 print('mol with smiles',sum(1 for r in out if r['tipo']=='molecule' and r['smiles']), 'of',sum(1 for r in out if r['tipo']=='molecule'))
-for x in ['fig_descriptores','tgsc_descripcion','tgsc_horas','tgsc_fuerza','tgsc_uso_max_pct','leffingwell_etiquetas','arctander','olfactionbase','sigma','grupos_funcionales']: print(x,sum(1 for r in out if r[x]))
+for x in ['fig_descriptores','tgsc_descripcion','tgsc_horas','tgsc_fuerza','tgsc_uso_max_pct','leffingwell_etiquetas','arctander','sigma','grupos_funcionales']: print(x,sum(1 for r in out if r[x]))
