@@ -8,6 +8,7 @@ import { roomText, usedText } from "./composition-ifra";
 import { groupRows, longRequirement, splitPending, whyOf, type GroupRow } from "./ifra-explain";
 import { materialRows, readingIn, substanceRows, supplierRows, type MaterialRow, type SubstanceRow } from "./ifra-panel";
 import { drawn, fixedRatio } from "../format/numbers";
+import { boundedKindOf, kindOf } from "../lib/ifra-bounded";
 
 const t = texts.ifra;
 
@@ -21,9 +22,10 @@ export function IfraSummary(props: { report: IfraReport | null; empty: boolean; 
   const { report } = props;
   const hasData = report !== null && !props.empty;
   const reading = hasData ? readingIn(report, props.base) : null;
-  const bounded = reading !== null && reading.checks.some((c) => c.verdict === "bounded");
+  // Bounded with margin or tight (V3-114): tight when any worst case uses more than half its ceiling.
+  const bounded = reading !== null && hasData ? boundedKindOf(report, reading) : null;
   const asIs = !reading ? "—" : reading.asIs === "no" ? t.no : reading.asIs === "unknown" ? t.unknown : t.yes;
-  const asIsClass = !reading ? "" : reading.asIs === "no" ? "bad" : reading.asIs === "unknown" ? "unknown" : bounded ? "bounded" : "";
+  const asIsClass = !reading ? "" : reading.asIs === "no" ? "bad" : reading.asIs === "unknown" ? "unknown" : bounded === "tight" ? "tight" : bounded ? "bounded" : "";
   const maxUse = !hasData ? "—" : maxUseText(report);
   // What sets the second reading, so a figure under 100 % says why.
   const limiting = hasData && report.maxUse.lt(Ratio.ONE) ? report.checks.find((c) => c.maxUse.eq(report.maxUse)) : undefined;
@@ -51,7 +53,16 @@ export function IfraSummary(props: { report: IfraReport | null; empty: boolean; 
             {t.knownOnly}
           </span>
         )}
-        {hasData && !report.partial && bounded && <span className="status-pill blue">{t.bounded}</span>}
+        {hasData && !report.partial && bounded === "margin" && (
+          <span className="status-pill blue" title={t.boundedHelp}>
+            {t.bounded}
+          </span>
+        )}
+        {hasData && !report.partial && bounded === "tight" && (
+          <span className="status-pill amber" title={t.tightHelp}>
+            {t.tight}
+          </span>
+        )}
         {explain.button}
       </span>
       <span className="ifra-line">
@@ -128,6 +139,8 @@ function SubstanceItem(props: { row: SubstanceRow; partial: boolean }) {
   }
   // Its name first: on a narrow screen the row cuts it.
   const explain = useExplain(texts.explain.substance(row.name), [row.name, ...help]);
+  // A bounded ceiling past half of it is drawn as tight (V3-114).
+  const state = row.verdict === "bounded" && kindOf(row.used) === "tight" ? "tight" : row.verdict;
   return (
     <div className="ceiling-row" title={help.join("\n")}>
       <span className="ceiling-name">
@@ -135,9 +148,9 @@ function SubstanceItem(props: { row: SubstanceRow; partial: boolean }) {
       </span>
       <span className="num ceiling-value">{t.of(value, limitText(row.limit))}</span>
       <span className="ceiling-bar">
-        <span className={`fill ${row.verdict}`} style={{ width: `${widthOf(row.used)}%` }} />
+        <span className={`fill ${state}`} style={{ width: `${widthOf(row.used)}%` }} />
       </span>
-      <span className={`num ceiling-use ${row.verdict}`}>{row.used ? usedText(row.used) : "—"}</span>
+      <span className={`num ceiling-use ${state}`}>{row.used ? usedText(row.used) : "—"}</span>
       <span className="ceiling-cas muted tiny num">{row.cas.length > 0 ? t.casLine(row.cas.join(", ")) : ""}</span>
       <span className={`num ceiling-room tiny ${exhausted ? "exceeds" : "muted"}`}>{room}</span>
       {explain.panel}
