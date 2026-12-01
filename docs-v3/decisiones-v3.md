@@ -2160,3 +2160,10 @@ reguladora.
 - **La regla** (`migracion-v3/web/datasets/transformado.py`): azufre (tioles, sulfuros, tiazoles, tiofenos), N aromático (pirazinas, piridinas, pirroles), ácidos carboxílicos de 10 C o menos, dicetonas vecinales y furanonas. Recoge 79 de las 91 moléculas del diseño original (pieza 11).
 - **Vale para lo común y para todo material que llegue de un dataset.** El consenso de olor decide solo entre las otras nueve familias.
 - **Propuesta de la sesión, sin confirmar:** los naturales, por su proceso (tostado, ahumado, pirolizado, fermentado); el indol y el IBQ, excluidos a mano; lo que marque la regla se confirma en una lista antes de cada tanda.
+
+## V3-119 · En el consenso de familia, Amber no vota y Musk vota animal (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (la sesión): «¿Te vale así: Musk vota animal, Amber no vota, y los empates de almizcle a tu lista de revisión?». **Literal del usuario** (2026-12-01): «si adelante». Antes había fijado el criterio: «creo que manda la identidad de lo que huela antes de lo que sea, por ejemplo si un musk huele floral es mas floral que animalico aunque se diga musk».
+
+- «Amber» del FIG no vota familia: junta ámbar amaderados y ámbar gris. «Musk like» sigue votando animal.
+- Cuando los datasets empatan y desempata la familia que ya tiene la app (Galaxolide, Tonalide, Velvione), decide el usuario por cómo huele.
