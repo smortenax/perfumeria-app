@@ -2152,3 +2152,11 @@ reguladora.
 
 - **Arriba, las 10 familias de V3-76**, las que se ven y colorean. **Debajo, los 27 descriptores del FIG**, como subfamilia y como eje en que vota cada dataset. Cada dataset se traduce solo al FIG; el FIG pasa a las 10 por la columna `covers` de la paleta.
 - **Propuesta de la sesión, sin confirmar:** con los otros datasets, el único cambio del nivel de arriba que mejora el consenso es Amber → woody (`docs-v3/tareas/2026-12-01-datasets.md` §7).
+
+## V3-118 · transformed se recluta por estructura y proceso, también en los datasets nuevos (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (la sesión): transformed se define por el proceso (calor, fermentación, corte), que los datasets de olor no ven; ¿se asigna por una regla de estructura? **Literal del usuario** (2026-12-01): «si apruebo la regla que reclute a transformed con esas caracteristicas y tambien que aplique para los nuevos datasets».
+
+- **La regla** (`migracion-v3/web/datasets/transformado.py`): azufre (tioles, sulfuros, tiazoles, tiofenos), N aromático (pirazinas, piridinas, pirroles), ácidos carboxílicos de 10 C o menos, dicetonas vecinales y furanonas. Recoge 79 de las 91 moléculas del diseño original (pieza 11).
+- **Vale para lo común y para todo material que llegue de un dataset.** El consenso de olor decide solo entre las otras nueve familias.
+- **Propuesta de la sesión, sin confirmar:** los naturales, por su proceso (tostado, ahumado, pirolizado, fermentado); el indol y el IBQ, excluidos a mano; lo que marque la regla se confirma en una lista antes de cada tanda.

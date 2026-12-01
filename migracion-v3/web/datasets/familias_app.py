@@ -14,11 +14,15 @@ FIG2APP={'Citrus':'citrus','Green':'green','Herbal':'green','Aromatic':'green','
 sys.argv=['consenso.py','/dev/null',TM,P,PM,'/home/claude/perfumeria-lab/biblioteca/materiales.sqlite']
 g=runpy.run_path('/tmp/claude-0/work/consenso.py')
 votes=g['votes']; ok=g['ok']
+# transformed por estructura (V3-118): la regla de transformado.py; el consenso de olor decide entre las otras nueve
+T=runpy.run_path('/tmp/claude-0/work/transformado.py',run_name='lib')
+EXCL={'120-72-9':'indol','65442-31-1':'IBQ (cuero)','93-19-6':'IBQ'}  # N aromatico que no es de transformacion (propuesta de la sesion)
 rows=[]
 for m in csv.DictReader(open(MAT,encoding='utf-8')):
     c=ok(m['cas'])
     v=votes.get(c,{}) if c else {}
-    cnt=collections.Counter(a for s in v.values() for a in {FIG2APP[x] for x in s if x in FIG2APP})
+    cnt=collections.Counter(a for s in v.values() for a in {FIG2APP[x] for x in s if x in FIG2APP} if a!='transformed')
+    rule=T['rule'](T['smi'].get(c,'')) if (c and m['kind']=='molecule' and c not in EXCL) else None
     ds_top=cnt.most_common(1)
     if m['family']: cnt[m['family']]+=1   # la app en uso vota como una fuente mas (el usuario, 2026-12-01)
     top=cnt.most_common(3); n=len(v)+(1 if m['family'] else 0)
@@ -27,6 +31,7 @@ for m in csv.DictReader(open(MAT,encoding='utf-8')):
     elif top[0][1]>=2: est='en disputa'
     else: est='una fuente'
     cons=top[0][0] if top else ''
+    if rule: cons,est='transformed','regla (confirmar)'
     tied=[a for a,k in top if top and k==top[0][1]]
     cmp_=('sin familia' if not m['family'] else '') 
     if m['family'] and top:
@@ -34,7 +39,7 @@ for m in csv.DictReader(open(MAT,encoding='utf-8')):
         elif est=='en disputa': cmp_='en disputa; la suya esta en el empate' if m['family'] in tied else 'en disputa; la suya no esta en el empate'
         else: cmp_='una fuente; coincide' if m['family'] in tied else 'una fuente; no coincide'
     rows.append(dict(id=m['id'],nombre=m['name'],tipo=m['kind'],cas=c or '',familia_app=m['family'],familia_fuente=m['family_detail'][:80] if 'family_detail' in m else '',
-        consenso_solo_datasets=ds_top[0][0] if ds_top else '',consenso=cons,estado=est,votos='; '.join(f'{a} {k}/{n}' for a,k in top),fuentes=';'.join(sorted(v)),comparacion=cmp_ if (top and len(v))  else ('sin familia' if not m['family'] else 'sin datos')))
+        consenso_solo_datasets=ds_top[0][0] if ds_top else '',consenso=cons,estado=est,votos='; '.join(f'{a} {k}/{n}' for a,k in top),fuentes=';'.join(sorted(v)),regla_transformed='; '.join(rule or []),comparacion=(('regla; coincide' if m['family']=='transformed' else 'regla; la app dice '+(m['family'] or 'nada')) if rule else None) or (cmp_ if (top and len(v)) else ('sin familia' if not m['family'] else 'sin datos'))))
 w=csv.DictWriter(open(out,'w',newline='',encoding='utf-8'),fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 print(collections.Counter(r['estado'] for r in rows))
 print(collections.Counter(r['comparacion'] for r in rows))

@@ -28,18 +28,19 @@ def rule(s):
                 if sum(1 for a in m.GetAtoms() if a.GetSymbol()=='C')>10: continue
             hits.append(n)
     return hits
-orig=[x for x in csv.DictReader(open('/home/claude/perfumeria-lab/fuentes/investigaciones/2026-09-26-frente-6-piezas/pieza-11-familias-y-color.csv'))]
-tr=[x for x in orig if x['familia']=='Transformado' and x['clase']=='molécula']
-got=[rule(smi.get(ok(x['cas']),'')) for x in tr]
-print('originales (moleculas):',len(tr),'con SMILES',sum(g is not None for g in got),'cumplen la regla',sum(bool(g) for g in got))
-print(' no la cumplen:',[x['nombre'][:30] for x,g in zip(tr,got) if g==[]])
-others=[x for x in orig if x['familia']!='Transformado' and x['clase']=='molécula']
-og=[(x,rule(smi.get(ok(x['cas']),''))) for x in others]
-fp=[(x,g) for x,g in og if g]
-print('otras familias que cumplen la regla:',len(fp),'de',sum(g is not None for _,g in og), collections.Counter(x['familia'] for x,_ in fp).most_common())
-print(collections.Counter(g[0] for _,g in fp).most_common())
-app=list(csv.DictReader(open('materials-main.csv',encoding='utf-8')))
-ap=[(m,rule(smi.get(ok(m['cas']),''))) for m in app if m['kind']=='molecule']
-hit=[(m['name'],m['family'],g[0][:18]) for m,g in ap if g]
-print('app moleculas:',len(ap),'con SMILES',sum(g is not None for _,g in ap),'cumplen',len(hit))
-for h in hit: print('  ',h)
+if __name__!='lib':
+    orig=[x for x in csv.DictReader(open('/home/claude/perfumeria-lab/fuentes/investigaciones/2026-09-26-frente-6-piezas/pieza-11-familias-y-color.csv'))]
+    tr=[x for x in orig if x['familia']=='Transformado' and x['clase']=='molécula']
+    got=[rule(smi.get(ok(x['cas']),'')) for x in tr]
+    print('originales (moleculas):',len(tr),'con SMILES',sum(g is not None for g in got),'cumplen la regla',sum(bool(g) for g in got))
+    print(' no la cumplen:',[x['nombre'][:30] for x,g in zip(tr,got) if g==[]])
+    others=[x for x in orig if x['familia']!='Transformado' and x['clase']=='molécula']
+    og=[(x,rule(smi.get(ok(x['cas']),''))) for x in others]
+    fp=[(x,g) for x,g in og if g]
+    print('otras familias que cumplen la regla:',len(fp),'de',sum(g is not None for _,g in og), collections.Counter(x['familia'] for x,_ in fp).most_common())
+    print(collections.Counter(g[0] for _,g in fp).most_common())
+    app=list(csv.DictReader(open('materials-main.csv',encoding='utf-8')))
+    ap=[(m,rule(smi.get(ok(m['cas']),''))) for m in app if m['kind']=='molecule']
+    hit=[(m['name'],m['family'],g[0][:18]) for m,g in ap if g]
+    print('app moleculas:',len(ap),'con SMILES',sum(g is not None for _,g in ap),'cumplen',len(hit))
+    for h in hit: print('  ',h)
