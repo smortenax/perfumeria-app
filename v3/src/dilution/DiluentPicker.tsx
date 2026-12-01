@@ -1,4 +1,5 @@
 import { chipName, CHIPS_UP_TO } from "./diluentName";
+import { Pill } from "../ui/Chip";
 
 /**
  * Which diluent, as chips (audit F-09 L2), the same gesture as in the bench's add bar: one press, the
@@ -25,9 +26,9 @@ export function DiluentPicker(props: {
   return (
     <span className="pills diluent-pills" role="group" aria-label={props.label}>
       {diluents.map((d) => (
-        <button key={d.id} type="button" className="pill" aria-pressed={props.value === d.id} aria-label={d.name} onClick={() => props.onChange(d.id)}>
+        <Pill key={d.id} pressed={props.value === d.id} onPress={() => props.onChange(d.id)} aria-label={d.name}>
           {chipName(d.name)}
-        </button>
+        </Pill>
       ))}
     </span>
   );

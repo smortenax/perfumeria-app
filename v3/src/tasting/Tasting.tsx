@@ -24,6 +24,7 @@ import { Button } from "../Button";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { MaterialPicker } from "../ui/MaterialPicker";
 import { pickOptionsOf } from "../db/material-search";
+import { Pill } from "../ui/Chip";
 
 const t = texts.tasting;
 export const TABS = ["session", "queue", "history", "legacy"] as const;
@@ -541,9 +542,9 @@ function Choice<T extends string>({ label, options, labels, value, onChange }: {
     <fieldset className="choice">
       <legend>{label}</legend>
       {options.map((o) => (
-        <button key={o} type="button" className="chip" aria-pressed={value === o} onClick={() => onChange(value === o ? null : o)}>
+        <Pill key={o} pressed={value === o} onPress={() => onChange(value === o ? null : o)}>
           {labels[o]}
-        </button>
+        </Pill>
       ))}
     </fieldset>
   );
@@ -691,15 +692,9 @@ function MomentEditor({
             <summary>{t.families[scheme]}</summary>
             <div className="chips">
               {FAMILY_CODES[scheme].map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  className="chip"
-                  aria-pressed={has(scheme, code)}
-                  onClick={() => run(momentId().then((id) => setFamily(local.db, local.userId, id, scheme, code, !has(scheme, code))))}
-                >
+                <Pill key={code} pressed={has(scheme, code)} onPress={() => run(momentId().then((id) => setFamily(local.db, local.userId, id, scheme, code, !has(scheme, code))))}>
                   {(t[scheme] as Record<string, string>)[code]}
-                </button>
+                </Pill>
               ))}
             </div>
           </details>
@@ -713,15 +708,9 @@ function MomentEditor({
               <span>{t.battery[axis]}</span>
               <span className="battery-states">
                 {BATTERY_STATES.map((state) => (
-                  <button
-                    key={state}
-                    type="button"
-                    className="chip"
-                    aria-pressed={(row?.battery.get(axis) ?? "nr") === state && (state !== "nr" || row?.battery.has(axis))}
-                    onClick={() => run(momentId().then((id) => setBattery(local.db, local.userId, id, axis, state)))}
-                  >
+                  <Pill key={state} pressed={(row?.battery.get(axis) ?? "nr") === state && (state !== "nr" || row?.battery.has(axis))} onPress={() => run(momentId().then((id) => setBattery(local.db, local.userId, id, axis, state)))}>
                     {t.batteryStates[state]}
-                  </button>
+                  </Pill>
                 ))}
               </span>
             </div>
@@ -739,12 +728,12 @@ function YesNo({ label, value, onChange }: { label: string; value: boolean | nul
   return (
     <fieldset className="choice">
       <legend>{label}</legend>
-      <button type="button" className="chip" aria-pressed={value === true} onClick={() => onChange(value === true ? null : true)}>
+      <Pill pressed={value === true} onPress={() => onChange(value === true ? null : true)}>
         {t.yes}
-      </button>
-      <button type="button" className="chip" aria-pressed={value === false} onClick={() => onChange(value === false ? null : false)}>
+      </Pill>
+      <Pill pressed={value === false} onPress={() => onChange(value === false ? null : false)}>
         {t.no}
-      </button>
+      </Pill>
     </fieldset>
   );
 }
@@ -777,15 +766,15 @@ function Closing({
       <fieldset className="choice">
         <legend>{t.effectLabel}</legend>
         {EFFECT_RICHNESS.map((o) => (
-          <button key={o} type="button" className="chip" aria-pressed={c?.effectRichness === o} onClick={() => save({ effectRichness: c?.effectRichness === o ? null : o })}>
+          <Pill key={o} pressed={c?.effectRichness === o} onPress={() => save({ effectRichness: c?.effectRichness === o ? null : o })}>
             {t.effectRichness[o]}
-          </button>
+          </Pill>
         ))}
         <span className="sep" />
         {EFFECT_ENERGY.map((o) => (
-          <button key={o} type="button" className="chip" aria-pressed={c?.effectEnergy === o} onClick={() => save({ effectEnergy: c?.effectEnergy === o ? null : o })}>
+          <Pill key={o} pressed={c?.effectEnergy === o} onPress={() => save({ effectEnergy: c?.effectEnergy === o ? null : o })}>
             {t.effectEnergy[o]}
-          </button>
+          </Pill>
         ))}
       </fieldset>
       <Choice label={t.versatilityLabel} options={VERSATILITY} labels={t.versatility} value={c?.versatility ?? null} onChange={(v) => save({ versatility: v })} />
@@ -802,9 +791,9 @@ function Closing({
         {BIASES.map((b) => {
           const on = c?.biases.includes(b) ?? false;
           return (
-            <button key={b} type="button" className="chip" aria-pressed={on} onClick={() => save({ biases: on ? (c?.biases ?? []).filter((x) => x !== b) : [...(c?.biases ?? []), b] })}>
+            <Pill key={b} pressed={on} onPress={() => save({ biases: on ? (c?.biases ?? []).filter((x) => x !== b) : [...(c?.biases ?? []), b] })}>
               {t.biases[b]}
-            </button>
+            </Pill>
           );
         })}
       </fieldset>

@@ -39,6 +39,7 @@ import { type BottleChoice, percentCell } from "./bottles";
 import { shortName } from "../dilution/grid";
 import { inMyLibrary, LIBRARIES, type Library } from "./library";
 import { FailureNote } from "../FailureNote";
+import { Chip, Pill } from "../ui/Chip";
 
 const t = texts.addBar;
 
@@ -942,9 +943,9 @@ export function AddBar(props: {
               <span className="muted">{t.library}</span>
               <span className="pills library-pills" role="group" aria-label={t.library} title={t.libraryHelp}>
                 {LIBRARIES.map((l) => (
-                  <button key={l} type="button" className="pill" aria-pressed={library === l} onClick={() => setLibrary(l)}>
+                  <Pill key={l} pressed={library === l} onPress={() => setLibrary(l)}>
                     {t.libraries[l]}
-                  </button>
+                  </Pill>
                 ))}
               </span>
               <Switch checked={formulas} label={t.formulas} onChange={setFormulas} />
@@ -973,7 +974,7 @@ export function AddBar(props: {
                 ) : r.kind === "formula" ? (
                   <span className="result-name">
                     <span className="primary">{r.name}</span>
-                    <span className="pill">{[t.formulaTag, r.place].join(" · ")}</span>
+                    <Chip tone="quiet">{[t.formulaTag, r.place].join(" · ")}</Chip>
                     <span className="muted tiny"> {t.keptOnChoosing}</span>
                   </span>
                 ) : (
@@ -1008,11 +1009,11 @@ export function AddBar(props: {
                         </span>
                       )}
                     </span>
-                    {r.tag && <span className="pill">{r.tag}</span>}
+                    {r.tag && <Chip tone="quiet">{r.tag}</Chip>}
                     {r.kind === "material" && r.maese && (
-                      <span className="pill maese-pill" title={t.maeseHelp}>
+                      <Chip tone="quiet" className="maese-pill" title={t.maeseHelp}>
                         {t.maese}
-                      </span>
+                      </Chip>
                     )}
                     {r.state && (
                       <span className={`state state-${r.state}`} title={t.stateHelp[r.state]}>

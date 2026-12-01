@@ -37,6 +37,11 @@ describe("common pieces of the interface", () => {
     expect(where(/className="error"/, [])).toEqual([]);
   });
 
+  it("B8 · a chip or a pill is drawn only by ui/Chip (and ui/Pills)", () => {
+    // A row of them (`className="chips"`, `"pills"`) is only a layout, and stays in the screens.
+    expect(where(/className=(\{`|")(chip|pill)\b/, ["ui/Chip.tsx"])).toEqual([]);
+  });
+
   it("B7 · a file is handed over only with lib/download.ts", () => {
     expect(where(/createObjectURL|\.download\s*=|\{ href: url, download/, ["lib/download.ts"])).toEqual([]);
   });

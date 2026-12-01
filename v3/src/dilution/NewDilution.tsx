@@ -16,6 +16,7 @@ import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
 import { percentToFraction } from "../format/percent";
 import { gramsText, gramsToUg } from "../format/mass";
 import { FailureNote } from "../FailureNote";
+import { Pill } from "../ui/Chip";
 
 const t = texts.dilutions;
 const w = t.window;
@@ -132,9 +133,9 @@ export function NewDilution({
           <div className="field nd-mode" role="group" aria-label={w.modeLabel}>
             <span className="pills">
               {(["have", "calculate"] as const).map((m) => (
-                <button key={m} type="button" className="pill" aria-pressed={mode === m} onClick={() => setMode(m)}>
+                <Pill key={m} pressed={mode === m} onPress={() => setMode(m)}>
                   {w.modes[m]}
-                </button>
+                </Pill>
               ))}
             </span>
           </div>
@@ -142,13 +143,13 @@ export function NewDilution({
           <div className="field nd-from" role="group" aria-label={w.from}>
             <span className="nd-label">{w.from}</span>
             <span className="pills">
-              <button type="button" className="pill" aria-pressed={!sourceId} onClick={() => setSourceId(null)}>
+              <Pill pressed={!sourceId} onPress={() => setSourceId(null)}>
                 {w.pure}
-              </button>
+              </Pill>
               {sources.map((d) => (
-                <button key={d.id} type="button" className="pill" aria-pressed={sourceId === d.id} title={d.label ?? undefined} onClick={() => setSourceId(d.id)}>
+                <Pill key={d.id} pressed={sourceId === d.id} onPress={() => setSourceId(d.id)} title={d.label ?? undefined}>
                   {percent(d.fraction, 2)}
-                </button>
+                </Pill>
               ))}
             </span>
           </div>

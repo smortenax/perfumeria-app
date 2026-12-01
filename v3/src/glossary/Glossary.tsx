@@ -12,7 +12,7 @@ import { paletteMarkdown, paletteOf } from "./palette-export";
 import { initials } from "./initials";
 import { PrintGlossary } from "../export/PrintGlossary";
 import { texts } from "../i18n/en";
-import { Pills } from "../Pills";
+import { Pills } from "../ui/Pills";
 import { MaterialFilters } from "./MaterialFilters";
 import { familyStems, keepsTraits, NO_TRAIT_FILTERS, sortByTraits, traitsOf, type Sort, type TraitFilters, type Traits } from "./traits";
 import { tabAfterKey } from "../tabs";
@@ -22,6 +22,7 @@ import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
 import { today } from "../format/numbers";
 import { downloadText } from "../lib/download";
+import { Pill } from "../ui/Chip";
 
 /** Every material that passes the filters is shown: a few hundred tiles paint fast enough (measured 2026-10-27). */
 const ALL = Number.MAX_SAFE_INTEGER;
@@ -276,9 +277,9 @@ export function Glossary({
                   onChange={(ifra: IfraState | null) => set({ ifra })}
                 />
                 <span className="pills">
-                  <button type="button" className="pill" aria-pressed={!!filters.runningLow} onClick={() => set({ runningLow: !filters.runningLow })}>
+                  <Pill pressed={!!filters.runningLow} onPress={() => set({ runningLow: !filters.runningLow })}>
                     {t.runningLow}
-                  </button>
+                  </Pill>
                 </span>
               </>
             }

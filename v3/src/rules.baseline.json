@@ -55,7 +55,6 @@
     ".bottle-detail (dilution/dilutions.css, theme/screens.css)",
     ".bottle-list (dilution/dilutions.css, theme/screens.css)",
     ".bottle-name (dilution/dilutions.css, theme/screens.css)",
-    ".chips (tasting/tasting.css, theme/screens.css)",
     ".choice (bench/bench.css, tasting/tasting.css)",
     ".continue-item (App.css, theme/screens.css)",
     ".continue-item.due (App.css, theme/screens.css)",
@@ -132,6 +131,6 @@
     "db/materials.ts": 678,
     "dilution/Dilutions.tsx": 714,
     "glossary/Glossary.tsx": 634,
-    "tasting/Tasting.tsx": 940
+    "tasting/Tasting.tsx": 928
   }
 }
