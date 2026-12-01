@@ -128,5 +128,6 @@ tanda,fecha,aprobacion,archivo,sha256
 64-pedido-19-nov,2026-11-23,"el usuario, 2026-11-23: «Apruebo la 64» (y antes: «puedes fusionar y publicar todo please»)",material_doses.csv,3d7ea69fd0be0309a1804d81d3c407d411ceb2fb205046db70d7ec938193f6bc
 64-pedido-19-nov,2026-11-23,"el usuario, 2026-11-23: «Apruebo la 64» (y antes: «puedes fusionar y publicar todo please»)",materials.csv,1004fe59db17b056bb6c778636ee2e0cab67ce7228b3910492d3731b02c84eb1
 65-wool-declara-ninguna,2026-11-23,"el usuario, 2026-11-23: «Apruebo la 65, fusiona y publica»",regulations.csv,3df8de557f574465c87f2df5682e9efb2c190a20f9c89fcf04f177f2c8546692
+54-bergamota,2026-11-27,"orko kill, 2026-11-27, en la tarjeta del hilo: «Aprobar la tanda 54 (Opella)»",material_components.csv,798f8f6c92a36aa30b697b8666e06b0633a53846aade6473fb57f841da743baf
 67-meta-cresol,2026-11-25,"el usuario, 2026-11-25: «apruebo 67»",material_components.csv,9e16db0e5afea7d9de58f3fd58f90445c914cb202c4eb0bd876effb8a97a4984
 69-meta-cresol-orientativo,2026-11-25,"el usuario, 2026-11-25: «apruebo el limite», y en la tarjeta «Tipo nuevo: límite orientativo» (renumerada el 2026-12-01: era la tanda 68 y V3-112, que otra tanda 68 y otra V3-112 ocuparon antes en main; las cifras no cambian)",regulations.csv,452315417db5546ba0f2b9df043b9edc93e04c178d848ad029e6ecfe0ae494c5

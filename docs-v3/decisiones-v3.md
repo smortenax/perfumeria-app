@@ -2077,6 +2077,53 @@ tabla de diluciones puede decir el diluyente de fábrica (`from_diluent`, «Dilu
 elige tu frasco en ese diluyente y avisa si el tuyo está en otro. La importación no crea frascos de
 fábrica: si falta, avisa y se da de alta en la ficha.
 
+## V3-113 · Cada constituyente cuenta una vez para IFRA, y los que solo tienen nombre también cuentan (propuesta de la sesión, 2026-11-27; pedida por el usuario)
+
+**Literal** (orko kill, 2026-11-27): «probar que todos los materiales tengan ifra en orden con pruebas d els web que no haya el bug de la bergamota con 2000% por encima de ifra con una gota … y que se asegure que se solapan los constituyentes de la manera adecuada que no haya problemas con lo que debería dar un material de ifra y lo que da».
+
+**Lectura** (de la sesión, propuesta; por confirmar al fusionar la PR):
+
+- **Un nombre sin CAS es la molécula de ese nombre.** «Citral», «Carvone – III/333», «Isoeugenol» de una declaración se leen como la molécula común que se llama así (sin el número del anexo III de la UE ni lo que va entre paréntesis), si es una sola; si no, como el estándar de IFRA de ese nombre. Antes no contaban para IFRA: el citral del ajenjo o el de la opopónax se perdían. Si dos moléculas comparten el nombre, sigue siendo desconocido.
+- **Dos documentos del mismo estándar dicen lo mismo dos veces.** Por estándar, cuentan los documentos de más autoridad (lote o producto sobre anexo, anexo sobre literatura, V3-39) y, entre ellos, el que da más; dentro de un documento, sus miembros se suman. Antes el ajenjo daba 102 % de tuyona (el certificado, 60 %, más la beta-tuyona del anexo, 42 %) y la carvona del Ambrarome contaba dos veces.
+- **Un material regulado entero ya lleva sus isómeros.** El Iso E Super es OTNE como tal; el Arborone que lleva dentro no suma otro 8,5 % de OTNE.
+- **Un estándar de aceite de piel por expresión no es de un destilado ni de otra parte de la planta** («Lime oil expressed», «Bitter orange peel oil expressed»). IFRA lista CAS genéricos de *Citrus aurantium* que comparten el petitgrain (hoja) y el neroli (flor): ya no cargan el tope fototóxico de la naranja amarga. Lo que el dato no dice (sin parte ni proceso) lo sigue cargando (§1.2).
+- **La bergamota sin bergaptenos** (V3-103): la tanda 54 nunca se aprobó, así que el error seguía en la web. Rehecha sobre los datos de hoy y aprobada (orko kill, 2026-11-27, en la tarjeta del hilo: «Aprobar la tanda 54 (Opella)»).
+
+Código: `v3/src/db/ifra-loads.ts` y `to-ifra.ts`; pruebas en `to-ifra-overlap.test.ts`; la auditoría repetible, `v3/scripts/auditoria-ifra.test.ts`. `src/core/` no cambia.
+
+## V3-114 · «Acotado con margen» y «acotado justo»: el umbral es la mitad del límite (decidida por el usuario el 2026-11-29; desarrolla V3-7)
+
+*Numerada V3-114 porque las PR abiertas usan ya V3-112 (#100, que choca con la V3-112 de `main`) y
+V3-113 (#111).*
+
+**De dónde sale:** S-7 del repo S-RPA. El usuario, a la recomendación de mantener V3-7 y separar
+los dos «acotados»: «Ifra de acuerdo». El umbral quedó por fijar.
+
+**Pregunta** (tarjeta del hilo, 2026-11-29): «¿A partir de qué peor caso es "acotado con margen"?»,
+con tres opciones (hasta el 50, el 80 o el 90 % del límite) y la recomendación del 50 %.
+
+**Respuesta:** el usuario eligió en la tarjeta «Hasta el 50 % del límite» (2026-11-29, 15:16 de
+Madrid).
+
+**Cómo se aplica:** un techo «acotado» (no probado, pero su peor caso no llega al límite: V3-7 y
+P31) es **con margen** si ese peor caso usa como mucho la mitad del límite, y **justo** si pasa de
+la mitad. El 50 % exacto es con margen. Vale igual para un grupo sumado contra sus techos (la suma
+de sus partes). Lo que no se puede medir cuenta como justo. Ninguno de los dos es «dentro»: V3-7 no
+cambia, y `src/core/` tampoco (el umbral vive en `src/lib/ifra-bounded.ts`).
+
+- **La etiqueta de la fórmula** (biblioteca e inicio): «IFRA: within at worst, with margin» o
+  «IFRA: within at worst, tight». El inicio avisa de las justas, después de las que pasan y de las
+  parciales (propuesta de la sesión).
+- **La caja de IFRA del banco:** la pastilla dice «bounded, with margin» (azul) o «bounded, tight»
+  (ámbar), con una explicación al pasar el ratón.
+- **El panel:** la barra y la cifra de una sustancia acotada y justa, en ámbar.
+
+**Por qué** (de la recomendación de la tarjeta): el peor caso ya cuenta cada cifra de literatura o de
+consenso en el máximo de su fuente, pero un lote real puede pasar lo publicado; un factor 2 cubre eso
+y los errores de pesada y de dilución (una dilución del laboratorio salió un 9 % por encima de la
+receta, `perfumeria-lab/operaciones/diluciones.md`). Es un criterio de la sesión, sin fuente
+reguladora.
+
 ## V3-115 · Un límite orientativo, aparte de IFRA y del fabricante (decidida por el usuario el 2026-11-25)
 
 *Numerada V3-112 en su rama (PR #100) hasta que otra V3-112 llegó antes a `main`; V3-113 y V3-114 las usan las PR #111 y #112. Renumerada el 2026-12-01, como su tanda (de la 68 a la 69).*

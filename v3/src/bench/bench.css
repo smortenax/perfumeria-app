@@ -1770,6 +1770,10 @@
     color: var(--blue);
   }
 
+  .answer.tight {
+    color: var(--amber);
+  }
+
   .menu-btn {
     width: var(--size-target);
     height: var(--size-target);
@@ -1885,6 +1889,10 @@
     background: var(--blue);
   }
 
+  .ceiling-bar .fill.tight {
+    background: var(--amber);
+  }
+
   .ceiling-use {
     grid-area: use;
     text-align: right;
@@ -1893,6 +1901,10 @@
 
   .ceiling-use.exceeds {
     color: var(--red);
+  }
+
+  .ceiling-use.tight {
+    color: var(--amber);
   }
 
   /* E4: a third line, the CAS and what still fits of the substance (§10.3). */
