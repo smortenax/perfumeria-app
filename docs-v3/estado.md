@@ -1,6 +1,8 @@
 # Estado de la v3
 
-*Actualizado el 2026-11-25. Como máximo 30 líneas: qué está hecho y qué sigue.*
+*Actualizado el 2026-12-01. Como máximo 30 líneas: qué está hecho y qué sigue.*
+
+**IFRA: la #100 rehecha sobre `main` y revisadas la #111 y la #112 (2026-12-01; rama `claude/project-thread-okgs82`, PR sin fusionar):** el usuario: «La #100 (meta-cresol y su p-cresol, V3-112) choca con main. Rehazla sobre main». Chocaba en dos números: su V3-112 (el límite orientativo) y su tanda 68 ya los tenía `main` (lo que viene diluido de fábrica; tu Peomosa). Pasan a **V3-115** y **tanda 69**, con las mismas cifras: el script regenera `regulations.csv` y solo cambia la etiqueta de su fuente; el id de la fila no cambia. La tanda 67 (p-cresol ≤ 2 %) entra tal cual, con su hash aprobado. `tsc`, 693 pruebas y build en verde; con la #111 y la #112 encima, 713. **Sigue:** fusionar #111, #112 y esta (en ese orden, los choques son solo de documentos), y después mirar que la Action acabe en verde.
 
 **Cuatro arreglos del inventario de sistemas (2026-11-26; rama `claude/sistemas-fixes`, PR sin fusionar):** el usuario: «puedes empezar el plan de fixes en una rama diferente». La fecha de «hoy» en hora local (`today()`, `dayOf()` en `format/numbers.ts`; antes UTC: lo hecho entre las 00:00 y la 01:00 quedaba con el día anterior); una sola lista de diluyentes (`diluentsOf` en `db/material-search.ts`, antes seis copias); el importador de diluciones casa con «My library», como el buscador; y `ui/PercentInput`, la caja de % hermana de `MassInput`, en «Add & weigh», «New dilution», la ficha del frasco y la barra del banco. El inventario entero, en `docs-v3/inventario-sistemas.md` (rama `claude/project-thread-sssz14`). `tsc`, 691 pruebas y build en verde; visto en Chromium con datos de prueba. **Sigue:** errores, descargas, chips y botones (B6-B9); los tokens, con el assessment de diseño.
 
