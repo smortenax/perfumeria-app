@@ -15,6 +15,9 @@
 /* A chip: a short label about a thing. «quiet», a muted note; «amber», something to look at. */
 .chip {
   flex: none;
+  /* It hugs its words, also in a column (a search result), where it would otherwise stretch. */
+  width: fit-content;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   min-height: 26px;
