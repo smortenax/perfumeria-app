@@ -180,13 +180,13 @@ export function NewDilution({
               )}
             </div>
           ))}
-          <button
-            type="button"
-            className="secondary nd-add-diluent"
+          <Button
+            variant="secondary"
+            className="nd-add-diluent"
             onClick={() => setRows([...rows, { diluentId: diluents.find((d) => !rows.some((r) => r.diluentId === d.id))?.id ?? firstDpg, share: "", weighed: "" }])}
           >
             + {t.diluent}
-          </button>
+          </Button>
 
           {mode === "calculate" && state.examples.length > 0 && (
             <ul className="nd-examples" aria-label={w.examples}>

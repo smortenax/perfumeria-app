@@ -489,12 +489,6 @@ form.add .wide {
   gap: var(--space-8);
 }
 
-button.secondary {
-  background: none;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-}
-
 .marking {
   margin: var(--space-8) 0 var(--space-16);
 }
@@ -1190,16 +1184,6 @@ button {
   background: var(--accent-default);
   color: var(--text-on-accent);
   border-radius: var(--radius-control);
-}
-
-button.secondary {
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line-strong);
-}
-
-button.secondary:hover {
-  background: var(--fill);
 }
 
 button.link {

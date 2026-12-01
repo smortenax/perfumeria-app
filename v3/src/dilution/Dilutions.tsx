@@ -682,9 +682,9 @@ function BottleEditor({
             <Button variant="primary" disabled={!weighed && !onlyWords} onClick={save}>
               {t.save}
             </Button>
-            <button type="button" className="secondary" onClick={onCancel}>
+            <Button variant="secondary" onClick={onCancel}>
               {t.cancel}
-            </button>
+            </Button>
             {bottle && (
               <Button
                 variant="secondary"

@@ -42,6 +42,16 @@ describe("common pieces of the interface", () => {
     expect(where(/className=(\{`|")(chip|pill)\b/, ["ui/Chip.tsx"])).toEqual([]);
   });
 
+  it("B9 · an action button (main, other, deleting) is the common Button", () => {
+    // A raw <button> may still be a link, a menu item, a tab, a tile or a bench tool, each with its own
+    // look; what it may not do is paint itself as one of Button's three.
+    const raw = (p: string) =>
+      [...read(p).matchAll(/<button\b([^>]*)>/g)].filter(
+        ([, attrs]) => /type="submit"/.test(attrs) || (/className=["{`][^"}`]*\b(primary|secondary|danger)\b/.test(attrs) && !/role="menuitem"|className=["{`][^"}`]*\b(menuitem|link)\b/.test(attrs)),
+      ).length;
+    expect(code.filter((p) => p !== "Button.tsx" && raw(p) > 0)).toEqual([]);
+  });
+
   it("B7 · a file is handed over only with lib/download.ts", () => {
     expect(where(/createObjectURL|\.download\s*=|\{ href: url, download/, ["lib/download.ts"])).toEqual([]);
   });

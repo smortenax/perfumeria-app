@@ -169,38 +169,37 @@ export function Glossary({
       <div className="title-bar">
         <h2 className="page-title">{t.title}</h2>
         <span className="buttons">
-          <button
-            type="button"
+          <Button
             hidden={tab === "formulas" || tab === "accords"}
-            className={marking ? "" : "secondary"}
+            variant={marking ? "primary" : "secondary"}
             onClick={() => {
               setMarking((m) => !m);
               setMessage(null);
             }}
           >
             {marking ? t.markDone : t.markMode}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own"} onClick={() => void copyPalette()}>
             {t.copyPalette}
           </Button>
-          <button type="button" className="secondary" hidden={tab !== "own"} onClick={downloadPalette}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={downloadPalette}>
             {t.downloadPalette}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own" || !onImport} onClick={onImport}>
             {t.importSheet}
           </Button>
-          <button type="button" className="secondary" hidden={tab !== "own"} onClick={exportData}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={exportData}>
             {t.exportData}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own"} onClick={() => setPrinting(true)}>
             {t.printGlossary}
           </Button>
-          <button type="button" className="new-material" onClick={onNew}>
+          <Button variant="primary" className="new-material" onClick={onNew}>
             {texts.editor.newMaterial}
-          </button>
-          <button
-            type="button"
-            className="secondary more-actions"
+          </Button>
+          <Button
+            variant="secondary"
+            className="more-actions"
             hidden={tab === "formulas" || tab === "accords"}
             aria-expanded={moreOpen}
             aria-label={t.moreActions}
@@ -208,7 +207,7 @@ export function Glossary({
             onClick={() => setMoreOpen(!moreOpen)}
           >
             <span aria-hidden="true">⋯</span>
-          </button>
+          </Button>
         </span>
       </div>
       {paletteNote && tab === "own" && <p className="hint">{paletteNote}</p>}
@@ -227,9 +226,9 @@ export function Glossary({
           />
         </label>
         {(tab === "own" || tab === "common") && (
-          <button type="button" className="secondary filters-button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+          <Button variant="secondary" className="filters-button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             {t.filtersButton(activeFilters)}
-          </button>
+          </Button>
         )}
         {(tab === "own" || tab === "common") && (
           <div
@@ -240,9 +239,9 @@ export function Glossary({
           >
             <div className="filters-sheet-head">
               <strong>{t.filtersTitle}</strong>
-              <button type="button" onClick={() => setFiltersOpen(false)}>
+              <Button variant="primary" onClick={() => setFiltersOpen(false)}>
                 {t.filtersDone}
-              </button>
+              </Button>
             </div>
           <MaterialFilters
             filters={traitFilters}
