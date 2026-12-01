@@ -9,7 +9,7 @@
   color: var(--muted);
 }
 
-.tasting button:not(.btn):not(.link):not(.chip):not(.strip-card):not(.curve-cell):not(.tab):not(.primary) {
+.tasting button:not(.btn):not(.link):not(.chip):not(.pill):not(.strip-card):not(.curve-cell):not(.tab):not(.primary) {
   background: var(--panel);
   color: var(--text);
   border: 1px solid var(--line-strong);
@@ -264,25 +264,8 @@
   width: 0.75rem;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
+.families .chips {
   padding: var(--space-4) 0;
-}
-
-.tasting .chip {
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  padding: var(--space-4) var(--space-12);
-}
-
-.tasting .chip[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--panel);
-  border-color: var(--text);
 }
 
 .families summary {
@@ -355,7 +338,12 @@
   gap: var(--space-4);
 }
 
-.battery-states .chip {
+/* The tasting is done standing at the bench, often on the phone: its pills keep a finger's height. */
+.tasting button.pill[aria-pressed] {
+  min-height: 2.75rem;
+}
+
+.battery-states button.pill[aria-pressed] {
   min-width: 2.75rem;
   padding: var(--space-4) var(--space-8);
 }

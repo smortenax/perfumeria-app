@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import type { Dilution } from "../db/catalog";
 import { labelCode, parseLabelCode } from "./code";
-import { dilutionLabel, type LabelMaterial } from "./content";
+import { dilutionLabel, trialLabel, type LabelMaterial } from "./content";
 import { fitText, layoutFor } from "./layout";
 import { tapeOf, TAPES } from "./media";
 import { qrMatrix } from "./qr";
@@ -36,6 +36,9 @@ const materials = new Map<string, LabelMaterial>([
   ["dpg", { name: "DPG (dipropylene glycol)", abbreviation: "Dipr", cas: "25265-71-8" }],
   ["eth", { name: "Ethanol", abbreviation: null, cas: "64-17-5" }],
   ["myst", { name: "Mystery base", abbreviation: null, cas: null }],
+  ["cin", { name: "Cinnamalva 50% (DPG)", abbreviation: null, cas: "1885-38-7" }],
+  ["hyd", { name: "Hydroxyambran 50% IPM", abbreviation: null, cas: null }],
+  ["c12", { name: "Aldehyde C-12 MNA 10 %", abbreviation: null, cas: null }],
 ]);
 const bottle = (over: Partial<Dilution>): Dilution => ({
   id: ID, fraction: Ratio.of(1n, 10n), solvent: null, madeOn: "2026-11-18", description: null, label: "al 10 %",
@@ -60,6 +63,13 @@ describe("dilution label content", () => {
     expect(pure.strength).toBe("Pure");
     expect(pure.footer).toBe("");
     expect(dilutionLabel((id) => materials.get(id), "berg", bottle({ solvent: "DPG" })).strength).toBe("10 % in DPG");
+  });
+  it("names the material without the % of the bottle it came in: one % on the label, the bottle's own", () => {
+    const of = (id: string) => dilutionLabel((x) => materials.get(x), id, bottle({ diluents: [dil("dpg")] }));
+    expect(of("cin")).toMatchObject({ title: "Cinnamalva", strength: "10 % in DPG" });
+    expect(of("hyd").title).toBe("Hydroxyambran");
+    expect(of("c12").title).toBe("Aldehyde C-12 MNA");
+    expect(of("berg").title).toBe("Bergamot");
   });
   it("with the bottle weighed full, says the day, the full weight and the tare instead of the CAS", () => {
     const at = (w: Parameters<typeof dilutionLabel>[3]) => dilutionLabel((id) => materials.get(id), "berg", bottle({ diluents: [dil("dpg")] }), w).footer;
@@ -133,5 +143,19 @@ describe("the label test page (two lines, no QR)", () => {
     const at = bytes.findIndex((b, i) => b === 0x1d && bytes[i + 1] === 0x76 && bytes[i + 2] === 0x30);
     expect(bytes[at + 4] | (bytes[at + 5] << 8)).toBe(12);
     expect(bytes[at + 6] | (bytes[at + 7] << 8)).toBe(560);
+  });
+});
+
+describe("test label of a formula (2026-11-26)", () => {
+  it("puts the name and its strength big, the day and the weight small", () => {
+    const l = trialLabel({ name: "Lejía v3", day: "2026-11-26", massUg: 10_000_000n, concentration: Ratio.of(1, 5) });
+    expect(l).toEqual({ big: "Lejía v3 · 20 %", small: "Test 2026-11-26 · 10.000 g" });
+  });
+  it("leaves out what is not known, and a strength of 100 % (no alcohol yet)", () => {
+    expect(trialLabel({ name: "  ", day: "2026-11-26", massUg: null, concentration: null })).toEqual({ big: "—", small: "Test 2026-11-26" });
+    expect(trialLabel({ name: "Neroli", day: "2026-11-26", massUg: 0n, concentration: Ratio.ONE }).big).toBe("Neroli");
+  });
+  it("writes a small strength with two figures", () => {
+    expect(trialLabel({ name: "Acorde", day: "2026-11-26", massUg: 2_500_000n, concentration: Ratio.of(3, 200) }).big).toBe("Acorde · 1.5 %");
   });
 });

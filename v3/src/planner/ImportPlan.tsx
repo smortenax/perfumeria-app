@@ -118,11 +118,7 @@ export function ImportPlan(props: {
       </label>
       <textarea id={ids.paste} rows={4} value={text} onChange={(e) => load(e.target.value)} spellCheck={false} />
 
-      {read && !read.ok && (
-        <p className="planner-error" role="alert">
-          {read.problem === "unknown-format" ? t.unknownFormat(read.format ?? "") : t.refused[read.problem]}
-        </p>
-      )}
+      <FailureNote message={read && !read.ok && (read.problem === "unknown-format" ? t.unknownFormat(read.format ?? "") : t.refused[read.problem])} />
 
       {plan && (
         <>

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { signIn, signInForTesting, type SignedInUser } from "./db/client";
 import { texts } from "./i18n/en";
 import { Button } from "./Button";
+import { FailureNote } from "./FailureNote";
 
 /** The one-click sign-in of the test phase (vite.config.ts); none where Vite did not define it. */
 // Yours on the address you use (localhost); the test account only on [::1], where the session tests:
@@ -52,7 +53,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: SignedInUser) => voi
         <Button variant="primary" type="submit" disabled={working}>
           {working ? t.working : t.submit}
         </Button>
-        {error && <p className="error">{error}</p>}
+        <FailureNote message={error} />
         <p className="hint">{t.closed}</p>
         {/* The test phase, in development only (vite.config.ts): one click, no password typed. */}
         {DEV_LOGINS.length > 0 && (

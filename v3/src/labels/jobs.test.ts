@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import { labelPercent, linesOf } from "./content";
-import { jobText, KEEP, parseJobs, withJob, type PrintJob } from "./jobs";
+import { jobText, KEEP, kindOf, parseJobs, withJob, type PrintJob } from "./jobs";
 
 const pct = (p: string) => Ratio.fromDecimal(p).div(Ratio.of(100n));
 
@@ -41,5 +41,18 @@ describe("a batch's print text, kept apart (2026-11-24)", () => {
   it("is the label page's text: «big | small», one a line", () => {
     expect(jobText(job("a"))).toBe("Wool · 10 % in Ethanol | CAS 91079-01-5 · 2026-11-24");
     expect(linesOf({ code: "", title: "Wool", strength: "10 % in Ethanol", footer: "2026-11-24", cas: "", date: "" })).toEqual({ big: "Wool · 10 % in Ethanol", small: "2026-11-24" });
+  });
+});
+
+describe("kindOf (Labels › Materials and Formulas, 2026-12-01)", () => {
+  const at = (lines: PrintJob["lines"], kind?: PrintJob["kind"]): PrintJob => ({ id: "x", savedAt: "2026-12-01T00:00:00Z", day: null, lines, ...(kind ? { kind } : {}) });
+  it("takes the kind a job was kept with", () => {
+    expect(kindOf(at([{ big: "Wool · 10 %", small: "Test" }], "dilution"))).toBe("dilution");
+    expect(kindOf(at([{ big: "Lejía v3", small: "" }], "formula"))).toBe("formula");
+  });
+  it("tells an old job by its lines: test labels say «Test <day>»", () => {
+    expect(kindOf(at([{ big: "Lejía v3 · 20 %", small: "Test 2026-11-26 · 10.000 g" }]))).toBe("formula");
+    expect(kindOf(at([{ big: "Wool Absolute · 10 %", small: "CAS 8031-44-6 · 2026-11-24" }]))).toBe("dilution");
+    expect(kindOf(at([]))).toBe("dilution");
   });
 });

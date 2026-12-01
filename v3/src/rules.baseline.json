@@ -55,9 +55,7 @@
     ".bottle-detail (dilution/dilutions.css, theme/screens.css)",
     ".bottle-list (dilution/dilutions.css, theme/screens.css)",
     ".bottle-name (dilution/dilutions.css, theme/screens.css)",
-    ".chips (tasting/tasting.css, theme/screens.css)",
     ".choice (bench/bench.css, tasting/tasting.css)",
-    ".compute-error (App.css, bench/bench.css)",
     ".continue-item (App.css, theme/screens.css)",
     ".continue-item.due (App.css, theme/screens.css)",
     ".continue-item:hover (App.css, theme/screens.css)",
@@ -101,6 +99,7 @@
     "bench/Bench.tsx -> export/formula",
     "bench/Bench.tsx -> formulation/MacerationNote",
     "bench/Bench.tsx -> formulation/useMacerations",
+    "bench/Bench.tsx -> labels/TrialLabel",
     "bench/Bench.tsx -> planner/AgainstPlanCard",
     "bench/Bench.tsx -> planner/Planner",
     "bench/Bench.tsx -> planner/lines",
@@ -126,13 +125,12 @@
   "R6 tauri": {},
   "R7 long files": {
     "bench/AddBar.tsx": 1231,
-    "bench/Bench.tsx": 1160,
+    "bench/Bench.tsx": 1145,
     "core/ifra.ts": 635,
     "db/formulas.ts": 613,
     "db/local/schema.ts": 614,
     "db/materials.ts": 678,
-    "dilution/Dilutions.tsx": 714,
-    "glossary/Glossary.tsx": 640,
-    "tasting/Tasting.tsx": 940
+    "glossary/Glossary.tsx": 633,
+    "tasting/Tasting.tsx": 928
   }
 }

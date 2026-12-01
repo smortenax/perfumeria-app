@@ -8,6 +8,7 @@ import { roomText, usedText } from "./composition-ifra";
 import { groupRows, longRequirement, splitPending, whyOf, type GroupRow } from "./ifra-explain";
 import { materialRows, readingIn, substanceRows, supplierRows, type MaterialRow, type SubstanceRow } from "./ifra-panel";
 import { drawn, fixedRatio } from "../format/numbers";
+import { Chip } from "../ui/Chip";
 import { boundedKindOf, kindOf } from "../lib/ifra-bounded";
 
 const t = texts.ifra;
@@ -421,13 +422,13 @@ export function IfraPanel(props: {
                 <div key={i} className="detail-item">
                   <strong>{cond.material}.</strong> {cond.text}{" "}
                   {cond.assumed ? (
-                    <span className="pill amber" title={t.conditionAssumedHelp}>
+                    <Chip tone="amber" title={t.conditionAssumedHelp}>
                       {t.conditionAssumed}
-                    </span>
+                    </Chip>
                   ) : (
-                    <span className="pill" title={t.conditionProvenHelp}>
+                    <Chip tone="quiet" title={t.conditionProvenHelp}>
                       {t.conditionProven}
-                    </span>
+                    </Chip>
                   )}
                 </div>
               ))}
