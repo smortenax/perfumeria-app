@@ -29,7 +29,7 @@ import { BenchChoiceDialog, FormulaPickerDialog, ReweighDialog, SaveAsDialog, ty
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { dilutionText, weighSummary } from "./format";
 import { NARROW, useMediaQuery } from "./narrow";
-import { ownConcentration, recipe } from "../lib/recipe";
+import { ownConcentration } from "../lib/recipe";
 import { GramsCard, IntentionCard, NameCard, NotesCard } from "./Header";
 import { HeadFigures } from "./HeadFigures";
 import { BenchSwitcher } from "./BenchSwitcher";
@@ -57,6 +57,8 @@ import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";
 import { formulaCsv, formulaFileName } from "../export/formula";
 import { PrintFormula } from "../export/PrintFormula";
+import { TrialLabelDoor } from "../labels/TrialLabel";
+import { trialOf, weighingOf } from "./printouts";
 import { addToShopping, missingOf, removeFromShopping } from "../db/shopping";
 import { texts as appTexts } from "../i18n/en";
 import "./bench.css";
@@ -775,6 +777,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
               <path d="M15 8H7a4 4 0 0 0 0 8h2" />
             </svg>
           </button>
+          <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
           <span className="options-wrap">
             <button ref={optionsButton} type="button" className="tool menu-btn" aria-label={texts.menu.options} title={texts.menu.options} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -1030,15 +1033,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           name={formula.header.name}
           bench={props.data.workbenches.find((w) => w.id === props.record.workbenchId)?.name ?? null}
           composition={compose(formula)}
-          weighing={(() => {
-            const own = ownConcentration(formula.header.workBatchUg, formula.header.finalBatchUg);
-            if (!own || !formula.header.finalBatchUg) return null;
-            try {
-              return recipe(compose(formula), formula.header.finalBatchUg, own);
-            } catch {
-              return null;
-            }
-          })()}
+          weighing={weighingOf(formula)}
           onDone={stopPrinting}
         />
       )}
