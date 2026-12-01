@@ -7,7 +7,8 @@ import { dilutionLabel, linesOf, type LabelContent } from "./content";
 import type { tapeOf } from "./media";
 import { drawTwoLines, pixelsOf } from "./render";
 import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
-import { usePrinter } from "./usePrinter";
+import { usePrinter, type Printer } from "./usePrinter";
+import { hasPrintedLabel, markPrinted, readPrinted } from "./printed";
 import { readJobs, type PrintJob } from "./jobs";
 import { SavedJobs } from "./SavedJobs";
 import { FormulaLabels } from "./FormulaLabels";
@@ -15,6 +16,26 @@ import { readStored, writeStored } from "../storage";
 import "./labels.css";
 
 const t = texts.labels;
+
+// Dilutions holds one printer for its three modes, so a bottle printed while weighing and a batch printed
+// here go through the same Bluetooth link (a second one would ask for the P15 again).
+export { usePrinter, type Printer };
+export { markPrinted };
+export type { PrintLine } from "./jobs";
+
+/**
+ * The printer above «Add & weigh» (the user, 2026-12-01: «tal y como lleno un pote, puedo sacar la
+ * etiqueta»): the tape, connect and what happened; each row prints its own label.
+ */
+export function WeighPrinterBar({ p }: { p: Printer }) {
+  return (
+    <div className="labels-bar weigh-printer" aria-label={texts.dilutions.weigh.printerBar}>
+      <TapeControls p={p} />
+      <PrinterButtons p={p} />
+      <PrinterStatus p={p} />
+    </div>
+  );
+}
 const TABS = ["materials", "formulas"] as const;
 type LabelsTab = (typeof TABS)[number];
 
@@ -31,9 +52,13 @@ const drawn = (l: LabelContent, tape: ReturnType<typeof tapeOf>, canvas?: HTMLCa
  * («deberia estar separado la parte de etiquetas de fórmulas o de formulaciones de las etiquetas de
  * materiales»): «Materials», the bottles and their batches; «Formulas», the tests of your formulas.
  */
-export function Labels({ data, all }: { data: GlossaryData; all: readonly { materialId: string; d: Dilution }[] }) {
-  const p = usePrinter();
+export function Labels({ data, all, printer }: { data: GlossaryData; all: readonly { materialId: string; d: Dilution }[]; printer?: Printer }) {
+  const own = usePrinter();
+  const p = printer ?? own;
   const [query, setQuery] = useState("");
+  // The bottles still named by hand (2026-12-01): those without a printed label, to give them one.
+  const [unlabelled, setUnlabelled] = useState(false);
+  const [printed, setPrinted] = useState(readPrinted);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [jobs, setJobs] = useState<PrintJob[]>(readJobs);
   const [tab, setTab] = useState<LabelsTab>(() => (readStored("labelsTab") === "formulas" ? "formulas" : "materials"));
@@ -48,13 +73,17 @@ export function Labels({ data, all }: { data: GlossaryData; all: readonly { mate
     const name = (id: string) => data.catalog.materials.get(id)?.name ?? "—";
     const q = query.trim().toLowerCase();
     return all
-      .filter((x) => !x.d.archivedAt)
+      .filter((x) => !x.d.archivedAt && (!unlabelled || !hasPrintedLabel(x.d, printed)))
       .map((x) => ({ ...x, label: dilutionLabel(materialOf, x.materialId, x.d) }))
       .filter((x) => !q || `${name(x.materialId)} ${x.label.strength} ${x.label.footer}`.toLowerCase().includes(q))
       .sort((a, b) => a.label.title.localeCompare(b.label.title, "es") || (b.d.madeOn ?? "").localeCompare(a.d.madeOn ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all, data, query]);
+  }, [all, data, query, unlabelled, printed]);
   const picked = rows.filter((x) => chosen.has(x.d.id));
+  const printPicked = async () => {
+    const done = await p.print(picked.map((x) => linesOf(x.label)));
+    if (done > 0) setPrinted(markPrinted(picked.slice(0, done).map((x) => x.d.id)));
+  };
 
   const toggle = (id: string) =>
     setChosen((set) => {
@@ -69,7 +98,7 @@ export function Labels({ data, all }: { data: GlossaryData; all: readonly { mate
         <TapeControls p={p} />
         <PrinterButtons p={p}>
           {tab === "materials" && (
-            <Button variant="primary" disabled={!p.printer || p.busy || picked.length === 0} onClick={() => void p.print(picked.map((x) => linesOf(x.label)))}>
+            <Button variant="primary" disabled={!p.printer || p.busy || picked.length === 0} onClick={() => void printPicked()}>
               {t.print(picked.length)}
             </Button>
           )}
@@ -98,6 +127,10 @@ export function Labels({ data, all }: { data: GlossaryData; all: readonly { mate
         <Button disabled={chosen.size === 0} onClick={() => setChosen(new Set())}>
           {t.none}
         </Button>
+        <label className="labels-unlabelled" title={t.unlabelledHelp}>
+          <input type="checkbox" checked={unlabelled} onChange={(e) => setUnlabelled(e.target.checked)} />
+          {t.unlabelledOnly}
+        </label>
       </div>
 
       {rows.length === 0 ? (

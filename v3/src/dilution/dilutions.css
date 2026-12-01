@@ -945,3 +945,12 @@
 .bottle-table .made {
   white-space: nowrap;
 }
+
+/* «Print label» under a row's result (2026-12-01): the label of the bottle just filled, now. */
+.dilutions .weigh-result .weigh-print {
+  display: block;
+  margin-left: auto;
+  font-size: var(--size-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}

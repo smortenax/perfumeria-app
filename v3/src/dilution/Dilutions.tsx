@@ -19,7 +19,7 @@ import type { WeighRow } from "./weigh";
 import "./dilutions.css";
 import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
-import { Labels } from "../labels/Labels";
+import { Labels, markPrinted, usePrinter, WeighPrinterBar } from "../labels/Labels";
 import { readStoredJson, removeStored, writeStored } from "../storage";
 import { massText } from "../format/mass";
 import { useMassUnit } from "../ui/MassInput";
@@ -91,6 +91,8 @@ export function Dilutions({
   const [saved, setSaved] = useState<string | null>(null);
   // A batch just saved with its print text: its labels can be printed straight away (the user, 2026-11-24).
   const [savedJob, setSavedJob] = useState(false);
+  // One label printer for weighing and «Labels» (labels/Labels.tsx): connected once, it stays connected.
+  const printer = usePrinter();
   // «New dilution» from elsewhere (the address #diluciones/nueva/<material>): a row for it, in «Add & weigh».
   useEffect(() => {
     if (newFor === null) return;
@@ -140,9 +142,22 @@ export function Dilutions({
             onFailure={(message) => setFailure(message)}
           />
         ) : mode === "labels" ? (
-          <Labels data={data} all={all} />
+          <Labels data={data} all={all} printer={printer} />
         ) : (
-          <AddWeigh data={data} local={local} rows={rows} setRows={setRows} madeOn={madeOn} setMadeOn={setMadeOn} onSaved={(n, job) => (setSaved(t.savedToast(n)), setSavedJob(job))} />
+          <>
+            <WeighPrinterBar p={printer} />
+            <AddWeigh
+              data={data}
+              local={local}
+              rows={rows}
+              setRows={setRows}
+              madeOn={madeOn}
+              setMadeOn={setMadeOn}
+              onSaved={(n, job) => (setSaved(t.savedToast(n)), setSavedJob(job))}
+              onPrint={async (line) => (await printer.print([line])) === 1}
+              onPrinted={(ids) => void markPrinted(ids)}
+            />
+          </>
         )}
       </section>
       <Toast

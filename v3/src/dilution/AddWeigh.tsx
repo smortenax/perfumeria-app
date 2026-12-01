@@ -86,6 +86,8 @@ export function AddWeigh({
   madeOn,
   setMadeOn,
   onSaved,
+  onPrint,
+  onPrinted,
 }: {
   data: GlossaryData;
   local: LocalDatabase;
@@ -96,6 +98,10 @@ export function AddWeigh({
   setMadeOn: (day: string) => void;
   /** How many bottles were saved, and whether their print text was kept too (labels/jobs.ts). */
   onSaved: (count: number, job: boolean) => void;
+  /** Prints one bottle's label now, as it is filled (the user, 2026-12-01); true once it came out. */
+  onPrint?: (line: PrintLine) => Promise<boolean>;
+  /** The bottles just saved whose label was printed while weighing (labels/printed.ts). */
+  onPrinted?: (bottleIds: readonly string[]) => void;
 }) {
   const scales = useMemo(() => orbScalesOf(data.catalog), [data]);
   const diluents = useMemo(() => diluentsOf(data.catalog), [data]);
@@ -110,6 +116,8 @@ export function AddWeigh({
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<ReadonlyMap<string, string>>(new Map());
   const [importing, setImporting] = useState(false);
+  // The rows whose label came out while weighing: their bottles, once saved, count as labelled.
+  const [printedRows, setPrintedRows] = useState<ReadonlySet<string>>(new Set());
   // The groups by bottle size, only when some row has a size (an imported plan).
   const groups = rows.some((r) => r.bottleMl) ? groupsOf(rows) : [];
   const groupStart = new Map(groups.map((g) => [g.keys[0], g]));
@@ -124,37 +132,46 @@ export function AddWeigh({
   const change = (key: string, update: (row: WeighRow) => WeighRow) => setRows((list) => list.map((r) => (r.key === key ? update(r) : r)));
   const setDiluent = (key: string, i: number, patch: Partial<WeighDiluent>) => change(key, (r) => ({ ...r, diluents: r.diluents.map((d, j) => (j === i ? { ...d, ...patch } : d)) }));
 
+  // A row's label, from the figures the bottle keeps (or will keep): with the full weight (and tare), to reweigh it.
+  const lineOf = (row: WeighRow, state: RowState): PrintLine | null => {
+    const shares = state.real ?? state.aimed;
+    if (!shares) return null;
+    const d = { id: "", fraction: shares.fraction, solvent: null, madeOn, description: null, label: labelOf(row.target), materialMassUg: null, sourceDilutionId: null, archivedAt: null, diluents: shares.diluents.map((x) => ({ id: "", diluentId: x.diluentId, massUg: x.massUg, fraction: x.fraction })) };
+    const { grossUg, tareUg } = bottleCheck(row);
+    return linesOf(dilutionLabel((id) => data.catalog.materials.get(id), row.materialId, d, grossUg !== null ? { fullUg: grossUg, tareUg } : null));
+  };
+  const printRow = async (row: WeighRow, state: RowState) => {
+    const line = lineOf(row, state);
+    if (line && onPrint && (await onPrint(line))) setPrintedRows((set) => new Set(set).add(row.key));
+  };
+
   const save = async () => {
     setSaving(true);
     const failed = new Map<string, string>();
     const saved: string[] = [];
+    const printed: string[] = [];
     const lines: PrintLine[] = [];
     for (const { row, state } of saveable) {
       const common = { materialId: row.materialId, label: labelOf(row.target), madeOn, description: describeRow(row, madeOn), sourceDilutionId: row.sourceId };
       try {
-        if (state.status === "weighed") {
-          await createBottle(local.db, local.userId, {
-            ...common,
-            materialUg: mgToUg(row.weighed)!,
-            diluents: row.diluents.map((d) => ({ diluentId: d.diluentId, massUg: mgToUg(d.weighed)! })),
-          });
-        } else {
-          await createUnweighedBottle(local.db, local.userId, { ...common, target: percentToFraction(row.target)!, diluents: state.planned! });
-        }
+        const id =
+          state.status === "weighed"
+            ? await createBottle(local.db, local.userId, {
+                ...common,
+                materialUg: mgToUg(row.weighed)!,
+                diluents: row.diluents.map((d) => ({ diluentId: d.diluentId, massUg: mgToUg(d.weighed)! })),
+              })
+            : await createUnweighedBottle(local.db, local.userId, { ...common, target: percentToFraction(row.target)!, diluents: state.planned! });
         saved.push(row.key);
-        // Its label, from what was just saved (the same figures the bottle keeps).
-        const shares = state.real ?? state.aimed;
-        if (shares) {
-          const d = { id: "", fraction: shares.fraction, solvent: null, madeOn, description: null, label: common.label, materialMassUg: null, sourceDilutionId: null, archivedAt: null, diluents: shares.diluents.map((x) => ({ id: "", diluentId: x.diluentId, massUg: x.massUg, fraction: x.fraction })) };
-          // With the full weight (and tare) weighed, the label carries them to reweigh the bottle (labels/content.ts).
-          const { grossUg, tareUg } = bottleCheck(row);
-          lines.push(linesOf(dilutionLabel((id) => data.catalog.materials.get(id), row.materialId, d, grossUg !== null ? { fullUg: grossUg, tareUg } : null)));
-        }
+        if (printedRows.has(row.key)) printed.push(id);
+        const line = lineOf(row, state);
+        if (line) lines.push(line);
       } catch (e) {
         failed.set(row.key, texts.dilutions.failed(e instanceof Error ? e.message : String(e)));
       }
     }
     setRows((list) => list.filter((r) => !saved.includes(r.key)));
+    if (printed.length > 0) onPrinted?.(printed);
     setErrors(failed);
     setSaving(false);
     if (saved.length > 0) onSaved(saved.length, lines.length > 0 && saveJob({ id: crypto.randomUUID(), savedAt: new Date().toISOString(), day: madeOn || null, lines }));
@@ -230,6 +247,8 @@ export function AddWeigh({
               nameOf={nameOf}
               unit={unit}
               onUnit={setUnit}
+              onPrint={onPrint && state.status !== "waiting" ? () => void printRow(row, state) : undefined}
+              printed={printedRows.has(row.key)}
             />,
           ])}
           <li className="weigh-add">
@@ -307,6 +326,8 @@ function WeighLine({
   nameOf,
   unit,
   onUnit,
+  onPrint,
+  printed,
 }: {
   data: GlossaryData;
   row: WeighRow;
@@ -326,6 +347,9 @@ function WeighLine({
   nameOf: (id: string) => string;
   unit: MassUnit;
   onUnit: (unit: MassUnit) => void;
+  /** Prints this bottle's label now; absent while the row cannot be saved yet. */
+  onPrint?: () => void;
+  printed: boolean;
 }) {
   const material = data.catalog.materials.get(row.materialId);
   const colours = material ? coloursOf(data.catalog, material) : null;
@@ -412,6 +436,11 @@ function WeighLine({
         {scaleBox(row.weighed, goalMaterial, t.aria.materialWeighed(name), (v) => change((r) => ({ ...r, weighed: v })), showFrom ? t.fromTheBottle : t.head.material)}
         <div className="weigh-result r" title={state.diff ? t.diff(percent(state.diff, 2)) : (why ?? undefined)}>
           {state.real ? <strong className="fig">{fixedRatio(state.real.fraction.mul(Ratio.of(100n)), 2)} %</strong> : <span className={`weigh-state ${state.status}`}>{words}</span>}
+          {onPrint && (
+            <button type="button" className="link weigh-print" aria-label={t.aria.print(name)} onClick={onPrint}>
+              {printed ? t.printAgain : t.printLabel}
+            </button>
+          )}
         </div>
 
         {/* Line 2 on: «⋯», then one line per diluent, its share on its left when there are two or more. */}

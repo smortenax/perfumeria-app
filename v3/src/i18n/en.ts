@@ -776,6 +776,8 @@ export const texts = {
     all: (n: number) => `Select all ${n}`,
     none: "Select none",
     nothing: "No bottle to label. Make one in «Add & weigh».",
+    unlabelledOnly: "Only bottles without a printed label",
+    unlabelledHelp: "Printed: the bottles of 25 and 26 November and every one printed from the app since. The rest have their name written by hand.",
     batches: "Saved batches",
     batch: (day: string | null, savedAt: string, n: number) =>
       `${day ?? "No date"} · saved ${new Date(savedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ${n === 1 ? "1 label" : `${n} labels`}`,
@@ -843,7 +845,11 @@ export const texts = {
         note: "Add a note",
         removeRow: "Remove this row",
       },
+      printLabel: "Print label",
+      printAgain: "Printed · again",
+      printerBar: "Label printer",
       aria: {
+        print: (name: string) => `Print the label of ${name} now`,
         target: (name: string) => `% wanted for ${name}`,
         total: (name: string) => `Total wanted for ${name}, optional`,
         materialWeighed: (name: string) => `${name} weighed`,

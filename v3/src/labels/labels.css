@@ -6,7 +6,11 @@
   gap: var(--space-8) var(--space-12);
   margin-bottom: var(--space-gap);
 }
-.labels-flip {
+.labels-flip,
+.labels-unlabelled {
+  /* A box and its words on one line (the app's labels are a column by default). */
+  flex: none;
+  flex-direction: row;
   display: inline-flex;
   align-items: center;
   gap: var(--space-6);
