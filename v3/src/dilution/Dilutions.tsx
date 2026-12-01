@@ -677,7 +677,7 @@ function BottleEditor({
             {t.note}
             <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
           </label>
-          {error && <p className="error">{error}</p>}
+          <FailureNote message={error} />
           <div className="actions">
             <Button variant="primary" disabled={!weighed && !onlyWords} onClick={save}>
               {t.save}

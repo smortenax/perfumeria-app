@@ -1440,12 +1440,6 @@
     font-weight: 600;
   }
 
-  .compute-error {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--text-sm);
-  }
-
   /* A card without its data yet: one line, its title and what it waits for (audit F-05). */
   .slot-line {
     flex: none;

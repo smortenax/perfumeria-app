@@ -158,7 +158,7 @@ function RecordForm({ material, local, inherited }: { material: CatalogMaterial;
           {state.kind === "saving" ? t.saving : t.save}
         </Button>
         {state.kind === "saved" && <span className="hint">{t.saved}</span>}
-        {state.kind === "error" && <span className="error">{state.message}</span>}
+        {state.kind === "error" && <FailureNote message={state.message} compact />}
       </div>
     </form>
   );
@@ -316,7 +316,7 @@ function Composition({ material, data, local, bases }: { material: CatalogMateri
         )}
         <SourceFields authority={authority} source={source} onAuthority={setAuthority} onSource={setSource} />
         <Button variant="primary" type="submit">{t.add}</Button>
-        {error && <p className="error">{error}</p>}
+        <FailureNote message={error} />
       </form>
     </section>
   );
@@ -426,7 +426,7 @@ function Regulations({ material, data, local, bases }: { material: CatalogMateri
         )}
         <SourceFields authority={authority} source={source} onAuthority={setAuthority} onSource={setSource} />
         <Button variant="primary" type="submit">{t.add}</Button>
-        {error && <p className="error">{error}</p>}
+        <FailureNote message={error} />
       </form>
     </section>
   );
@@ -502,7 +502,7 @@ function Doses({ material, local, bases }: { material: CatalogMaterial; local: L
         </label>
         <SourceFields authority={authority} source={source} onAuthority={setAuthority} onSource={setSource} />
         <Button variant="primary" type="submit">{t.add}</Button>
-        {error && <p className="error">{error}</p>}
+        <FailureNote message={error} />
       </form>
     </section>
   );

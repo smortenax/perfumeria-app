@@ -455,11 +455,6 @@ form.add .wide {
   flex: 1 1 16rem;
 }
 
-form.add .error {
-  flex-basis: 100%;
-  margin: 0;
-}
-
 .picker {
   display: flex;
   flex-wrap: wrap;
@@ -1566,7 +1561,6 @@ progress::-moz-progress-bar {
 }
 .load-error-mark,
 .error::before,
-.compute-error::before,
 .failure::before {
   flex: none;
   display: inline-grid;
@@ -1581,7 +1575,6 @@ progress::-moz-progress-bar {
   line-height: 1;
 }
 .error::before,
-.compute-error::before,
 .failure::before {
   content: "!";
   width: 1.125rem;
@@ -1590,8 +1583,7 @@ progress::-moz-progress-bar {
   font-size: 0.6875rem;
   vertical-align: 0.0625rem;
 }
-.error,
-.compute-error {
+.error {
   color: var(--text-default);
   font-weight: 600;
 }
@@ -1603,4 +1595,11 @@ progress::-moz-progress-bar {
 }
 .failure .link {
   color: var(--text-default);
+}
+/* Inside a row of fields or buttons (the bench's add bar, a form's actions). */
+.failure.compact {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--size-text-sm);
 }

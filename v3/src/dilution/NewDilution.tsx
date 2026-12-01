@@ -15,6 +15,7 @@ import { PercentInput } from "../ui/PercentInput";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
 import { percentToFraction } from "../format/percent";
 import { gramsText, gramsToUg } from "../format/mass";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.dilutions;
 const w = t.window;
@@ -278,8 +279,8 @@ export function NewDilution({
             </label>
           </div>
 
-          {state.problem && <p className="error">{w.problem[state.problem]}</p>}
-          {error && <p className="error">{error}</p>}
+          <FailureNote message={state.problem && w.problem[state.problem]} />
+          <FailureNote message={error} />
           <div className="actions">
             {mode === "calculate" && (
               <Button variant="secondary" disabled={!state.aimed} onClick={saveUnweighed}>

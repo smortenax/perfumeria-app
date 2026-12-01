@@ -38,6 +38,7 @@ import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { shortName } from "../dilution/grid";
 import { inMyLibrary, LIBRARIES, type Library } from "./library";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.addBar;
 
@@ -1247,7 +1248,7 @@ export function AddBar(props: {
           {t.add}
         </button>
       </div>
-      {error ? <span className="add-error" role="alert">{error}</span> : props.warning && <span className="add-error add-warning" role="status">{props.warning}</span>}
+      {error ? <FailureNote message={error} compact /> : props.warning && <span className="add-error add-warning" role="status">{props.warning}</span>}
     </div>
   );
 }

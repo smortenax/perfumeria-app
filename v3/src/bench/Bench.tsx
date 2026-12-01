@@ -63,6 +63,7 @@ import { MacerationNote } from "../formulation/MacerationNote";
 import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
 import { drawn, today } from "../format/numbers";
+import { FailureNote } from "../FailureNote";
 
 type Add = Extract<Change, { kind: "add" }>;
 
@@ -952,11 +953,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       />
       {narrow && figures}
       {narrow && weighFold}
-      {view.error && (
-        <p className="compute-error">
-          {texts.bench.computeError}: {view.error}
-        </p>
-      )}
+      <FailureNote message={view.error && `${texts.bench.computeError}: ${view.error}`} />
 
       <div className="bench-grid">
         <div className="bench-col">

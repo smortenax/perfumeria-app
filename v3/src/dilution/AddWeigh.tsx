@@ -24,6 +24,7 @@ import { massText, mgToUg } from "../format/mass";
 import type { MassUnit } from "../core/arith/units";
 import { MassInput, useMassUnit } from "../ui/MassInput";
 import { PercentInput } from "../ui/PercentInput";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.dilutions.weigh;
 
@@ -533,7 +534,7 @@ function WeighLine({
         )}
       </div>
       <Bar state={state} colour={colours?.light ?? null} name={name} diluentNames={row.diluents.map((d) => (d.diluentId ? short(d.diluentId) : t.diluent))} />
-      {error && <p className="error">{error}</p>}
+      <FailureNote message={error} />
     </li>
   );
 }

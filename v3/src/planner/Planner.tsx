@@ -16,6 +16,7 @@ import { dropsOf, partsText, stepDrops } from "./parts-text";
 import { indexAt, level, MOMENTS, PERCEIVED_EXPONENT, PLATEAU_SLOW, profileAt, SHAPE_IDS, type ShapeId } from "./profile";
 import "./planner.css";
 import { fixedNumber, today } from "../format/numbers";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.planner;
 
@@ -191,11 +192,7 @@ export function PlannerView(props: {
         )}
       </header>
       <p className="planner-intro">{t.intro}</p>
-      {error && (
-        <p className="planner-error" role="alert">
-          {error}
-        </p>
-      )}
+      <FailureNote message={error} />
 
       <div className="planner-bench">
         <section className="planner-plan" aria-label={t.title}>
