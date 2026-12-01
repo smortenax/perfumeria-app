@@ -37,6 +37,11 @@
   padding: 0;
   list-style: none;
 }
+.labels-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
 .labels-list label {
   display: flex;
   align-items: center;

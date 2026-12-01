@@ -23,7 +23,7 @@ const MAX_COPIES = 20;
  * «Keep in Labels» leaves it in «Saved batches» of Dilutions › Labels, to print it later or from
  * another device (the phone without Bluetooth, say).
  */
-export function TrialLabel({ info, onClose }: { info: Omit<TrialInfo, "day">; onClose: () => void }) {
+export function TrialLabel({ info, onClose, onKept }: { info: Omit<TrialInfo, "day">; onClose: () => void; onKept?: () => void }) {
   const p = usePrinter();
   const [first] = useState(() => trialLabel({ ...info, day: todayIso() }));
   const [big, setBig] = useState(first.big);
@@ -31,8 +31,9 @@ export function TrialLabel({ info, onClose }: { info: Omit<TrialInfo, "day">; on
   const [copies, setCopies] = useState(1);
   const lines = (): PrintLine[] => Array.from({ length: copies }, () => ({ big: big.trim(), small: small.trim() }));
   const keep = () => {
-    const ok = saveJob({ id: crypto.randomUUID(), savedAt: new Date().toISOString(), day: todayIso(), lines: lines() });
+    const ok = saveJob({ id: crypto.randomUUID(), kind: "formula", savedAt: new Date().toISOString(), day: todayIso(), lines: lines() });
     p.setStatus(ok ? t.kept(copies) : t.notKept);
+    if (ok) onKept?.();
   };
   const reach = canReachPrinter();
 
@@ -79,8 +80,29 @@ export function TrialLabel({ info, onClose }: { info: Omit<TrialInfo, "day">; on
   );
 }
 
-/** The label as the printer will draw it, at its own dots. */
-function TrialPreview({ big, small, tape }: { big: string; small: string; tape: Tape }) {
+/**
+ * The bench's own door to the test label (the user, 2026-12-01: «cuando empiezo a hacer la formulación
+ * imprimo una etiqueta en la que ponga el nombre de la formulación y la etiqueto. No hace falta como
+ * guardarla para ya imprimirlo»): a button always in the formula's head, beside undo and redo, that
+ * opens the label of what is on the bench now, the name as typed, saved or not.
+ */
+export function TrialLabelDoor({ info }: { info: () => Omit<TrialInfo, "day"> }) {
+  const [open, setOpen] = useState<Omit<TrialInfo, "day"> | null>(null);
+  return (
+    <>
+      <button type="button" className="tool" aria-label={t.trialDoor} title={t.trialDoor} onClick={() => setOpen(info())}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2.5 9.5V3.5a1 1 0 0 1 1-1h6l6 6-7 7-6-6z" />
+          <circle cx="6" cy="6" r="1.2" />
+        </svg>
+      </button>
+      {open && <TrialLabel info={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
+
+/** A two-line label as the printer will draw it, at its own dots. */
+export function TrialPreview({ big, small, tape }: { big: string; small: string; tape: Tape }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;

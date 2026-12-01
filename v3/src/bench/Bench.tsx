@@ -56,7 +56,7 @@ import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";
 import { formulaCsv, formulaFileName } from "../export/formula";
 import { PrintFormula } from "../export/PrintFormula";
-import { TrialLabel } from "../labels/TrialLabel";
+import { TrialLabelDoor } from "../labels/TrialLabel";
 import { trialOf, weighingOf } from "./printouts";
 import { addToShopping, missingOf, removeFromShopping } from "../db/shopping";
 import { texts as appTexts } from "../i18n/en";
@@ -522,7 +522,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   };
   const [printing, setPrinting] = useState(false);
   const stopPrinting = useCallback(() => setPrinting(false), []);
-  const [labelling, setLabelling] = useState(false);
 
   // The play (§3.4): from nothing, change by change, to the end.
   useEffect(() => {
@@ -780,6 +779,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
               <path d="M15 8H7a4 4 0 0 0 0 8h2" />
             </svg>
           </button>
+          <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
           <span className="options-wrap">
             <button ref={optionsButton} type="button" className="tool menu-btn" aria-label={texts.menu.options} title={texts.menu.options} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -835,9 +835,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           </button>
           <button type="button" className="menuitem" disabled={empty} onClick={menuAction(() => setPrinting(true))}>
             <span>{texts.bench.print}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => setLabelling(true))}>
-            <span>{texts.bench.testLabel}</span>
           </button>
           <div className="menu-sep" />
           <button type="button" className="menuitem" disabled={empty} onClick={menuAction(() => {
@@ -1046,7 +1043,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           onDone={stopPrinting}
         />
       )}
-      {labelling && <TrialLabel info={trialOf(formula)} onClose={() => setLabelling(false)} />}
       {bottleFor !== null && (
         <DilutionPopup
           data={props.data}

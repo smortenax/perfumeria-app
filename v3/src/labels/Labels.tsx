@@ -8,11 +8,15 @@ import type { tapeOf } from "./media";
 import { drawTwoLines, pixelsOf } from "./render";
 import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
 import { usePrinter } from "./usePrinter";
-import { readJobs, removeJob, type PrintJob } from "./jobs";
-import { canReachPrinter } from "./printer";
+import { readJobs, type PrintJob } from "./jobs";
+import { SavedJobs } from "./SavedJobs";
+import { FormulaLabels } from "./FormulaLabels";
+import { readStored, writeStored } from "../storage";
 import "./labels.css";
 
 const t = texts.labels;
+const TABS = ["materials", "formulas"] as const;
+type LabelsTab = (typeof TABS)[number];
 
 const drawn = (l: LabelContent, tape: ReturnType<typeof tapeOf>, canvas?: HTMLCanvasElement) => {
   const { big, small } = linesOf(l);
@@ -23,13 +27,20 @@ const drawn = (l: LabelContent, tape: ReturnType<typeof tapeOf>, canvas?: HTMLCa
  * «Labels» in Dilutions (V3-110): pick bottles, see each label as it will print, and send them one
  * after another to a Marklife P15 by Bluetooth. Each batch saved in «Add & weigh» has its own «Print»,
  * from the print text kept apart when it was saved (jobs.ts; the user, 2026-11-24: «cada batch de
- * diluciones tenga un boton que sea imprimir una vez finalizado el batch»).
+ * diluciones tenga un boton que sea imprimir una vez finalizado el batch»). Two tabs since 2026-12-01
+ * («deberia estar separado la parte de etiquetas de fórmulas o de formulaciones de las etiquetas de
+ * materiales»): «Materials», the bottles and their batches; «Formulas», the tests of your formulas.
  */
 export function Labels({ data, all }: { data: GlossaryData; all: readonly { materialId: string; d: Dilution }[] }) {
   const p = usePrinter();
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [jobs, setJobs] = useState<PrintJob[]>(readJobs);
+  const [tab, setTab] = useState<LabelsTab>(() => (readStored("labelsTab") === "formulas" ? "formulas" : "materials"));
+  const pickTab = (x: LabelsTab) => {
+    setTab(x);
+    writeStored("labelsTab", x);
+  };
   const tape = p.tape;
 
   const materialOf = (id: string) => data.catalog.materials.get(id);
@@ -57,40 +68,29 @@ export function Labels({ data, all }: { data: GlossaryData; all: readonly { mate
       <div className="labels-bar">
         <TapeControls p={p} />
         <PrinterButtons p={p}>
-          <Button variant="primary" disabled={!p.printer || p.busy || picked.length === 0} onClick={() => void p.print(picked.map((x) => linesOf(x.label)))}>
-            {t.print(picked.length)}
-          </Button>
+          {tab === "materials" && (
+            <Button variant="primary" disabled={!p.printer || p.busy || picked.length === 0} onClick={() => void p.print(picked.map((x) => linesOf(x.label)))}>
+              {t.print(picked.length)}
+            </Button>
+          )}
         </PrinterButtons>
         <PrinterStatus p={p} />
       </div>
 
-      {jobs.length > 0 && (
-        <section className="labels-batches" aria-label={t.batches}>
-          <h3>{t.batches}</h3>
-          <ul>
-            {jobs.map((j) => (
-              <li key={j.id}>
-                <details>
-                  <summary className="labels-batch-name">{t.batch(j.day, j.savedAt, j.lines.length)}</summary>
-                  <ul className="labels-batch-lines">
-                    {j.lines.map((l, i) => (
-                      <li key={i}>
-                        <strong>{l.big}</strong> {l.small}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-                {canReachPrinter() && (
-                  <Button variant="primary" disabled={p.busy} onClick={() => void p.print(j.lines)}>
-                    {t.print(j.lines.length)}
-                  </Button>
-                )}
-                <Button onClick={() => setJobs(removeJob(j.id))}>{t.removeBatch}</Button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="tabs" role="tablist" aria-label={t.tabsLabel}>
+        {TABS.map((x) => (
+          <button key={x} type="button" role="tab" id={`labels-tab-${x}`} aria-selected={tab === x} aria-controls="labels-panel" className="tab" onClick={() => pickTab(x)}>
+            {t.tabs[x]}
+          </button>
+        ))}
+      </div>
+
+      <div id="labels-panel" role="tabpanel" aria-labelledby={`labels-tab-${tab}`}>
+      {tab === "formulas" ? (
+        <FormulaLabels formulas={data.formulas} p={p} jobs={jobs} onJobs={setJobs} />
+      ) : (
+      <>
+      <SavedJobs jobs={jobs} kind="dilution" p={p} onChange={setJobs} />
 
       <div className="labels-pick">
         <input type="search" value={query} placeholder={t.searchHint} aria-label={t.search} onChange={(e) => setQuery(e.target.value)} />
@@ -114,6 +114,9 @@ export function Labels({ data, all }: { data: GlossaryData; all: readonly { mate
           ))}
         </ul>
       )}
+      </>
+      )}
+      </div>
     </div>
   );
 }
