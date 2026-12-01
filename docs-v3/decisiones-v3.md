@@ -2145,3 +2145,10 @@ reguladora.
 
 - **Cada dataset es una fuente con su licencia y un uso:** `producto` (PubChem, OPERA, ClassyFire) o `personal` (TGSC, Leffingwell, Arctander, OlfactionBase, Sigma, PerfuMate…). Abrir la app a otros obliga a ocultar lo `personal`, no a rehacerlo.
 - **Propuesta de la sesión, sin confirmar:** el resto de `docs-v3/tareas/2026-12-01-datasets.md` §3 (eje de votación con los 27 descriptores del FIG, una copia no suma voto, ★ con dos fuentes independientes) y el plan por tandas de §4.
+
+## V3-117 · Las familias, en dos niveles: tus 10 arriba y el FIG debajo (decidida por el usuario el 2026-12-01; cierra A10)
+
+**Pregunta** (la sesión, tres salidas: dos niveles, el FIG como vocabulario único, o solo tus 10). **Literal del usuario** (2026-12-01): «los 10 niveles mios salieron de una adaptacion de los fig entonces fig debajo me parece bien pero hay que tener en cuenta tambien si el nivel base, el que yo establezco puede ser mas parsimoniosos con otros data sets pues fue diseñado solo entorno a fig».
+
+- **Arriba, las 10 familias de V3-76**, las que se ven y colorean. **Debajo, los 27 descriptores del FIG**, como subfamilia y como eje en que vota cada dataset. Cada dataset se traduce solo al FIG; el FIG pasa a las 10 por la columna `covers` de la paleta.
+- **Propuesta de la sesión, sin confirmar:** con los otros datasets, el único cambio del nivel de arriba que mejora el consenso es Amber → woody (`docs-v3/tareas/2026-12-01-datasets.md` §7).
