@@ -23,6 +23,8 @@ export const STORAGE_KEYS = {
   labelTape: "perfumeria.labels.tape.v1",
   labelFlip: "perfumeria.labels.flip.v1",
   labelTestTape: "perfumeria.labeltest.tape.v1",
+  /** The bottles whose label was printed from the app (labels/printed.ts): ids, in this browser. */
+  labelPrinted: "perfumeria.labels.printed.v1",
   /** The tab open in Labels: «materials» or «formulas». */
   labelsTab: "perfumeria.labels.tab.v1",
 } as const;

@@ -4,6 +4,7 @@ import { SheetHero } from "./SheetHero";
 import { type SheetLine, type SheetValue, sheetOf } from "./sheet";
 import type { GlossaryData } from "../db/useGlossary";
 import { Button } from "../Button";
+import { Chip, Pill } from "../ui/Chip";
 
 /**
  * A material's sheet as a plain data sheet (plan v3, step 6.2; V3-47): its sections, each with
@@ -74,9 +75,9 @@ export function MaterialSheet({
             markOf={markOf}
             chips={
               <>
-                <span className="chip">{texts.kinds[material!.kind]}</span>
-                {abbreviation && <span className="chip">{abbreviation}</span>}
-                {(material!.solvent || base?.solvent) && <span className="chip">{t.fields.solvent}</span>}
+                <Chip>{texts.kinds[material!.kind]}</Chip>
+                {abbreviation && <Chip>{abbreviation}</Chip>}
+                {(material!.solvent || base?.solvent) && <Chip>{t.fields.solvent}</Chip>}
                 <span className={`ifra ifra-${sheet.ifra.state}`} title={texts.ifraStateHelp[sheet.ifra.state]}>
                   {texts.ifraState[sheet.ifra.state]}
                 </span>
@@ -100,9 +101,9 @@ export function MaterialSheet({
                     {texts.editor.makeVersion}
                   </Button>
                 )}
-                <button type="button" className="pill" aria-pressed={data.catalog.have.has(id)} onClick={() => onHave(!data.catalog.have.has(id))}>
+                <Pill pressed={data.catalog.have.has(id)} onPress={() => onHave(!data.catalog.have.has(id))}>
                   {texts.glossary.haveToggle}
-                </button>
+                </Pill>
               </>
             }
           />

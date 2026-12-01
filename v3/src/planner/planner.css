@@ -58,13 +58,6 @@
   font-size: var(--size-text-sm);
   max-width: 72ch;
 }
-.planner-error {
-  margin: 0;
-  color: var(--status-red);
-  background: var(--status-red-bg);
-  border-radius: var(--radius-control);
-  padding: var(--space-6) var(--space-10);
-}
 .planner-warn {
   margin: 0;
   font-size: var(--size-text-sm);

@@ -10,6 +10,7 @@ import type { FormulaRecord, Workbench } from "../db/formulas";
 import { switchBenches, switchFormulas } from "./switcher";
 import { Choices, Modal } from "../ui/Dialog";
 import { fixedRatio } from "../format/numbers";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.dialogs;
 
@@ -370,7 +371,7 @@ export function UseFormulaDialog(props: {
         <span>{u.total}</span>
         <input inputMode="decimal" value={grams} onChange={(e) => setGrams(e.target.value)} />
       </label>
-      {problem && <p className="error">{problem}</p>}
+      <FailureNote message={problem} />
       {result && (
         <table className="recipe">
           <tbody>

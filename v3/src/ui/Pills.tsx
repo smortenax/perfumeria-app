@@ -1,3 +1,5 @@
+import { Pill } from "./Chip";
+
 /**
  * A short set of choices shown as pills instead of a browser select (V3-73): every option in view, one
  * press to change, the chosen one marked (aria-pressed). For a handful of options; a long list keeps
@@ -21,9 +23,9 @@ export function Pills<T extends string>({
       </span>
       <span className="pills">
         {options.map((o) => (
-          <button key={o.value ?? ""} type="button" className="pill" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
+          <Pill key={o.value ?? ""} pressed={value === o.value} onPress={() => onChange(o.value)}>
             {o.label}
-          </button>
+          </Pill>
         ))}
       </span>
     </div>

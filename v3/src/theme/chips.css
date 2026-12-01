@@ -1,0 +1,75 @@
+/*
+ * Chips and pills (systems inventory, 2026-11-26, B8): ui/Chip.tsx and ui/Pills.tsx. One look each,
+ * for every screen; a screen may only place them (a width, a gap), not paint them again.
+ */
+
+/* A row of them. */
+.chips,
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* A chip: a short label about a thing. «quiet», a muted note; «amber», something to look at. */
+.chip {
+  flex: none;
+  /* It hugs its words, also in a column (a search result), where it would otherwise stretch. */
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 var(--space-10);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface-chip);
+  color: var(--text-default);
+  font-size: var(--size-text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip.quiet {
+  min-height: 0;
+  padding: var(--space-2) var(--space-8);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.chip.amber {
+  min-height: 0;
+  padding: var(--space-2) var(--space-8);
+  background: var(--status-amber-bg);
+  color: var(--status-amber);
+  font-weight: 400;
+}
+button.chip {
+  cursor: pointer;
+}
+
+/*
+ * A pill: a choice pressed on or off. Written as button.pill[aria-pressed] so that it outweighs a
+ * screen's plain «button» rule (the bench's, the tasting's), as theme/buttons.css does with button.btn.
+ */
+button.pill[aria-pressed] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-default);
+  font: inherit;
+  font-size: var(--size-text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.pill[aria-pressed="true"] {
+  border-color: var(--accent-default);
+  background: var(--accent-default);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}

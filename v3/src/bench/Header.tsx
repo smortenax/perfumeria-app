@@ -4,6 +4,7 @@ import { parseMass } from "../core/arith/units";
 import { formatDecimal, formatGrams } from "../core/display";
 import type { FormulaHeader } from "../core/model/formula";
 import { texts } from "../i18n/bench";
+import { Chip } from "../ui/Chip";
 
 const g = texts.grams;
 
@@ -157,7 +158,7 @@ export function GramsCard(props: { header: FormulaHeader; totalUg: Ratio; onChan
         <span className="label">{g.finalBatch}</span>
         <span className="grams-final">
           <EditableGrams value={header.finalBatchUg} empty={g.none} onCommit={(v) => onChange({ ...header, finalBatchUg: v })} />
-          <span className="pill">{g.ifra}</span>
+          <Chip tone="quiet">{g.ifra}</Chip>
         </span>
       </div>
     </div>

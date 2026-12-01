@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dilution } from "../db/catalog";
-import { archiveBottle, type BottleInput, createBottle, describeBottle, updateBottle } from "../db/dilutions";
+import { archiveBottle } from "../db/dilutions";
 import type { LocalDatabase } from "../db/local/database";
 import { percent, today } from "../format/numbers";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { FailureNote } from "../FailureNote";
 import { Toast } from "../Toast";
-import { bottleOf, plan, storedBottle } from "./calc";
 import { coloursOf } from "../families/palette";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
 import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "./DilutionPopup";
+import { BottleEditor } from "./BottleEditor";
 import { cardsOf, countOf, nominalPercent, shortName } from "./grid";
 import { isFactoryBottle } from "../db/factory";
 import { AddWeigh, rowFor } from "./AddWeigh";
@@ -19,14 +19,10 @@ import type { WeighRow } from "./weigh";
 import "./dilutions.css";
 import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
-import { DiluentPicker } from "./DiluentPicker";
-import { Labels } from "../labels/Labels";
+import { Labels, markPrinted, usePrinter, WeighPrinterBar } from "../labels/Labels";
 import { readStoredJson, removeStored, writeStored } from "../storage";
-import { digitsPercentToFraction } from "../format/percent";
-import { gramsText, scaleGramsToUg } from "../format/mass";
-import { MassInput } from "../ui/MassInput";
-import { PercentInput } from "../ui/PercentInput";
-import { diluentsOf } from "../db/material-search";
+import { massText } from "../format/mass";
+import { useMassUnit } from "../ui/MassInput";
 
 const t = texts.dilutions;
 
@@ -95,6 +91,8 @@ export function Dilutions({
   const [saved, setSaved] = useState<string | null>(null);
   // A batch just saved with its print text: its labels can be printed straight away (the user, 2026-11-24).
   const [savedJob, setSavedJob] = useState(false);
+  // One label printer for weighing and «Labels» (labels/Labels.tsx): connected once, it stays connected.
+  const printer = usePrinter();
   // «New dilution» from elsewhere (the address #diluciones/nueva/<material>): a row for it, in «Add & weigh».
   useEffect(() => {
     if (newFor === null) return;
@@ -144,9 +142,22 @@ export function Dilutions({
             onFailure={(message) => setFailure(message)}
           />
         ) : mode === "labels" ? (
-          <Labels data={data} all={all} />
+          <Labels data={data} all={all} printer={printer} />
         ) : (
-          <AddWeigh data={data} local={local} rows={rows} setRows={setRows} madeOn={madeOn} setMadeOn={setMadeOn} onSaved={(n, job) => (setSaved(t.savedToast(n)), setSavedJob(job))} />
+          <>
+            <WeighPrinterBar p={printer} />
+            <AddWeigh
+              data={data}
+              local={local}
+              rows={rows}
+              setRows={setRows}
+              madeOn={madeOn}
+              setMadeOn={setMadeOn}
+              onSaved={(n, job) => (setSaved(t.savedToast(n)), setSavedJob(job))}
+              onPrint={async (line) => (await printer.print([line])) === 1}
+              onPrinted={(ids) => void markPrinted(ids)}
+            />
+          </>
         )}
       </section>
       <Toast
@@ -270,6 +281,8 @@ function BottleTable({
   onFailure: (message: string) => void;
 }) {
   const [open, setOpen] = useState<string | null>(selected);
+  // The weights in the app's unit, as «Add & weigh» writes them (ui/MassInput.tsx).
+  const [unit] = useMassUnit();
   const short = (id: string) => shortName(data.catalog.materials.get(id));
   const full = (id: string) => data.catalog.materials.get(id)?.name ?? "—";
   const diluentsText = (d: Dilution) => (d.diluents.length > 0 ? d.diluents.map((x) => short(x.diluentId)).join(" + ") : (d.solvent ?? null));
@@ -294,7 +307,7 @@ function BottleTable({
               {t.table.exact}
             </th>
             <th scope="col" className="num wide">
-              {t.table.materialWeighed}
+              {t.table.materialWeighedIn(unit)}
             </th>
             <th scope="col" className="made">
               {t.table.made}
@@ -338,7 +351,7 @@ function BottleTable({
                     </td>
                     <td title={diluentsTitle(d)}>{diluents ?? <span className="muted">—</span>}</td>
                     <td className="num wide">{percent(d.fraction, 2)}</td>
-                    <td className="num wide">{d.materialMassUg !== null ? gramsText(d.materialMassUg) : <span className="muted">—</span>}</td>
+                    <td className="num wide">{d.materialMassUg !== null ? massText(d.materialMassUg, unit) : <span className="muted">—</span>}</td>
                     {/* Always shown, even narrow: two bottles of the same % are told apart by their date (bandeja del 18-nov). */}
                     <td className="made muted">{madeText(d.madeOn)}</td>
                     <td className="wide">
@@ -393,12 +406,12 @@ function BottleTable({
                           </div>
                           <div>
                             <dt>{t.table.materialWeighed}</dt>
-                            <dd className="num">{d.materialMassUg !== null ? `${gramsText(d.materialMassUg)} g` : t.table.notRecorded}</dd>
+                            <dd className="num">{d.materialMassUg !== null ? `${massText(d.materialMassUg, unit)} ${unit}` : t.table.notRecorded}</dd>
                           </div>
                           {d.diluents.map((x) => (
                             <div key={x.id}>
                               <dt>{t.table.diluentWeighed(short(x.diluentId))}</dt>
-                              <dd className="num">{x.massUg !== null ? `${gramsText(x.massUg)} g` : t.table.notRecorded}</dd>
+                              <dd className="num">{x.massUg !== null ? `${massText(x.massUg, unit)} ${unit}` : t.table.notRecorded}</dd>
                             </div>
                           ))}
                           <div>
@@ -466,247 +479,6 @@ export function chipTitle(data: GlossaryData, d: Dilution): string {
   return [t.chip(percent(d.fraction, 4), diluents ?? "—"), d.label, d.madeOn].filter(Boolean).join(" · ");
 }
 
-interface Row {
-  readonly diluentId: string;
-  /** Its share of the bottle in the calculator («30»), or «» for the rest. */
-  readonly share: string;
-  /** What was weighed («9,033»). */
-  readonly grams: string;
-}
-
-/** A bottle of yours to correct (V3-67): its weights, its name, date and note, or the archive. A new one is NewDilution (V3-79). */
-function BottleEditor({
-  data,
-  local,
-  materialId,
-  bottle,
-  onDone,
-  onCancel,
-  onArchived,
-}: {
-  data: GlossaryData;
-  local: LocalDatabase;
-  materialId: string;
-  bottle: Dilution;
-  onDone: (id: string) => void;
-  onCancel: () => void;
-  /** Said after archiving, with Undo (not after taking a bottle out of the archive). */
-  onArchived?: (bottle: Dilution) => void;
-}) {
-  const diluents = useMemo(() => diluentsOf(data.catalog), [data]);
-  const name = (id: string) => data.catalog.materials.get(id)?.name ?? "—";
-  const [label, setLabel] = useState(bottle?.label ?? "");
-  const [sourceId, setSourceId] = useState<string | null>(bottle?.sourceDilutionId ?? null);
-  const [target, setTarget] = useState("10");
-  const [total, setTotal] = useState("10");
-  const [materialGrams, setMaterialGrams] = useState(bottle?.materialMassUg ? gramsText(bottle.materialMassUg) : "");
-  const firstDpg = diluents.find((d) => /dpg|dipropilen/i.test(d.name))?.id ?? diluents[0]?.id ?? "";
-  const [rows, setRows] = useState<Row[]>(
-    bottle && bottle.diluents.length > 0
-      ? // Made from another bottle, only what was added is weighed here; a bottle without weights (batch 19) shows its diluents, to weigh again.
-        bottle.diluents
-          .filter((x) => !bottle.sourceDilutionId || x.massUg !== null)
-          .map((x, i, list) => ({
-            diluentId: x.diluentId,
-            share: i === list.length - 1 ? "" : percent(x.fraction, 2).replace(" %", ""),
-            grams: x.massUg !== null ? gramsText(x.massUg) : "",
-          }))
-      : [{ diluentId: firstDpg, share: "", grams: "" }],
-  );
-  const [madeOn, setMadeOn] = useState(bottle?.madeOn ?? today());
-  const [note, setNote] = useState(bottle?.description ?? "");
-  const [error, setError] = useState<string | null>(null);
-
-  const sources = materialId ? (data.catalog.dilutions.get(materialId) ?? []).filter((d) => d.id !== bottle?.id && d.diluents.length > 0) : [];
-  const source = sources.find((d) => d.id === sourceId);
-  const sourceBottle = source ? { fraction: source.fraction, diluents: source.diluents.map((d) => ({ diluentId: d.diluentId, fraction: d.fraction })) } : undefined;
-
-  const setRow = (i: number, change: Partial<Row>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...change } : r)));
-  const calculate = () => {
-    setError(null);
-    try {
-      const want = digitsPercentToFraction(target);
-      const amount = scaleGramsToUg(total);
-      if (!want || !amount) throw new Error(t.resultUnknown);
-      const p = plan(
-        want,
-        amount,
-        rows.map((r) => ({ diluentId: r.diluentId, share: r.share.trim() ? digitsPercentToFraction(r.share) : null })),
-        sourceBottle,
-      );
-      setMaterialGrams(gramsText(p.materialUg));
-      setRows(rows.map((r) => ({ ...r, grams: gramsText(p.diluents.find((d) => d.diluentId === r.diluentId)?.massUg ?? 0n) })));
-      if (!label.trim()) setLabel(`at ${target.trim()} %`);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    }
-  };
-
-  const weighed = (() => {
-    const m = scaleGramsToUg(materialGrams);
-    const ds = rows.map((r) => ({ diluentId: r.diluentId, massUg: scaleGramsToUg(r.grams) }));
-    if (!m || m <= 0n || ds.some((d) => !d.massUg || d.massUg <= 0n)) return null;
-    try {
-      return { input: { materialUg: m, diluents: ds as { diluentId: string; massUg: bigint }[] }, bottle: storedBottle(bottleOf({ materialUg: m, diluents: ds as { diluentId: string; massUg: bigint }[], source: sourceBottle })) };
-    } catch {
-      return null;
-    }
-  })();
-
-  // Nothing weighed written on a bottle that has its figure: only its name, date and note change.
-  const onlyWords = !!bottle && !weighed && !materialGrams.trim() && rows.every((r) => !r.grams.trim());
-  const save = () => {
-    if (bottle && onlyWords) {
-      void describeBottle(local.db, local.userId, bottle.id, { label, madeOn, description: note }).then(
-        () => onDone(bottle.id),
-        (e: unknown) => setError(t.failed(e instanceof Error ? e.message : String(e))),
-      );
-      return;
-    }
-    if (!materialId || !weighed) return;
-    const input: BottleInput = { materialId, label, madeOn, description: note, materialUg: weighed.input.materialUg, sourceDilutionId: sourceId, diluents: weighed.input.diluents };
-    const done = bottle ? updateBottle(local.db, local.userId, bottle.id, input).then(() => bottle.id) : createBottle(local.db, local.userId, input);
-    void done.then(onDone, (e: unknown) => setError(t.failed(e instanceof Error ? e.message : String(e))));
-  };
-
-  return (
-    <section className="dilutions bottle-editor">
-      <div className="title-bar">
-        <button type="button" className="link" onClick={onCancel}>
-          ← {t.back}
-        </button>
-        <h2 className="page-title">{bottle ? `${name(materialId ?? "")} · ${bottle.label ?? percent(bottle.fraction, 2)}` : t.newBottle}</h2>
-      </div>
-
-      <p>
-        {t.material}: <strong>{name(materialId)}</strong>
-      </p>
-
-      {materialId && (
-        <>
-          {bottle && <p className="hint">{t.correctHint}</p>}
-          {sources.length > 0 && (
-            <label className="field">
-              {t.fromBottle}
-              <select value={sourceId ?? ""} onChange={(e) => setSourceId(e.target.value || null)}>
-                <option value="">{t.fromNothing}</option>
-                {sources.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {bottleText(data, d)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-
-          <fieldset className="calculator">
-            <legend>{t.calculator}</legend>
-            <p className="hint">{t.calculatorHint}</p>
-            <div className="pair">
-              <label className="field">
-                {t.target}
-                <PercentInput value={target} onChange={setTarget} />
-              </label>
-              <label className="field">
-                {t.total}
-                <MassInput base="g" value={total} onChange={setTotal} />
-              </label>
-            </div>
-            {rows.map((r, i) => (
-              <div key={i} className="diluent-row">
-                <div className="field diluent-field">
-                  <span className="field-label">{t.diluent}</span>
-                  <DiluentPicker label={t.diluent} diluents={diluents} value={r.diluentId} onChange={(id) => setRow(i, { diluentId: id })} />
-                </div>
-                <label className="field share">
-                  {t.share}
-                  <PercentInput value={r.share} placeholder={t.rest} onChange={(v) => setRow(i, { share: v })} />
-                </label>
-                {rows.length > 1 && (
-                  <button type="button" className="link" onClick={() => setRows(rows.filter((_, j) => j !== i))}>
-                    {t.removeDiluent}
-                  </button>
-                )}
-              </div>
-            ))}
-            <div className="actions">
-              <Button
-                variant="secondary"
-                onClick={() => setRows([...rows, { diluentId: diluents.find((d) => !rows.some((r) => r.diluentId === d.id))?.id ?? firstDpg, share: "", grams: "" }])}
-              >
-                {t.addDiluent}
-              </Button>
-              <Button variant="primary" onClick={calculate}>
-                {t.calculate}
-              </Button>
-            </div>
-          </fieldset>
-
-          <fieldset className="weighed">
-            <legend>{t.weighed}</legend>
-            <p className="hint">{t.weighedHint}</p>
-            <label className="field">
-              {source ? t.sourceGrams(source.label ?? percent(source.fraction, 2)) : t.materialGrams}
-              <MassInput base="g" value={materialGrams} onChange={setMaterialGrams} />
-            </label>
-            {rows.map((r, i) => (
-              <label key={i} className="field">
-                {t.diluentGrams(name(r.diluentId))}
-                <MassInput base="g" value={r.grams} onChange={(v) => setRow(i, { grams: v })} />
-              </label>
-            ))}
-            <p className="result" role="status">
-              {weighed
-                ? t.result(percent(weighed.bottle.fraction, 4), gramsText(weighed.bottle.totalUg))
-                : bottle
-                  ? t.resultNow(percent(bottle.fraction, 4))
-                  : t.resultUnknown}
-            </p>
-          </fieldset>
-
-          <label className="field">
-            {t.label}
-            <input value={label} onChange={(e) => setLabel(e.target.value)} />
-            <small className="hint">{t.labelHint}</small>
-          </label>
-          <label className="field">
-            {t.madeOn}
-            <input type="date" value={madeOn} onChange={(e) => setMadeOn(e.target.value)} />
-          </label>
-          <label className="field">
-            {t.note}
-            <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
-          </label>
-          {error && <p className="error">{error}</p>}
-          <div className="actions">
-            <Button variant="primary" disabled={!weighed && !onlyWords} onClick={save}>
-              {t.save}
-            </Button>
-            <button type="button" className="secondary" onClick={onCancel}>
-              {t.cancel}
-            </button>
-            {bottle && (
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  void archiveBottle(local.db, local.userId, bottle.id, !bottle.archivedAt).then(
-                    () => {
-                      if (!bottle.archivedAt) onArchived?.(bottle);
-                      onCancel();
-                    },
-                    (e: unknown) => setError(t.failed(String(e))),
-                  )
-                }
-              >
-                {bottle.archivedAt ? t.unarchive : t.archive}
-              </Button>
-            )}
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
 
 /** A material's bottles, on its sheet: links only (V3-67, as V3-64 for the tastings); a new one in a pop-up (V3-79). */
 export function MaterialDilutions({ data, local, materialId, onOpen }: { data: GlossaryData; local: LocalDatabase; materialId: string; onOpen: (id: string) => void }) {

@@ -12,7 +12,7 @@ import { paletteMarkdown, paletteOf } from "./palette-export";
 import { initials } from "./initials";
 import { PrintGlossary } from "../export/PrintGlossary";
 import { texts } from "../i18n/en";
-import { Pills } from "../Pills";
+import { Pills } from "../ui/Pills";
 import { MaterialFilters } from "./MaterialFilters";
 import { familyStems, keepsTraits, NO_TRAIT_FILTERS, sortByTraits, traitsOf, type Sort, type TraitFilters, type Traits } from "./traits";
 import { tabAfterKey } from "../tabs";
@@ -21,6 +21,8 @@ import type { GlossaryData } from "../db/useGlossary";
 import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
 import { today } from "../format/numbers";
+import { downloadText } from "../lib/download";
+import { Pill } from "../ui/Chip";
 
 /** Every material that passes the filters is shown: a few hundred tiles paint fast enough (measured 2026-10-27). */
 const ALL = Number.MAX_SAFE_INTEGER;
@@ -80,18 +82,12 @@ export function Glossary({
     for (const [name, text] of [
       [`my-materials-${day}.csv`, materialsCsv(data.catalog)],
       [`my-dilutions-${day}.csv`, dilutionsCsv(data.catalog)],
-    ] as const) {
-      const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-      Object.assign(document.createElement("a"), { href: url, download: name }).click();
-      URL.revokeObjectURL(url);
-    }
+    ] as const)
+      downloadText(name, text, "csv");
     setPaletteNote(t.dataExported);
   };
   const downloadPalette = () => {
-    const url = URL.createObjectURL(new Blob([palette()], { type: "text/markdown;charset=utf-8" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `my-palette-${today()}.md` });
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadText(`my-palette-${today()}.md`, palette(), "markdown");
     setPaletteNote(t.paletteDownloaded(paletteOf(data.catalog).length));
   };
   const [marking, setMarking] = useState(false);
@@ -173,38 +169,37 @@ export function Glossary({
       <div className="title-bar">
         <h2 className="page-title">{t.title}</h2>
         <span className="buttons">
-          <button
-            type="button"
+          <Button
             hidden={tab === "formulas" || tab === "accords"}
-            className={marking ? "" : "secondary"}
+            variant={marking ? "primary" : "secondary"}
             onClick={() => {
               setMarking((m) => !m);
               setMessage(null);
             }}
           >
             {marking ? t.markDone : t.markMode}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own"} onClick={() => void copyPalette()}>
             {t.copyPalette}
           </Button>
-          <button type="button" className="secondary" hidden={tab !== "own"} onClick={downloadPalette}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={downloadPalette}>
             {t.downloadPalette}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own" || !onImport} onClick={onImport}>
             {t.importSheet}
           </Button>
-          <button type="button" className="secondary" hidden={tab !== "own"} onClick={exportData}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={exportData}>
             {t.exportData}
-          </button>
+          </Button>
           <Button variant="secondary" hidden={tab !== "own"} onClick={() => setPrinting(true)}>
             {t.printGlossary}
           </Button>
-          <button type="button" className="new-material" onClick={onNew}>
+          <Button variant="primary" className="new-material" onClick={onNew}>
             {texts.editor.newMaterial}
-          </button>
-          <button
-            type="button"
-            className="secondary more-actions"
+          </Button>
+          <Button
+            variant="secondary"
+            className="more-actions"
             hidden={tab === "formulas" || tab === "accords"}
             aria-expanded={moreOpen}
             aria-label={t.moreActions}
@@ -212,7 +207,7 @@ export function Glossary({
             onClick={() => setMoreOpen(!moreOpen)}
           >
             <span aria-hidden="true">⋯</span>
-          </button>
+          </Button>
         </span>
       </div>
       {paletteNote && tab === "own" && <p className="hint">{paletteNote}</p>}
@@ -231,9 +226,9 @@ export function Glossary({
           />
         </label>
         {(tab === "own" || tab === "common") && (
-          <button type="button" className="secondary filters-button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+          <Button variant="secondary" className="filters-button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             {t.filtersButton(activeFilters)}
-          </button>
+          </Button>
         )}
         {(tab === "own" || tab === "common") && (
           <div
@@ -244,9 +239,9 @@ export function Glossary({
           >
             <div className="filters-sheet-head">
               <strong>{t.filtersTitle}</strong>
-              <button type="button" onClick={() => setFiltersOpen(false)}>
+              <Button variant="primary" onClick={() => setFiltersOpen(false)}>
                 {t.filtersDone}
-              </button>
+              </Button>
             </div>
           <MaterialFilters
             filters={traitFilters}
@@ -281,9 +276,9 @@ export function Glossary({
                   onChange={(ifra: IfraState | null) => set({ ifra })}
                 />
                 <span className="pills">
-                  <button type="button" className="pill" aria-pressed={!!filters.runningLow} onClick={() => set({ runningLow: !filters.runningLow })}>
+                  <Pill pressed={!!filters.runningLow} onPress={() => set({ runningLow: !filters.runningLow })}>
                     {t.runningLow}
-                  </button>
+                  </Pill>
                 </span>
               </>
             }

@@ -46,13 +46,16 @@ export function usePrinter() {
       return null;
     }
   };
-  /** Prints these labels one after another; connects first when the printer is not yet. What is left after a stop or a lost link can be printed later. */
-  const print = async (list: readonly PrintLine[]) => {
-    if (list.length === 0 || running.current) return;
+  /**
+   * Prints these labels one after another; connects first when the printer is not yet. What is left after a stop or a
+   * lost link can be printed later. Says how many came out (the first ones of the list).
+   */
+  const print = async (list: readonly PrintLine[]): Promise<number> => {
+    if (list.length === 0 || running.current) return 0;
     running.current = true;
     try {
       const to = printer?.connected ? printer : await connect();
-      if (!to) return;
+      if (!to) return 0;
       setBusy(true);
       setLeft([]);
       stop.current = false;
@@ -61,10 +64,14 @@ export function usePrinter() {
         stopped: () => stop.current,
       });
       setBusy(false);
-      if (end.why === "ok") return setStatus(t.printed(list.length));
+      if (end.why === "ok") {
+        setStatus(t.printed(list.length));
+        return list.length;
+      }
       if (end.why === "lost") setPrinter(null);
       setLeft(list.slice(end.done));
       setStatus(end.why === "stopped" ? t.stopped(end.done, list.length) : end.why === "lost" ? t.lost(end.done, list.length) : t.failed(end.message ?? ""));
+      return end.done;
     } finally {
       running.current = false;
     }

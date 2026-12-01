@@ -10,15 +10,16 @@ import { Button } from "../Button";
 import { DiluentPicker } from "./DiluentPicker";
 import { factoryBottleOf } from "../db/factory";
 import { MaterialPicker } from "../ui/MaterialPicker";
-import { MassInput } from "../ui/MassInput";
+import { MassInput, useMassUnit } from "../ui/MassInput";
 import { PercentInput } from "../ui/PercentInput";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
 import { percentToFraction } from "../format/percent";
-import { gramsText, gramsToUg } from "../format/mass";
+import { massText, mgText, mgToUg } from "../format/mass";
+import { FailureNote } from "../FailureNote";
+import { Pill } from "../ui/Chip";
 
 const t = texts.dilutions;
 const w = t.window;
-const grams = gramsText;
 
 /**
  * «New dilution» (V3-79): one window for the four ways — a bottle you already have (no weights), from
@@ -57,8 +58,12 @@ export function NewDilution({
   const [target, setTarget] = useState("10");
   const [rows, setRows] = useState<WindowRow[]>([{ diluentId: firstDpg, share: "", weighed: "" }]);
   const [drive, setDrive] = useState<"material" | "total" | null>(null);
-  const [materialGrams, setMaterialGrams] = useState("");
-  const [totalGrams, setTotalGrams] = useState("");
+  // The weights are kept in mg, as «Add & weigh» keeps them; the boxes and the figures show them in the app's unit
+  // (ui/MassInput.tsx: mg to start, g with its button), the same in both windows (the user, 2026-12-01).
+  const [unit] = useMassUnit();
+  const mass = (ug: bigint) => `${massText(ug, unit)} ${unit}`;
+  const [materialMg, setMaterialMg] = useState("");
+  const [totalMg, setTotalMg] = useState("");
   const [weighedMaterial, setWeighedMaterial] = useState("");
   const [label, setLabel] = useState("");
   const [madeOn, setMadeOn] = useState(today());
@@ -68,12 +73,12 @@ export function NewDilution({
   const sources = materialId ? (data.catalog.dilutions.get(materialId) ?? []).filter((d) => !d.archivedAt && d.diluents.length > 0) : [];
   const source = sources.find((d) => d.id === sourceId);
   const sourceBottle = source ? { fraction: source.fraction, diluents: source.diluents.map((d) => ({ diluentId: d.diluentId, fraction: d.fraction })) } : undefined;
-  const state = windowState({ target, source: sourceBottle, rows, drive, materialGrams, totalGrams, weighedMaterial });
+  const state = windowState({ target, source: sourceBottle, rows, drive, materialMg, totalMg, weighedMaterial });
   const sourceName = source ? percent(source.fraction, 2) : null;
   const saving = saveKind(mode, state);
 
   const setRow = (i: number, change: Partial<WindowRow>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...change } : r)));
-  const diluentList = (list: readonly { diluentId: string; massUg: bigint }[]) => list.map((d) => w.diluentGrams(grams(d.massUg), name(d.diluentId))).join(" + ");
+  const diluentList = (list: readonly { diluentId: string; massUg: bigint }[]) => list.map((d) => w.diluentMass(mass(d.massUg), name(d.diluentId))).join(" + ");
 
   const common = () => ({ materialId: materialId!, label: label.trim() || `at ${target.trim()} %`, madeOn, description: note, sourceDilutionId: sourceId });
   const finish = (saving: Promise<string>) => void saving.then(onDone, (e: unknown) => setError(t.failed(e instanceof Error ? e.message : String(e))));
@@ -89,8 +94,8 @@ export function NewDilution({
     finish(
       createBottle(local.db, local.userId, {
         ...common(),
-        materialUg: gramsToUg(weighedMaterial)!,
-        diluents: rows.map((r) => ({ diluentId: r.diluentId, massUg: gramsToUg(r.weighed)! })),
+        materialUg: mgToUg(weighedMaterial)!,
+        diluents: rows.map((r) => ({ diluentId: r.diluentId, massUg: mgToUg(r.weighed)! })),
       }),
     );
 
@@ -131,9 +136,9 @@ export function NewDilution({
           <div className="field nd-mode" role="group" aria-label={w.modeLabel}>
             <span className="pills">
               {(["have", "calculate"] as const).map((m) => (
-                <button key={m} type="button" className="pill" aria-pressed={mode === m} onClick={() => setMode(m)}>
+                <Pill key={m} pressed={mode === m} onPress={() => setMode(m)}>
                   {w.modes[m]}
-                </button>
+                </Pill>
               ))}
             </span>
           </div>
@@ -141,13 +146,13 @@ export function NewDilution({
           <div className="field nd-from" role="group" aria-label={w.from}>
             <span className="nd-label">{w.from}</span>
             <span className="pills">
-              <button type="button" className="pill" aria-pressed={!sourceId} onClick={() => setSourceId(null)}>
+              <Pill pressed={!sourceId} onPress={() => setSourceId(null)}>
                 {w.pure}
-              </button>
+              </Pill>
               {sources.map((d) => (
-                <button key={d.id} type="button" className="pill" aria-pressed={sourceId === d.id} title={d.label ?? undefined} onClick={() => setSourceId(d.id)}>
+                <Pill key={d.id} pressed={sourceId === d.id} onPress={() => setSourceId(d.id)} title={d.label ?? undefined}>
                   {percent(d.fraction, 2)}
-                </button>
+                </Pill>
               ))}
             </span>
           </div>
@@ -178,18 +183,18 @@ export function NewDilution({
               )}
             </div>
           ))}
-          <button
-            type="button"
-            className="secondary nd-add-diluent"
+          <Button
+            variant="secondary"
+            className="nd-add-diluent"
             onClick={() => setRows([...rows, { diluentId: diluents.find((d) => !rows.some((r) => r.diluentId === d.id))?.id ?? firstDpg, share: "", weighed: "" }])}
           >
             + {t.diluent}
-          </button>
+          </Button>
 
           {mode === "calculate" && state.examples.length > 0 && (
             <ul className="nd-examples" aria-label={w.examples}>
               {state.examples.map((e) => (
-                <li key={e.totalUg.toString()}>{w.example(grams(e.totalUg), grams(e.plan.materialUg), diluentList(e.plan.diluents))}</li>
+                <li key={e.totalUg.toString()}>{w.example(mass(e.totalUg), mass(e.plan.materialUg), diluentList(e.plan.diluents))}</li>
               ))}
             </ul>
           )}
@@ -199,11 +204,11 @@ export function NewDilution({
             <label className="field">
               {sourceName ? w.sourceWeighed(sourceName) : w.materialWeighed}
               <MassInput
-                base="g"
-                value={drive === "total" && state.plan ? grams(state.plan.materialUg) : materialGrams}
+                base="mg"
+                value={drive === "total" && state.plan ? mgText(state.plan.materialUg) : materialMg}
                 onChange={(v) => {
                   setDrive("material");
-                  setMaterialGrams(v);
+                  setMaterialMg(v);
                 }}
               />
             </label>
@@ -211,11 +216,11 @@ export function NewDilution({
             <label className="field">
               {w.totalWanted}
               <MassInput
-                base="g"
-                value={drive === "material" && state.plan ? grams(state.plan.totalUg) : totalGrams}
+                base="mg"
+                value={drive === "material" && state.plan ? mgText(state.plan.totalUg) : totalMg}
                 onChange={(v) => {
                   setDrive("total");
-                  setTotalGrams(v);
+                  setTotalMg(v);
                 }}
               />
             </label>
@@ -224,7 +229,7 @@ export function NewDilution({
           {mode === "calculate" && state.plan && (
             <div className="nd-plan-row">
               <p className="nd-plan" role="status">
-                {drive === "material" ? w.add(diluentList(state.plan.diluents)) : w.weigh(`${grams(state.plan.materialUg)} g ${sourceName ?? name(materialId)} + ${diluentList(state.plan.diluents)}`)}
+                {drive === "material" ? w.add(diluentList(state.plan.diluents)) : w.weigh(`${mass(state.plan.materialUg)} ${sourceName ?? name(materialId)} + ${diluentList(state.plan.diluents)}`)}
               </p>
               <Button
                 variant="secondary"
@@ -247,18 +252,18 @@ export function NewDilution({
             <div className="nd-weights">
               <label className="field">
                 {sourceName ? w.sourceWeighed(sourceName) : t.materialGrams}
-                <MassInput base="g" value={weighedMaterial} onChange={setWeighedMaterial} />
+                <MassInput base="mg" value={weighedMaterial} onChange={setWeighedMaterial} />
               </label>
               {rows.map((r, i) => (
                 <label key={i} className="field">
                   {t.diluentGrams(name(r.diluentId))}
-                  <MassInput base="g" value={r.weighed} onChange={(v) => setRow(i, { weighed: v })} />
+                  <MassInput base="mg" value={r.weighed} onChange={(v) => setRow(i, { weighed: v })} />
                 </label>
               ))}
             </div>
             {state.weighed && (
               <p className="result" role="status">
-                {w.exactNow(percent(state.weighed.fraction, 4), grams(state.weighed.totalUg))}
+                {w.exactNow(percent(state.weighed.fraction, 4), mass(state.weighed.totalUg))}
               </p>
             )}
           </details>
@@ -278,8 +283,8 @@ export function NewDilution({
             </label>
           </div>
 
-          {state.problem && <p className="error">{w.problem[state.problem]}</p>}
-          {error && <p className="error">{error}</p>}
+          <FailureNote message={state.problem && w.problem[state.problem]} />
+          <FailureNote message={error} />
           <div className="actions">
             {mode === "calculate" && (
               <Button variant="secondary" disabled={!state.aimed} onClick={saveUnweighed}>
