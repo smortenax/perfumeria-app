@@ -2167,3 +2167,12 @@ reguladora.
 
 - «Amber» del FIG no vota familia: junta ámbar amaderados y ámbar gris. «Musk like» sigue votando animal.
 - Cuando los datasets empatan y desempata la familia que ya tiene la app (Galaxolide, Tonalide, Velvione), decide el usuario por cómo huele.
+
+## V3-120 · Cómo se resuelven los conflictos de familia (decidida por el usuario el 2026-12-01)
+
+**Literal del usuario** (2026-12-01): «el problema aqui es que algunos clasificadores tiran mas a lo que es y otros a lo que huele, el galaxiolide es un musk pero no huele a animal … en el caso de indol diria que tira mas floral por ejemplo el pcresol tira mas a animalico»; «estos almizcles de momento a floral luego ya iteraremos quizas hay que replantear algo». Descartó dar dos familias: «para la multidescripcion ya esta el otro nivel "el de fig"».
+
+- **Filtro «lo que es / lo que huele»:** en cada fuente, «musk» solo vota si es lo único que dice; si describe el olor, votan las demás palabras. Amber no vota (V3-119).
+- **En empate, manda la palabra principal de cada fuente** (criterio A). Con una sola fuente, se queda la familia de la app.
+- **Excepciones del usuario por material:** para-cresol → animal; indol → floral; los almizcles limpios (Galaxolide, Habanolide, Ethylene brassylate, Exaltolide, Tonalide, Velvione, Edenolide, Musk decenone) → floral, de momento.
+- **Pendiente** (en `docs/a-futuro.md` si se confirma): replantear dónde van los almizcles limpios.
