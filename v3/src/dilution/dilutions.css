@@ -128,7 +128,7 @@
 .new-dilution .nd-label {
   min-width: 4rem;
 }
-.new-dilution .nd-target input {
+.new-dilution .nd-target .mass-input {
   max-width: 8rem;
 }
 .new-dilution .nd-add-diluent {

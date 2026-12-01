@@ -1,7 +1,7 @@
 import { Ratio } from "../core/arith/ratio";
 import { bottleOf, examples, nominalBottle, plan, planFromMaterial, storedBottle, type Plan, type PlannedDiluent, type Shares, type SourceBottle } from "./calc";
 import { percentToFraction } from "../format/percent";
-import { gramsText, gramsToUg } from "../format/mass";
+import { mgText, mgToUg } from "../format/mass";
 
 /**
  * The «New dilution» window (V3-79), without the screen: from what is written, what it shows and what
@@ -13,7 +13,7 @@ export interface WindowRow {
   readonly diluentId: string;
   /** Its share of the bottle («30»), or «» for the rest. */
   readonly share: string;
-  /** What was really weighed of it («7,201»), or «». */
+  /** What was really weighed of it, in mg («7201»), or «». */
   readonly weighed: string;
 }
 
@@ -25,9 +25,10 @@ export interface WindowInput {
   readonly rows: readonly WindowRow[];
   /** Which of the two you wrote last: the material weighed or the whole bottle. */
   readonly drive: "material" | "total" | null;
-  readonly materialGrams: string;
-  readonly totalGrams: string;
-  /** What was really weighed of the material (or taken from the bottle), or «». */
+  /** The material to weigh and the whole bottle, in mg, as «Add & weigh» keeps them (ui/MassInput.tsx shows them in mg or g). */
+  readonly materialMg: string;
+  readonly totalMg: string;
+  /** What was really weighed of the material (or taken from the bottle), in mg, or «». */
   readonly weighedMaterial: string;
 }
 
@@ -72,12 +73,12 @@ export function windowState(input: WindowInput): WindowState {
 
   let planned: WindowState["plan"] = null;
   let problem: WindowProblem | null = null;
-  const material = gramsToUg(input.materialGrams);
-  const total = gramsToUg(input.totalGrams);
+  const material = mgToUg(input.materialMg);
+  const total = mgToUg(input.totalMg);
   try {
     if (input.drive === "material" && material) planned = planFromMaterial(target, material, diluents, input.source);
     else if (input.drive === "total" && total) planned = { ...plan(target, total, diluents, input.source), totalUg: total };
-    else if (input.drive && (input.drive === "material" ? input.materialGrams : input.totalGrams).trim()) problem = "amount";
+    else if (input.drive && (input.drive === "material" ? input.materialMg : input.totalMg).trim()) problem = "amount";
   } catch (e) {
     problem = problemOf(e);
   }
@@ -86,8 +87,8 @@ export function windowState(input: WindowInput): WindowState {
   let weighed: WindowState["weighed"] = null;
   const anyWeighed = !!input.weighedMaterial.trim() || input.rows.some((r) => r.weighed.trim());
   if (anyWeighed) {
-    const m = gramsToUg(input.weighedMaterial);
-    const ds = input.rows.map((r) => ({ diluentId: r.diluentId, massUg: gramsToUg(r.weighed) }));
+    const m = mgToUg(input.weighedMaterial);
+    const ds = input.rows.map((r) => ({ diluentId: r.diluentId, massUg: mgToUg(r.weighed) }));
     if (!m || ds.some((d) => !d.massUg)) problem ??= "weights";
     else {
       try {
@@ -115,15 +116,13 @@ export function saveKind(mode: WindowMode, state: Pick<WindowState, "aimed" | "w
   return mode === "have" && state.aimed ? "unweighed" : null;
 }
 
-/** Grams to write in a field, to the milligram: «0.800». */
-
 /** «I've weighed it»: what the plan said to weigh, in the weights' fields, to correct with what the scale showed. */
 export function weighedFromPlan(plan: { readonly materialUg: bigint; readonly diluents: readonly { readonly diluentId: string; readonly massUg: bigint }[] }, rows: readonly WindowRow[]): { material: string; rows: WindowRow[] } {
   return {
-    material: gramsText(plan.materialUg),
+    material: mgText(plan.materialUg),
     rows: rows.map((r) => {
       const d = plan.diluents.find((x) => x.diluentId === r.diluentId);
-      return { ...r, weighed: d ? gramsText(d.massUg) : r.weighed };
+      return { ...r, weighed: d ? mgText(d.massUg) : r.weighed };
     }),
   };
 }
