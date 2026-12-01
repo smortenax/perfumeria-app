@@ -36,6 +36,9 @@ const materials = new Map<string, LabelMaterial>([
   ["dpg", { name: "DPG (dipropylene glycol)", abbreviation: "Dipr", cas: "25265-71-8" }],
   ["eth", { name: "Ethanol", abbreviation: null, cas: "64-17-5" }],
   ["myst", { name: "Mystery base", abbreviation: null, cas: null }],
+  ["cin", { name: "Cinnamalva 50% (DPG)", abbreviation: null, cas: "1885-38-7" }],
+  ["hyd", { name: "Hydroxyambran 50% IPM", abbreviation: null, cas: null }],
+  ["c12", { name: "Aldehyde C-12 MNA 10 %", abbreviation: null, cas: null }],
 ]);
 const bottle = (over: Partial<Dilution>): Dilution => ({
   id: ID, fraction: Ratio.of(1n, 10n), solvent: null, madeOn: "2026-11-18", description: null, label: "al 10 %",
@@ -60,6 +63,13 @@ describe("dilution label content", () => {
     expect(pure.strength).toBe("Pure");
     expect(pure.footer).toBe("");
     expect(dilutionLabel((id) => materials.get(id), "berg", bottle({ solvent: "DPG" })).strength).toBe("10 % in DPG");
+  });
+  it("names the material without the % of the bottle it came in: one % on the label, the bottle's own", () => {
+    const of = (id: string) => dilutionLabel((x) => materials.get(x), id, bottle({ diluents: [dil("dpg")] }));
+    expect(of("cin")).toMatchObject({ title: "Cinnamalva", strength: "10 % in DPG" });
+    expect(of("hyd").title).toBe("Hydroxyambran");
+    expect(of("c12").title).toBe("Aldehyde C-12 MNA");
+    expect(of("berg").title).toBe("Bergamot");
   });
   it("with the bottle weighed full, says the day, the full weight and the tare instead of the CAS", () => {
     const at = (w: Parameters<typeof dilutionLabel>[3]) => dilutionLabel((id) => materials.get(id), "berg", bottle({ diluents: [dil("dpg")] }), w).footer;

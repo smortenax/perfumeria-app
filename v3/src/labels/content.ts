@@ -53,7 +53,7 @@ export function dilutionLabel(
   const pure = diluents === "" && d.fraction.num === d.fraction.den;
   return {
     code: labelCode("dilution", d.id),
-    title: material ? shortName(material) : "—",
+    title: material ? labelTitle(material) : "—",
     strength: pure ? "Pure" : diluents ? `${pct} in ${diluents}` : pct,
     footer: (weights
       ? [d.madeOn, `Full ${gramsText(weights.fullUg)} g`, weights.tareUg !== null ? `Tare ${gramsText(weights.tareUg)} g` : null]
@@ -62,6 +62,22 @@ export function dilutionLabel(
     cas: material?.cas ?? "",
     date: d.madeOn ?? "",
   };
+}
+
+/**
+ * The material as a label names it: by the name you call it, without the strength it came at (the user,
+ * 2026-12-01: «no es Cinamalva al 50% al 10% de PG, es Cinamalva al 10% de PG, aunque lo haya hecho de un
+ * frasco al 50%»). A version named after its factory bottle («Cinnamalva 50% (DPG)», «Hydroxyambran 50%
+ * IPM») prints «Cinnamalva»; the label's only % is the bottle's own, of pure matter (`strength`). The name
+ * in the data does not change.
+ */
+export function labelTitle(m: LabelMaterial): string {
+  const short = shortName(m);
+  const bare = short
+    .replace(/\s*\d+(?:[.,]\d+)?\s*%(?:\s+(?:in\s+)?[A-Za-z]{2,4}\b)?/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return bare || short;
 }
 
 /**
