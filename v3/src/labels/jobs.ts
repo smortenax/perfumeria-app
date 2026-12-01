@@ -14,14 +14,29 @@ export interface PrintLine {
   readonly small: string;
 }
 
+/**
+ * What a job labels: bottles of dilutions (a batch of «Add & weigh») or test bottles of a formula. The
+ * user, 2026-12-01: «deberia estar separado la parte de etiquetas de fórmulas o de formulaciones de las
+ * etiquetas de materiales, para que no se haga tan grande». Jobs kept before 2026-12-01 have none:
+ * they are batches of dilutions, except the test labels, which say «Test» in their small line.
+ */
+export type JobKind = "dilution" | "formula";
+
 /** One batch's labels, ready to print. */
 export interface PrintJob {
   readonly id: string;
+  readonly kind?: JobKind;
   /** When the batch was saved (ISO). */
   readonly savedAt: string;
   /** The batch's «Made on» date. */
   readonly day: string | null;
   readonly lines: readonly PrintLine[];
+}
+
+/** What a job labels; an old job without a kind is told by its lines (trialLabel's small line starts «Test »). */
+export function kindOf(job: PrintJob): JobKind {
+  if (job.kind === "formula" || job.kind === "dilution") return job.kind;
+  return job.lines.length > 0 && job.lines.every((l) => l.small.startsWith("Test ")) ? "formula" : "dilution";
 }
 
 /** The last batches kept; older ones drop off. */
