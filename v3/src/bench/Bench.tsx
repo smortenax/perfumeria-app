@@ -29,7 +29,7 @@ import { BenchChoiceDialog, FormulaPickerDialog, ReweighDialog, SaveAsDialog, ty
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { dilutionText, weighSummary } from "./format";
 import { NARROW, useMediaQuery } from "./narrow";
-import { ownConcentration, recipe } from "../lib/recipe";
+import { ownConcentration } from "../lib/recipe";
 import { GramsCard, IntentionCard, NameCard, NotesCard } from "./Header";
 import { HeadFigures } from "./HeadFigures";
 import { BenchSwitcher } from "./BenchSwitcher";
@@ -44,7 +44,8 @@ import { ChangeDetail, HistoryDock } from "./HistoryDock";
 import { IfraPanel, IfraSummary } from "./IfraBox";
 import { assumptionsOf } from "./assumptions";
 import { specificationKeys } from "./ifra-explain";
-import { download, fileNameFor } from "./io";
+import { fileNameFor } from "./io";
+import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
@@ -56,6 +57,8 @@ import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";
 import { formulaCsv, formulaFileName } from "../export/formula";
 import { PrintFormula } from "../export/PrintFormula";
+import { TrialLabelDoor } from "../labels/TrialLabel";
+import { trialOf, weighingOf } from "./printouts";
 import { addToShopping, missingOf, removeFromShopping } from "../db/shopping";
 import { texts as appTexts } from "../i18n/en";
 import "./bench.css";
@@ -63,6 +66,7 @@ import { MacerationNote } from "../formulation/MacerationNote";
 import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
 import { drawn, today } from "../format/numbers";
+import { FailureNote } from "../FailureNote";
 
 type Add = Extract<Change, { kind: "add" }>;
 
@@ -511,13 +515,9 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     write(() => addEvent(local.db, owner, formulaId, u.event));
   };
 
-  const exportJson = () => download(fileNameFor(formula.header.name), formulaToJson(formula));
+  const exportJson = () => downloadText(fileNameFor(formula.header.name), formulaToJson(formula), "json");
   // «Export as CSV» and «Print or save as PDF» (V3-80): the whole formula, whatever step is being looked at.
-  const exportCsv = () => {
-    const url = URL.createObjectURL(new Blob([formulaCsv(compose(formula))], { type: "text/csv;charset=utf-8" }));
-    Object.assign(document.createElement("a"), { href: url, download: formulaFileName(formula.header.name || "formula", today(), "csv") }).click();
-    URL.revokeObjectURL(url);
-  };
+  const exportCsv = () => downloadText(formulaFileName(formula.header.name || "formula", today(), "csv"), formulaCsv(compose(formula)), "csv");
   const [printing, setPrinting] = useState(false);
   const stopPrinting = useCallback(() => setPrinting(false), []);
 
@@ -777,6 +777,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
               <path d="M15 8H7a4 4 0 0 0 0 8h2" />
             </svg>
           </button>
+          <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
           <span className="options-wrap">
             <button ref={optionsButton} type="button" className="tool menu-btn" aria-label={texts.menu.options} title={texts.menu.options} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -952,11 +953,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       />
       {narrow && figures}
       {narrow && weighFold}
-      {view.error && (
-        <p className="compute-error">
-          {texts.bench.computeError}: {view.error}
-        </p>
-      )}
+      <FailureNote message={view.error && `${texts.bench.computeError}: ${view.error}`} />
 
       <div className="bench-grid">
         <div className="bench-col">
@@ -1036,15 +1033,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           name={formula.header.name}
           bench={props.data.workbenches.find((w) => w.id === props.record.workbenchId)?.name ?? null}
           composition={compose(formula)}
-          weighing={(() => {
-            const own = ownConcentration(formula.header.workBatchUg, formula.header.finalBatchUg);
-            if (!own || !formula.header.finalBatchUg) return null;
-            try {
-              return recipe(compose(formula), formula.header.finalBatchUg, own);
-            } catch {
-              return null;
-            }
-          })()}
+          weighing={weighingOf(formula)}
           onDone={stopPrinting}
         />
       )}

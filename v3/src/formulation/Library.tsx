@@ -8,7 +8,7 @@ import { normalize } from "../db/search";
 import { byVersions, Formulas } from "../glossary/Glossary";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
-import { Pills } from "../Pills";
+import { Pills } from "../ui/Pills";
 import { tabAfterKey } from "../tabs";
 import { type EventRow, type Preview, previewsOf, type Sort, SORTS, sortFormulas } from "./preview";
 import { useFormulaChecks } from "./useFormulaChecks";
@@ -18,6 +18,7 @@ import { macerationState, startMaceration, todayIso } from "../db/macerations";
 import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
 import { PromptDialog } from "../ui/Dialog";
+import { Chip, Pill } from "../ui/Chip";
 
 /** The library's tabs (V3-19): your workbenches, and the general folders of the markers. */
 const TABS = ["benches", "accords", "finished"] as const;
@@ -257,9 +258,9 @@ function Benches({
         <div className="list-tools">
           <Pills label={l.sortBy} value={sort} options={SORTS.map((x) => ({ value: x, label: l.sorts[x] }))} onChange={(v) => setSort(v ?? "versions")} />
           <span className="pills">
-            <button type="button" className="pill" aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(!favoritesOnly)}>
+            <Pill pressed={favoritesOnly} onPress={() => setFavoritesOnly(!favoritesOnly)}>
               {l.favoritesOnly}
-            </button>
+            </Pill>
           </span>
         </div>
         {inside.length === 0 ? (
@@ -309,16 +310,16 @@ function Benches({
                       <span className={`ifra-label ifra-label-${checks.get(f.id)!.ifra}`}>{texts.ifraLabel[checks.get(f.id)!.ifra]}</span>
                     )}
                     {[...f.markers].sort((a, b) => MARKER_ORDER.indexOf(a) - MARKER_ORDER.indexOf(b)).map((m) => (
-                      <span key={m} className="chip">
+                      <Chip key={m}>
                         {t.markers[m]}
-                      </span>
+                      </Chip>
                     ))}
                     {planned.has(f.id) && (
-                      <span className="chip plan-chip" title={texts.planner.hasPlanTitle(planned.get(f.id)!)}>
+                      <Chip className="plan-chip" title={texts.planner.hasPlanTitle(planned.get(f.id)!)}>
                         {texts.planner.hasPlan}
-                      </span>
+                      </Chip>
                     )}
-                    {macerating.has(f.id) && <span className="chip macerating-chip">⏱ {texts.maceration.day(macerating.get(f.id)!)}</span>}
+                    {macerating.has(f.id) && <Chip className="macerating-chip">⏱ {texts.maceration.day(macerating.get(f.id)!)}</Chip>}
                     <span className="formula-open" aria-hidden="true">
                       →
                     </span>

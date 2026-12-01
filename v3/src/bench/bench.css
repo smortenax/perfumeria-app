@@ -105,15 +105,6 @@
     color: var(--muted);
   }
 
-  .pill {
-    flex: none;
-    font-size: var(--text-xs);
-    color: var(--muted);
-    background: var(--fill);
-    border-radius: var(--radius-pill);
-    padding: var(--space-2) var(--space-8);
-    white-space: nowrap;
-  }
 
   .link {
     border: none;
@@ -529,7 +520,7 @@
     gap: var(--space-6);
   }
 
-  .grams-final .pill {
+  .grams-final .chip {
     font-weight: 500;
     border: 1px solid var(--line);
     background: transparent;
@@ -1120,7 +1111,7 @@
   }
 
   /* Beside the CAS, which never gives way, a long tag or state is cut, and says itself on hover. */
-  .mc-ids .pill,
+  .mc-ids .chip,
   .mc-ids .state {
     flex: 0 1 auto;
     min-width: 0;
@@ -1438,12 +1429,6 @@
     border-color: var(--status-red-line);
     background: var(--red-bg);
     font-weight: 600;
-  }
-
-  .compute-error {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--text-sm);
   }
 
   /* A card without its data yet: one line, its title and what it waits for (audit F-05). */
@@ -2701,10 +2686,6 @@
   .prov-doc {
     color: var(--ink-2);
   }
-  .pill.amber {
-    color: var(--amber);
-    background: var(--amber-bg);
-  }
   .state-pill.probada {
     color: var(--status-green);
   }
@@ -3606,9 +3587,3 @@
   letter-spacing: 0.02em;
 }
 
-.bench-root .library-pills .pill[aria-pressed="true"] {
-  border-color: var(--accent-default);
-  background: var(--accent-default);
-  color: var(--text-on-accent);
-  font-weight: 700;
-}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { texts } from "../i18n/bench";
 import type { DocRef, Provenance } from "./data/provenance";
+import { Chip } from "../ui/Chip";
 
 const t = texts.provenance;
 
@@ -13,7 +14,7 @@ function Doc(props: { document: DocRef | null }) {
     <span className="prov-doc" title={document.path}>
       {document.title} · {document.issuer}
       {document.date ? ` · ${document.date}` : ""}
-      {!document.reviewed && <span className="pill amber"> {t.unreviewed}</span>}
+      {!document.reviewed && <Chip tone="amber"> {t.unreviewed}</Chip>}
     </span>
   );
 }
@@ -56,10 +57,10 @@ export function ProvenanceButton(props: { provenance: Provenance | undefined }) 
               <span className="prov-auth">
                 {t.authority[f.authority as keyof typeof t.authority] ?? f.authority}
                 {f.placeholder && (
-                  <span className="pill amber" title={t.placeholderHelp}>
+                  <Chip tone="amber" title={t.placeholderHelp}>
                     {" "}
                     {t.placeholder}
-                  </span>
+                  </Chip>
                 )}
               </span>
               <Doc document={f.document} />
@@ -86,9 +87,9 @@ export function ProvenanceButton(props: { provenance: Provenance | undefined }) 
           {provenance.conditions.map((c, i) => (
             <div className="prov-row" key={i}>
               <span className="prov-what">{c.text}</span>
-              <span className={`pill state-pill ${c.state}`} title={t.stateHelp[c.state]}>
+              <Chip tone="quiet" className={`state-pill ${c.state}`} title={t.stateHelp[c.state]}>
                 {t.state[c.state]}
-              </span>
+              </Chip>
               {c.authority && <span className="prov-auth">{t.authority[c.authority as keyof typeof t.authority] ?? c.authority}</span>}
               <Doc document={c.document} />
             </div>

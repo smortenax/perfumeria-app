@@ -9,6 +9,7 @@ import "./App.css";
 import "./theme/layout.css";
 import "./theme/screens.css";
 import "./theme/buttons.css";
+import "./theme/chips.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

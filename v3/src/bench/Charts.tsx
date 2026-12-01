@@ -4,6 +4,7 @@ import { formatPercent } from "../core/display";
 import type { MaterialFamily } from "./data/catalog";
 import { texts } from "../i18n/bench";
 import { drawn, fixedNumber } from "../format/numbers";
+import { Chip } from "../ui/Chip";
 
 const c = texts.charts;
 
@@ -25,7 +26,7 @@ export function VisualizerPlaceholder() {
   return (
     <div className="slot-line visualizer">
       <span className="chart-title">{c.visualizer}</span>
-      <span className="pill">{c.visualizerNote}</span>
+      <Chip tone="quiet">{c.visualizerNote}</Chip>
     </div>
   );
 }
@@ -48,7 +49,7 @@ export function PyramidCard() {
     <div className="card chart-card pyramid">
       <div className="chart-head">
         <span className="chart-title">{c.pyramid}</span>
-        <span className="pill">{c.noData}</span>
+        <Chip tone="quiet">{c.noData}</Chip>
       </div>
       <div className="pyramid-rows">
         {c.floors.map((floor, i) => (
@@ -207,7 +208,7 @@ export function ProjectionCard({ hasData = false }: { hasData?: boolean }) {
     return (
       <div className="card slot-line projection">
         <span className="chart-title">{c.projection}</span>
-        <span className="pill">{c.noData}</span>
+        <Chip tone="quiet">{c.noData}</Chip>
       </div>
     );
   }
@@ -215,7 +216,7 @@ export function ProjectionCard({ hasData = false }: { hasData?: boolean }) {
     <div className="card chart-card projection">
       <div className="chart-head">
         <span className="chart-title">{c.projection}</span>
-        <span className="pill">{c.noData}</span>
+        <Chip tone="quiet">{c.noData}</Chip>
       </div>
       <div className="projection-plot" aria-hidden="true">
         <span className="plot-axis-y" />

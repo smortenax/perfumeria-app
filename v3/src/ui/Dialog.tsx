@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
+import { FailureNote } from "../FailureNote";
 
 /**
  * The app's dialogs, shared by every screen (moved out of the bench, 2026-11-25): the native modal,
@@ -71,7 +72,7 @@ export function Modal(props: {
       >
         <h2 id={titleId}>{props.title}</h2>
         {props.children}
-        {props.error && <p className="error">{props.error}</p>}
+        <FailureNote message={props.error} />
         <div className="modal-actions">
           <Button variant="secondary" onClick={props.onCancel}>
             {t.cancel}

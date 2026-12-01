@@ -8,6 +8,7 @@ import "../dilution/dilutions.css";
 import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
 import { today } from "../format/numbers";
+import { downloadText } from "../lib/download";
 
 const t = texts.shopping;
 
@@ -72,12 +73,7 @@ export function ShoppingList({ data, local, onOpenMaterial }: { data: GlossaryDa
       () => setMessage(t.copied(items.length)),
       () => setMessage(t.noClipboard),
     );
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([csv()], { type: "text/csv;charset=utf-8" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `shopping-list-${today()}.csv` });
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const download = () => downloadText(`shopping-list-${today()}.csv`, csv(), "csv");
 
   return (
     <section className="dilutions shopping">

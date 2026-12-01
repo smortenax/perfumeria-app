@@ -7,6 +7,7 @@ import { matchDilutionPlan, readDilutionPlan, weighRowsOf, withChoice, type Plan
 import type { WeighRow } from "./weigh";
 import { readXlsxRows } from "../lib/xlsx";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
+import { FailureNote } from "../FailureNote";
 
 const t = texts.dilutions.importPlan;
 
@@ -70,16 +71,8 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
       </label>
       <textarea id={ids.paste} rows={3} value={text} onChange={(e) => load(e.target.value)} spellCheck={false} />
 
-      {fileProblem && (
-        <p className="import-problem" role="alert">
-          {t.unreadable}
-        </p>
-      )}
-      {read && !read.ok && (
-        <p className="import-problem" role="alert">
-          {t.missingColumns(read.missing.join(", "))}
-        </p>
-      )}
+      <FailureNote message={fileProblem && t.unreadable} />
+      <FailureNote message={read && !read.ok && t.missingColumns(read.missing.join(", "))} />
       {read?.ok && (
         <>
           {sizes.length > 1 && (

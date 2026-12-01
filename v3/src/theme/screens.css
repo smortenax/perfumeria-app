@@ -31,16 +31,10 @@
 }
 
 /* Buttons: the main one in the accent, the others on paper with a field's edge; 40 px tall. */
-.start button:not([class]),
-.start button.secondary {
+.start button:not([class]) {
   min-height: 40px;
   padding: 0 var(--space-14);
   font-weight: 700;
-}
-
-.start button.secondary {
-  font-weight: 500;
-  border-color: var(--border-control);
 }
 
 /* Home */
@@ -204,35 +198,6 @@
 .field-label {
   color: var(--muted);
   font-size: var(--text-xs);
-  font-weight: 700;
-}
-
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
-.start .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
-  min-height: 36px;
-  padding: 0 var(--space-12);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-pill);
-  background: var(--panel);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.start .pill[aria-pressed="true"] {
-  border-color: var(--accent-default);
-  background: var(--accent-default);
-  color: var(--text-on-accent);
   font-weight: 700;
 }
 
@@ -436,24 +401,6 @@
   display: grid;
   gap: var(--space-14);
   min-width: 0;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-6);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 0 var(--space-10);
-  border-radius: var(--radius-pill);
-  background: var(--surface-chip);
-  font-size: var(--text-xs);
-  font-weight: 700;
 }
 
 .glance {

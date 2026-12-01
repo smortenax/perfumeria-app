@@ -53,7 +53,7 @@ export function dilutionLabel(
   const pure = diluents === "" && d.fraction.num === d.fraction.den;
   return {
     code: labelCode("dilution", d.id),
-    title: material ? shortName(material) : "—",
+    title: material ? labelTitle(material) : "—",
     strength: pure ? "Pure" : diluents ? `${pct} in ${diluents}` : pct,
     footer: (weights
       ? [d.madeOn, `Full ${gramsText(weights.fullUg)} g`, weights.tareUg !== null ? `Tare ${gramsText(weights.tareUg)} g` : null]
@@ -62,6 +62,22 @@ export function dilutionLabel(
     cas: material?.cas ?? "",
     date: d.madeOn ?? "",
   };
+}
+
+/**
+ * The material as a label names it: by the name you call it, without the strength it came at (the user,
+ * 2026-12-01: «no es Cinamalva al 50% al 10% de PG, es Cinamalva al 10% de PG, aunque lo haya hecho de un
+ * frasco al 50%»). A version named after its factory bottle («Cinnamalva 50% (DPG)», «Hydroxyambran 50%
+ * IPM») prints «Cinnamalva»; the label's only % is the bottle's own, of pure matter (`strength`). The name
+ * in the data does not change.
+ */
+export function labelTitle(m: LabelMaterial): string {
+  const short = shortName(m);
+  const bare = short
+    .replace(/\s*\d+(?:[.,]\d+)?\s*%(?:\s+(?:in\s+)?[A-Za-z]{2,4}\b)?/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return bare || short;
 }
 
 /**
@@ -83,3 +99,30 @@ export function labelPercent(fraction: Ratio, label: string | null): string {
 
 /** A label's two lines, as the test page proved them on the P15 (2026-11-24): material and strength big, CAS and date small. */
 export const linesOf = (l: LabelContent): { big: string; small: string } => ({ big: `${l.title} · ${l.strength}`, small: l.footer });
+
+/** What a test of a formula lends its label: its name, the day it is made, what it weighs and its strength. */
+export interface TrialInfo {
+  readonly name: string;
+  /** The day the test is made («2026-11-26»). */
+  readonly day: string;
+  /** The test bottle's weight in micrograms: the final batch when there is one, otherwise what was poured. */
+  readonly massUg: bigint | null;
+  /** The concentrate's share of the final batch (working ÷ final), when both are set and it is below 100 %. */
+  readonly concentration: Ratio | null;
+}
+
+/**
+ * The label of a test of a formula (the user, 2026-11-26: «diseñar una etiqueta para cuando se hagan
+ * pruebas de perfumes asi se puede desde la formulacion sacar etiqueta»), in the two lines the P15
+ * prints: the formula and its strength big («Lejía v3 · 20 %»), the day and the weight small
+ * («Test 2026-11-26 · 10.000 g»). What is not known is left out, never guessed (§1.2).
+ * Session's proposal: the user can change both lines before printing.
+ */
+export function trialLabel(x: TrialInfo): { big: string; small: string } {
+  const name = x.name.trim() || "—";
+  const strong = x.concentration && x.concentration.sign() > 0 && x.concentration.lt(Ratio.ONE) ? labelPercent(x.concentration, null) : null;
+  return {
+    big: strong ? `${name} · ${strong}` : name,
+    small: [`Test ${x.day}`, x.massUg && x.massUg > 0n ? `${gramsText(x.massUg)} g` : null].filter((s): s is string => !!s).join(" · "),
+  };
+}

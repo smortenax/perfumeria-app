@@ -14,6 +14,7 @@ import { ProvenanceButton } from "./Provenance";
 import { carriedOf, USAGE_DECADES, usagePosition } from "./material-card";
 import type { Cap, MaterialIfra, Preview, UsageBand } from "./usage-bar";
 import { bandOverIfra } from "./usage-bar";
+import { Chip } from "../ui/Chip";
 
 const t = texts.materialCard;
 const search = texts.addBar;
@@ -55,11 +56,11 @@ function Identity(props: { material: Material; entry: CatalogEntry | undefined; 
         )}
         <span className="mc-ids">
           {cas && <span className="num cas">{cas}</span>}
-          {tag && <span className="pill">{tag}</span>}
+          {tag && <Chip tone="quiet">{tag}</Chip>}
           {entry?.pureByConvention && (
-            <span className="pill" title={t.pureByConventionHelp}>
+            <Chip tone="quiet" title={t.pureByConventionHelp}>
               {t.pureByConvention}
-            </span>
+            </Chip>
           )}
           {entry?.state && (
             <span className={`state state-${entry.state}`} title={entry.ifraNote ?? search.stateHelp[entry.state]}>
@@ -67,9 +68,9 @@ function Identity(props: { material: Material; entry: CatalogEntry | undefined; 
             </span>
           )}
           {entry?.unreviewed && (
-            <span className="pill amber" title={search.unreviewedHelp}>
+            <Chip tone="amber" title={search.unreviewedHelp}>
               {search.unreviewed}
-            </span>
+            </Chip>
           )}
           <ProvenanceButton provenance={entry?.provenance} />
           {explain.button}

@@ -2,8 +2,9 @@ import { useId, useState, type ReactNode } from "react";
 import { FAMILIES, IMPACT_TOP, type Family } from "../db/catalog";
 import { PALETTE } from "../families/palette";
 import { texts } from "../i18n/en";
-import { Pills } from "../Pills";
+import { Pills } from "../ui/Pills";
 import { DURATION_BANDS, pressStep, SORTS, type Sort, type StepRange, type TraitFilters } from "./traits";
+import { Chip, Pill } from "../ui/Chip";
 
 const b = texts.glossary.browse;
 type Panel = "family" | "strength" | "duration" | "more";
@@ -14,13 +15,13 @@ function Steps(props: { label: string; steps: readonly string[]; range: StepRang
   return (
     <div className="filter-steps" role="group" aria-label={props.label}>
       <span className="pills">
-        <button type="button" className="pill" aria-pressed={range === null} onClick={() => props.onRange(null)}>
+        <Pill pressed={range === null} onPress={() => props.onRange(null)}>
           {b.any}
-        </button>
+        </Pill>
         {props.steps.map((s, i) => (
-          <button key={s} type="button" className="pill" aria-pressed={range !== null && i >= range.from && i <= range.to} onClick={() => props.onRange(pressStep(range, i))}>
+          <Pill key={s} pressed={range !== null && i >= range.from && i <= range.to} onPress={() => props.onRange(pressStep(range, i))}>
             {s}
-          </button>
+          </Pill>
         ))}
       </span>
       {range !== null && (
@@ -89,9 +90,9 @@ export function MaterialFilters(props: {
         {button("duration", b.duration, f.duration ? 1 : 0)}
         <Pills label={b.sort} value={props.sort} options={SORTS.map((s) => ({ value: s, label: b.sorts[s] }))} onChange={(s) => props.onSort(s ?? "name")} />
         <span className="pills">
-          <button type="button" className="pill" aria-pressed={props.haveOnly} onClick={() => props.onHaveOnly(!props.haveOnly)}>
+          <Pill pressed={props.haveOnly} onPress={() => props.onHaveOnly(!props.haveOnly)}>
             {texts.glossary.haveOnly}
-          </button>
+          </Pill>
         </span>
         {button("more", b.more, props.moreOn)}
       </div>
@@ -99,17 +100,10 @@ export function MaterialFilters(props: {
         <div className="filter-panel" id={`${id}-family`}>
           <span className="pills" role="group" aria-label={b.family}>
             {FAMILIES.map((x) => (
-              <button
-                key={x}
-                type="button"
-                className="pill family-pill"
-                aria-pressed={f.families.includes(x)}
-                style={{ ["--fam" as string]: PALETTE.get(x)?.light ?? "var(--muted)" }}
-                onClick={() => set({ families: f.families.includes(x) ? f.families.filter((y) => y !== x) : [...f.families, x] })}
-              >
+              <Pill key={x} pressed={f.families.includes(x)} onPress={() => set({ families: f.families.includes(x) ? f.families.filter((y) => y !== x) : [...f.families, x] })} style={{ ["--fam" as string]: PALETTE.get(x)?.light ?? "var(--muted)" }} className="family-pill">
                 <i aria-hidden="true" />
                 {familyName(x)}
-              </button>
+              </Pill>
             ))}
           </span>
           <label className="check">
@@ -138,9 +132,9 @@ export function MaterialFilters(props: {
       {chips.length > 0 && (
         <div className="filter-chips">
           {chips.map((c) => (
-            <button key={c.label} type="button" className="chip filter-chip" aria-label={b.remove(c.label)} onClick={c.onRemove}>
+            <Chip key={c.label} className="filter-chip" aria-label={b.remove(c.label)} onClick={c.onRemove}>
               {c.label} <span aria-hidden="true">×</span>
-            </button>
+            </Chip>
           ))}
           <button type="button" className="link" onClick={props.onClearAll}>
             {b.clearAll}
