@@ -36,4 +36,8 @@ describe("common pieces of the interface", () => {
     expect(where(/role="alert"/, ["FailureNote.tsx", "ScreenState.tsx"])).toEqual([]);
     expect(where(/className="error"/, [])).toEqual([]);
   });
+
+  it("B7 · a file is handed over only with lib/download.ts", () => {
+    expect(where(/createObjectURL|\.download\s*=|\{ href: url, download/, ["lib/download.ts"])).toEqual([]);
+  });
 });

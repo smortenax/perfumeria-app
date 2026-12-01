@@ -17,6 +17,7 @@ import { indexAt, level, MOMENTS, PERCEIVED_EXPONENT, PLATEAU_SLOW, profileAt, S
 import "./planner.css";
 import { fixedNumber, today } from "../format/numbers";
 import { FailureNote } from "../FailureNote";
+import { downloadText } from "../lib/download";
 
 const t = texts.planner;
 
@@ -38,11 +39,8 @@ export function planFile(catalog: Catalog, name: string, rows: readonly PlanRow[
 }
 
 function downloadPlan(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
   const slug = name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "plan";
-  const a = Object.assign(document.createElement("a"), { href: url, download: `${slug}.plan.json` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadText(`${slug}.plan.json`, text, "json");
 }
 
 /** The plan of a formula, live from the copy. */

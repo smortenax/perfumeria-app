@@ -44,7 +44,8 @@ import { ChangeDetail, HistoryDock } from "./HistoryDock";
 import { IfraPanel, IfraSummary } from "./IfraBox";
 import { assumptionsOf } from "./assumptions";
 import { specificationKeys } from "./ifra-explain";
-import { download, fileNameFor } from "./io";
+import { fileNameFor } from "./io";
+import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
@@ -512,13 +513,9 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     write(() => addEvent(local.db, owner, formulaId, u.event));
   };
 
-  const exportJson = () => download(fileNameFor(formula.header.name), formulaToJson(formula));
+  const exportJson = () => downloadText(fileNameFor(formula.header.name), formulaToJson(formula), "json");
   // «Export as CSV» and «Print or save as PDF» (V3-80): the whole formula, whatever step is being looked at.
-  const exportCsv = () => {
-    const url = URL.createObjectURL(new Blob([formulaCsv(compose(formula))], { type: "text/csv;charset=utf-8" }));
-    Object.assign(document.createElement("a"), { href: url, download: formulaFileName(formula.header.name || "formula", today(), "csv") }).click();
-    URL.revokeObjectURL(url);
-  };
+  const exportCsv = () => downloadText(formulaFileName(formula.header.name || "formula", today(), "csv"), formulaCsv(compose(formula)), "csv");
   const [printing, setPrinting] = useState(false);
   const stopPrinting = useCallback(() => setPrinting(false), []);
 

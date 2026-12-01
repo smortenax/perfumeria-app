@@ -21,6 +21,7 @@ import type { GlossaryData } from "../db/useGlossary";
 import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
 import { today } from "../format/numbers";
+import { downloadText } from "../lib/download";
 
 /** Every material that passes the filters is shown: a few hundred tiles paint fast enough (measured 2026-10-27). */
 const ALL = Number.MAX_SAFE_INTEGER;
@@ -80,18 +81,12 @@ export function Glossary({
     for (const [name, text] of [
       [`my-materials-${day}.csv`, materialsCsv(data.catalog)],
       [`my-dilutions-${day}.csv`, dilutionsCsv(data.catalog)],
-    ] as const) {
-      const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-      Object.assign(document.createElement("a"), { href: url, download: name }).click();
-      URL.revokeObjectURL(url);
-    }
+    ] as const)
+      downloadText(name, text, "csv");
     setPaletteNote(t.dataExported);
   };
   const downloadPalette = () => {
-    const url = URL.createObjectURL(new Blob([palette()], { type: "text/markdown;charset=utf-8" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `my-palette-${today()}.md` });
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadText(`my-palette-${today()}.md`, palette(), "markdown");
     setPaletteNote(t.paletteDownloaded(paletteOf(data.catalog).length));
   };
   const [marking, setMarking] = useState(false);
