@@ -1,0 +1,24 @@
+n,material,url,campo,valor,frase,nota
+t01,1-Octen-3-one Stabilised,https://www.thegoodscentscompany.com/data/rw1027981.html,horas,,Substantivity: > 4 hour(s) at 100.00 %,solo «más de 4 h»: sin cifra exacta
+t02,2-Hydroxybenzaldehyde,https://www.thegoodscentscompany.com/data/rw1028641.html,horas,,,la ficha no da Substantivity
+t03,3,4-Xylenol,https://www.thegoodscentscompany.com/data/rw1036991.html,horas y uso,,,la ficha no da Substantivity ni Recommendation
+t04,4-Propylphenol,https://www.thegoodscentscompany.com/data/rw1037241.html,"horas, uso y fuerza",,,la ficha no los da
+t05,Aldambre,https://www.thegoodscentscompany.com/data/rw1271101.html,horas,,Recommendation for oxacyclododecan-2-one usage levels up to: not for fragrance use.,sin Substantivity; la ficha (CAS 1725-03-7) dice «not for fragrance use»
+t06,Methyl linolenate,https://www.thegoodscentscompany.com/data/rw1477771.html,familia,oily,Odor Type: oily,sin horas; «oily» no está en la paleta de familias (la tanda 63 ya le dio fruity)
+t07,Narcisse Oxyacetate,https://www.thegoodscentscompany.com/data/rw1023241.html,horas y fuerza,,,la ficha (cherry oxyacetate, CAS 67028-40-4) no los da
+t08,Phenylethyl Mercaptan,https://www.thegoodscentscompany.com/data/rw1049141.html,uso,,Recommendation for 2-phenethyl mercaptan usage levels up to: not for fragrance use.,sin horas; no es una dosis
+t09,Thialdine,https://www.thegoodscentscompany.com/data/rw1576841.html,uso,,Recommendation for thialdine usage levels up to: not for fragrance use.,sin horas ni fuerza; no es una dosis
+t10,Vinyl Sulfurol,https://www.thegoodscentscompany.com/data/rw1028541.html,horas,,,la ficha no da Substantivity
+t11,"Ambergris, commercial tincture (purified)",https://www.thegoodscentscompany.com/data/ex1010331.html,uso,0.30,Recommendation for ambergris tincture usage levels up to: 30.0000 % in the fragrance concentrate.,ficha de «ambergris tincture» (CAS 8038-65-1) sin concentración; la de Maese es al 10 % y purificada: mismo material sin confirmar. Las horas ya están (400)
+t12,"Ambrette, tincture",https://www.thegoodscentscompany.com/data/ex1005181.html,horas y uso,,Odor Type: amber,la ficha (ambrette seed tincture) solo da familia y olor
+t13,Auranone,,horas,,,TGSC no tiene ficha de la base (búsqueda por nombre)
+t14,Black Agar 296985,,horas,,,TGSC no tiene ficha de la base
+t15,"Chinese cedarwood, essential oil",https://www.thegoodscentscompany.com/data/es1007241.html,uso,,Recommendation for cedarwood oil china flavor usage levels up to: not for flavor use.,solo el uso en sabor; no da uso en perfume
+t16,Dewfruit TEC,,horas,,,TGSC no tiene ficha de la base
+t17,"Green cardamom, tincture",https://www.thegoodscentscompany.com/data/ex1675661.html,horas y uso,,,la ficha (elettaria cardamomum tincture) no los da
+t18,"Honey, aromatic essence",,"horas, uso y fuerza",,,TGSC no tiene ficha de la esencia de Maese
+t19,"Hyraceum (Africa stone), absolute",https://www.thegoodscentscompany.com/data/ab1015541.html,horas y uso,,,ni esta ficha ni la de procavia capensis excrete absolute (ab1093751) los dan
+t20,Orris Givco,,fuerza,,,TGSC no tiene ficha de la base
+t21,"Tonka bean (seeds), commercial tincture",https://www.thegoodscentscompany.com/data/ex1061081.html,horas,,,la ficha (tonka bean tincture) no las da
+t22,Truffle essence,,"horas, fuerza y familia",,,TGSC no tiene ficha de la esencia de Maese
+t23,"Villous cardamom, tincture",,"horas, uso, fuerza y familia",,,TGSC no tiene ficha de Amomum villosum
