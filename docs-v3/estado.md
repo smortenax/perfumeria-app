@@ -12,6 +12,8 @@
 
 **La app (en `main` y publicada):** errores, descargas, chips y botones (B6-B9, PR #117); unidades mg ↔ g en toda la app; imprimir la etiqueta de cada frasco al pesarlo; Labels en Materials / Formulas (PR #114); IFRA «con margen» y «justo» (V3-114, PR #112). **Sigue:** C10-C12 (tokens, `:root`, decimales del %) con el assessment de diseño; los conmutadores segmentados y el selector de diluyente (B5); lote 2 del peinado técnico (V3-111).
 
+**Labels y ajenjo (2026-12-02, PR #120 y #122, en `main`):** el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz (tandas 75 y 76); Labels › Materials guarda todos los batches en un desplegable, con los de antes del 25-11 sacados de tus frascos, uno por día.
+
 **Tú, desde el PC:** cargar las tandas de tu cuenta pendientes (`cargar-laboratorio.ts <correo> --nube --tanda=…`): 68 (Peomosa) si no está, 73, 76 y, aprobada, la 78. Probar en la P15 la etiqueta de prueba y la de cada frasco. Mirar las fórmulas de los frascos sin «de fábrica» (Castoreum 20 %, Heliotropine 25 % DPG, Luminide 25 % DPG…) antes de dárselo.
 
 **Próxima tanda libre: la 79.**
