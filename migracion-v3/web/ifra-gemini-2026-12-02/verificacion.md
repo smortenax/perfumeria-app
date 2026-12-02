@@ -22,7 +22,7 @@ se leyeron en pantalla. Nada se descargó al disco.
 | 8 | Benjuí Siam | Perfumer's Apprentice, «Benzoin Siam Resin 50% BB», 04/21/2025 | Sí | Sí | Categoría 4 «9.60%»; benzyl benzoate 50.0000 % | Apartado: es una dilución al 50 % en benzoato de bencilo, no tu producto |
 | 9 | Benjuí Siam | De Hekserij, 1Doc 22405 «Benzoin Siam resinoid pure», 2026-02 | Sí | Sí | Pág. 1: resinoide 90-100 %, etanol 3,0 %. Pág. 2: tabla de alérgenos con los valores en una columna aparte de los nombres | Apartado: no se puede casar cada cifra con su nombre por script sin riesgo |
 | 10 | Benjuí Sumatra | PerfumersWorld, «Benzoin Sumatra Resinoid» 2QV08253, 19-sep-2022 | Sí | **No** | Benzaldehyde 0.0211, benzyl alcohol 0.0892, **benzyl benzoate 89.2386**, benzyl cinnamate 0.3227 (Gemini corrió las cifras una fila). Clase 4: 5.38 | Apartado: no cuadra, y es una dilución en benzoato de bencilo |
-| 11 | Benjuí Sumatra | Biolandes, SDS F4080 «BENZOIN SUMATRA RESINOID», revisada 19.05.2026 | Sí | En parte | Pág. 2: benzoic acid 10,001-20,00; **benzyl cinnamate 1,001-5,000**; benzyl benzoate 0,101-1,000; cinnamyl alcohol 0,101-1,000; **p-cresol 0,010-0,100**; cinnamal 0,010-0,100 (Gemini omitió cuatro y decía «sin fecha») | Apartado por ahora: tu benjuí no dice la especie y el común es el de Siam. Si es Sumatra, es lo que habría que cargar |
+| 11 | Benjuí Sumatra | Biolandes, SDS F4080 «BENZOIN SUMATRA RESINOID», revisada 19.05.2026 | Sí | En parte | Pág. 2: benzoic acid 10,001-20,00; **benzyl cinnamate 1,001-5,000**; benzyl benzoate 0,101-1,000; cinnamyl alcohol 0,101-1,000; **p-cresol 0,010-0,100**; cinnamal 0,010-0,100 (Gemini omitió cuatro y decía «sin fecha») | Apartado: tu benjuí es de Siam |
 | 12 | Tabaco | PerfumersWorld, certificado IFRA «Tobacco Absolute» 8TH08212, 18-may-2023 (IFRA 50) | Sí | Sí | Pág. 2: coumarin 0.1561; prohibidos «none». Pág. 1: clase 4, 10.0000 / 40.0000 / 10.0000 | Usado (77), sin su tope |
 | 13 | Tabaco | Lotus Garden Botanicals, SDS | No: Cloudflare | — | — | Apartado: no se pudo abrir |
 | 14 | Ámbar gris | Perfumer's Apprentice, SDS «Ambergris tincture 3% AM3», 04/19/2017 | Sí | En parte | Sección 3: etanol 50-100 %, ácido benzoico 1-<5 %, **«Ambrene acetal» 0.1-<1 %** (un aromático añadido) | Apartado: es una reconstitución, no una tintura pura, y una SDS no da IFRA |
@@ -33,7 +33,8 @@ se leyeron en pantalla. Nada se descargó al disco.
 | 19 | Cumarina | Avena Chem, TDS «Coumarin» | Sí (en pantalla) | No es tu producto | «Synthetic … Raw material origin: Synthetic, India» | Apartado: es sintética, la tuya es natural de tonka; su límite es el del estándar IFRA, que la app ya tiene |
 | 20 | Cumarina | Madar, «COUMARIN CHINESE» lote 4554601 | Sí | No es tu producto | Diagrama: anhídrido acético + salicilaldehído (síntesis) | Apartado: sintética |
 | 21 | Cumarina | IFRA, estándar «Coumarin» (enmienda 49) en PerfumersWorld | Sí | Sí | Es el estándar de IFRA | Apartado: la app ya tiene el de la enmienda 51 |
+| 22 | Benjuí Siam (no lo trajo Gemini) | IFF, SDS «Benzoin Siam Resin» 00030120, rev. 48, 10-Oct-2024, enlazada en la página de Perfumiarz «Benzoin Siam Resinoid (IFF)» | Sí | — | Sección 3: benzoic acid 20-30, vanillin 1.0-5.0, ethyl alcohol 1.0-5.0, isoeugenol 0.1-1.0, benzyl cinnamate 0.1-1.0, eugenol 0.1-1.0 | Usado (77): es tu producto (el usuario: «el benzoid es de siam», «manufacturado por iff») |
 
-**Tus productos:** castóreo, cacao, ámbar gris, eugenol y cumarina son de Maese Lab; el benjuí, de
-Olfatorium (50 % DPG) y Perfumiarz; el tabaco, de Olfatorium (10 % DPG, de Lluch). Ninguno de estos
+**Tus productos:** castóreo, cacao, ámbar gris, eugenol y cumarina son de Maese Lab; el benjuí, el de
+Siam de IFF, de Perfumiarz (y el del kit de Olfatorium, 50 % DPG); el tabaco, de Olfatorium (10 % DPG, de Lluch). Ninguno de estos
 documentos es de tu frasco: todo lo usado es literatura y sale **acotado, nunca dentro**.

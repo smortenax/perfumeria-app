@@ -11,7 +11,8 @@
  *
  * - Castoreum: Perfumer's Apprentice, IFRA certificate «Castoreum Absolute 51st IFRA-00220122» (v2, 2024-01-30).
  * - Cocoa absolute: Robertet USA, IFRA certificate «COCOA ABSOLUTE» 00220078 (issued 2024-11-07), via Perfumer Supply House.
- * - Benzoin resinoid (the common one is Siam, CAS 9000-72-0): PerfumersWorld, IFRA certificate «Benzoin Siam Resinoid» 2QV00050 (2022-09-09, IFRA 50).
+ * - Benzoin resinoid (Siam, CAS 9000-72-0): PerfumersWorld, IFRA certificate «Benzoin Siam Resinoid» 2QV00050 (2022-09-09,
+ *   IFRA 50), and, for what it names, IFF's SDS of the product you bought (via Perfumiarz).
  * - Tobacco absolute: PerfumersWorld, IFRA certificate «Tobacco Absolute» 8TH08212 (2023-05-18, IFRA 50).
  * - Ambergris (your tincture is based on it since batch 53): Fraterworks' page «Ambergris Tincture 2%»: «IFRA 51 No restriction for category 4»;
  *   a claim of the material (V3-39, V3-108), like Suederal in batch 74.
@@ -66,8 +67,6 @@ const DOCS: Doc[] = [
       ["2-Methoxy-4-propylphenol", "2785-87-7", "0.1208", "1", "2-METHOXY-4-PROPYLPHENOL 2785-87-7 0.1208"],
       ["Benzyl alcohol", "100-51-6", "0.0292", "1", "BENZYL ALCOHOL 100-51-6 0.0292"],
       ["Benzyl benzoate", "120-51-4", "2.1821", "1", "BENZYL BENZOATE 120-51-4 2.1821"],
-      ["Eugenol", "97-53-0", "0.0841", "1", "EUGENOL 97-53-0 0.0841"],
-      ["Isoeugenol", "97-54-1", "0.1829", "1", "ISOEUGENOL 97-54-1 0.1829"],
       ["Propenyl guaethol", "94-86-0", "1.7892", "1", "PROPENYL GUAETHOL 94-86-0 1.7892"],
     ],
   },
@@ -116,6 +115,26 @@ for (const d of DOCS) {
 }
 
 // Your Ambergris is based on the common «Ambergris» since batch 53 (the tincture is its factory bottle).
+// Your benzoin is IFF's Benzoin Siam Resinoid bought from Perfumiarz (the user, 2026-12-02: «el benzoid es de siam»,
+// «manufacturado por iff si no recuerdo mal», «ta en perfumiarz»). IFF's SDS, linked from that page, names three
+// IFRA-restricted materials at 0.1-1.0 %: they go in at that upper bound, above PerfumersWorld's figures (one row
+// each, the highest bound, as in batch 78). The SDS lists only classified components, so the rest stays PerfumersWorld's.
+const IFF = "IFF, Safety Data Sheet «Benzoin Siam Resin», product code 00030120 (revision 48, 10-Oct-2024), linked from Perfumiarz's page of «Benzoin Siam Resinoid (IFF)», https://perfumiarz.com/cdn/shop/files/00030120_Benzoin_SDS_aee2.pdf, section 3, pages 1-2";
+const PW = "PerfumersWorld, IFRA Conformity Certificate «Benzoin Siam Resinoid» 2QV00050 (9th September 2022), https://perfumersworld.com/ifra/IFRA/IFRA_2QV00050.pdf, page 1";
+const benzoin = one("09b9cadf-", "Benzoin resinoid");
+for (const [name, cas, quote, pw] of [
+  ["Eugenol", "97-53-0", "Eugenol 97-53-0 0.1-1.0", "«EUGENOL 97-53-0 0.0841»"],
+  ["Isoeugenol", "97-54-1", "Isoeugenol 97-54-1 0.1-1.0", "«ISOEUGENOL 97-54-1 0.1829»"],
+  ["Benzyl cinnamate", "103-41-3", "Benzyl cinnamate 103-41-3 0.1-1.0", "«BENZYL CINNAMATE 103-41-3 NOT DETECTED»"],
+] as const) {
+  added.push({
+    id: uuidFor(`comp:tanda77:${benzoin.id}:${cas}`), material_id: benzoin.id, owner_id: null, component_id: null, component_cas: cas, component_name: name,
+    amount_kind: "max", value: "0.01", min: null, max: null, authority: "literature",
+    source: `${IFF}: «${quote}» (Weight-%; «The exact percentage (concentration) of composition has been withheld as a trade secret»); ${PW}: ${pw}; the highest bound is taken. The SDS is of the product you bought (IFF, via Perfumiarz), not of your bottle's lot; read by Claude on 2026-12-02. The user, 2026-12-02: «el benzoid es de siam», «manufacturado por iff si no recuerdo mal», «ta en perfumiarz». Batch 77`,
+  });
+}
+table[2] = table[2].replace(" |\n", " |") .replace(/ \|$/, "; eugenol, isoeugenol y cinamato de bencilo ≤ 1 % (SDS de IFF, el tuyo) |");
+
 const amber = one("37629fb1-", "Ambergris");
 const regId = uuidFor("regulation:v3:tanda77:ambergris:declares-none");
 const reg: Rec = {
@@ -143,7 +162,7 @@ writeFileSync(
 ${table.join("\n")}
 | Ambergris | Fraterworks, «Ambergris Tincture 2%» (INCI «AMBERGRIS») | «IFRA 51 No restriction for category 4» (\`declares-none\`, como Suederal en la 74). Lo dice de su tintura al 2 %; como la cifra se calcula con lo que trae el ámbar gris, se lee como dicho del ámbar gris (lectura de la sesión). Tu frasco es el de Maese al 10 % |
 
-**El benjuí:** el común es el de Siam (CAS 9000-72-0) y es el certificado que se usa; el tuyo también (el usuario, 2026-12-02: «el benzoid es de siam»). La ficha de Biolandes del de Sumatra no se carga.
+**El benjuí:** el tuyo es el Benzoin Siam Resinoid de IFF, de Perfumiarz (el usuario, 2026-12-02: «el benzoid es de siam», «manufacturado por iff si no recuerdo mal»). La ficha de seguridad de IFF que enlaza Perfumiarz (00030120, rev. 48, 10-oct-2024) declara eugenol, isoeugenol y cinamato de bencilo al 0,1-1,0 %: entran a la cota alta (1 %), por encima de las cifras de PerfumersWorld; lo demás (propenil guaetol, benzoato de bencilo, 2-metoxi-4-propilfenol), de PerfumersWorld, porque la ficha solo nombra lo clasificado. La de Biolandes (Sumatra) no se carga.
 `,
   "utf8",
 );
