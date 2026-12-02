@@ -1,4 +1,4 @@
-# Tanda 72 · Una composición de guía para cuatro tinturas, por el aceite de su planta (V3-116)
+# Tanda 72 · Una composición de guía para cuatro tinturas, por el aceite de su planta (V3-121)
 
 *Generada por `migracion-v3/tanda-72-tinturas-guia.ts` sobre lo común. Reescribe `v3/datos/material_components.csv` entero (añade 41 filas). Sin aprobar.*
 

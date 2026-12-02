@@ -1,0 +1,50 @@
+conjuntos (fuente, CAS): 9621
+{'Acidic': 38, 'Aldehydic': 1975, 'Amber': 194, 'Animal like': 331, 'Anisic': 125, 'Aromatic': 101, 'Balsamic': 648, 'Camphoraceous': 297, 'Citrus': 886, 'Earthy': 816, 'Floral': 2646, 'Food Like': 1254, 'Fruity': 4233, 'Gourmand': 1160, 'Green': 2875, 'Herbal': 1514, 'Honey': 228, 'Marine': 134, 'Minty': 279, 'Musk like': 211, 'Ozonic': 40, 'Powdery': 372, 'Smoky': 340, 'Spicy': 889, 'Sulfurous': 527, 'Tobacco like': 71, 'Woody': 1331}
+
+== 8 grupos por los datos
+   Marine(ozonic), Ozonic(ozonic)
+   Aromatic(green), Camphoraceous(green), Minty(green)
+   Aldehydic(ozonic), Balsamic(gourmand), Citrus(citrus), Earthy(woody), Floral(floral), Food Like(transformed), Fruity(fruity), Gourmand(gourmand), Green(green), Herbal(green), Spicy(spicy), Woody(woody)
+   Amber(animal), Animal like(animal), Musk like(animal), Powdery(floral), Smoky(woody), Tobacco like(woody)
+   Anisic(spicy)
+   Honey(floral)
+   Sulfurous(transformed)
+   Acidic(transformed)
+
+== 10 grupos por los datos
+   Marine(ozonic), Ozonic(ozonic)
+   Aromatic(green), Camphoraceous(green), Minty(green)
+   Earthy(woody), Food Like(transformed), Gourmand(gourmand)
+   Aldehydic(ozonic), Balsamic(gourmand), Citrus(citrus), Floral(floral), Fruity(fruity), Green(green), Herbal(green), Spicy(spicy), Woody(woody)
+   Amber(animal), Animal like(animal), Musk like(animal), Powdery(floral), Smoky(woody)
+   Tobacco like(woody)
+   Anisic(spicy)
+   Honey(floral)
+   Sulfurous(transformed)
+   Acidic(transformed)
+
+== 12 grupos por los datos
+   Marine(ozonic), Ozonic(ozonic)
+   Camphoraceous(green), Minty(green)
+   Aromatic(green)
+   Earthy(woody), Food Like(transformed), Gourmand(gourmand)
+   Aldehydic(ozonic), Balsamic(gourmand), Citrus(citrus), Floral(floral), Fruity(fruity), Green(green), Herbal(green), Spicy(spicy), Woody(woody)
+   Animal like(animal), Smoky(woody)
+   Amber(animal), Musk like(animal), Powdery(floral)
+   Tobacco like(woody)
+   Anisic(spicy)
+   Honey(floral)
+   Sulfurous(transformed)
+   Acidic(transformed)
+
+== familias de la app
+citrus       dentro=nan | Citrus->Aldehydic 0.13
+green        dentro=0.06 | Green->Fruity 0.25; Herbal->Woody 0.14; Aromatic->Woody 0.04; Camphoraceous->Smoky 0.10; Minty->Woody 0.04
+ozonic       dentro=0.05 | Ozonic->Citrus 0.01; Marine->Citrus 0.03; Aldehydic->Green 0.20
+floral       dentro=0.05 | Floral->Fruity 0.20; Honey->Balsamic 0.04; Powdery->Musk like 0.12
+fruity       dentro=nan | Fruity->Green 0.25
+spicy        dentro=0.02 | Spicy->Balsamic 0.12; Anisic->Powdery 0.03
+woody        dentro=0.04 | Woody->Herbal 0.14; Earthy->Green 0.10; Smoky->Camphoraceous 0.10; Tobacco like->Animal like 0.04
+animal       dentro=0.11 | Animal like->Smoky 0.10; Musk like->Powdery 0.12; Amber->Woody 0.10
+transformed  dentro=0.03 | Acidic->Honey 0.02; Sulfurous->Green 0.05; Food Like->Gourmand 0.15
+gourmand     dentro=0.06 | Gourmand->Food Like 0.15; Balsamic->Spicy 0.12

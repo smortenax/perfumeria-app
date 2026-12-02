@@ -1,5 +1,5 @@
 /**
- * Batch 72 (2026-12-02), common: a guide composition for four tinctures, from their plant's oil (V3-116).
+ * Batch 72 (2026-12-02), common: a guide composition for four tinctures, from their plant's oil (V3-121).
  * The user, 2026-12-02: «las tinturas se busca una genérica que haga de guía», and on the thread's card
  * «Por el aceite de la planta»: a tincture carries at most as much oil as the plant yields, as if
  * macerated 1:1 (no tincture is stronger), with the oil's literature composition.
@@ -80,12 +80,12 @@ for (const p of PLANTS) {
   const base = `${SAID}. Guide: at most the plant's oil yield (${p.yieldNote}; the maximum, as if macerated 1:1) ${VIA}`;
   if (p.oil) {
     if (!materials.some((x) => x.id === p.oil)) throw new Error(`${p.oil}: no está`);
-    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${p.oil}`), material_id: m[0].id, owner_id: null, component_id: p.oil, component_cas: null, component_name: "Ceylon cinnamon, bark essential oil", amount_kind: "max", value: times("100", p.yieldPct), min: null, max: null, authority: "literature", source: `${base}; the oil's composition is the app's own (Ceylon cinnamon, bark essential oil). Batch 72 (V3-116)` });
+    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${p.oil}`), material_id: m[0].id, owner_id: null, component_id: p.oil, component_cas: null, component_name: "Ceylon cinnamon, bark essential oil", amount_kind: "max", value: times("100", p.yieldPct), min: null, max: null, authority: "literature", source: `${base}; the oil's composition is the app's own (Ceylon cinnamon, bark essential oil). Batch 72 (V3-121)` });
     lines.push(`| ${p.name} | su aceite de corteza (el de la app) | ${p.yieldPct} % |`);
     continue;
   }
   for (const [name, cas, pct] of p.lines!) {
-    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${cas}`), material_id: m[0].id, owner_id: null, component_id: null, component_cas: cas, component_name: name, amount_kind: "max", value: times(pct, p.yieldPct), min: null, max: null, authority: "literature", source: `${base}: ${name} ${cas} at most ${pct} % of the oil (${p.refs}). Batch 72 (V3-116)` });
+    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${cas}`), material_id: m[0].id, owner_id: null, component_id: null, component_cas: cas, component_name: name, amount_kind: "max", value: times(pct, p.yieldPct), min: null, max: null, authority: "literature", source: `${base}: ${name} ${cas} at most ${pct} % of the oil (${p.refs}). Batch 72 (V3-121)` });
   }
   lines.push(`| ${p.name} | ${p.lines!.length} constituyentes del aceite (${p.refs.split(";")[0]}…) | ${p.yieldPct} % |`);
 }
@@ -93,7 +93,7 @@ mkdirSync(OUT, { recursive: true });
 writeTable(join(OUT, "material_components.csv"), header, [...rows, ...added]);
 writeFileSync(
   join(OUT, "informe.md"),
-  `# Tanda 72 · Una composición de guía para cuatro tinturas, por el aceite de su planta (V3-116)
+  `# Tanda 72 · Una composición de guía para cuatro tinturas, por el aceite de su planta (V3-121)
 
 *Generada por \`migracion-v3/tanda-72-tinturas-guia.ts\` sobre lo común. Reescribe \`v3/datos/material_components.csv\` entero (añade ${added.length} filas). Sin aprobar.*
 

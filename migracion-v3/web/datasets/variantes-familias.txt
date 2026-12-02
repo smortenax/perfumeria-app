@@ -1,0 +1,13 @@
+CAS con 2+ fuentes: 3330 | materiales de la app con datos: 354
+hoy (paleta)           ★ 61%  disputa 35%  | coincide con la familia de la app 201/319
+A: Powdery->animal     ★ 61%  disputa 35%  | coincide con la familia de la app 202/319
+B: Food Like->gourmand ★ 61%  disputa 35%  | coincide con la familia de la app 195/319
+C: Aldehydic->citrus   ★ 61%  disputa 35%  | coincide con la familia de la app 197/319
+A+B                    ★ 62%  disputa 34%  | coincide con la familia de la app 196/319
+A+B+C                  ★ 62%  disputa 34%  | coincide con la familia de la app 194/319
+A+B, Amber->woody      ★ 63%  disputa 33%  | coincide con la familia de la app 195/319
+Amber->woody solo      ★ 62%  disputa 34%  | coincide con la familia de la app 201/319
+9: sin transformed (todo a gourmand) ★ 62%  disputa 35%  | coincide con la familia de la app 195/319
+9: fruity+citrus       ★ 61%  disputa 35%  | coincide con la familia de la app 185/319
+9: fruity+floral       ★ 63%  disputa 33%  | coincide con la familia de la app 180/319
+11: green partido (Aromatic/Camph/Minty aparte) ★ 59%  disputa 36%  | coincide con la familia de la app 198/319

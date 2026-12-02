@@ -1,6 +1,6 @@
 /**
  * Batch 73 (2026-12-02): into YOUR ACCOUNT. Your natural isolates at 98 % carry at most 2 % of their
- * source oil (V3-116), in place of the «Sin identificar» of batch 8 (V3-29). The user, 2026-12-02: «los
+ * source oil (V3-121), in place of the «Sin identificar» of batch 8 (V3-29). The user, 2026-12-02: «los
  * naturales aisalados lo mismo, con que suele salir si tienen algo de residuo», and on the thread's card
  * «Por el aceite de la planta».
  *
@@ -49,14 +49,14 @@ for (const f of FIXES) {
     amount_kind: "max",
     value: "0.02",
     authority: "literature",
-    source: `${SAID}. At most 2 %: the product's name, ${f.product}. Of ${f.oilName}: ${f.why}; its composition is the app's. Replaces batch 8's «Sin identificar» (V3-29). Batch 73 (V3-116)`,
+    source: `${SAID}. At most 2 %: the product's name, ${f.product}. Of ${f.oilName}: ${f.why}; its composition is the app's. Replaces batch 8's «Sin identificar» (V3-29). Batch 73 (V3-121)`,
   });
 }
 mkdirSync(OUT, { recursive: true });
 writeTable(join(OUT, "material_components.csv"), HEADER, out);
 writeFileSync(
   join(OUT, "informe.md"),
-  `# Tanda 73 · Tus aislados naturales al 98 %: como mucho un 2 % de su aceite, en tu cuenta (V3-116)
+  `# Tanda 73 · Tus aislados naturales al 98 %: como mucho un 2 % de su aceite, en tu cuenta (V3-121)
 
 *Generada por \`migracion-v3/tanda-73-tus-aislados-guia.ts\` sobre \`${BASE}\`. De tu cuenta: se aprueba con \`--cuenta\` y se carga desde tu PC con \`cargar-laboratorio.ts <correo> --nube --tanda=73-tus-aislados-guia\`.*
 

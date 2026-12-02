@@ -1,0 +1,112 @@
+lab_id,nombre,tipo,cas,familia_lab,fuentes,consenso,estado,votos
+MAT-2-acetilpirazina,2-Acetilpirazina,molecule,22047-25-2,"tostada (pan, palomitas)",fig;leffingwell;perfumate;tgsc,Gourmand,★,Gourmand 4/4; Food Like 2/4; Earthy 1/4
+MAT-2-hidroxibenzaldehido,2-Hidroxibenzaldehído,molecule,90-02-8,tostada / almendra,fig;leffingwell;perfumate;sigma;tgsc,Spicy,★,Spicy 5/5; Camphoraceous 2/5; Food Like 2/5
+MAT-3-4-xilenol,"3,4-Xilenol",molecule,95-65-8,animálica / fenólica,fig;sigma,Earthy,una fuente,Earthy 1/2; Smoky 1/2; Food Like 1/2
+MAT-absoluto-de-tabaco,Absoluto de Tabaco,natural,8037-19-2,dulce / balsámica,fig;perfumate;sigma,Smoky,en disputa,Smoky 2/3; Tobacco like 2/3; Animal like 1/3
+MAT-aceite-de-cade-enebro,Aceite de cade (enebro),natural,90046-02-9,ahumado / empireumática,,,sin datos,
+MAT-acetato-de-bencilo,Acetato de bencilo,molecule,140-11-4,floral (jazmín),fig;leffingwell;perfumate;tgsc,Floral,en disputa,Floral 4/4; Fruity 4/4
+MAT-acetato-de-estiralilo,Acetato de estiralilo,molecule,93-92-5,frutal-verde,fig;perfumate;sigma;tgsc,Green,en disputa,Green 4/4; Fruity 4/4; Earthy 2/4
+MAT-acetato-de-geranilo,Acetato de geranilo,molecule,105-87-3,floral,fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Fruity 4/5; Green 3/5
+MAT-acetato-de-guayilo-palo-santo-acetilado,Acetato de guayilo (palo santo acetilado),natural,94333-88-7,amaderada dulce (guayaco),fig,Woody,una fuente,Woody 1/1
+MAT-acetato-de-linalilo,Acetato de linalilo,molecule,115-95-7,aromática,fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Citrus 4/5; Fruity 3/5
+MAT-acetato-de-terpinilo,Acetato de terpinilo,molecule,8007-35-0,herbal-cítrica,fig;tgsc,Herbal,en disputa,Herbal 2/2; Floral 2/2; Aromatic 2/2
+MAT-ajenjo-aceite-esencial,"Ajenjo, aceite esencial",natural,8008-93-3,herbal amarga (absenta),fig;perfumate,Herbal,★,Herbal 2/2; Spicy 1/2; Camphoraceous 1/2
+MAT-alcohol-feniletilico,Alcohol Feniletílico,molecule,60-12-8,floral (rosa),fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Honey 3/5; Gourmand 2/5
+MAT-aldambre,Aldambre,molecule,1725-03-7,metálica / amaderada,,,sin datos,
+MAT-aldehido-alfa-amil-cinamico,Aldehído alfa-amil cinámico,molecule,122-40-7,floral (jazmín),fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Aldehydic 2/5; Herbal 2/5
+MAT-aldehido-alfa-hexil-cinamico,Aldehído alfa-hexil cinámico,molecule,101-86-0,floral (jazmín),fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Citrus 2/5; Aldehydic 2/5
+MAT-aldehido-benzoico-benzaldehido,Aldehído benzoico (benzaldehído),molecule,100-52-7,almendra amarga / cereza,fig;leffingwell;perfumate;sigma;tgsc,Fruity,en disputa,Fruity 4/5; Food Like 4/5; Powdery 1/5
+MAT-aldehido-c10-decanal,Aldehído C10 (decanal),molecule,112-31-2,aldehídica-cítrica,fig;leffingwell;perfumate;tgsc,Aldehydic,★,Aldehydic 4/4; Citrus 3/4; Floral 2/4
+MAT-aldehido-c11-moa,Aldehído C11 MOA,molecule,19009-56-4,aldehídica,fig;leffingwell;perfumate;tgsc,Citrus,en disputa,Citrus 4/4; Aldehydic 4/4; Floral 2/4
+MAT-aldehido-c12-mna,Aldehído C12 MNA,molecule,110-41-8,aldehídica ambarada,fig;leffingwell;perfumate;tgsc,Aldehydic,★,Aldehydic 4/4; Citrus 2/4; Amber 2/4
+MAT-aldehido-c14-gamma-undecalactona,Aldehído C14 (gamma-undecalactona),molecule,104-67-6,lactona frutal (melocotón),fig;leffingwell;perfumate;sigma;tgsc,Fruity,★,Fruity 5/5; Aldehydic 4/5; Food Like 1/5
+MAT-aldehido-c18-gamma-nonalactona,Aldehído C18 (gamma-nonalactona),molecule,104-61-0,"lactona (coco, lácteo)",fig;leffingwell;perfumate;sigma;tgsc,Fruity,en disputa,Fruity 4/5; Aldehydic 4/5; Food Like 2/5
+MAT-allyl-amyl-glycolate,Allyl Amyl Glycolate,molecule,67634-00-8,verde / frutal,fig;leffingwell;perfumate;tgsc,Green,en disputa,Green 4/4; Fruity 4/4; Herbal 1/4
+MAT-ambar-gris-tintura,"Ámbar gris, tintura comercial (purificado)",natural,84836-94-2,animálica / ámbar (por confirmar),,,sin datos,
+MAT-ambermor,Ambermor,molecule,6790-58-5,ámbar (ambróxido),fig;perfumate;sigma;tgsc,Amber,en disputa,Amber 3/4; Woody 3/4; Herbal 2/4
+MAT-ambrettolide,Ambrettolide,molecule,63286-42-0,almizcle,,,sin datos,
+MAT-ambrinol-s,Ambrinol S,molecule,41199-19-3,ámbar gris / animálica,fig;leffingwell;perfumate;tgsc,Animal like,★,Animal like 4/4; Amber 3/4; Earthy 3/4
+MAT-antranilato-de-metilo,Antranilato de metilo,molecule,134-20-3,floral-frutal (uva / azahar),fig;leffingwell;perfumate;sigma;tgsc,Fruity,★,Fruity 5/5; Floral 4/5; Earthy 2/5
+MAT-artemisa-artemisia-vulgaris-aceite-esencial,"Artemisa (Artemisia vulgaris), aceite esencial",natural,84775-45-1,herbal amarga / alcanforada,,,sin datos,
+MAT-auranone,Auranone,composition,,almizcle,,,sin datos,
+MAT-balsamo-de-tolu-resinoide,"Bálsamo de Tolú, resinoide",natural,9000-64-0,balsámica,perfumate;sigma,Sulfurous,una fuente,Sulfurous 1/2; Spicy 1/2; Gourmand 1/2
+MAT-bergamota-sin-bergaptenos,Bergamota sin bergaptenos,natural,68648-33-9,cítrica,fig,Citrus,una fuente,Citrus 1/1; Floral 1/1
+MAT-black-agar-296985,Black Agar 296985,composition,,cuero / oud,,,sin datos,
+MAT-cacao-absoluto,"Cacao, absoluto",natural,84649-99-0,gourmand (chocolate),perfumate,Powdery,una fuente,Powdery 1/1; Gourmand 1/1
+MAT-calone,Calone,molecule,28940-11-6,marina / ozónica,fig;leffingwell;perfumate;tgsc,Marine,★,Marine 3/4; Green 2/4; Smoky 1/4
+MAT-canela-de-ceilan-aceite-esencial-de-corteza,"Canela de Ceilán, aceite esencial de corteza",natural,84649-98-9,especiada (canela),perfumate,Spicy,una fuente,Spicy 1/1; Balsamic 1/1
+MAT-cashmeran,Cashmeran,molecule,33704-61-9,almizclada / amaderada especiada,fig;perfumate;tgsc,Woody,★,Woody 3/3; Spicy 2/3; Musk like 2/3
+MAT-cassis-base-345-b,Cassis Base 345 B,composition,,frutal-verde,,,sin datos,
+MAT-castoreo-sintetico,Castóreo sintético,composition,,animálica,,,sin datos,
+MAT-castoreum,Castoreum,natural,8023-83-4,animálica,fig;perfumate,Animal like,en disputa,Animal like 2/2; Smoky 2/2; Gourmand 1/2
+MAT-cedramber,Cedramber,molecule,19870-74-7,amaderada / ámbar,fig;perfumate;sigma;tgsc,Woody,★,Woody 3/4; Amber 2/4; Earthy 1/4
+MAT-cedro-atlas,Cedro Atlas,natural,8023-85-6,amaderada,fig;perfumate;sigma,Woody,★,Woody 2/3; Food Like 1/3; Spicy 1/3
+MAT-cedro-chino-aceite-esencial,"Cedro chino, aceite esencial",natural,85085-29-6,amaderada seca,perfumate,Woody,una fuente,Woody 1/1; Balsamic 1/1
+MAT-cilantro,Cilantro,natural,84775-50-8,especiada,perfumate,Green,una fuente,Green 1/1; Aldehydic 1/1; Herbal 1/1
+MAT-cinamato-de-metilo,Cinamato de metilo,molecule,103-26-4,balsámica / frutal,fig;leffingwell;perfumate;sigma;tgsc,Balsamic,★,Balsamic 5/5; Fruity 4/5; Spicy 3/5
+MAT-cis-3-hexenol,cis-3-Hexenol,molecule,928-96-1,verde,fig;leffingwell;perfumate;sigma;tgsc,Green,★,Green 5/5; Aldehydic 1/5; Herbal 1/5
+MAT-cumarina-natural,Cumarina natural,molecule,91-64-5,ambarada / fougère,fig;perfumate;sigma;tgsc,Powdery,★,Powdery 3/4; Green 2/4; Herbal 2/4
+MAT-dartanol,Dartanol,molecule,28219-61-6,amaderada (sándalo),fig;perfumate;tgsc,Woody,★,Woody 3/3; Food Like 1/3; Aldehydic 1/3
+MAT-datilat,Datilat,molecule,68039-69-0,"frutal seca (dátil, pasa, ciruela)",fig;perfumate;tgsc,Fruity,★,Fruity 3/3; Green 1/3; Aldehydic 1/3
+MAT-dewfruit-tec,Dewfruit TEC,composition,,"frutal (lichi, grosella, frambuesa)",,,sin datos,
+MAT-dihydromyrcenol,Dihydromyrcenol,molecule,18479-58-8,cítrica / linalool,fig;leffingwell;perfumate;sigma;tgsc,Citrus,★,Citrus 4/5; Floral 3/5; Herbal 3/5
+MAT-diphenyl-oxide,Diphenyl Oxide,molecule,101-84-8,floral (geranio-rosa),fig;leffingwell;perfumate;tgsc,Green,en disputa,Green 4/4; Floral 4/4; Aldehydic 2/4
+MAT-dpg,DPG (dipropilenglicol),molecule,25265-71-8,,tgsc,Fruity,una fuente,Fruity 1/1
+MAT-ebanol,Ebanol,molecule,67801-20-1,amaderada (sándalo),fig;leffingwell;perfumate;tgsc,Woody,en disputa,Woody 3/4; Musk like 3/4; Food Like 1/4
+MAT-esencia-de-trufa,Esencia de trufa,composition,,terroso,,,sin datos,
+MAT-etanol,Etanol,molecule,64-17-5,,leffingwell;tgsc,Fruity,★,Fruity 2/2; Camphoraceous 1/2
+MAT-ethyl-maltol,Ethyl Maltol,molecule,4940-11-8,dulce / gourmand,fig;leffingwell;perfumate;sigma;tgsc,Gourmand,★,Gourmand 5/5; Fruity 3/5
+MAT-ethylene-brassylate,Ethylene Brassylate,molecule,105-95-3,almizclada,fig;leffingwell;perfumate;tgsc,Musk like,★,Musk like 4/4; Floral 3/4; Powdery 2/4
+MAT-etil-4-fenol,Etil-4-fenol,molecule,123-07-9,animálica / fenólica,fig;leffingwell;perfumate;sigma;tgsc,Smoky,★,Smoky 4/5; Animal like 3/5; Food Like 1/5
+MAT-eucaliptol,Eucaliptol,molecule,470-82-6,aromática fresca,fig;leffingwell;perfumate;sigma;tgsc,Herbal,★,Herbal 4/5; Camphoraceous 3/5; Minty 1/5
+MAT-eugenol-98,Eugenol 98%,molecule,97-53-0,especiada (clavo),fig;leffingwell;perfumate;tgsc,Spicy,★,Spicy 4/4; Smoky 2/4; Woody 2/4
+MAT-florosa,Florosa,molecule,63500-71-0,floral (muguet),fig;perfumate;tgsc,Floral,★,Floral 3/3; Green 1/3
+MAT-fructone,Fructone,molecule,6413-10-1,frutal (manzana verde / piña),fig;leffingwell;perfumate;tgsc,Fruity,★,Fruity 4/4; Woody 3/4; Green 1/4
+MAT-galaxolide,Galaxolide,molecule,1222-05-5,almizclada,fig;perfumate;sigma;tgsc,Floral,en disputa,Floral 3/4; Musk like 3/4; Woody 2/4
+MAT-geosmina,Geosmina,molecule,23333-91-7,terrosa,fig;tgsc,Earthy,★,Earthy 2/2; Fruity 1/2; Floral 1/2
+MAT-geraniol-98,Geraniol 98%,molecule,106-24-1,"floral (rosa, geranio)",fig;leffingwell;perfumate;tgsc,Floral,★,Floral 4/4; Citrus 2/4; Fruity 2/4
+MAT-guaiacol,Guaiacol,molecule,90-05-1,ahumada / fenólica,fig;leffingwell;perfumate;sigma;tgsc,Smoky,★,Smoky 5/5; Camphoraceous 3/5; Animal like 2/5
+MAT-haba-tonka-tintura,"Haba tonka (semillas), tintura comercial",natural,90028-06-1,dulce / cumarínica (por confirmar),perfumate,Fruity,una fuente,Fruity 1/1; Gourmand 1/1
+MAT-habanolide,Habanolide,molecule,111879-80-2,almizcle,fig;perfumate;tgsc,Musk like,★,Musk like 3/3; Powdery 2/3; Aldehydic 2/3
+MAT-hedione,Hedione,molecule,24851-98-7,floral (jazmín),fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 5/5; Citrus 2/5; Fruity 2/5
+MAT-helional,Helional,molecule,1205-17-0,ozónica / acuosa,fig;leffingwell;perfumate;sigma;tgsc,Green,en disputa,Green 4/5; Floral 4/5; Herbal 3/5
+MAT-heliotropina,Heliotropina,molecule,120-57-0,atalcada / almendra,fig;leffingwell;perfumate;sigma;tgsc,Floral,★,Floral 4/5; Fruity 3/5; Powdery 2/5
+MAT-hidroxicitronelal-cyclosia,Hidroxicitronelal (Cyclosia),molecule,107-75-5,floral (muguet),fig;leffingwell;perfumate;tgsc,Floral,★,Floral 4/4; Aldehydic 2/4; Green 2/4
+MAT-ionona-alpha,Ionona Alpha,molecule,127-41-3,floral (violeta / iris),fig;leffingwell;perfumate;sigma;tgsc,Floral,en disputa,Floral 4/5; Fruity 4/5; Woody 4/5
+MAT-ionona-beta,Ionona beta,molecule,79-77-6,floral (violeta),fig;sigma;tgsc,Floral,en disputa,Floral 2/3; Woody 2/3; Fruity 2/3
+MAT-ipm,IPM (miristato de isopropilo),molecule,110-27-0,,leffingwell;sigma;tgsc,Aldehydic,★,Aldehydic 3/3; Fruity 1/3
+MAT-iso-e-super,Iso E Super,molecule,54464-57-2,amaderada / ámbar,fig;perfumate;tgsc,Woody,★,Woody 3/3; Amber 2/3; Floral 2/3
+MAT-isobutil-quinoleina-ibq,Isobutilquinoleína (IBQ),molecule,65442-31-1,cuero,fig;perfumate;tgsc,Animal like,★,Animal like 3/3; Earthy 2/3; Herbal 1/3
+MAT-kephalis,Kephalis,molecule,36306-87-3,amaderada / tabaco,fig;perfumate;tgsc,Amber,en disputa,Amber 3/3; Woody 3/3; Tobacco like 2/3
+MAT-laudano-de-jara,Láudano de jara,natural,89997-74-0,ámbar / resina,,,sin datos,
+MAT-lavanda,Lavanda,natural,8000-28-0,herbal / aromática,fig;perfumate;sigma,Herbal,en disputa,Herbal 2/3; Floral 2/3; Aromatic 2/3
+MAT-limon,Limón,natural,8008-56-8,cítrica,fig;perfumate,Citrus,★,Citrus 2/2; Fruity 1/2; Aldehydic 1/2
+MAT-linalol,Linalol,molecule,78-70-6,floral / linalool,fig;leffingwell;perfumate;tgsc,Floral,★,Floral 4/4; Citrus 3/4; Woody 3/4
+MAT-litsea-cubeba,Litsea Cubeba,natural,68855-99-2,cítrica / frutal,fig;perfumate,Citrus,★,Citrus 2/2; Herbal 1/2; Fruity 1/2
+MAT-mandarina,Mandarina,natural,8008-31-9,cítrica,fig;perfumate;sigma,Citrus,★,Citrus 3/3; Fruity 1/3; Floral 1/3
+MAT-maritima,Maritima,molecule,38462-23-6,acuática / metálica,fig;perfumate;tgsc,Marine,★,Marine 3/3; Herbal 1/3; Floral 1/3
+MAT-mayol,Mayol,molecule,13828-37-0,floral (muguet/magnolia),fig;perfumate;tgsc,Floral,★,Floral 3/3; Green 1/3; Animal like 1/3
+MAT-methyl-pamplemousse,Methyl Pamplemousse,molecule,67674-46-8,cítrica (hespéride),fig;leffingwell;perfumate;tgsc,Citrus,★,Citrus 4/4; Green 3/4; Aldehydic 2/4
+MAT-metil-ionona-gamma,Metil ionona gamma,molecule,127-51-5,"floral atalcado (iris, violeta)",fig;leffingwell;perfumate;tgsc,Floral,★,Floral 4/4; Woody 3/4; Powdery 2/4
+MAT-miel-esencia-aromatica,"Miel, esencia aromática",composition,,gourmand (miel),,,sin datos,
+MAT-musgo-de-roble-absoluto,"Musgo de roble, absoluto",natural,90028-68-5,musgo,perfumate,Green,una fuente,Green 1/1; Earthy 1/1; Woody 1/1
+MAT-naranja-dulce,Naranja dulce,natural,8008-57-9,cítrica,fig;perfumate,Citrus,en disputa,Citrus 2/2; Fruity 2/2; Green 1/2
+MAT-norlimbanol,Norlimbanol,molecule,70788-30-6,amaderada-ambarada seca,fig;perfumate;tgsc,Amber,en disputa,Amber 3/3; Woody 3/3; Powdery 1/3
+MAT-olibano-boswellia-sacra-aceite-esencial,"Olíbano (Boswellia sacra), aceite esencial",natural,89957-98-2,resinosa / incienso,,,sin datos,
+MAT-oxido-de-rosa,Óxido de rosa,molecule,16409-43-1,floral rosa verde-metálica,fig;leffingwell;perfumate;tgsc,Floral,★,Floral 4/4; Green 3/4; Herbal 2/4
+MAT-paradisamide,Paradisamide,molecule,406488-30-0,frutal tropical,fig;perfumate;tgsc,Citrus,en disputa,Citrus 3/3; Fruity 3/3
+MAT-patchouli,Patchouli,natural,8014-09-3,amaderada / terrosa,fig;perfumate,Earthy,en disputa,Earthy 2/2; Woody 2/2; Green 1/2
+MAT-pimienta-negra-absoluto,"Pimienta negra, absoluto",natural,8006-82-4,especiada,fig;perfumate,Spicy,★,Spicy 2/2; Animal like 1/2; Earthy 1/2
+MAT-polysantol,Polysantol,molecule,107898-54-4,amaderada (sándalo),fig;perfumate;tgsc,Woody,★,Woody 3/3; Floral 1/3; Herbal 1/3
+MAT-prismantol,Prismantol,molecule,122760-84-3,especiada fresca,fig;perfumate;tgsc,Spicy,★,Spicy 3/3; Herbal 2/3; Woody 2/3
+MAT-resinoide-benjui,Resinoide de benjuí,natural,9000-72-0,balsámica,fig;perfumate,Balsamic,★,Balsamic 2/2; Food Like 1/2; Powdery 1/2
+MAT-resinoide-estyrax-estoraque,Resinoide de estírax (estoraque),natural,8046-19-3,balsámica,fig;perfumate,Floral,en disputa,Floral 2/2; Animal like 2/2; Balsamic 2/2
+MAT-safraleine,Safraleine,molecule,54440-17-4,especiado-cuero,fig;perfumate;tgsc,Animal like,★,Animal like 3/3; Spicy 2/3; Herbal 2/3
+MAT-salvia-officinalis,Salvia Officinalis,natural,8022-56-8,herbal / aromática,fig;perfumate;sigma,Herbal,★,Herbal 3/3; Green 1/3; Spicy 1/3
+MAT-sandalmysore-core,Sandalmysore Core,molecule,28219-60-5,amaderada,fig;perfumate;tgsc,Woody,★,Woody 3/3; Food Like 2/3; Aldehydic 1/3
+MAT-stemone,Stemone,molecule,22457-23-4,verde,fig;perfumate;tgsc,Green,★,Green 3/3; Marine 1/3; Herbal 1/3
+MAT-suederal,Suederal,natural,,cuero,,,sin datos,
+MAT-vainillina,Vainillina,molecule,121-33-5,ámbar / gourmand,fig;leffingwell;perfumate;sigma;tgsc,Gourmand,★,Gourmand 5/5; Powdery 2/5; Food Like 2/5
+MAT-vertenex-ptbcha,Vertenex (PTBCHA),molecule,32210-23-4,amaderada / floral (iris),fig;leffingwell;perfumate;tgsc,Woody,★,Woody 4/4; Fruity 3/4; Floral 3/4
+MAT-vetiver,Vetiver,natural,8016-96-4,amaderada / terrosa,fig;perfumate,Earthy,en disputa,Earthy 2/2; Woody 2/2; Food Like 1/2
+MAT-whisky-lactona,Whisky lactona,molecule,39212-23-2,lactónica amaderada,fig;leffingwell;perfumate;sigma;tgsc,Woody,★,Woody 4/5; Fruity 3/5; Powdery 2/5
