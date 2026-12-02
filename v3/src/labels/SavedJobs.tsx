@@ -52,7 +52,7 @@ export function SavedJobs({ jobs, kind, p, onChange }: { jobs: readonly PrintJob
 }
 
 /**
- * The batches of the bottles made before «Add & weigh» kept their text (past-batches.ts): one a day,
+ * The batches of the bottles made before «Add & weigh» kept their text (past-batches.ts): one per upload,
  * built from the bottles, so there is nothing to remove. Printing marks those bottles printed.
  */
 export function PastBatches({ batches, p, onPrinted }: { batches: readonly PastBatch[]; p: Printer; onPrinted: (ids: readonly string[]) => void }) {
@@ -66,7 +66,7 @@ export function PastBatches({ batches, p, onPrinted }: { batches: readonly PastB
       <h3>{t.pastBatches}</h3>
       <ul>
         {batches.map((b) => (
-          <BatchRow key={b.day ?? "none"} name={t.pastBatch(b.day, b.lines.length)} lines={b.lines} p={p} onPrint={() => void print(b)} />
+          <BatchRow key={b.key} name={t.pastBatch(b.savedAt, b.from, b.to, b.lines.length)} lines={b.lines} p={p} onPrint={() => void print(b)} />
         ))}
       </ul>
     </section>

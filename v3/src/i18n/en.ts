@@ -783,9 +783,13 @@ export const texts = {
       `${day ?? "No date"} · saved ${new Date(savedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ${n === 1 ? "1 label" : `${n} labels`}`,
     removeBatch: "Remove",
     locker: (n: number) => (n === 1 ? "Batches · 1" : `Batches · ${n}`),
-    lockerHelp: "Every batch of bottles, saved while weighing or made before 25 November. Open one to see its labels.",
+    lockerHelp: "Every batch of bottles: saved while weighing, or, for those made before 25 November, one for each time they reached your account (an upload from the lab or a save in the app). Open one to see its labels.",
     pastBatches: "Bottles made before 25 November",
-    pastBatch: (day: string | null, n: number) => `${day ?? "No date"} · ${n === 1 ? "1 label" : `${n} labels`}`,
+    pastBatch: (savedAt: string | null, from: string | null, to: string | null, n: number) => {
+      const made = from === null ? "no date" : from === to ? `made ${from}` : `made ${from} to ${to}`;
+      const when = savedAt === null ? null : `${savedAt.slice(0, 10)} ${new Date(savedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+      return `${when ? `Uploaded ${when} · ` : ""}${made} · ${n === 1 ? "1 label" : `${n} labels`}`;
+    },
     tabsLabel: "What to label",
     tabs: { materials: "Materials", formulas: "Formulas" },
     keptTests: "Kept test labels",
