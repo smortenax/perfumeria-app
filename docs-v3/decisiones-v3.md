@@ -2138,3 +2138,41 @@ reguladora.
 - **La comprobación lo cuenta como un tope de fabricante (P62):** suma la sustancia venga de donde venga y la juzga aparte («Topes aparte de IFRA»), sin decidir las dos lecturas de IFRA. Su carga va siempre como cota, nunca como cifra probada: nunca da «dentro» (V3-7).
 - **La ficha no dice que IFRA le ponga techo:** su estado IFRA sale de lo que dice IFRA (en el m-cresol, por su p-cresol: «por constituyentes»), y el límite orientativo sale en su propia fila, «Guidance (not IFRA)».
 - **Primero, el m-cresol:** 0,027 % en la categoría 4 (tanda 69, antes 68), con la cita de RIFM 2021 (o-cresol, tabla 1) y la lectura por analogía.
+
+## V3-116 · Los datasets de olor entran todos, marcados por licencia (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (tarjeta del hilo «Recopilar datasets de materiales para la app»): ¿qué datasets pueden entrar en la app mientras sea solo tuya? **Respuesta:** el usuario eligió en la tarjeta «Todos, marcando los de uso personal»: «Entran TGSC, Leffingwell, Arctander y los demás, cada uno con su licencia; si la app se abre a otros, los de uso personal se ocultan.»
+
+- **Cada dataset es una fuente con su licencia y un uso:** `producto` (PubChem, OPERA, ClassyFire) o `personal` (TGSC, Leffingwell, Arctander, OlfactionBase, Sigma, PerfuMate…). Abrir la app a otros obliga a ocultar lo `personal`, no a rehacerlo.
+- **Propuesta de la sesión, sin confirmar:** el resto de `docs-v3/tareas/2026-12-01-datasets.md` §3 (eje de votación con los 27 descriptores del FIG, una copia no suma voto, ★ con dos fuentes independientes) y el plan por tandas de §4.
+
+## V3-117 · Las familias, en dos niveles: tus 10 arriba y el FIG debajo (decidida por el usuario el 2026-12-01; cierra A10)
+
+**Pregunta** (la sesión, tres salidas: dos niveles, el FIG como vocabulario único, o solo tus 10). **Literal del usuario** (2026-12-01): «los 10 niveles mios salieron de una adaptacion de los fig entonces fig debajo me parece bien pero hay que tener en cuenta tambien si el nivel base, el que yo establezco puede ser mas parsimoniosos con otros data sets pues fue diseñado solo entorno a fig».
+
+- **Arriba, las 10 familias de V3-76**, las que se ven y colorean. **Debajo, los 27 descriptores del FIG**, como subfamilia y como eje en que vota cada dataset. Cada dataset se traduce solo al FIG; el FIG pasa a las 10 por la columna `covers` de la paleta.
+- **Propuesta de la sesión, sin confirmar:** con los otros datasets, el único cambio del nivel de arriba que mejora el consenso es Amber → woody (`docs-v3/tareas/2026-12-01-datasets.md` §7).
+
+## V3-118 · transformed se recluta por estructura y proceso, también en los datasets nuevos (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (la sesión): transformed se define por el proceso (calor, fermentación, corte), que los datasets de olor no ven; ¿se asigna por una regla de estructura? **Literal del usuario** (2026-12-01): «si apruebo la regla que reclute a transformed con esas caracteristicas y tambien que aplique para los nuevos datasets».
+
+- **La regla** (`migracion-v3/web/datasets/transformado.py`): azufre (tioles, sulfuros, tiazoles, tiofenos), N aromático (pirazinas, piridinas, pirroles), ácidos carboxílicos de 10 C o menos, dicetonas vecinales y furanonas. Recoge 79 de las 91 moléculas del diseño original (pieza 11).
+- **Vale para lo común y para todo material que llegue de un dataset.** El consenso de olor decide solo entre las otras nueve familias.
+- **Propuesta de la sesión, sin confirmar:** los naturales, por su proceso (tostado, ahumado, pirolizado, fermentado); el indol y el IBQ, excluidos a mano; lo que marque la regla se confirma en una lista antes de cada tanda.
+
+## V3-119 · En el consenso de familia, Amber no vota y Musk vota animal (decidida por el usuario el 2026-12-01)
+
+**Pregunta** (la sesión): «¿Te vale así: Musk vota animal, Amber no vota, y los empates de almizcle a tu lista de revisión?». **Literal del usuario** (2026-12-01): «si adelante». Antes había fijado el criterio: «creo que manda la identidad de lo que huela antes de lo que sea, por ejemplo si un musk huele floral es mas floral que animalico aunque se diga musk».
+
+- «Amber» del FIG no vota familia: junta ámbar amaderados y ámbar gris. «Musk like» sigue votando animal.
+- Cuando los datasets empatan y desempata la familia que ya tiene la app (Galaxolide, Tonalide, Velvione), decide el usuario por cómo huele.
+
+## V3-120 · Cómo se resuelven los conflictos de familia (decidida por el usuario el 2026-12-01)
+
+**Literal del usuario** (2026-12-01): «el problema aqui es que algunos clasificadores tiran mas a lo que es y otros a lo que huele, el galaxiolide es un musk pero no huele a animal … en el caso de indol diria que tira mas floral por ejemplo el pcresol tira mas a animalico»; «estos almizcles de momento a floral luego ya iteraremos quizas hay que replantear algo». Descartó dar dos familias: «para la multidescripcion ya esta el otro nivel "el de fig"».
+
+- **Filtro «lo que es / lo que huele»:** en cada fuente, «musk» solo vota si es lo único que dice; si describe el olor, votan las demás palabras. Amber no vota (V3-119).
+- **En empate, manda la palabra principal de cada fuente** (criterio A). Con una sola fuente, se queda la familia de la app.
+- **Excepciones del usuario por material:** para-cresol → animal; indol → floral; los almizcles limpios (Galaxolide, Habanolide, Ethylene brassylate, Exaltolide, Tonalide, Velvione, Edenolide, Musk decenone) → floral, de momento.
+- **Pendiente** (en `docs/a-futuro.md` si se confirma): replantear dónde van los almizcles limpios.

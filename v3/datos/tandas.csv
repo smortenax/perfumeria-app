@@ -131,3 +131,4 @@ tanda,fecha,aprobacion,archivo,sha256
 54-bergamota,2026-11-27,"orko kill, 2026-11-27, en la tarjeta del hilo: «Aprobar la tanda 54 (Opella)»",material_components.csv,798f8f6c92a36aa30b697b8666e06b0633a53846aade6473fb57f841da743baf
 67-meta-cresol,2026-11-25,"el usuario, 2026-11-25: «apruebo 67»",material_components.csv,9e16db0e5afea7d9de58f3fd58f90445c914cb202c4eb0bd876effb8a97a4984
 69-meta-cresol-orientativo,2026-11-25,"el usuario, 2026-11-25: «apruebo el limite», y en la tarjeta «Tipo nuevo: límite orientativo» (renumerada el 2026-12-01: era la tanda 68 y V3-112, que otra tanda 68 y otra V3-112 ocuparon antes en main; las cifras no cambian)",regulations.csv,452315417db5546ba0f2b9df043b9edc93e04c178d848ad029e6ecfe0ae494c5
+71-familias-consenso,2026-12-02,"el usuario, 2026-12-02: «si lo apruebo»",materials.csv,75046fded41d33839669805b30bbdabc337cb0ca09e01d6d68a794d1cb4a1c13
