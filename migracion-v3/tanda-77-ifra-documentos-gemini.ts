@@ -143,7 +143,7 @@ writeFileSync(
 ${table.join("\n")}
 | Ambergris | Fraterworks, «Ambergris Tincture 2%» (INCI «AMBERGRIS») | «IFRA 51 No restriction for category 4» (\`declares-none\`, como Suederal en la 74). Lo dice de su tintura al 2 %; como la cifra se calcula con lo que trae el ámbar gris, se lee como dicho del ámbar gris (lectura de la sesión). Tu frasco es el de Maese al 10 % |
 
-**Ojo con el benjuí:** el común es el de Siam (CAS 9000-72-0) y es el certificado que se usa. Tu frasco (Olfatorium 50 % DPG; la recompra pura de Perfumiarz) no dice la especie. Si fuera Sumatra, la ficha de seguridad de Biolandes (F4080, 19.05.2026) declara benzoato de bencilo, alcohol cinámico, p-cresol y cinamal, y cinamato de bencilo al 1-5 %: no se ha cargado.
+**El benjuí:** el común es el de Siam (CAS 9000-72-0) y es el certificado que se usa; el tuyo también (el usuario, 2026-12-02: «el benzoid es de siam»). La ficha de Biolandes del de Sumatra no se carga.
 `,
   "utf8",
 );
