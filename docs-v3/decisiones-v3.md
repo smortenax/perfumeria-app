@@ -2176,3 +2176,24 @@ reguladora.
 - **En empate, manda la palabra principal de cada fuente** (criterio A). Con una sola fuente, se queda la familia de la app.
 - **Excepciones del usuario por material:** para-cresol → animal; indol → floral; los almizcles limpios (Galaxolide, Habanolide, Ethylene brassylate, Exaltolide, Tonalide, Velvione, Edenolide, Musk decenone) → floral, de momento.
 - **Pendiente** (en `docs/a-futuro.md` si se confirma): replantear dónde van los almizcles limpios.
+
+## V3-121 · Tinturas y aislados naturales sin documento: el peor caso, por el aceite de su planta (decidida por el usuario el 2026-12-02; desarrolla V3-29 y V3-7)
+
+**Contexto:** de los 216 materiales de la cuenta, las tinturas y los aislados naturales sin documento
+del producto salían «sin datos» (V3-29) y nunca cerraban IFRA.
+
+**Literal** (S Mort, 2026-12-02): «las tinturas se busca una genérica que haga de guía los naturales
+aisalados lo mismo, con que suele salir si tienen algo de residuo». En la tarjeta del hilo eligió
+«Por el aceite de la planta»: «Aislado 98 %: hasta un 2 % de su aceite de origen. Tintura: tanto
+aceite como rinde la planta, como si fuera 1:1».
+
+**Lectura:**
+
+- **Una tintura** lleva como mucho tanto aceite como rinde su planta (el rendimiento máximo
+  publicado, como si se macerara 1:1). Cada constituyente: su máximo en el aceite por ese
+  rendimiento, como `max` de literatura. Si la app ya tiene el aceite, se enlaza (tanda 72).
+- **Un aislado natural al 98 %** lleva como mucho un 2 % de su aceite de origen, con la composición
+  que la app tenga de ese aceite (tanda 73). Sin aceite con datos, o sin pureza en el nombre, sigue
+  como V3-29.
+- **Todo es literatura:** sale acotado, nunca dentro (V3-7). El certificado de análisis del frasco
+  manda sobre esto en cuanto llega.
