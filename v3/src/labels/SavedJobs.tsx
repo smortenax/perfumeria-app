@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
-import { kindOf, removeJob, type DayBatch, type JobKind, type PrintJob, type PrintLine } from "./jobs";
+import { kindOf, removeJob, type EarlierBatch, type JobKind, type PrintJob, type PrintLine } from "./jobs";
 import { canReachPrinter } from "./printer";
 import type { Printer } from "./usePrinter";
 
@@ -9,7 +9,7 @@ const t = texts.labels;
 
 /**
  * The kept labels of one kind (dilution batches or formula tests), each with its «Print» and «Remove»,
- * and, for dilutions, the days before the app kept batches (`earlier`). All of them in one locker that
+ * and, for dilutions, the uploads before the app kept batches (`earlier`). All of them in one locker that
  * opens and closes (the user, 2026-12-02: «que no queden todos los batches como lineas … sino que esten
  * guardados en un desplegable y sea como un casillero»); closed at first.
  */
@@ -25,14 +25,14 @@ export function SavedJobs({
   kind: JobKind;
   p: Printer;
   onChange: (jobs: PrintJob[]) => void;
-  earlier?: readonly DayBatch[];
+  earlier?: readonly EarlierBatch[];
   /** The bottles of an earlier day whose labels came out. */
   onPrinted?: (ids: readonly string[]) => void;
 }) {
   const mine = jobs.filter((j) => kindOf(j) === kind);
   if (mine.length === 0 && earlier.length === 0) return null;
   const title = kind === "formula" ? t.keptTests : t.batches;
-  const printEarlier = async (b: DayBatch) => {
+  const printEarlier = async (b: EarlierBatch) => {
     const done = await p.print(b.lines);
     if (done > 0) onPrinted?.(b.ids.slice(0, done));
   };
@@ -53,7 +53,7 @@ export function SavedJobs({
           <h4 title={t.earlierHelp}>{t.earlier}</h4>
           <ul>
             {earlier.map((b) => (
-              <Batch key={b.day ?? ""} name={t.earlierBatch(b.day, b.lines.length)} lines={b.lines} p={p} onPrint={() => void printEarlier(b)} />
+              <Batch key={b.key} name={t.earlierBatch(b.savedAt, b.from, b.to, b.lines.length)} lines={b.lines} p={p} onPrint={() => void printEarlier(b)} />
             ))}
           </ul>
         </>

@@ -59,17 +59,20 @@ describe("kindOf (Labels › Materials and Formulas, 2026-12-01)", () => {
 });
 
 describe("earlierBatches", () => {
-  const bottle = (id: string, day: string | null, big: string) => ({ id, day, line: { big, small: day ?? "" } });
-  it("groups the bottles before 25 November by day, newest first and undated last, and leaves the kept days out", () => {
+  const bottle = (id: string, savedAt: string | null, day: string | null, big: string) => ({ id, savedAt, day, line: { big, small: day ?? "" } });
+  it("makes one batch per upload, as it came in, newest first, and leaves the kept days out", () => {
     const got = earlierBatches([
-      bottle("a", "2026-10-26", "Vetiver · 10 %"),
-      bottle("b", "2026-11-25", "Cinnamalva · 10 %"),
-      bottle("c", null, "Rose · 1 %"),
-      bottle("d", "2026-11-23", "Cinnamalva · 50 %"),
-      bottle("e", "2026-10-26", "Ambrox · 10 %"),
+      bottle("a", "2026-10-20 17:01:23.562873+00", "2026-08-04", "Vetiver · 10 %"),
+      bottle("e", "2026-10-20 17:01:23.562873+00", "2026-10-08", "Ambrox · 10 %"),
+      bottle("f", "2026-11-11T01:58:12.039Z", "2026-11-11", "Iso E · 10 %"),
+      bottle("g", "2026-11-11T01:58:12.076Z", "2026-11-11", "Hedione · 10 %"),
+      bottle("b", "2026-11-25T21:16:53.755Z", "2026-11-25", "Cinnamalva · 10 %"),
+      bottle("c", null, null, "Rose · 1 %"),
     ]);
-    expect(got.map((b) => b.day)).toEqual(["2026-11-23", "2026-10-26", null]);
-    expect(got[1]!.ids).toEqual(["e", "a"]);
-    expect(got.flatMap((b) => b.ids)).not.toContain("b");
+    expect(got.map((b) => [b.savedAt, b.from, b.to, b.ids])).toEqual([
+      ["2026-11-11T01:58:00.000Z", "2026-11-11", "2026-11-11", ["g", "f"]],
+      ["2026-10-20T17:01:00.000Z", "2026-08-04", "2026-10-08", ["e", "a"]],
+      [null, null, null, ["c"]],
+    ]);
   });
 });

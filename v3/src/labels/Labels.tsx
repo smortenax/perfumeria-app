@@ -79,9 +79,9 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
       .sort((a, b) => a.label.title.localeCompare(b.label.title, "es") || (b.d.madeOn ?? "").localeCompare(a.d.madeOn ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all, data, query, unlabelled, printed]);
-  // The days before the app kept batches, from every bottle not finished, whatever the search (2026-12-02).
+  // The uploads before the app kept batches, from every bottle not finished, whatever the search (2026-12-02).
   const earlier = useMemo(
-    () => earlierBatches(all.filter((x) => !x.d.archivedAt).map((x) => ({ id: x.d.id, day: x.d.madeOn, line: linesOf(dilutionLabel(materialOf, x.materialId, x.d)) }))),
+    () => earlierBatches(all.filter((x) => !x.d.archivedAt).map((x) => ({ id: x.d.id, savedAt: x.d.createdAt ?? null, day: x.d.madeOn, line: linesOf(dilutionLabel(materialOf, x.materialId, x.d)) }))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [all, data],
   );

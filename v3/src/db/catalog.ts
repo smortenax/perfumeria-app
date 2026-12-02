@@ -238,6 +238,8 @@ export interface Dilution {
   readonly materialMassUg: bigint | null;
   readonly sourceDilutionId: string | null;
   readonly archivedAt: string | null;
+  /** When it reached your account (created_at): the bottles of one upload share it. */
+  readonly createdAt?: string | null;
   /** Its diluents, in order, each with its share of the bottle (V3-67: as many as it takes). */
   readonly diluents: readonly DilutionDiluent[];
 }
