@@ -45,7 +45,7 @@ for (const f of FIXES) {
     owner_id: null,
     component_id: oil[0].id,
     component_cas: null,
-    component_name: f.oilName,
+    component_name: null,
     amount_kind: "max",
     value: "0.02",
     authority: "literature",

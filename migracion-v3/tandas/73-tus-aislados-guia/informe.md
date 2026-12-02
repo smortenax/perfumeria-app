@@ -1,6 +1,6 @@
 # Tanda 73 · Tus aislados naturales al 98 %: como mucho un 2 % de su aceite, en tu cuenta (V3-121)
 
-*Generada por `migracion-v3/tanda-73-tus-aislados-guia.ts` sobre `802450f`. De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=73-tus-aislados-guia`.*
+*Generada por `migracion-v3/tanda-73-tus-aislados-guia.ts` sobre `faa2caf`. De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=73-tus-aislados-guia`.*
 
 **Por qué:** the user, 2026-12-02: «los naturales aisalados lo mismo, con que suele salir si tienen algo de residuo»; card «Por el aceite de la planta».
 

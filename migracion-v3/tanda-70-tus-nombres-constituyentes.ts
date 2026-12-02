@@ -68,7 +68,9 @@ for (const f of FIXES) {
     owner_id: null,
     component_cas: f.cas ?? null,
     component_id: f.material ?? null,
-    source: `${r.source}; ${f.cas ? `CAS ${f.cas}` : `material ${f.material}`} added by batch 70 (${f.why})`,
+    // A row that names a material carries no name of its own (material_components_what).
+    component_name: f.material ? null : r.component_name,
+    source: `${f.material ? `«${r.component_name}» in the document. ` : ""}${r.source}; ${f.cas ? `CAS ${f.cas}` : `material ${f.material}`} added by batch 70 (${f.why})`,
   });
   lines.push(`| ${f.batch.split("-")[0]} | ${f.name} | ${f.cas ?? "material común"} | ${f.why.split(":")[0]} |`);
 }

@@ -1,6 +1,6 @@
 # Tanda 74 · Suederal: sin restricción IFRA en la categoría 4 (V3-108)
 
-*Generada por `migracion-v3/tanda-74-suederal-sin-restriccion.ts` sobre lo común de `802450f`. Reescribe `regulations.csv` entero (añade una fila). Sin aprobar.*
+*Generada por `migracion-v3/tanda-74-suederal-sin-restriccion.ts` sobre lo común de `faa2caf`. Reescribe `regulations.csv` entero (añade una fila). Sin aprobar.*
 
 **Por qué:** el usuario, 2026-12-02: «el suederal tiene que tener en algun lado pues es fabricado de laboratorio, quizas esta en web de olfatorium pero sino del fabricante que tenga la patente».
 

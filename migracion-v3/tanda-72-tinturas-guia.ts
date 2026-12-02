@@ -80,7 +80,7 @@ for (const p of PLANTS) {
   const base = `${SAID}. Guide: at most the plant's oil yield (${p.yieldNote}; the maximum, as if macerated 1:1) ${VIA}`;
   if (p.oil) {
     if (!materials.some((x) => x.id === p.oil)) throw new Error(`${p.oil}: no está`);
-    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${p.oil}`), material_id: m[0].id, owner_id: null, component_id: p.oil, component_cas: null, component_name: "Ceylon cinnamon, bark essential oil", amount_kind: "max", value: times("100", p.yieldPct), min: null, max: null, authority: "literature", source: `${base}; the oil's composition is the app's own (Ceylon cinnamon, bark essential oil). Batch 72 (V3-121)` });
+    added.push({ id: uuidFor(`comp:tanda72:${m[0].id}:${p.oil}`), material_id: m[0].id, owner_id: null, component_id: p.oil, component_cas: null, component_name: null, amount_kind: "max", value: times("100", p.yieldPct), min: null, max: null, authority: "literature", source: `${base}; the oil's composition is the app's own (Ceylon cinnamon, bark essential oil). Batch 72 (V3-121)` });
     lines.push(`| ${p.name} | su aceite de corteza (el de la app) | ${p.yieldPct} % |`);
     continue;
   }

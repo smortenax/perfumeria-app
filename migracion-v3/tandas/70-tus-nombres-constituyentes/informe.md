@@ -1,6 +1,6 @@
 # Tanda 70 · Un CAS para los constituyentes que IFRA no leía, en tu cuenta
 
-*Generada por `migracion-v3/tanda-70-tus-nombres-constituyentes.ts` sobre `fe69890`. De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=70-tus-nombres-constituyentes`.*
+*Generada por `migracion-v3/tanda-70-tus-nombres-constituyentes.ts` sobre `faa2caf`. De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=70-tus-nombres-constituyentes`.*
 
 **Por qué:** el usuario, 2026-11-30: «es mas importante el tema de tener todo ifra de materiales usados en orden». Un constituyente con solo un nombre cuenta como «sin datos» (V3-29), y el material nunca cierra.
 
