@@ -782,6 +782,10 @@ export const texts = {
     batch: (day: string | null, savedAt: string, n: number) =>
       `${day ?? "No date"} · saved ${new Date(savedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ${n === 1 ? "1 label" : `${n} labels`}`,
     removeBatch: "Remove",
+    locker: (title: string, n: number) => `${title} · ${n}`,
+    earlier: "Bottles made before 25 November",
+    earlierHelp: "One batch a day, from the bottles you made before the app kept batches. They follow your dilutions: change a bottle and its label changes. Finished bottles are left out.",
+    earlierBatch: (day: string | null, n: number) => `${day ?? "No date"} · ${n === 1 ? "1 label" : `${n} labels`}`,
     tabsLabel: "What to label",
     tabs: { materials: "Materials", formulas: "Formulas" },
     keptTests: "Kept test labels",

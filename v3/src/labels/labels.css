@@ -98,8 +98,15 @@
 .labels-batches {
   margin-bottom: var(--space-gap, var(--space-16));
 }
-.labels-batches h3 {
-  margin: 0 0 var(--space-6);
+/* All of them in one locker that opens (2026-12-02). */
+.labels-batches > summary {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.labels-batches h4 {
+  margin: var(--space-12) 0 var(--space-6);
   font-size: var(--text-sm);
 }
 .labels-batches ul {

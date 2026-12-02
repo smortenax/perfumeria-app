@@ -9,7 +9,7 @@ import { drawTwoLines, pixelsOf } from "./render";
 import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
 import { usePrinter, type Printer } from "./usePrinter";
 import { hasPrintedLabel, markPrinted, readPrinted } from "./printed";
-import { readJobs, type PrintJob } from "./jobs";
+import { earlierBatches, readJobs, type PrintJob } from "./jobs";
 import { SavedJobs } from "./SavedJobs";
 import { FormulaLabels } from "./FormulaLabels";
 import { readStored, writeStored } from "../storage";
@@ -79,6 +79,12 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
       .sort((a, b) => a.label.title.localeCompare(b.label.title, "es") || (b.d.madeOn ?? "").localeCompare(a.d.madeOn ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all, data, query, unlabelled, printed]);
+  // The days before the app kept batches, from every bottle not finished, whatever the search (2026-12-02).
+  const earlier = useMemo(
+    () => earlierBatches(all.filter((x) => !x.d.archivedAt).map((x) => ({ id: x.d.id, day: x.d.madeOn, line: linesOf(dilutionLabel(materialOf, x.materialId, x.d)) }))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [all, data],
+  );
   const picked = rows.filter((x) => chosen.has(x.d.id));
   const printPicked = async () => {
     const done = await p.print(picked.map((x) => linesOf(x.label)));
@@ -119,7 +125,7 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
         <FormulaLabels formulas={data.formulas} p={p} jobs={jobs} onJobs={setJobs} />
       ) : (
       <>
-      <SavedJobs jobs={jobs} kind="dilution" p={p} onChange={setJobs} />
+      <SavedJobs jobs={jobs} kind="dilution" p={p} onChange={setJobs} earlier={earlier} onPrinted={(ids) => setPrinted(markPrinted(ids))} />
 
       <div className="labels-pick">
         <input type="search" value={query} placeholder={t.searchHint} aria-label={t.search} onChange={(e) => setQuery(e.target.value)} />

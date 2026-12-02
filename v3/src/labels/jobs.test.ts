@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import { labelPercent, linesOf } from "./content";
 import { jobText, KEEP, kindOf, parseJobs, withJob, type PrintJob } from "./jobs";
+import { earlierBatches } from "./jobs";
 
 const pct = (p: string) => Ratio.fromDecimal(p).div(Ratio.of(100n));
 
@@ -54,5 +55,21 @@ describe("kindOf (Labels › Materials and Formulas, 2026-12-01)", () => {
     expect(kindOf(at([{ big: "Lejía v3 · 20 %", small: "Test 2026-11-26 · 10.000 g" }]))).toBe("formula");
     expect(kindOf(at([{ big: "Wool Absolute · 10 %", small: "CAS 8031-44-6 · 2026-11-24" }]))).toBe("dilution");
     expect(kindOf(at([]))).toBe("dilution");
+  });
+});
+
+describe("earlierBatches", () => {
+  const bottle = (id: string, day: string | null, big: string) => ({ id, day, line: { big, small: day ?? "" } });
+  it("groups the bottles before 25 November by day, newest first and undated last, and leaves the kept days out", () => {
+    const got = earlierBatches([
+      bottle("a", "2026-10-26", "Vetiver · 10 %"),
+      bottle("b", "2026-11-25", "Cinnamalva · 10 %"),
+      bottle("c", null, "Rose · 1 %"),
+      bottle("d", "2026-11-23", "Cinnamalva · 50 %"),
+      bottle("e", "2026-10-26", "Ambrox · 10 %"),
+    ]);
+    expect(got.map((b) => b.day)).toEqual(["2026-11-23", "2026-10-26", null]);
+    expect(got[1]!.ids).toEqual(["e", "a"]);
+    expect(got.flatMap((b) => b.ids)).not.toContain("b");
   });
 });

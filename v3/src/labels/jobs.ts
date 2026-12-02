@@ -88,3 +88,44 @@ export function removeJob(id: string): PrintJob[] {
   write(next);
   return next;
 }
+
+/**
+ * The day the app started keeping batches (the first «Add & weigh» batch, 2026-11-25). The bottles made
+ * before came with the migration, and have no kept job.
+ */
+export const FIRST_KEPT_DAY = "2026-11-25";
+
+/** One bottle as a day's batch takes it: its dilution, its day and its label. */
+export interface DayBottle {
+  readonly id: string;
+  readonly day: string | null;
+  readonly line: PrintLine;
+}
+
+/** The bottles of one day, made before the app kept batches. */
+export interface DayBatch {
+  readonly day: string | null;
+  readonly ids: readonly string[];
+  readonly lines: readonly PrintLine[];
+}
+
+/**
+ * The bottles made before FIRST_KEPT_DAY, one batch per day, the newest first and «No date» last (the user,
+ * 2026-12-02: «añadir los batches que fueron subidos desde el repositorio … no generes duplicados de los
+ * que ya hay solo de las diluciones previas al 25/11»). Worked out from the bottles each time, never kept,
+ * so they follow any change to them; the days from FIRST_KEPT_DAY on are the kept jobs'.
+ */
+export function earlierBatches(bottles: readonly DayBottle[], before: string = FIRST_KEPT_DAY): DayBatch[] {
+  const byDay = new Map<string, DayBottle[]>();
+  for (const b of bottles) {
+    if (b.day !== null && b.day >= before) continue;
+    const key = b.day ?? "";
+    byDay.set(key, [...(byDay.get(key) ?? []), b]);
+  }
+  return [...byDay.entries()]
+    .sort(([a], [b]) => (a === "" ? 1 : b === "" ? -1 : b.localeCompare(a)))
+    .map(([day, list]) => {
+      const sorted = [...list].sort((x, y) => x.line.big.localeCompare(y.line.big, "es"));
+      return { day: day || null, ids: sorted.map((x) => x.id), lines: sorted.map((x) => x.line) };
+    });
+}
