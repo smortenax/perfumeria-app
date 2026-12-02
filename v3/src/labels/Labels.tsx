@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dilution } from "../db/catalog";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
@@ -10,7 +10,9 @@ import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
 import { usePrinter, type Printer } from "./usePrinter";
 import { hasPrintedLabel, markPrinted, readPrinted } from "./printed";
 import { readJobs, type PrintJob } from "./jobs";
-import { SavedJobs } from "./SavedJobs";
+import { kindOf, type PrintJob as Job } from "./jobs";
+import { PastBatches, SavedJobs } from "./SavedJobs";
+import { pastBatches } from "./past-batches";
 import { FormulaLabels } from "./FormulaLabels";
 import { readStored, writeStored } from "../storage";
 import "./labels.css";
@@ -79,6 +81,9 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
       .sort((a, b) => a.label.title.localeCompare(b.label.title, "es") || (b.d.madeOn ?? "").localeCompare(a.d.madeOn ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all, data, query, unlabelled, printed]);
+  // The batches before «Add & weigh» kept them: from the bottles, one a day (past-batches.ts).
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const past = useMemo(() => pastBatches(all, materialOf), [all, data]);
   const picked = rows.filter((x) => chosen.has(x.d.id));
   const printPicked = async () => {
     const done = await p.print(picked.map((x) => linesOf(x.label)));
@@ -119,7 +124,10 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
         <FormulaLabels formulas={data.formulas} p={p} jobs={jobs} onJobs={setJobs} />
       ) : (
       <>
-      <SavedJobs jobs={jobs} kind="dilution" p={p} onChange={setJobs} />
+      <BatchLocker jobs={jobs} past={past.length}>
+        <SavedJobs jobs={jobs} kind="dilution" p={p} onChange={setJobs} />
+        <PastBatches batches={past} p={p} onPrinted={(ids) => setPrinted(markPrinted(ids))} />
+      </BatchLocker>
 
       <div className="labels-pick">
         <input type="search" value={query} placeholder={t.searchHint} aria-label={t.search} onChange={(e) => setQuery(e.target.value)} />
@@ -151,6 +159,26 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
       )}
       </div>
     </div>
+  );
+}
+
+/**
+ * Every batch of bottles in one drawer, closed (the user, 2026-12-02: «haz un sitio donde se contengan
+ * todos los batches … que esten guardados en un desplegable y sea como un casillero»). It remembers
+ * whether you left it open.
+ */
+function BatchLocker({ jobs, past, children }: { jobs: readonly Job[]; past: number; children: ReactNode }) {
+  const n = jobs.filter((j) => kindOf(j) === "dilution").length + past;
+  if (n === 0) return null;
+  return (
+    <details
+      className="labels-locker"
+      open={readStored("labelsLocker") === "open"}
+      onToggle={(e) => writeStored("labelsLocker", (e.currentTarget as HTMLDetailsElement).open ? "open" : "closed")}
+    >
+      <summary title={t.lockerHelp}>{t.locker(n)}</summary>
+      {children}
+    </details>
   );
 }
 

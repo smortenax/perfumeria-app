@@ -27,6 +27,8 @@ export const STORAGE_KEYS = {
   labelPrinted: "perfumeria.labels.printed.v1",
   /** The tab open in Labels: «materials» or «formulas». */
   labelsTab: "perfumeria.labels.tab.v1",
+  /** Whether the drawer of batches in Labels was left open: «open» or «closed». */
+  labelsLocker: "perfumeria.labels.locker.v1",
 } as const;
 
 export type StorageKey = keyof typeof STORAGE_KEYS;

@@ -123,3 +123,21 @@
 .trial-printer {
   margin-top: var(--space-12);
 }
+
+/* All the batches in one drawer, closed (2026-12-02: «como un casillero»). */
+.labels-locker {
+  margin-bottom: var(--space-gap, var(--space-16));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: var(--space-8) var(--space-12);
+}
+.labels-locker > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.labels-locker[open] > summary {
+  margin-bottom: var(--space-12);
+}
+.labels-locker .labels-batches:last-child {
+  margin-bottom: 0;
+}

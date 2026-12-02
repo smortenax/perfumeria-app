@@ -782,6 +782,10 @@ export const texts = {
     batch: (day: string | null, savedAt: string, n: number) =>
       `${day ?? "No date"} · saved ${new Date(savedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ${n === 1 ? "1 label" : `${n} labels`}`,
     removeBatch: "Remove",
+    locker: (n: number) => (n === 1 ? "Batches · 1" : `Batches · ${n}`),
+    lockerHelp: "Every batch of bottles, saved while weighing or made before 25 November. Open one to see its labels.",
+    pastBatches: "Bottles made before 25 November",
+    pastBatch: (day: string | null, n: number) => `${day ?? "No date"} · ${n === 1 ? "1 label" : `${n} labels`}`,
     tabsLabel: "What to label",
     tabs: { materials: "Materials", formulas: "Formulas" },
     keptTests: "Kept test labels",
