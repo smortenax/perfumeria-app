@@ -62,7 +62,11 @@ function load(batch: string, check: boolean): string[] {
   const args = ["migracion-v3/cargar-laboratorio.ts", email, `--tanda=${batch}`, ...(cloud ? ["--nube"] : []), ...(check ? ["--prueba"] : [])];
   const run = spawnSync(process.execPath, args, { encoding: "utf8" });
   const lines = `${run.stdout ?? ""}`.split(/\r?\n/).filter(Boolean);
-  if (run.status !== 0) throw new Error(`${batch}${check ? " (prueba)" : ""}: ${`${run.stderr ?? ""}`.trim().split(/\r?\n/).slice(-3).join(" ") || "falló"}`);
+  if (run.status !== 0) {
+    // The error's own line (Node prints the stack and its version after it).
+    const err = `${run.stderr ?? ""}`.split(/\r?\n/);
+    throw new Error(`${batch}${check ? " (prueba)" : ""}: ${err.find((l) => /^\w*Error\b/.test(l.trim()))?.trim() ?? (err.filter(Boolean).at(0) || "falló")}`);
+  }
   return lines;
 }
 
