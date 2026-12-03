@@ -2,8 +2,8 @@ import { useId, useMemo, useState } from "react";
 import { Button } from "../Button";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
-import { shortName } from "./grid";
-import { matchDilutionPlan, readDilutionPlan, weighRowsOf, withChoice, type PlanMatch } from "./plan-import";
+import { bottleChoice, shortName } from "./grid";
+import { matchDilutionPlan, readDilutionPlan, weighRowsOf, withChoice, type PlanChoice, type PlanMatch } from "./plan-import";
 import type { WeighRow } from "./weigh";
 import { readXlsxRows } from "../lib/xlsx";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
@@ -21,7 +21,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
   const [text, setText] = useState("");
   const read = useMemo(() => (text.trim() ? readDilutionPlan(text) : null), [text]);
   const found = useMemo(() => (read?.ok ? matchDilutionPlan(read.rows, data.catalog, userId) : []), [read, data, userId]);
-  const [choices, setChoices] = useState<ReadonlyMap<number, { materialId?: string; diluentId?: string }>>(new Map());
+  const [choices, setChoices] = useState<ReadonlyMap<number, PlanChoice>>(new Map());
   const matches: PlanMatch[] = found.map((m) => (choices.has(m.planned.line) ? withChoice(data.catalog, m, choices.get(m.planned.line)!) : m));
   // One batch at a time (the user works by bottle size: «la primera tanda de diluciones de 20 ml»).
   const sizes = [...new Set(matches.map((m) => m.planned.bottleMl))].filter((x) => x).sort((a, b) => Number(a) - Number(b));
@@ -32,7 +32,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
   // The same lists as the rest of the dilutions (db/material-search.ts): «My library», and the diluents common first.
   const mine = useMemo(() => pickOptionsOf(data.catalog, inMyBench(data.catalog)), [data]);
   const solvents = useMemo(() => diluentsOf(data.catalog), [data]);
-  const choose = (line: number, patch: { materialId?: string; diluentId?: string }) => setChoices((c) => new Map(c).set(line, { ...c.get(line), ...patch }));
+  const choose = (line: number, patch: PlanChoice) => setChoices((c) => new Map(c).set(line, { ...c.get(line), ...patch }));
   const load = (next: string) => {
     setText(next);
     setChoices(new Map());
@@ -48,6 +48,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
     reading.then(load, () => setFileProblem(true));
   };
   const nameOf = (id: string | null) => (id ? (data.catalog.materials.get(id)?.name ?? "—") : null);
+  const solventName = (id: string) => shortName(data.catalog.materials.get(id));
   const bottleOf = (id: string | null) => (id ? [...data.catalog.dilutions.values()].flat().find((d) => d.id === id) : undefined);
 
   return (
@@ -109,6 +110,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
                 {inBatch.map((m) => {
                   const p = m.planned;
                   const source = bottleOf(m.sourceId);
+                  const unsourced = m.problems.includes("source");
                   return (
                     <tr key={p.line} className={m.problems.length ? "import-off" : undefined}>
                       <td className="num">{p.line}</td>
@@ -117,7 +119,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
                         {m.materialId && m.by === "name" ? (
                           nameOf(m.materialId) !== p.material && <span className="hint"> → {nameOf(m.materialId)}</span>
                         ) : (
-                          <select aria-label={t.pickMaterial(p.material)} value={m.materialId ?? ""} onChange={(e) => e.target.value && choose(p.line, { materialId: e.target.value })}>
+                          <select aria-label={t.pickMaterial(p.material)} value={m.materialId ?? ""} onChange={(e) => e.target.value && choose(p.line, { materialId: e.target.value, sourceId: undefined })}>
                             {!m.materialId && <option value="">{t.pick}</option>}
                             {(m.candidates.length ? m.candidates.map((id) => data.catalog.materials.get(id)!).filter(Boolean) : mine).map((x) => (
                               <option key={x.id} value={x.id}>
@@ -127,7 +129,24 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
                           </select>
                         )}
                         {m.by === "similar" && <span className="hint"> {t.similar}</span>}
-                        {source && <span className="hint"> · {t.fromBottle(p.fromPct)}{source.diluents.length > 0 && ` (${source.diluents.map((d) => shortName(data.catalog.materials.get(d.diluentId))).join(" + ")})`}</span>}
+                        {/* Then where it is weighed from (2026-12-03): pure or any live bottle of it; the sheet only proposed one. */}
+                        {m.materialId && (m.sources.length > 0 || unsourced) && (
+                          <select
+                            className="import-from"
+                            aria-label={t.pickSource(p.material)}
+                            value={unsourced ? "?" : (m.sourceId ?? "")}
+                            onChange={(e) => e.target.value !== "?" && choose(p.line, { sourceId: e.target.value || null })}
+                          >
+                            {unsourced && <option value="?">{t.pick}</option>}
+                            <option value="">{t.pure}</option>
+                            {m.sources.map((id) => (
+                              <option key={id} value={id}>
+                                {bottleChoice(bottleOf(id)!, solventName)}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                        {source && m.sourceOff.length > 0 && <span className="hint"> {t.sourceOff(p.fromPct, p.fromDiluent, m.sourceOff)}</span>}
                         {m.factoryHint && <span className="hint import-problem"> · {t.pureButFactory(bottleOf(m.factoryHint)?.label ?? "")}</span>}
                       </td>
                       <td className="num">{p.fractionPct} %</td>

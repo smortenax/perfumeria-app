@@ -8,6 +8,8 @@ import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { MaterialPicker } from "../ui/MaterialPicker";
 import { pickOptionsOf, type PickOption } from "../db/material-search";
+import { searchEntriesOf } from "../db/v3-repository";
+import type { CatalogEntry } from "../lib/catalog/catalog";
 import { Button } from "../Button";
 import type { Catalog } from "../db/catalog";
 import { planToJson } from "./plan-json";
@@ -97,6 +99,7 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
       name={name}
       lines={lines}
       options={options}
+      entries={searchEntriesOf(data)}
       error={error}
       onBack={props.onBack}
       onImport={props.onImport}
@@ -114,6 +117,8 @@ export function PlannerView(props: {
   name: string;
   lines: readonly ShownLine[];
   options: readonly PickOption[];
+  /** The bench's entries, for the search (ui/MaterialPicker.tsx). */
+  entries: readonly CatalogEntry[];
   error: string | null;
   onBack: () => void;
   /** «Import plan» and «Export plan» (V3-100); without them, the head shows neither. */
@@ -194,7 +199,7 @@ export function PlannerView(props: {
 
       <div className="planner-bench">
         <section className="planner-plan" aria-label={t.title}>
-          <MaterialPicker label={t.add} placeholder={t.addPlaceholder} options={props.options} quietWhenEmpty onPick={props.onAdd} />
+          <MaterialPicker label={t.add} placeholder={t.addPlaceholder} options={props.options} entries={props.entries} quietWhenEmpty onPick={props.onAdd} />
           {lines.length === 0 ? (
             <p className="planner-muted">{t.empty}</p>
           ) : (

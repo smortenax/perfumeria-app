@@ -1,5 +1,5 @@
 import { Ratio } from "../core/arith/ratio";
-import type { Catalog, CatalogMaterial as Material } from "../db/catalog";
+import type { Catalog, CatalogMaterial as Material, Dilution } from "../db/catalog";
 import { factoryBottleOf } from "../db/factory";
 import { fold } from "../db/search";
 import { parseCsv } from "../lib/csv";
@@ -20,9 +20,13 @@ import { diluentsOf, inMyBench } from "../db/material-search";
  * already weighed, material_weighed_g, diluent_weighed_g, tare_g, full_g (empty where not yet). «from_pct» under 100 means
  * the material is weighed from a factory dilution of yours (V3-67), at that %.
  *
- * Nothing is guessed: a material is found by its name, its shop product name or another name of yours;
- * a diluent, by its name, short name or another name; a source bottle, by its exact %. What is not
- * found says so, and that row is not added until you pick it.
+ * In two steps (the user, 2026-12-03: «primero el material, luego la dilución… si la importación no capta
+ * bien el formato, guaiacol al menos ya está puesto y a mí solo me queda seleccionar qué % uso»): first the
+ * material, by its name, its shop product name or another name of yours; then the bottle it is weighed
+ * from, among all its live bottles (pure, the factory one, the ones you made). The sheet's «from_pct» only
+ * proposes one, the closest; it is never required to match exactly, because a bottle made by weighing
+ * has an exact fraction (77 mg / 7.72 g) that no decimal of a sheet equals. The diluent is found by its
+ * name, short name or another name. What is not found says so, and that row waits until you pick it.
  */
 
 /** The columns the file must have; the rest are optional. */
@@ -158,7 +162,10 @@ function gridOf(text: string): string[][] {
 }
 
 /** What a row still needs before it can be weighed. */
-export type PlanProblem = "material" | "materialTwice" | "diluent" | "source" | "sourceDiluent" | "fromDiluent" | "percent" | "further";
+export type PlanProblem = "material" | "materialTwice" | "diluent" | "source" | "fromDiluent" | "percent" | "further";
+
+/** Why the proposed bottle is not quite the sheet's: another %, or another factory diluent. Neither stops the row. */
+export type SourceOff = "percent" | "diluent";
 
 export interface PlanMatch {
   readonly planned: PlannedDilution;
@@ -169,8 +176,12 @@ export interface PlanMatch {
   /** How it was found: the same name, or a similar one (without maker or strength) to check. */
   readonly by: "name" | "similar" | null;
   readonly diluentId: string | null;
-  /** The factory bottle it is weighed from (from_pct under 100), or null for pure. */
+  /** The bottle it is weighed from, or null for pure: the one you picked, else the closest to from_pct. */
   readonly sourceId: string | null;
+  /** The material's live bottles it can be weighed from (pure is always there too). */
+  readonly sources: readonly string[];
+  /** How the proposed bottle differs from what the sheet says; empty when it is the same, or you picked it. */
+  readonly sourceOff: readonly SourceOff[];
   /** The diluent of the factory bottle the sheet names (from_diluent), found among the diluents. */
   readonly fromDiluentId: string | null;
   /**
@@ -226,7 +237,7 @@ export function matchDilutionPlan(rows: readonly PlannedDilution[], catalog: Cat
   const bySolvent = indexBy(solvents, solventKeys);
   return rows.map((planned) => {
     const problems: PlanProblem[] = [];
-    const from = planned.fromPct ? fractionOf(planned.fromPct) : Ratio.ONE;
+    const from = fromOf(planned);
     const exact = byName.get(fold(planned.material)) ?? [];
     // Not by its name: by the name without maker or strength, then a longer name of yours that starts
     // with it («Thujopsene» → «Thujopsene natural»); among several, the one with its factory bottle.
@@ -234,7 +245,7 @@ export function matchDilutionPlan(rows: readonly PlannedDilution[], catalog: Cat
     let similar = exact.length ? [] : (byBare.get(bare) ?? []);
     if (!exact.length && !similar.length && bare.length >= 5) similar = mine.filter((m) => bareName(m.name).startsWith(bare)).map((m) => m.id);
     if (similar.length > 1 && from && from.cmp(Ratio.ONE) < 0) {
-      const withBottle = similar.filter((id) => sourceFor(catalog, id, from));
+      const withBottle = similar.filter((id) => liveBottles(catalog, id).length > 0);
       if (withBottle.length > 0) similar = withBottle;
     }
     const found = [...new Set(exact.length ? exact : similar)];
@@ -245,12 +256,24 @@ export function matchDilutionPlan(rows: readonly PlannedDilution[], catalog: Cat
     const diluentId = solventOf(bySolvent, planned.diluent);
     if (!diluentId) problems.push("diluent");
     const fromDiluentId = planned.fromDiluent ? solventOf(bySolvent, planned.fromDiluent) : null;
-    const target = fractionOf(planned.fractionPct);
-    if (!target || target.cmp(Ratio.ONE) >= 0 || !from) problems.push("percent");
-    else if (target.cmp(from) >= 0) problems.push("further");
-    const source = sourceOf(catalog, planned, materialId, from, fromDiluentId);
+    const source = sourceOf(catalog, planned, materialId, from, fromDiluentId, undefined);
     return { planned, materialId, candidates: found.length > 1 ? found : [], by, diluentId, ...source, problems: [...problems, ...source.problems] };
   });
+}
+
+/**
+ * Where the sheet says the material is weighed from: «from_pct»; if empty, a strength in the material's
+ * name («Guaiacol 10 %» → 10 %); else pure.
+ */
+function fromOf(planned: PlannedDilution): Ratio | null {
+  if (planned.fromPct) return fractionOf(planned.fromPct);
+  const inName = planned.material.replace(/\s*\([^)]*\)\s*$/, "").match(/(\d+(?:[.,]\d+)?)\s*%\s*$/)?.[1];
+  return (inName && fractionOf(inName.replace(",", "."))) || Ratio.ONE;
+}
+
+/** The material's bottles it can be weighed from: not archived, that say their diluents; the newest first. */
+export function liveBottles(catalog: Catalog, materialId: string): Dilution[] {
+  return (catalog.dilutions.get(materialId) ?? []).filter((d) => !d.archivedAt && d.diluents.length > 0).sort((a, b) => (b.madeOn ?? "").localeCompare(a.madeOn ?? ""));
 }
 
 /** A diluent by its name or another of its names; «Alcohol 96º», «Ethanol 96 %»: also without its strength. */
@@ -259,38 +282,62 @@ function solventOf(bySolvent: ReadonlyMap<string, string[]>, name: string): stri
 }
 
 /**
- * The bottle a row is weighed from, and what is wrong with it. From under 100 %: your bottle at that
- * exact %, and in the factory diluent the sheet names, if it names one. Pure: none, but a factory
- * bottle of the material is pointed out (factoryHint).
+ * The bottle a row is weighed from, and what is off. Picked by you (an id, or null for pure): that one.
+ * Else, from under 100 %: the closest of yours to that %, in the factory diluent the sheet names when one
+ * of yours is in it; none of yours at all stops the row until you pick pure or add the bottle. Pure: none,
+ * but a factory bottle of the material is pointed out (factoryHint). The % wanted must be under the bottle's.
  */
-function sourceOf(catalog: Catalog, planned: PlannedDilution, materialId: string | null, from: Ratio | null, fromDiluentId: string | null) {
+function sourceOf(catalog: Catalog, planned: PlannedDilution, materialId: string | null, from: Ratio | null, fromDiluentId: string | null, picked: string | null | undefined) {
   const problems: PlanProblem[] = [];
   if (planned.fromDiluent && !fromDiluentId) problems.push("fromDiluent");
-  if (!materialId || !from) return { sourceId: null, fromDiluentId, factoryHint: null, problems };
-  if (from.cmp(Ratio.ONE) >= 0) return { sourceId: null, fromDiluentId, factoryHint: factoryBottleOf(catalog, materialId)?.id ?? null, problems };
-  const sourceId = sourceFor(catalog, materialId, from, fromDiluentId);
-  if (!sourceId) problems.push(fromDiluentId && sourceFor(catalog, materialId, from) ? "sourceDiluent" : "source");
-  return { sourceId, fromDiluentId, factoryHint: null, problems };
+  const target = fractionOf(planned.fractionPct);
+  const bottles = materialId ? liveBottles(catalog, materialId) : [];
+  const sources = bottles.map((d) => d.id);
+  const none = { sourceId: null, sources, sourceOff: [] as SourceOff[], fromDiluentId, factoryHint: null };
+  if (!target || target.cmp(Ratio.ONE) >= 0 || (!from && picked === undefined)) return { ...none, problems: [...problems, "percent" as const] };
+  const further = (f: Ratio) => (target.cmp(f) >= 0 ? (["further"] as const) : []);
+  if (!materialId) return { ...none, problems: [...problems, ...further(from ?? Ratio.ONE)] };
+  // A bottle picked for another material (you changed the material after) is forgotten.
+  const chosen = bottles.find((d) => d.id === picked);
+  if (picked === null || chosen) return { ...none, sourceId: chosen?.id ?? null, problems: [...problems, ...further(chosen?.fraction ?? Ratio.ONE)] };
+  if (from!.cmp(Ratio.ONE) >= 0) return { ...none, factoryHint: factoryBottleOf(catalog, materialId)?.id ?? null, problems: [...problems, ...further(Ratio.ONE)] };
+  const best = closestBottle(bottles, from!, fromDiluentId);
+  if (!best) return { ...none, problems: [...problems, "source" as const] };
+  const sourceOff: SourceOff[] = [];
+  if (best.fraction.cmp(from!) !== 0) sourceOff.push("percent");
+  if (fromDiluentId && !best.diluents.some((x) => x.diluentId === fromDiluentId)) sourceOff.push("diluent");
+  return { ...none, sourceId: best.id, sourceOff, problems: [...problems, ...further(best.fraction)] };
 }
 
-/** The material's own bottle at exactly that %, not archived, that says its diluents (the newest); in that diluent, if given. */
-export function sourceFor(catalog: Catalog, materialId: string, from: Ratio, diluentId: string | null = null): string | null {
-  const bottles = (catalog.dilutions.get(materialId) ?? []).filter(
-    (d) => !d.archivedAt && d.diluents.length > 0 && d.fraction.cmp(from) === 0 && (!diluentId || d.diluents.some((x) => x.diluentId === diluentId)),
-  );
-  return [...bottles].sort((a, b) => (b.madeOn ?? "").localeCompare(a.madeOn ?? ""))[0]?.id ?? null;
+/**
+ * Of the bottles, the one to propose for a sheet's «from»: those in the diluent named first (if any is),
+ * then the closest %; between equals, the newest (the list comes newest first).
+ */
+export function closestBottle(bottles: readonly Dilution[], from: Ratio, diluentId: string | null = null): Dilution | undefined {
+  const inIt = diluentId ? bottles.filter((d) => d.diluents.some((x) => x.diluentId === diluentId)) : [];
+  const pool = inIt.length > 0 ? inIt : bottles;
+  const gap = (d: Dilution) => {
+    const g = d.fraction.sub(from);
+    return g.sign() < 0 ? g.neg() : g;
+  };
+  return pool.reduce<Dilution | undefined>((best, d) => (!best || gap(d).cmp(gap(best)) < 0 ? d : best), undefined);
 }
 
+export interface PlanChoice {
+  readonly materialId?: string;
+  readonly diluentId?: string;
+  /** The bottle to weigh from: an id, or null for pure; absent, the one proposed. */
+  readonly sourceId?: string | null;
+}
 
-/** A row's match once you have picked what was missing (the material, the diluent). */
-export function withChoice(catalog: Catalog, match: PlanMatch, choice: { readonly materialId?: string; readonly diluentId?: string }): PlanMatch {
+/** A row's match once you have picked what was missing or another bottle (the material, the diluent, the bottle). */
+export function withChoice(catalog: Catalog, match: PlanMatch, choice: PlanChoice): PlanMatch {
   const materialId = choice.materialId ?? match.materialId;
   const diluentId = choice.diluentId ?? match.diluentId;
-  const from = match.planned.fromPct ? fractionOf(match.planned.fromPct) : Ratio.ONE;
-  const problems: PlanProblem[] = match.problems.filter((p) => p === "percent" || p === "further");
+  const problems: PlanProblem[] = [];
   if (!materialId) problems.push(match.candidates.length > 1 ? "materialTwice" : "material");
   if (!diluentId) problems.push("diluent");
-  const source = sourceOf(catalog, match.planned, materialId, from, match.fromDiluentId);
+  const source = sourceOf(catalog, match.planned, materialId, fromOf(match.planned), match.fromDiluentId, choice.sourceId);
   const by = choice.materialId ? "name" : match.by;
   return { ...match, materialId, by, diluentId, ...source, problems: [...problems, ...source.problems] };
 }

@@ -235,11 +235,12 @@ describe("the factory diluent (the user, 2026-11-25: «que se tenga en cuenta el
   const plan = readDilutionPlan([H, "Hydroxyambran (Ventos),10,50,IPM,20,ethanol", "Hydroxyambran (Ventos),10,50,DPG,20,ethanol", "Hydroxyambran (Ventos),10,50,Unobtainium,20,ethanol", "Cocoa Thiazole 10% (IPM),1,100,,10,ethanol", "Wool Absolute,1,,,10,ethanol"].join("\n"));
   const found = plan.ok ? matchDilutionPlan(plan.rows, catalog, "me") : [];
 
-  it("picks your factory bottle in the diluent the sheet names, and says when yours is in another", () => {
-    expect(found.slice(0, 3).map((x) => [x.sourceId, x.fromDiluentId, x.problems])).toEqual([
-      ["hydroxy-50", "ipm", []],
-      [null, "dpg", ["sourceDiluent"]],
-      ["hydroxy-50", null, ["fromDiluent"]],
+  it("picks your factory bottle in the diluent the sheet names; when yours is in another, proposes it and says so, without stopping the row", () => {
+    // Until 2026-12-03 a bottle in another diluent stopped the row; the user: «la hoja solo propone uno, nunca lo exige».
+    expect(found.slice(0, 3).map((x) => [x.sourceId, x.fromDiluentId, x.sourceOff, x.problems])).toEqual([
+      ["hydroxy-50", "ipm", [], []],
+      ["hydroxy-50", "dpg", ["diluent"], []],
+      ["hydroxy-50", null, [], ["fromDiluent"]],
     ]);
   });
 
@@ -266,5 +267,55 @@ describe("the material in «My library», as the search of the dilutions (2026-1
   it("a common material you marked «I have it» is found; one you do not have, not", () => {
     expect([found[0].materialId, found[0].problems]).toEqual(["cou", []]);
     expect(found[1].problems).toEqual(["material"]);
+  });
+});
+
+describe("first the material, then the bottle (the user, 2026-12-03: «primero el material, luego la dilución»)", () => {
+  // Bottles made by weighing: 77 mg in 7.72 g is 0.99740…, never «10» exactly.
+  const made = (id: string, fraction: Ratio, diluentId: string, madeOn: string): Dilution => ({
+    ...bottle(id, "10", diluentId),
+    fraction,
+    label: "at 10 %",
+    madeOn,
+    diluents: [{ id: `${id}-d`, diluentId, massUg: null, fraction: Ratio.ONE.sub(fraction) }],
+  });
+  const g10 = made("guaiacol-10", Ratio.of(77n).div(Ratio.of(7720n)).mul(Ratio.of(10n)), "dpg", "2026-10-10");
+  const g1 = made("guaiacol-1", Ratio.of(1n, 100n), "eth", "2026-11-02");
+  const withBottles = {
+    ...catalog,
+    materials: new Map([...materials, m("guaiacol", "Guaiacol")].map((x) => [x.id, x])),
+    dilutions: new Map([...catalog.dilutions, ["guaiacol", [g10, g1]]]),
+  } as unknown as Catalog;
+  const plan = readDilutionPlan(["material,fraction_pct,from_pct,bottle_ml,diluent", "Guaiacol,1,10,10,ethanol", "Guaiacol 10 %,0.1,,10,ethanol", "Guaiacol,0.5,,10,ethanol", "Guaiacol,0.5,0.5,10,ethanol"].join("\n"));
+  if (!plan.ok) throw new Error("the fixture does not read");
+  const found = matchDilutionPlan(plan.rows, withBottles, "me");
+
+  it("the sheet's % finds your closest bottle, made at home, and says it is not that exact %", () => {
+    expect([found[0].materialId, found[0].sourceId, found[0].sourceOff, found[0].problems]).toEqual(["guaiacol", "guaiacol-10", ["percent"], []]);
+    expect(found[0].sources).toEqual(["guaiacol-1", "guaiacol-10"]);
+  });
+
+  it("«Guaiacol 10 %» in the material column: the guaiacol is found, and its 10 % proposed", () => {
+    expect([found[1].materialId, found[1].sourceId]).toEqual(["guaiacol", "guaiacol-10"]);
+  });
+
+  it("the sheet says pure: pure; you can pick any of its bottles, or pure again", () => {
+    expect([found[2].sourceId, found[2].problems]).toEqual([null, []]);
+    expect(withChoice(withBottles, found[2], { sourceId: "guaiacol-1" })).toMatchObject({ sourceId: "guaiacol-1", problems: [] });
+    expect(withChoice(withBottles, found[0], { sourceId: null })).toMatchObject({ sourceId: null, sourceOff: [], problems: [] });
+  });
+
+  it("the % wanted is compared with the bottle it comes from: 0.5 % from your 1 % is fine, 1 % from it is not", () => {
+    expect([found[3].sourceId, found[3].problems]).toEqual(["guaiacol-1", []]);
+    expect(withChoice(withBottles, found[0], { sourceId: "guaiacol-1" }).problems).toEqual(["further"]);
+  });
+
+  it("a material with no bottle at all, when the sheet says a dilution, waits until you pick pure", () => {
+    expect(of("Matcha Ketone 5% (TEC)").problems).toContain("source");
+    expect(withChoice(catalog, of("Matcha Ketone 5% (TEC)"), { diluentId: "eth", sourceId: null }).problems).toEqual([]);
+  });
+
+  it("a bottle picked for another material is forgotten when the material changes", () => {
+    expect(withChoice(withBottles, found[0], { materialId: "wool", sourceId: "guaiacol-1" }).sourceId).toBeNull();
   });
 });

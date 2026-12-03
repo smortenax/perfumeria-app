@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { MaterialFamily } from "./data/catalog";
+import type { MaterialFamily } from "../lib/catalog/catalog";
 import { familyLook } from "./family";
 import { IconText, iconLength } from "./Icon";
 

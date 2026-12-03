@@ -13,6 +13,7 @@ import { MaterialPicker } from "../ui/MaterialPicker";
 import { MassInput, useMassUnit } from "../ui/MassInput";
 import { PercentInput } from "../ui/PercentInput";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
+import { searchEntriesOf } from "../db/v3-repository";
 import { percentToFraction } from "../format/percent";
 import { massText, mgText, mgToUg } from "../format/mass";
 import { FailureNote } from "../FailureNote";
@@ -127,7 +128,7 @@ export function NewDilution({
         </p>
       ) : (
         <div className="field">
-          <MaterialPicker label={t.material} placeholder={t.pickMaterial} options={materials} onPick={setMaterialId} />
+          <MaterialPicker label={t.material} placeholder={t.pickMaterial} options={materials} entries={searchEntriesOf(data)} onPick={setMaterialId} />
         </div>
       )}
 

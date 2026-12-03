@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Composition } from "../core/compose";
 import { formatPercent } from "../core/display";
-import type { MaterialFamily } from "./data/catalog";
+import type { MaterialFamily } from "../lib/catalog/catalog";
 import { texts } from "../i18n/bench";
 import { drawn, fixedNumber } from "../format/numbers";
 import { Chip } from "../ui/Chip";

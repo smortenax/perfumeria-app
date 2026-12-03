@@ -1,6 +1,6 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Formula } from "../core/model/formula";
-import type { CatalogEntry, Weighing } from "./data/catalog";
+import type { CatalogEntry, Weighing } from "../lib/catalog/catalog";
 
 /**
  * What the bar assumed for the lines of the formula (D12), said again where the IFRA is read: a line poured at the

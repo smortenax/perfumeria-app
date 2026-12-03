@@ -7,8 +7,8 @@ import { MassInput, useMassUnit } from "../ui/MassInput";
 import { PercentInput } from "../ui/PercentInput";
 import type { Change, SecondDiluent } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import { casForm, normalize, searchCatalog, type CatalogEntry, type IfraState, type MaterialFamily, type Weighing } from "./data/catalog";
-import { defaultOption, formLabel, makerIndex, plantIndex } from "./data/plants";
+import { casForm, normalize, type CatalogEntry, type Weighing } from "../lib/catalog/catalog";
+import { makerIndex, plantIndex } from "../lib/catalog/plants";
 import { texts } from "../i18n/bench";
 import {
   addOwnDiluent,
@@ -29,15 +29,15 @@ import {
   type MaterialPrefs,
 } from "./prefs";
 import { proposedWeighing } from "./assumptions";
-import { familyLook } from "./family";
 import { dilutionText, initials } from "./format";
-import { IconText } from "./Icon";
-import { FamilyIcon, MaterialChip } from "./FamilyIcon";
+import { MaterialChip } from "../ui/FamilyIcon";
 import { newId } from "./state";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { shortName } from "../dilution/grid";
-import { inMyLibrary, LIBRARIES, type Library } from "./library";
+import { LIBRARIES, type Library } from "../lib/catalog/library";
+import { materialResults, type MaterialResult } from "../lib/catalog/results";
+import { MaterialResultRow } from "../ui/MaterialResultRow";
 import { FailureNote } from "../FailureNote";
 import { Chip, Pill } from "../ui/Chip";
 
@@ -51,47 +51,13 @@ export interface AddBarHandle {
 }
 
 type Result =
-  | {
-      kind: "material";
-      material: Material;
-      tag: string | null;
-      cas: string;
-      code?: string;
-      state?: IfraState;
-      standardName?: string;
-      /** Beside a trade name, the chemical one (P38). */
-      chemicalName?: string;
-      tradeCode?: string;
-      icon?: string;
-      iconMark?: string;
-      iconType?: string;
-      family?: MaterialFamily;
-      /** The shop's name it was found by, when its own names do not say what was typed. */
-      shopName?: string;
-      /** The glossary's name, when the user knows it by another (P56). */
-      glossaryName?: string;
-      /** The other name of the bottle that was typed: it becomes the user's name (P56). */
-      bottleName?: string | null;
-      /** The tick of P62: the material is documented by its manufacturer's certificate; the maker's name. */
-      documented?: string;
-      /** From Maese Lab's catalogue (2026-11-14). */
-      maese?: true;
-      /** A natural's form and variant, as its chip says them (P54). */
-      form?: string;
-      variant?: string;
-      /**
-       * The row of a plant (P54): its forms, one chip each, and the one it starts on. The fields above
-       * are those of that option; the chip the user moves to is in the bar's state.
-       */
-      plant?: { readonly key: string; readonly name: string; readonly options: readonly MaterialResult[]; readonly at: number };
-    }
+  | MaterialResult
   | { kind: "create"; name: string }
   /** A formula not yet kept as a material (2026-10-19): choosing it keeps it, and it is poured as one. */
   | { kind: "formula"; id: string; name: string; place: string }
   /** What was typed cannot be a material: a CAS that is not in the glossary (P56). */
   | { kind: "note"; text: string };
 
-type MaterialResult = Extract<Result, { kind: "material" }>;
 
 const samePercent = (a: string, b: string) => a.replace(",", ".") === b.replace(",", ".");
 
@@ -206,71 +172,6 @@ function Switch(props: { checked: boolean; label: string; title?: string; classN
   );
 }
 
-/**
- * The chips of a plant's row (P54): one per form, in order, and under the row, while it is the active
- * one, the variants of the form it is on. A form with one option is chosen with a click; one with
- * variants is marked first, and its variant (or the form again) is chosen. A form with no IFRA data
- * has a dashed border (§1.2).
- */
-function PlantChips(props: {
-  plant: NonNullable<MaterialResult["plant"]>;
-  on: Result;
-  active: boolean;
-  onMark: (at: number) => void;
-  onChoose: (r: Result) => void;
-}) {
-  const { plant, on } = props;
-  const form = on.kind === "material" ? on.form : undefined;
-  const forms = [...new Set(plant.options.map((o) => o.form ?? ""))];
-  const variants = plant.options.map((o, at) => ({ o, at })).filter(({ o }) => o.form === form);
-  const press = (e: { preventDefault(): void; stopPropagation(): void }, act: () => void) => {
-    e.preventDefault();
-    e.stopPropagation();
-    act();
-  };
-  return (
-    <>
-      {forms.length > 1 && (
-      <span className="plant-forms">
-        {forms.map((f) => {
-          const at = plant.options.findIndex((o) => (o.form ?? "") === f);
-          const first = plant.options[at];
-          const several = plant.options.filter((o) => (o.form ?? "") === f).length > 1;
-          return (
-            <button
-              key={f}
-              type="button"
-              tabIndex={-1}
-              className={["form-chip", f === form ? "on" : "", first.state === "sin-dato" ? "nodata" : ""].join(" ").trim()}
-              title={`${first.code ?? ""} · ${first.material.name}`}
-              onMouseDown={(e) => press(e, () => (several && f !== form ? props.onMark(at) : props.onChoose(f === form ? on : first)))}
-            >
-              {formLabel(f)}
-            </button>
-          );
-        })}
-      </span>
-      )}
-      {props.active && variants.length > 1 && (
-        <span className="plant-variants">
-          {variants.map(({ o, at }) => (
-            <button
-              key={o.material.key}
-              type="button"
-              tabIndex={-1}
-              className={["form-chip", on.kind === "material" && o.material.key === on.material.key ? "on" : "", o.state === "sin-dato" ? "nodata" : ""].join(" ").trim()}
-              title={`${o.code ?? ""} · ${o.material.name}`}
-              onMouseEnter={() => props.onMark(at)}
-              onMouseDown={(e) => press(e, () => props.onChoose(o))}
-            >
-              {o.variant || t.plainVariant}
-            </button>
-          ))}
-        </span>
-      )}
-    </>
-  );
-}
 
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
@@ -485,9 +386,6 @@ export function AddBar(props: {
     if (selected || q === "") {
       return [];
     }
-    // «My library»: your versions, what you have and the diluents; «All materials», the whole catalogue (2026-11-14).
-    const inLibrary = (e: CatalogEntry) => library === "all" || inMyLibrary(e, props.have);
-    const pool = props.entries.filter(inLibrary);
     // The provisional ones are yours, in both; the formulas and accords, with their switch.
     const session: Result[] = props.sessionMaterials
       .filter((m) => (m.kind === "formula" ? formulas : true) && normalize(m.name).includes(q))
@@ -501,80 +399,9 @@ export function AddBar(props: {
     const pendingFormulas: Result[] = formulas
       ? (props.pendingFormulas ?? []).filter((f) => normalize(f.name).includes(q)).map((f) => ({ kind: "formula", id: f.id, name: f.name, place: f.place }))
       : [];
-    const words = q.split(" ");
-    const says = (name: string) => words.every((w) => normalize(name).includes(w));
-    const shopName = (e: CatalogEntry) =>
-      e.shopNames && !says(`${e.material.name} ${e.chemicalName} ${e.code} ${e.cas}`) ? e.shopNames.find(says) : undefined;
-    // Found by another name of the bottle («dartanol»), that is the user's name for it;
-    // by the glossary's own name, the user's is dropped; by code or CAS, it stays (P56).
-    const bottleName = (e: CatalogEntry): string | null | undefined => {
-      if (says(e.material.name)) {
-        return null;
-      }
-      return e.aliases?.find(says);
-    };
-    const toResult = (e: CatalogEntry): MaterialResult => ({
-      kind: "material",
-      material: userNameOf(e.material.key) ? { ...e.material, name: userNameOf(e.material.key)! } : e.material,
-      ...(userNameOf(e.material.key) && userNameOf(e.material.key) !== e.material.name ? { glossaryName: e.material.name } : {}),
-      bottleName: bottleName(e),
-      tag: e.group === "diluent" ? "diluyente" : e.unreviewed ? t.unreviewed : null,
-      cas: e.cas,
-      code: e.code,
-      icon: e.icon,
-      ...(e.iconMark ? { iconMark: e.iconMark } : {}),
-      ...(e.iconType ? { iconType: e.iconType } : {}),
-      ...(e.state ? { state: e.state } : {}),
-      ...(e.standardName ? { standardName: e.standardName } : {}),
-      ...(e.tradeName ? { chemicalName: e.chemicalName } : {}),
-      ...(e.tradeCode ? { tradeCode: e.tradeCode } : {}),
-      ...(e.family ? { family: e.family } : {}),
-      ...(shopName(e) ? { shopName: shopName(e) } : {}),
-      ...(e.plant ? { form: e.plant.form, variant: e.plant.variant } : {}),
-      ...(e.documented ? { documented: e.maker?.name ?? "" } : {}),
-      ...(props.maese?.has(e.material.key) ? { maese: true } : {}),
-    });
-    // The naturals of one plant are one row, with a chip per form (P54); the rest, one row each.
     const used = (key: string) => props.sessionMaterials.some((m) => m.key === key) || prefsOf(key).last !== undefined;
-    const found: Result[] = [];
-    const folded = new Set<string>();
-    for (const e of searchCatalog(pool, query, 30)) {
-      // A general material and its manufacturers' products are one row, a chip per maker (P62); the
-      // user's product goes first, since it is the one documented.
-      const generalKey = e.maker?.general ?? (makers.has(e.material.key) ? e.material.key : undefined);
-      // In «My library», only the chips of what is in it: the common you do not have stays out.
-      const made = generalKey && !e.plant ? makers.get(generalKey)?.filter(inLibrary) : undefined;
-      if (made && generalKey) {
-        const key = `maker:${generalKey}`;
-        if (folded.has(key)) {
-          continue;
-        }
-        folded.add(key);
-        const options = made.map((o) => ({ ...toResult(o), form: o.maker ? o.maker.name : "general", variant: "" }));
-        const at = Math.max(0, made.indexOf(e));
-        const general = made[0];
-        found.push({ ...options[at], plant: { key, name: userNameOf(general.material.key) ?? general.material.name, options, at } });
-        if (found.length >= 10) {
-          break;
-        }
-        continue;
-      }
-      const forms = e.plant ? plants.get(e.plant.key)?.filter(inLibrary) : undefined;
-      if (forms && e.plant) {
-        if (folded.has(e.plant.key)) {
-          continue;
-        }
-        folded.add(e.plant.key);
-        const options = forms.map(toResult);
-        const at = defaultOption(forms, e, words, shopName(e) !== undefined, used);
-        found.push({ ...options[at], plant: { key: e.plant.key, name: e.plant.name, options, at } });
-      } else {
-        found.push(toResult(e));
-      }
-      if (found.length >= 10) {
-        break;
-      }
-    }
+    // The same rows as every search of a material (lib/catalog/results.ts): the dilutions' pickers read them too.
+    const found: Result[] = materialResults(props.entries, query, { library, have: props.have, maese: props.maese, ownName: userNameOf, used }, { plants, makers });
     // The catalogue's ranking leads (F-04): a session or pending name does not push the exact common match down.
     const all = [...found, ...session, ...pendingFormulas];
     const exact = all.some((r) => r.kind === "material" && normalize(r.material.name) === q);
@@ -978,51 +805,7 @@ export function AddBar(props: {
                     <span className="muted tiny"> {t.keptOnChoosing}</span>
                   </span>
                 ) : (
-                  <>
-                    {r.icon &&
-                      (() => {
-                        // The icon carries the family's colour, and says it on hover (P48).
-                        const look = familyLook(r.family);
-                        const title = r.code && r.code !== r.icon ? `${r.code} · ${look.title}` : look.title;
-                        return <FamilyIcon icon={{ text: r.icon, mark: r.iconMark, type: r.iconType }} family={r.family} title={title} />;
-                      })()}
-                    <span className="result-name">
-                      <span className="primary">
-                        {plant ? plant.name : r.material.name}
-                        {r.kind === "material" && r.documented !== undefined && (
-                          <span className="documented" title={t.documented(r.documented)}>
-                            ✓
-                          </span>
-                        )}
-                        {r.tradeCode && (
-                          <span className="trade-code">
-                            <IconText text={r.tradeCode} mark={r.iconMark} />
-                          </span>
-                        )}
-                      </span>
-                      {r.chemicalName && <span className="chemical">{r.chemicalName}</span>}
-                      {r.glossaryName && <span className="chemical">{t.inGlossary(r.glossaryName)}</span>}
-                      {r.shopName && <span className="chemical">{t.inShop(r.shopName)}</span>}
-                      {r.standardName && (
-                        <span className="standard">
-                          {r.standardName} · {t.standard}
-                        </span>
-                      )}
-                    </span>
-                    {r.tag && <Chip tone="quiet">{r.tag}</Chip>}
-                    {r.kind === "material" && r.maese && (
-                      <Chip tone="quiet" className="maese-pill" title={t.maeseHelp}>
-                        {t.maese}
-                      </Chip>
-                    )}
-                    {r.state && (
-                      <span className={`state state-${r.state}`} title={t.stateHelp[r.state]}>
-                        {t.state[r.state]}
-                      </span>
-                    )}
-                    {r.cas && <span className="num cas">{r.cas}</span>}
-                    {plant && <PlantChips plant={plant} on={r} active={i === highlight} onMark={(at) => setChips({ ...chips, [plant.key]: at })} onChoose={choose} />}
-                  </>
+                  <MaterialResultRow result={r} plant={plant} active={i === highlight} onMark={(at) => plant && setChips({ ...chips, [plant.key]: at })} onChoose={choose} ifra />
                 )}
               </li>
               );

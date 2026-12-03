@@ -81,6 +81,7 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
 | G | Rematar el buscador común | #125 | `v3/src/` | Lo de Maese |
 | H | Archivar material, frascos y etiquetas | — | `v3/src/`, esquema | Automático o con pregunta |
 | I | Scrape de Première Peau | — | `migracion-v3/web/`, desde el PC | Qué campos entran |
+| J | Lo que dejó la #125 en diluciones | #125 | `v3/src/`, tanda de cuenta | Los frascos de fábrica |
 
 ### A · Inventario de datasets y huecos
 - **Qué:** una tabla de todo dataset que haya (repos, `migracion-v3/`, el laboratorio y la carpeta del PC),
@@ -179,3 +180,23 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   navegador, despacio y respetando su `robots.txt`. Uso personal: la web no dice licencia.
 - **Hecho cuando:** `migracion-v3/web/premierepeau/` con el script, la tabla y un informe de cuánto es
   propio y cuánto coincide con TGSC; nada en `v3/datos/` sin tanda aprobada.
+
+### J · Lo que dejó la #125 en diluciones
+*Añadida el 2026-12-03 por el hilo «Aplicar los arreglos de Diluciones de la bandeja», al fusionar la #125. El
+usuario: «si algo queda pendiente dejalo en la propia bandeja de esta repo».*
+- **Qué:**
+  1. **Probar con tu cuenta** la hoja del 2-dic: las 8 filas que no entraban (Guaiacol 10 %, Cinnamalva
+     9,96 %, Tropicalia, Levistamel, C12 MNA…) tienen que entrar con su frasco propuesto, y el desplegable de
+     frasco de partida tiene que verse en «Add & weigh». Solo se vio con un catálogo de prueba.
+  2. **El nombre que das a un material en el banco** (P56, `bench/prefs.ts`) no llega a los selectores de
+     diluciones: vive en la memoria del banco. Para que el buscador sea el mismo del todo, ese nombre tendría
+     que salir de ahí (a la base o a lo común).
+  3. **El chip «general» punteado** en las diluciones: en el formulador el borde punteado quiere decir «sin
+     dato IFRA», y en las diluciones, donde no se enseña IFRA, no dice nada. Quitarlo fuera del formulador.
+  4. **Frascos de fábrica sin dar de alta**: heliotropina (25 % DPG) y geosmina (1 % DPG), por la bandeja
+     del laboratorio del 3-dic. Va en una tanda de cuenta, que aprueba el usuario.
+  5. **El ajenjo del 26-oct** guardado como «Mugwort (Artemisia vulgaris)»: lo lleva el hilo «Corregir
+     nombres de artemisas en diluciones»; aquí solo se apunta.
+  6. **Marcar como llevada** la entrada del 3-dic en `../Perfumery/app/entradas.md`: está en la rama
+     `claude/regla-xlsx-importable` del laboratorio, no en `master`, y se marca cuando llegue allí.
+- **Hecho cuando:** 1 visto con tu cuenta; 2 y 3 con prueba; 4 cargada con su tanda.

@@ -24,6 +24,7 @@ import { Button } from "../Button";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { MaterialPicker } from "../ui/MaterialPicker";
 import { pickOptionsOf } from "../db/material-search";
+import { searchEntriesOf } from "../db/v3-repository";
 import { Pill } from "../ui/Chip";
 
 const t = texts.tasting;
@@ -346,7 +347,7 @@ function AddStrip({
         <MaterialPicker
           label={t.material}
           placeholder={t.pickMaterial}
-          options={options}
+          options={options} entries={searchEntriesOf(data)}
           onPick={(id) => {
             setMaterialId(id);
             setBottle(latestDilution(data.catalog.dilutions.get(id))?.id ?? "");
