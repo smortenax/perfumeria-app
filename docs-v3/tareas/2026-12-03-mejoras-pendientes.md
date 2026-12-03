@@ -104,6 +104,12 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   (ya en la lista de A), SuperScent / OdorDB y [Leffingwell](http://www.leffingwell.com/products.htm) (ya vía Pyrfume;
   mirar si sus productos traen más). Algunas hablan de **combinaciones de materiales y acordes**: es un campo
   nuevo (pairings), que el inventario apunta aparte. Por cada una: qué campos da, si copia a TGSC, licencia.
+- **Ir directamente a los fabricantes (usuario, 2026-12-03):** Givaudan Fragrance Index, IFF Compendium
+  (sintéticos, y **LMR Naturals** para extractos naturales), dsm-firmenich Perfumery Catalog, Symrise
+  Perfumery Ingredients, Mane Compendium y Robertet Raw Materials Catalog. Givaudan, Symrise y dsm-firmenich ya
+  salieron en E-20261203-2 (uso y horas de sus moléculas); **nuevos: IFF y LMR Naturals, Mane y Robertet**.
+  LMR es lo primero que mirar: si da horas o fuerza de sus naturales, tapa el hueco que ninguna fuente abierta
+  tapa. Lo del fabricante sobre su propio producto es evidencia buena (regla de la app); no copia a TGSC.
 - **Hecho cuando:** `inventario-datasets.md` con la tabla campo × fuente y la lista de huecos; nada escrito
   en `v3/datos/`.
 - **Para lanzar:** «Tarea A de docs-v3/tareas/2026-12-03-mejoras-pendientes.md: inventario de datasets y
