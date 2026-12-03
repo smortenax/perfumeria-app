@@ -39,3 +39,23 @@ decisión y tanda aprobada.
   recomendado: van a la tarea A como fuentes nuevas y aquí entrarían con su propia calibración.
 - La decisión del usuario: margen de PerfuMate, qué hacer con lo copiado, si Keller entra, y la V3-n nueva
   que cambie V3-97.
+
+## Banco de métodos (2026-12-03, segunda prueba)
+
+El usuario, 2026-12-03: «prueba otros metodos de adicion de los materiales, y no solo de fuerza sino de otras
+variables que discrepen … una vez se tiene ese metodo se guarde eso conjunto con los otros que no han ido tan
+bien, cuando se tengan el resto de fuentes se volvera a probar».
+
+- `metodos.py` guarda **todos** los métodos (fracción, media, mediana, fuente preferida, ponderada por margen
+  supuesto, ponderada por fiabilidad medida y, para horas, la media aritmética) y los compara dejando una fuente
+  fuera y prediciéndola con las otras dos, sobre los mismos materiales. `metodos-resultados.md` es su salida.
+- **Se vuelve a correr cada vez que entre una fuente nueva** (tarea A): se añade su lectura arriba del script y
+  se mira si cambia el ganador.
+- **Resultado de hoy: no hay ganador claro.** En fuerza (95 materiales con tres fuentes) todos los métodos
+  calibrados fallan entre 1,22 y 1,27 puntos y la fracción 1,29; el primero no gana a ninguno en el 95 % de los
+  remuestreos. En horas solo hay 16 materiales con tres fuentes, y gana «tal cual» porque PerfuMate copia las
+  horas de TGSC (213 de 362 idénticas, con el tope de 400 h): la copia acierta siempre, así que esa prueba no vale.
+- **El impacto de PerfuMate no copia la palabra de TGSC:** donde copia las horas, la fuerza coincide *peor*
+  (1,25 frente a 0,95), así que el impacto es una opinión propia y puede votar.
+- Falta: el patrón del usuario (que puntúe 20-30 materiales a su baremo) y las fuentes nuevas, sobre todo de
+  horas, donde hoy no hay tres fuentes independientes.

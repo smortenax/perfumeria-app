@@ -124,6 +124,11 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   `fuerza-prueba.csv`). Solo lectura. «medium» de TGSC = 6 y «high» = 8 de PerfuMate; la escala de 10 no sale
   más fiable que la palabra (±1,2 frente a ±0,8, medido en 95 CAS); PerfuMate copia las horas de TGSC en el
   45 % de los CAS comunes; 453 de 609 comunes tendrían cifra (hoy 395).
+- **Banco de métodos (2026-12-03):** el usuario pidió probar varios métodos, también para otras variables,
+  guardar todos y repetir la prueba cuando lleguen fuentes nuevas. `migracion-v3/web/fuerza/metodos.py`
+  (fuerza y horas), prueba de dejar una fuente fuera. Hoy **no hay ganador claro** (diferencias dentro del
+  ruido); en horas no hay tres fuentes independientes. *Propuesta de la sesión:* que el usuario puntúe 20-30
+  materiales a su baremo como patrón, y repetir la prueba tras la tarea A.
 
 ### C · Cerrar familias y abreviaturas
 - **Qué:** pasar por el usuario los tres CSV pendientes (§2), meterlos en una tanda, y proponer abreviatura
