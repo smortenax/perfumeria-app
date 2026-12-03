@@ -142,8 +142,9 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   tanda 8), 31 566 afirmaciones de 18 fuentes, cada una con su base, su cita y su `origen` (una copia no suma voto).
   `afirmaciones.csv` y la sqlite no se suben (pesan y llevan textos de TGSC y otros que no se redistribuyen):
   copia en los archivos del proyecto, `maestra-materiales/`. Las lecturas web (Zarzo, Takasago, casas, Bedoukian,
-  RIFM) están en `migracion-v3/maestra/lecturas/`, **sin comprobar contra una copia guardada**. **Sigue:** bajar
-  desde el PC lo de la lista del informe y volver a correr con `--pc`; luego, B (escala de fuerza) y E.
+  RIFM) están en `migracion-v3/maestra/lecturas/`; Takasago y Zarzo ya se leen de sus PDF, bajados desde el PC con
+  `bajar_pc.py` junto con PubChem y ClassyFire. **Sigue:** los artículos del RIFM y dos fichas de casa, a mano;
+  luego, B (escala de fuerza) y E.
 
 ### E · De la lista maestra a la app
 - **Qué:** un script de `migracion-v3/` que compara la lista maestra con `v3/datos/` y escribe una tanda con

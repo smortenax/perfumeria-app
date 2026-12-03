@@ -376,10 +376,103 @@ if A.pc and os.path.isdir(A.pc):
                 path = ' > '.join(x['name'] for x in [j.get('kingdom'), j.get('superclass'), j.get('class'), j.get('subclass')] if x)
                 claim(k, 'categoria_quimica', path, 'clase de ClassyFire (ChemOnt)', 'classyfire', path, 'http://classyfire.wishartlab.com/entities/%s' % r['inchikey'], c)
 
+# --- los PDF bajados desde el PC: se leen con script y sustituyen a la lectura web de la misma fuente
+VERIF = []  # (fuente, material, campo, lectura web, PDF)
+SUSTITUIDAS = set()
+def web_rows(name):
+    f = os.path.join(HERE, 'lecturas', name)
+    return rd(f) if os.path.exists(f) else []
+TKPDF = os.path.join(A.pc, 'pdf', 'takasago-compendium-2022.pdf') if A.pc else ''
+if TKPDF and os.path.exists(TKPDF):
+    import subprocess
+    L = subprocess.run(['pdftotext', '-layout', TKPDF, '-'], capture_output=True, text=True).stdout.split('\n')
+    heads = [i for i, l in enumerate(L) if re.match(r'^\s{30,}CAS No\.\s+(\S+)\s*$', l)]
+    TKU = FUENTE['takasago'][3]
+    tk = {}
+    for j, h in enumerate(heads):
+        B = L[h:heads[j + 1] if j + 1 < len(heads) else len(L)]
+        c = ok(re.search(r'CAS No\.\s+(\S+)', B[0]).group(1))
+        txt = [l.strip() for l in B[1:16] if l.strip()]
+        name = next((t for t in txt if not re.search(r'Sustainable|High|Impact|Biobased|ngredients|impact|Captive', t)), '')
+        odor = next((t for t in txt[txt.index(name) + 1:] if t.isupper() and len(t) > 3), '') if name in txt else ''
+        i = [k for k, l in enumerate(B) if 'TENACITY ON BLOTTER' in l]
+        ten = use = None
+        if i:
+            k = i[0]; col = B[k].index('TYPICAL USE LEVEL')
+            for l in B[k + 1:k + 5]:
+                if ten is None and re.match(r'^\s*[<>]?\s*\d+\s+[<>]?\s*\d+\s+[<>]?\s*\d+', l): ten = re.sub(r'\s+', ' ', l[:col - 15].strip())
+                if use is None and len(l) > col - 8 and l[col - 8:].strip(): use = l[col - 8:].strip()
+        tech = '\n'.join(B)
+        mw = re.search(r'Molecular Weight\s+([\d.]+)', tech); vp = re.search(r'Vapor Pressure\s+(.+?)\s*$', tech, re.M)
+        tk.setdefault(c, []).append(name)
+        for k2 in each_cas(c):
+            cita = '%s · CAS No. %s · %s · TENACITY ON BLOTTER (HOURS DAYS WEEKS) %s · TYPICAL USE LEVEL %s' % (name, c, odor, ten, use)
+            nota = 'leído del PDF con pdftotext por maestra.py'
+            if use: claim(k2, 'uso', use, '% en concentrado (typical use level de Takasago; «has no regulatory significance»)', 'takasago', cita, TKU, 'CAS ' + c, nota=nota)
+            if ten: claim(k2, 'horas_tira', ten, 'tenacidad en tira (Takasago): horas, días y semanas, tal como la da la ficha', 'takasago', cita, TKU, 'CAS ' + c, nota=nota)
+            for w in odor.split(): claim(k2, 'descriptor', w.lower(), 'palabra de olor de Takasago', 'takasago', cita, TKU, 'CAS ' + c, nota=nota)
+            if mw: claim(k2, 'peso_molecular', num(mw.group(1)), 'g/mol', 'takasago', 'Molecular Weight %s' % mw.group(1), TKU, 'CAS ' + c, nota=nota)
+            if vp: claim(k2, 'presion_vapor_texto', vp.group(1).strip(), 'texto (cada uno con su unidad)', 'takasago', 'Vapor Pressure %s' % vp.group(1).strip(), TKU, 'CAS ' + c, nota=nota)
+    SUSTITUIDAS.add('takasago.csv')
+    pdfv = {(cl['material_id'], cl['campo']): cl['valor'] for cl in CLAIMS if cl['fuente'] == 'takasago' and cl['campo'] in ('uso', 'horas_tira')}
+    for r in web_rows('takasago.csv'):
+        if r['campo'] in ('uso', 'horas_tira'):
+            VERIF.append(('takasago', r['material'], r['campo'], r['valor'], pdfv.get((r['material_id'], r['campo']), '(no está)')))
+ZZPDF = os.path.join(A.pc, 'pdf', 'zarzo-2013-sensors.pdf') if A.pc else ''
+if ZZPDF and os.path.exists(ZZPDF):
+    import pdfplumber
+    ZU = 'https://doi.org/10.3390/s130100463'
+    BASE = {'CS': 'coeficiente de sustantividad CS de Poucher (1-100), según Zarzo 2013, tabla 3 (no son horas)',
+            'SI': 'índice de sustantividad SI (0-100) deducido por Zarzo de la H&R Fragrance Guide (no es una medida)',
+            'SGS': 'horas, «Substantivity (hours) according to www.thegoodscentscompany.com» (Zarzo 2013, tabla 3)',
+            'EI': 'índice de evaporación EI de Appell (Zarzo 2013, tabla 3)'}
+    zz = {}
+    with pdfplumber.open(ZZPDF) as pdf:
+        for pg in pdf.pages:
+            if 'Table 3. Substantivity parameters' not in (pg.extract_text() or ''): continue
+            W = pg.extract_words()
+            hdr = [w for w in W if w['text'] == 'Material']
+            top0 = hdr[0]['top']
+            cols = {w['text']: w['x1'] for w in W if abs(w['top'] - top0) < 3 and w['text'] in ('CS', 'SI', 'SGS', 'EI')}
+            cols['SGS'] = cols.get('SGS', (cols['SI'] + cols['EI']) / 2)
+            sf = [w for w in W if w['text'] in ('fresh', 'Sfresh') and w['x0'] > 400 and abs(w['top'] - top0) < 8]  # la cabecera «Sfresh» sale partida en «S» + «fresh»
+            rows = collections.OrderedDict()
+            for w in W:
+                if w['top'] > top0 + 5: rows.setdefault(round(w['top']), []).append(w)
+            for t, ws in rows.items():
+                ws.sort(key=lambda w: w['x0'])
+                nm = ' '.join(w['text'] for w in ws if w['x1'] < 170)
+                if not nm or nm[0].islower() or len(zz) >= 44: continue
+                vals = {}
+                for w in ws:
+                    if w['x1'] < 170 or w['x1'] > 290: continue
+                    cname = min(cols, key=lambda k: abs(cols[k] - w['x1']))
+                    vals[cname] = w['text']
+                fr = [w for w in ws if sf and abs(w['x1'] - sf[0]['x1']) < 12]
+                if fr: vals['Sfresh'] = fr[0]['text']
+                if vals: zz[nm] = vals
+            break
+    SUSTITUIDAS.add('zarzo2013.csv')
+    names = {}
+    for r in web_rows('zarzo2013.csv'): names.setdefault(r['cita'].split(' | ')[0].strip(), (r['material_id'], r['nota']))
+    for nm, (mid, nota) in sorted(names.items()):
+        v = zz.get(nm)
+        if not v: continue
+        cita = '%s | ' % nm + ' | '.join('%s %s' % (k, v[k]) for k in ('CS', 'SI', 'SGS', 'EI', 'Sfresh') if k in v)
+        for k in ('CS', 'SI', 'SGS', 'EI'):
+            if k in v: claim(mid, 'sustantividad_zarzo', v[k], BASE[k], 'zarzo2013', cita, ZU, 'nombre', origen='tgsc' if k == 'SGS' else 'zarzo2013',
+                             nota='leído del PDF con pdfplumber por maestra.py; casado por nombre en la lectura web: ' + nota)
+        if 'Sfresh' in v: claim(mid, 'frescor_zarzo', v['Sfresh'], 'puntuación de frescor Sfresh (Zarzo 2013, tabla 3)', 'zarzo2013', cita, ZU, 'nombre', nota='leído del PDF con pdfplumber por maestra.py')
+        for r in web_rows('zarzo2013.csv'):
+            if r['material_id'] == mid:
+                u = r['unidad_base']
+                col = 'SGS' if 'Good Scents' in u else 'Sfresh' if 'Sfresh' in u else 'EI' if ' EI ' in u else 'CS' if ' CS ' in u else 'SI' if ' SI ' in u else None
+                if col: VERIF.append(('zarzo2013', r['material'], col, r['valor'], v.get(col, '(vacío)')))
+
 # --- lecturas de la web y del PC (lecturas/*.csv): cada fila con su cita y su URL
 LECT = os.path.join(HERE, 'lecturas')
 for f in sorted(os.listdir(LECT)) if os.path.isdir(LECT) else []:
-    if not f.endswith('.csv'): continue
+    if not f.endswith('.csv') or f in SUSTITUIDAS: continue
     for r in rd(os.path.join(LECT, f)):
         if r['material_id'] in M and r['valor'].strip():
             o = r.get('origen') or ('tgsc' if 'Good Scents' in r['unidad_base'] else r['fuente'])  # la columna SGS de Zarzo es TGSC
@@ -511,8 +604,12 @@ for k, m in M.items():
                              ('logp', 'logp', ('opera',)), ('densidad', 'densidad', ())]:
         v, n, st, det = numeric(k, campo, pref)
         r[col] = v; r[col + '_fuentes'] = n; r[col + '_estado'] = st; r[col + '_valores'] = det
-    fs = collections.OrderedDict()
-    for c in sorted(CL[k].get('formula', []), key=lambda c: (c['origen'] != 'pubchem', c['fuente'] != 'rdkit', c['origen'])): fs.setdefault(c['valor'], set()).add(c['origen'])
+    fs = collections.OrderedDict(); shown = {}
+    def elems(f):  # «C8H17ON» y «C8H17NO» son la misma fórmula: se comparan los átomos, se enseña la de la fuente
+        return tuple(sorted(collections.Counter({e: int(n or 1) for e, n in re.findall(r'([A-Z][a-z]?)(\d*)', f)}).items())) or f
+    for c in sorted(CL[k].get('formula', []), key=lambda c: (c['origen'] != 'pubchem', c['fuente'] != 'rdkit', c['origen'])):
+        e = elems(c['valor']); shown.setdefault(e, c['valor']); fs.setdefault(e, set()).add(c['origen'])
+    fs = collections.OrderedDict((shown[e], o) for e, o in fs.items())
     r['formula'] = next(iter(fs)) if len(fs) == 1 else ''
     r['formula_estado'] = '' if not fs else ('en disputa: ' + ' | '.join('%s (%s)' % (f, ', '.join(sorted(o))) for f, o in fs.items()) if len(fs) > 1 else ('★' if len(next(iter(fs.values()))) >= 2 else 'una fuente'))
     r['presion_vapor_texto'], _ = listing(k, 'presion_vapor_texto', 3)
@@ -593,6 +690,14 @@ for col, what in [('umbral_mg_l_agua', 'umbral de olor'), ('horas_tira', 'horas 
     st = {'umbral_mg_l_agua': 'umbral_estado', 'horas_tira': 'horas_estado'}.get(col, col + '_estado')
     miss = [r for r in ROWS if not r[col] and not (r.get(st, '') or '').startswith('en disputa')]
     L.append('- **%s:** faltan en %d (%d moléculas, %d naturales y bases).' % (what, len(miss), sum(1 for r in miss if r['tipo'] == 'molecule'), sum(1 for r in miss if r['tipo'] != 'molecule')))
+if VERIF:
+    L.append('## Las lecturas web, comprobadas contra el PDF\n')
+    L.append('Con los PDF bajados desde el PC (`--pc`), Takasago y Zarzo se leen con script y su lectura web deja de usarse. Lo que dijo la lectura web frente al PDF:\n')
+    for fu in sorted({v[0] for v in VERIF}):
+        vv = [v for v in VERIF if v[0] == fu]
+        bad = [v for v in vv if v[3].replace(' ', '').replace('−', '-') != v[4].replace(' ', '').replace('−', '-')]
+        L.append('- **%s:** %d cifras, %d distintas del PDF%s' % (fu, len(vv), len(bad), (': ' + '; '.join('%s, %s: web «%s», PDF «%s»' % (v[1], v[2], v[3], v[4]) for v in bad[:25])) if bad else '.'))
+    L.append('')
 L.append(open(os.path.join(HERE, 'informe-fijo.md'), encoding='utf-8').read())
 open(os.path.join(OUT, 'informe.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('materiales', nm, 'afirmaciones', len(CL2))
