@@ -16,7 +16,7 @@
 | impacto_perfumate | 435 | 200 | — | — |
 | umbral_mg_l_agua | 86 | 85 | 0 | 0 |
 | umbral_metabolites_mg_l | 34 | 34 | — | — |
-| horas_tira | 374 | 191 | 129 | 27 |
+| horas_tira | 374 | 191 | 35 | 27 |
 | uso | 273 | 184 | — | — |
 | uso_p95_rifm | 18 | 18 | — | — |
 | horas_texto | 42 | 41 | — | — |

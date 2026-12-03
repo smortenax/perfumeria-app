@@ -118,6 +118,7 @@ def origin_of(s):
     t = (s or '').lower()
     if 'thegoodscents' in t or re.match(r'\W*(web: )?tgsc', t) or 'tgsc' in t[:40]: return 'tgsc'
     if 'perfumate' in t[:40]: return 'perfumate'
+    if t.startswith('lab:') and 'web' not in t[:10]: return '=laboratorio'  # copia de tu laboratorio: vota como lo que vota allí (se resuelve abajo)
     m = re.match(r'\W*(?:web: |lab: |appearance: )?([A-Za-zÀ-ÿ\' .&-]{2,30}?)[,:(]', s or '')
     return 'app:' + (m.group(1).strip().lower() if m else 'sin fuente')
 APPURL = 'https://github.com/smortenax/perfumeria-app/blob/main/v3/datos/materials.csv'
@@ -478,6 +479,13 @@ for f in sorted(os.listdir(LECT)) if os.path.isdir(LECT) else []:
             o = r.get('origen') or ('tgsc' if 'Good Scents' in r['unidad_base'] else r['fuente'])  # la columna SGS de Zarzo es TGSC
             claim(r['material_id'], r['campo'], r['valor'], r['unidad_base'], r['fuente'], r['cita'], r['url'], r.get('casado_por', ''), origen=o,
                   nota=('lectura de la web (%s), sin comprobar contra una copia guardada' % f) + ('; ' + r['nota'] if r.get('nota') else ''))
+
+# lo que la app copió de tu laboratorio vota como lo mismo en el laboratorio (casi siempre TGSC)
+labo = {}
+for c in CLAIMS:
+    if c['fuente'] == 'laboratorio': labo.setdefault((c['material_id'], c['campo'] if c['campo'] != 'fuerza_palabra_lab' else 'fuerza_palabra'), c['origen'])
+for c in CLAIMS:
+    if c['origen'] == '=laboratorio': c['origen'] = labo.get((c['material_id'], c['campo']), 'laboratorio')
 
 # ---------------------------------------------------------------- consenso, campo a campo
 CL = collections.defaultdict(lambda: collections.defaultdict(list))
