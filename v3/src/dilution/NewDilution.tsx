@@ -18,6 +18,8 @@ import { percentToFraction } from "../format/percent";
 import { massText, mgText, mgToUg } from "../format/mass";
 import { FailureNote } from "../FailureNote";
 import { Pill } from "../ui/Chip";
+import { startingPoints, startingText } from "./starting";
+import { shortName } from "./grid";
 
 const t = texts.dilutions;
 const w = t.window;
@@ -147,18 +149,15 @@ export function NewDilution({
           <div className="field nd-from" role="group" aria-label={w.from}>
             <span className="nd-label">{w.from}</span>
             <span className="pills">
-              <Pill pressed={!sourceId} onPress={() => setSourceId(null)}>
-                {w.pure}
-              </Pill>
-              {sources.map((d) => (
-                <Pill key={d.id} pressed={sourceId === d.id} onPress={() => setSourceId(d.id)} title={d.label ?? undefined}>
-                  {percent(d.fraction, 2)}
-                </Pill>
-              ))}
+              {materialId &&
+                startingPoints(data.catalog, materialId).map((p) => (
+                  <Pill key={p.id ?? ""} pressed={sourceId === p.id} onPress={() => setSourceId(p.id)} title={p.bottle?.label ?? undefined}>
+                    {startingText(data.catalog, materialId, p, (id) => shortName(data.catalog.materials.get(id)), texts.dilutions.weigh.start)}
+                  </Pill>
+                ))}
             </span>
           </div>
 
-          {!sourceId && factoryOf(materialId) && <p className="hint" role="note">{w.pureButFactory}</p>}
 
           <label className="field nd-target">
             {mode === "have" ? w.haveTarget : t.target}

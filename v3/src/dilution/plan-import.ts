@@ -1,12 +1,12 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog, CatalogMaterial as Material, Dilution } from "../db/catalog";
-import { factoryBottleOf } from "../db/factory";
 import { fold } from "../db/search";
 import { parseCsv } from "../lib/csv";
 import { percentToFraction } from "../format/percent";
 import { gramsToMgText } from "../format/mass";
 import type { WeighRow } from "./weigh";
 import { diluentsOf, inMyBench } from "../db/material-search";
+import { defaultStart, liveBottles, startingPoints, type StartingPoint } from "./starting";
 
 /**
  * «Import planned dilutions» (the user's inbox, 2026-11-25: dilute the Perfumiarz order of 19-nov in
@@ -178,18 +178,12 @@ export interface PlanMatch {
   readonly diluentId: string | null;
   /** The bottle it is weighed from, or null for pure: the one you picked, else the closest to from_pct. */
   readonly sourceId: string | null;
-  /** The material's live bottles it can be weighed from (pure is always there too). */
-  readonly sources: readonly string[];
+  /** Where it can be weighed from, in the pickers' order: as you have it first (starting.ts). */
+  readonly sources: readonly StartingPoint[];
   /** How the proposed bottle differs from what the sheet says; empty when it is the same, or you picked it. */
   readonly sourceOff: readonly SourceOff[];
   /** The diluent of the factory bottle the sheet names (from_diluent), found among the diluents. */
   readonly fromDiluentId: string | null;
-  /**
-   * A factory bottle of the material, when the sheet says pure (from_pct empty or 100): it does not stop
-   * the row (you may have the pure too), but says so, because weighing from the bottle as if it were pure
-   * would save ten times the material and lose its diluent.
-   */
-  readonly factoryHint: string | null;
   readonly problems: readonly PlanProblem[];
 }
 
@@ -271,10 +265,6 @@ function fromOf(planned: PlannedDilution): Ratio | null {
   return (inName && fractionOf(inName.replace(",", "."))) || Ratio.ONE;
 }
 
-/** The material's bottles it can be weighed from: not archived, that say their diluents; the newest first. */
-export function liveBottles(catalog: Catalog, materialId: string): Dilution[] {
-  return (catalog.dilutions.get(materialId) ?? []).filter((d) => !d.archivedAt && d.diluents.length > 0).sort((a, b) => (b.madeOn ?? "").localeCompare(a.madeOn ?? ""));
-}
 
 /** A diluent by its name or another of its names; «Alcohol 96º», «Ethanol 96 %»: also without its strength. */
 function solventOf(bySolvent: ReadonlyMap<string, string[]>, name: string): string | null {
@@ -284,23 +274,27 @@ function solventOf(bySolvent: ReadonlyMap<string, string[]>, name: string): stri
 /**
  * The bottle a row is weighed from, and what is off. Picked by you (an id, or null for pure): that one.
  * Else, from under 100 %: the closest of yours to that %, in the factory diluent the sheet names when one
- * of yours is in it; none of yours at all stops the row until you pick pure or add the bottle. Pure: none,
- * but a factory bottle of the material is pointed out (factoryHint). The % wanted must be under the bottle's.
+ * of yours is in it; none of yours at all stops the row until you pick pure or add the bottle. Pure (or empty): as
+ * you have it, its factory bottle if it came diluted (starting.ts). The % wanted must be under the bottle's.
  */
 function sourceOf(catalog: Catalog, planned: PlannedDilution, materialId: string | null, from: Ratio | null, fromDiluentId: string | null, picked: string | null | undefined) {
   const problems: PlanProblem[] = [];
   if (planned.fromDiluent && !fromDiluentId) problems.push("fromDiluent");
   const target = fractionOf(planned.fractionPct);
   const bottles = materialId ? liveBottles(catalog, materialId) : [];
-  const sources = bottles.map((d) => d.id);
-  const none = { sourceId: null, sources, sourceOff: [] as SourceOff[], fromDiluentId, factoryHint: null };
+  const sources = materialId ? startingPoints(catalog, materialId) : [];
+  const none = { sourceId: null, sources, sourceOff: [] as SourceOff[], fromDiluentId };
   if (!target || target.cmp(Ratio.ONE) >= 0 || (!from && picked === undefined)) return { ...none, problems: [...problems, "percent" as const] };
   const further = (f: Ratio) => (target.cmp(f) >= 0 ? (["further"] as const) : []);
   if (!materialId) return { ...none, problems: [...problems, ...further(from ?? Ratio.ONE)] };
   // A bottle picked for another material (you changed the material after) is forgotten.
   const chosen = bottles.find((d) => d.id === picked);
   if (picked === null || chosen) return { ...none, sourceId: chosen?.id ?? null, problems: [...problems, ...further(chosen?.fraction ?? Ratio.ONE)] };
-  if (from!.cmp(Ratio.ONE) >= 0) return { ...none, factoryHint: factoryBottleOf(catalog, materialId)?.id ?? null, problems: [...problems, ...further(Ratio.ONE)] };
+  // «Pure» in a sheet (from_pct empty or 100) is the material as you have it (the user, 2026-12-03): its factory bottle, if it came diluted.
+  if (from!.cmp(Ratio.ONE) >= 0) {
+    const asHad = bottles.find((d) => d.id === defaultStart(catalog, materialId));
+    return { ...none, sourceId: asHad?.id ?? null, problems: [...problems, ...further(asHad?.fraction ?? Ratio.ONE)] };
+  }
   const best = closestBottle(bottles, from!, fromDiluentId);
   if (!best) return { ...none, problems: [...problems, "source" as const] };
   const sourceOff: SourceOff[] = [];
