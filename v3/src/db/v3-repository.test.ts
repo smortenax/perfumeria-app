@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
-import type { GlossaryData } from "../db/useGlossary";
+import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "./catalog";
+import type { GlossaryData } from "./useGlossary";
 import { parseCsvRecords } from "../lib/csv";
-import { makerIndex } from "./data/plants";
+import { makerIndex } from "../lib/catalog/plants";
 import { DILUENT_NAMES, repositoryOfV3, v3IdOf } from "./v3-repository";
 
 /** Plan v3, step 8.2: the workbench's bar over the v3's catalog. Each case says the rule it checks. */

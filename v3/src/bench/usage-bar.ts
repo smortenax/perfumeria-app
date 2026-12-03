@@ -3,7 +3,7 @@ import { compose, type Composition } from "../core/compose";
 import { checkIfra, marginOf, type IfraBase, type IfraData, type IfraReport, type IfraSubstance } from "../core/ifra";
 import type { Change, Formula, SecondDiluent } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import type { UsageData } from "./data/catalog";
+import type { UsageData } from "../lib/catalog/catalog";
 import { carriedOf, type Carried } from "./material-card";
 import { readingIn } from "./ifra-panel";
 

@@ -9,7 +9,7 @@ import { compose } from "../src/core/compose";
 import { formatPercent } from "../src/core/display";
 import { F001_LINES, f001 } from "../src/core/fixtures/f001";
 import { eventOf } from "../src/bench/events";
-import { v3IdOf } from "../src/bench/v3-repository";
+import { v3IdOf } from "../src/db/v3-repository";
 import { SupabaseConnector } from "../src/db/connector";
 import { addEvent, createFormula, createWorkbench, deleteFormula, deleteWorkbench, FormulaInUse, freezeFormula, loadFormula, loadFormulas, loadFrozen, loadWorkbenches, moveFormula, renameWorkbench, usesOfFormula } from "../src/db/formulas";
 import { AppSchema, tables } from "../src/db/local/schema";

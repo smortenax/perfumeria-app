@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { Ratio } from "../src/core/arith/ratio";
 import { compose } from "../src/core/compose";
 import { checkIfra } from "../src/core/ifra";
-import { v3IdOf } from "../src/bench/v3-repository";
+import { v3IdOf } from "../src/db/v3-repository";
 import { SupabaseConnector } from "../src/db/connector";
 import { addEvent, createFormula, createWorkbench, loadFormula } from "../src/db/formulas";
 import { loadIfraLayer } from "../src/db/ifra-layer";

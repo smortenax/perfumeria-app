@@ -1,7 +1,7 @@
 import { Ratio } from "../core/arith/ratio";
 import { DILUENTS } from "../core/model/material";
 import type { GlossaryData } from "../db/useGlossary";
-import { DILUENT_NAMES } from "./v3-repository";
+import { DILUENT_NAMES } from "../db/v3-repository";
 import { fixedRatio } from "../format/numbers";
 import { isFactoryBottle } from "../db/factory";
 

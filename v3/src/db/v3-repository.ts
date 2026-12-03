@@ -1,11 +1,11 @@
-import { engineMaterial } from "../db/formulas";
-import type { IfraCardState } from "../db/to-ifra";
+import { engineMaterial } from "./formulas";
+import type { IfraCardState } from "./to-ifra";
 import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { texts as appTexts } from "../i18n/en";
-import type { GlossaryData } from "../db/useGlossary";
-import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "./data/catalog";
-import { searchFieldsOf } from "../db/material-search";
-import type { MaterialRepository } from "./data/repository";
+import type { GlossaryData } from "./useGlossary";
+import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "../lib/catalog/catalog";
+import { searchFieldsOf } from "./material-search";
+import type { MaterialRepository } from "../lib/catalog/repository";
 import { texts } from "../i18n/bench";
 
 /**
