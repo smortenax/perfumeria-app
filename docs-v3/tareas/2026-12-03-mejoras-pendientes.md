@@ -80,6 +80,7 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
 | F | Control de altas (agentes) | D, E | `migracion-v3/` y una skill | Las reglas |
 | G | Rematar el buscador común | #125 | `v3/src/` | Lo de Maese |
 | H | Archivar material, frascos y etiquetas | — | `v3/src/`, esquema | Automático o con pregunta |
+| I | Scrape de Première Peau | — | `migracion-v3/web/`, desde el PC | Qué campos entran |
 
 ### A · Inventario de datasets y huecos
 - **Qué:** una tabla de todo dataset que haya (repos, `migracion-v3/`, el laboratorio y la carpeta del PC),
@@ -87,6 +88,11 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   cuántos de tus materiales cubre y con qué licencia. Debajo, los **huecos por campo** y qué fuente
   nueva los taparía (para buscar mucho, encargo para Gemini, no búsqueda de Claude).
 - **Parte de:** `2026-12-01-datasets.md` §2; no repetirlo, completarlo con lo del PC y por campo.
+- **Ya buscado (2026-12-03, tres encargos a Gemini, cribados en S-RPA `encargos/hechos/E-20261203-1..3`):**
+  umbrales de olor (odt-prediction-ml, Metabolites 2025), sustantividad de 44 naturales, EssOilDB; el uso
+  habitual de las moléculas en las fichas de las casas (Takasago, Bedoukian, Givaudan, Symrise, Kao,
+  dsm-firmenich) y en el RIFM (percentil 95 en perfume fino). **Para la fuerza y las horas de los naturales
+  no hay fuente pública nueva** más allá de Première Peau (tarea I).
 - **Hecho cuando:** `inventario-datasets.md` con la tabla campo × fuente y la lista de huecos; nada escrito
   en `v3/datos/`.
 - **Para lanzar:** «Tarea A de docs-v3/tareas/2026-12-03-mejoras-pendientes.md: inventario de datasets y
@@ -157,3 +163,19 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
      usuario.**
 - **Hecho cuando:** archivar el material deja sus frascos y etiquetas fuera de las listas, y vuelven al
   desarchivarlo; prueba de los tres niveles.
+
+### I · Scrape de Première Peau
+- **Por qué:** el usuario, 2026-12-03: «creo que no se ha hecho un scrapping de la web valdría la pena
+  hacerla porque si es verdad que tiene mucha información incluso a veces habla de la evolución del tipo de
+  olor de los materiales durante las horas más allá de la intensidad». Es la única fuente nueva de horas e
+  intensidad de naturales que encontró Gemini (encargo E-20261203-3).
+- **Qué:** bajar las fichas del glosario (`premierepeau.com/pages/glossary-terms/…`) y sacar por material:
+  horas en mouillette, intensidad (1-5), tenacidad en palabras, la evolución del olor en el tiempo, CAS y
+  tipo. Guardar el texto citado de cada campo, como en el scrape de PerfuMate.
+- **Cuidado:** parte de lo que publica parece copiado de TGSC («Persistencia 400 horas al 100,00 %» es la
+  fórmula de TGSC; ya se descartó por eso en las altas de Maese de octubre). Marcar `derivada_de: TGSC`
+  cuando coincida con TGSC; solo lo propio suma voto, y como fuente de tienda.
+- **Dónde corre:** la web da 403 desde la nube; el script corre en el PC (Remote Control) o con el
+  navegador, despacio y respetando su `robots.txt`. Uso personal: la web no dice licencia.
+- **Hecho cuando:** `migracion-v3/web/premierepeau/` con el script, la tabla y un informe de cuánto es
+  propio y cuánto coincide con TGSC; nada en `v3/datos/` sin tanda aprobada.
