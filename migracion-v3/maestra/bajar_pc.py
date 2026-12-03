@@ -6,6 +6,7 @@
 #   pubchem.csv          propiedades de PubChem por CID (fórmula, peso, XLogP, InChIKey), una fila por CAS
 #   classyfire/<inchikey>.json   la clase química de ClassyFire (CC BY 4.0) de cada molécula
 #   pdf/…                los documentos de la lista de informe.md (Takasago, RIFM), si la web los da sin sesión
+# Si se corta, vuelve a lanzarlo igual: retoma donde se quedó (no repite lo ya bajado).
 # Después, en la nube o en el PC: maestra.py … --pc <carpeta>. Solo lee la web; no escribe en el repo.
 import csv, json, os, sys, time, urllib.parse, urllib.request
 
@@ -32,18 +33,24 @@ mols = [r for r in rows if r['tipo'] == 'molecule' and r['cas']]
 
 # 1. PubChem: CAS -> CID -> propiedades (5 peticiones por segundo como mucho, lo que pide PubChem)
 P = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/'
-out = []
+F = ['cas', 'cid', 'formula', 'peso', 'xlogp', 'inchikey', 'smiles']
+PC = os.path.join(OUT, 'pubchem.csv')
+# Retoma donde se quedó: lo que ya está en pubchem.csv no se vuelve a pedir
+out = list(csv.DictReader(open(PC, encoding='utf-8'))) if os.path.exists(PC) else []
+done = {r['cas'] for r in out}
+if not os.path.exists(PC):
+    with open(PC, 'w', newline='', encoding='utf-8') as f: csv.DictWriter(f, fieldnames=F, lineterminator='\n').writeheader()
 for r in mols:
+    if r['cas'] in done: continue
     t = get(P + 'name/%s/property/MolecularFormula,MolecularWeight,XLogP,InChIKey,IsomericSMILES/JSON' % urllib.parse.quote(r['cas']))
     time.sleep(0.25)
     if not t: continue
     try: p = json.loads(t)['PropertyTable']['Properties'][0]
     except Exception: continue
-    out.append(dict(cas=r['cas'], cid=p.get('CID', ''), formula=p.get('MolecularFormula', ''), peso=p.get('MolecularWeight', ''),
-                    xlogp=p.get('XLogP', ''), inchikey=p.get('InChIKey', ''), smiles=p.get('IsomericSMILES', '')))
-with open(os.path.join(OUT, 'pubchem.csv'), 'w', newline='', encoding='utf-8') as f:
-    w = csv.DictWriter(f, fieldnames=['cas', 'cid', 'formula', 'peso', 'xlogp', 'inchikey', 'smiles'], lineterminator='\n')
-    w.writeheader(); w.writerows(out)
+    row = dict(cas=r['cas'], cid=p.get('CID', ''), formula=p.get('MolecularFormula', ''), peso=p.get('MolecularWeight', ''),
+               xlogp=p.get('XLogP', ''), inchikey=p.get('InChIKey', ''), smiles=p.get('IsomericSMILES', ''))
+    out.append(row)
+    with open(PC, 'a', newline='', encoding='utf-8') as f: csv.DictWriter(f, fieldnames=F, lineterminator='\n').writerow(row)
 print('PubChem:', len(out), 'de', len(mols))
 
 # 2. ClassyFire, por InChIKey
