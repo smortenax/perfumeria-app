@@ -14,6 +14,8 @@
 
 **Labels y ajenjo (2026-12-02, PR #120 y #122, en `main`):** el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz (tandas 75 y 76); Labels › Materials guarda todos los batches en un desplegable, con los de antes del 25-11 sacados de tus frascos, uno por día.
 
+**Bandeja de mejoras (2026-12-03, PR #126):** `docs-v3/tareas/2026-12-03-mejoras-pendientes.md`: fuerza (dos escalas), familias y abreviaturas, lista maestra de datasets, buscadores, archivar; ocho tareas (A-H) listas para lanzar.
+
 **Tú, desde el PC:** cargar las tandas de tu cuenta pendientes (`cargar-laboratorio.ts <correo> --nube --tanda=…`): 68 (Peomosa) si no está, 73, 76 y, aprobada, la 78. Probar en la P15 la etiqueta de prueba y la de cada frasco. Mirar las fórmulas de los frascos sin «de fábrica» (Castoreum 20 %, Heliotropine 25 % DPG, Luminide 25 % DPG…) antes de dárselo.
 
 **Próxima tanda libre: la 79.**

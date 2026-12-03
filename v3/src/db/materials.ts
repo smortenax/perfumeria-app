@@ -272,7 +272,7 @@ export async function loadCatalog(db: LocalDb, userId: string): Promise<Catalog>
           label: d.label,
           materialMassUg: bigintFromText(d.materialMassUg),
           sourceDilutionId: d.sourceDilutionId,
-          archivedAt: d.archivedAt,
+          archivedAt: d.archivedAt, createdAt: d.createdAt,
           diluents: dilutionDiluentRows
             .filter((x) => x.dilutionId === d.id)
             .sort((a, b) => Number(a.position) - Number(b.position))
