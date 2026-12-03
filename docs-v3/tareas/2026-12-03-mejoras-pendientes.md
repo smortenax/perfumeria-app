@@ -95,6 +95,14 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   no hay fuente pública nueva** más allá de Première Peau (tarea I).
 - **Hecho cuando:** `inventario-datasets.md` con la tabla campo × fuente y la lista de huecos; nada escrito
   en `v3/datos/`.
+- **Estado (2026-12-03, hilo «Construir hoja maestra de materiales»):** hecho junto con D, sin
+  `inventario-datasets.md` aparte: la tabla campo × fuente y los huecos por campo están en
+  `migracion-v3/maestra/informe.md` («Qué fuente da cada campo», «Huecos que quedan»), y cada fuente con su
+  licencia tal como la dice, en `migracion-v3/maestra/fuentes.csv`. Comprobadas las fuentes nuevas:
+  odt-prediction-ml (MIT) y Metabolites 2025 (CC BY; su repositorio `yuanhonglun/odor_prediction_models`, sin
+  LICENSE) comparten en parte la misma compilación; la tabla de los 44 naturales es la **tabla 3** de Zarzo 2013
+  (Sensors 13:463, CC BY) y no da horas medidas, sino índices. **Falta:** la carpeta del PC
+  (C:\Users\SERGI\Claude\Projects) no se ha mirado; lo que la nube no baja, en «Lo que la nube no puede bajar».
 - **Para lanzar:** «Tarea A de docs-v3/tareas/2026-12-03-mejoras-pendientes.md: inventario de datasets y
   huecos. Lee esa tarea y 2026-12-01-datasets.md. Mira también la carpeta del PC
   (C:\Users\SERGI\Claude\Projects). Solo lectura; entrega el inventario y, si faltan fuentes, el encargo para
@@ -126,6 +134,16 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   usuario** sitio y formato.
 - **Hecho cuando:** decisión escrita; el script que la genera, determinista, a partir de los datasets de A;
   la vista para leer en una hoja de cálculo.
+- **Estado (2026-12-03, hilo «Construir hoja maestra de materiales»; rama `claude/project-thread-gigaat`, PR a
+  `main`):** el usuario fijó sitio y formato: «MI hoja maestra de materiales, fuera de la app … en
+  migracion-v3/maestra/» con `fuentes.csv`, `afirmaciones.csv`, `maestra.csv`, `maestra.sqlite` e `informe.md`.
+  Hecha: `maestra.py` (determinista, un comando; `bajar.sh` baja los datos crudos en commits fijos y `bajar_pc.py`
+  lo que da 403 desde la nube), 609 materiales (los comunes; tus 111 del laboratorio casan todos con uno, por la
+  tanda 8), 31 566 afirmaciones de 18 fuentes, cada una con su base, su cita y su `origen` (una copia no suma voto).
+  `afirmaciones.csv` y la sqlite no se suben (pesan y llevan textos de TGSC y otros que no se redistribuyen):
+  copia en los archivos del proyecto, `maestra-materiales/`. Las lecturas web (Zarzo, Takasago, casas, Bedoukian,
+  RIFM) están en `migracion-v3/maestra/lecturas/`, **sin comprobar contra una copia guardada**. **Sigue:** bajar
+  desde el PC lo de la lista del informe y volver a correr con `--pc`; luego, B (escala de fuerza) y E.
 
 ### E · De la lista maestra a la app
 - **Qué:** un script de `migracion-v3/` que compara la lista maestra con `v3/datos/` y escribe una tanda con
