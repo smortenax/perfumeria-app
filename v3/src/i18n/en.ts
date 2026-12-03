@@ -830,6 +830,8 @@ export const texts = {
       optional: "opt.",
       pure: "Pure",
       fromBottle: (bottle: string) => `from ${bottle}`,
+      /** Where it starts from (dilution/starting.ts): as you have it first, «pure» no longer means 100 % (2026-12-03). */
+      start: { asHad: (what: string) => `As I have it · ${what}`, neat: "neat", pure100: "100 % neat (not as it came)" },
       fromTheBottle: "From the bottle",
       diluent: "diluent",
       pickDiluent: "Diluent…",
@@ -920,7 +922,6 @@ export const texts = {
         percent: () => "its % is not read",
         further: () => "not weaker than what it is made from",
       } as Record<string, (p: { diluent: string; fromPct: string; fromDiluent: string }) => string>,
-      pureButFactory: (bottle: string) => `the sheet says pure, but yours came made (${bottle}): if you weigh from that bottle, put its % in «% del material de partida»`,
       sourceNote: "A row to weigh from a dilution needs a bottle of that material among yours (any %): add it in Bottles and import again, or pick «pure» if you weigh it pure.",
       cancel: "Close",
       add: (n: number) => (n === 1 ? "Add 1 row to weigh" : `Add ${n} rows to weigh`),
@@ -992,7 +993,6 @@ export const texts = {
     window: {
       from: "From",
       pure: "Pure",
-      pureButFactory: "This material came made (it has a factory bottle): from pure, the bottle would say more material than it has and forget the factory diluent. Pick its bottle above unless you also have it pure.",
       examples: "For example",
       example: (total: string, material: string, diluents: string) => `${total} = ${material} + ${diluents}`,
       diluentMass: (mass: string, name: string) => `${mass} ${name}`,

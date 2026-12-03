@@ -27,6 +27,9 @@ describe("factory bottles", () => {
     const tasting = bottle("cata", "10", "dpg", { madeOn: "2026-08-04", description: "10 % en DPG — de cata, rebajado del de fábrica el 2026-08-04, sin pesar" });
     const made = bottle("fab", "50", "dpg", { madeOn: null, description: "50 % en DPG — de fábrica. Es el de formular" });
     expect([isFactoryBottle(tasting), factoryBottleOf(data([made, tasting]).catalog, "cocoa")?.id]).toEqual([false, "fab"]);
+    // Batch 25: yours, made from the factory 1 %, says it carries the factory diluent; it did not come made.
+    const carries = bottle("own", "0.1", "dpg", { description: "total 2,55 g · lleva 9,9 % del disolvente de fábrica (PG/etanol), sin reparto: va dentro del DPG" });
+    expect(isFactoryBottle(carries)).toBe(false);
   });
 
   it("a new row starts from the factory bottle, with the diluent of the last bottle you made, not the factory one", () => {

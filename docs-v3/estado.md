@@ -18,8 +18,10 @@
 
 **Diluciones (2026-12-03, PR #125, en `main`):** primero el material y luego el frasco de partida, con el más cercano propuesto; Diluciones usa el buscador del formulador.
 
+**Diluciones: «puro» es el material como lo tienes (2026-12-03, PR #129 y #130):** la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
+
 **Tú, desde el PC:** cargar las tandas de tu cuenta pendientes (`cargar-laboratorio.ts <correo> --nube --tanda=…`): 68 (Peomosa) si no está, 73, 76 y, aprobada, la 78. Probar en la P15 la etiqueta de prueba y la de cada frasco. Mirar las fórmulas de los frascos sin «de fábrica» (Castoreum 20 %, Heliotropine 25 % DPG, Luminide 25 % DPG…) antes de dárselo.
 
-**Próxima tanda libre: la 79.**
+**Próxima tanda libre: la 80** (la 79 es de la PR #130).
 
 **Arranque local, publicar y otros repos:** ver `estado-historico.md` («Arranque local», «A tener en cuenta») y `guia-git-desde-otro-repo.md`. Fusionar en `main` publica (V3-99); las tandas de cuenta y el `sync-config.yaml` de PowerSync, no.

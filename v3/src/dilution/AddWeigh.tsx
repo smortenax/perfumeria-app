@@ -16,7 +16,8 @@ import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
 import { searchEntriesOf } from "../db/v3-repository";
 import { Button } from "../Button";
 import type { SourceBottle } from "./calc";
-import { bottleChoice, nominalPercent, shortName } from "./grid";
+import { nominalPercent, shortName } from "./grid";
+import { startingPoints, startingText } from "./starting";
 import { factoryBottleOf } from "../db/factory";
 import { bottleCheck, describeRow, groupsOf, labelOf, rowState, shareText, stillToPour, tally, type RowState, type WeighDiluent, type WeighRow } from "./weigh";
 import { ImportDilutions } from "./ImportDilutions";
@@ -413,10 +414,9 @@ function WeighLine({
             <span className="bottle-name">{name}</span>
             {showFrom && (
               <select className="weigh-from" aria-label={t.aria.from(name)} value={row.sourceId ?? ""} onChange={(e) => change((r) => ({ ...r, sourceId: e.target.value || null }))}>
-                <option value="">{t.pure}</option>
-                {sources.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {t.fromBottle(bottleChoice(d, short))}
+                {startingPoints(data.catalog, row.materialId).map((p) => (
+                  <option key={p.id ?? ""} value={p.id ?? ""}>
+                    {startingText(data.catalog, row.materialId, p, short, t.start)}
                   </option>
                 ))}
               </select>
