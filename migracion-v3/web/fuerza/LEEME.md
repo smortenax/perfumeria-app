@@ -73,3 +73,16 @@ De las fuentes descartadas en la tarea A (S-RPA `encargos/hechos/E-20261203-1..3
 TGSC; `odor-strength` sale de TGSC. Para horas no queda ninguna descartada: las independientes son las que se
 quedaron (fichas de Takasago, Givaudan, Kao y Bedoukian; Hosokawa y Shibamoto). Zenodo y GitHub dan 403 desde
 la nube: se bajan desde el PC.
+
+## Examen con Bierling 2025 y Takasago 2022 (cuarta prueba)
+
+`examen_fabricantes.py` usa dos fuentes que no entran en la media (`externas/`, bajadas desde el PC del
+usuario) como examen. Resultado en `examen-fabricantes.md`:
+- **Fuerza contra el panel de Bierling:** PerfuMate solo ordena las moléculas como el panel (Spearman 0,50 en
+  46); TGSC (0,14) y Keller (0,19) casi no. En las 20 con todas las fuentes, «fuente preferida» (PerfuMate
+  primero) gana (0,47) y las medias bajan a 0,15-0,27: mezclar con TGSC y Keller **empeora**. Contradice al
+  sombrero de tres esquinas, que ponía a PerfuMate el peor: esa medida estaba sesgada porque las otras dos se
+  calibraron contra PerfuMate.
+- **Horas contra Takasago:** todos los métodos aciertan ~70 % de las cotas; no separa nada (casi todo «más de»).
+- Muestras pequeñas (20 y 42). *Lectura de la sesión:* por ahora, para la fuerza, PerfuMate primero y las
+  demás solo para rellenar donde falta; se repite cuando entren los fabricantes y las distribuidoras.
