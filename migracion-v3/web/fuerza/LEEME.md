@@ -59,3 +59,17 @@ bien, cuando se tengan el resto de fuentes se volvera a probar».
   (1,25 frente a 0,95), así que el impacto es una opinión propia y puede votar.
 - Falta: el patrón del usuario (que puntúe 20-30 materiales a su baremo) y las fuentes nuevas, sobre todo de
   horas, donde hoy no hay tres fuentes independientes.
+
+## Examen externo (2026-12-03, tercera prueba)
+
+El usuario: «se podria añadir alguna de las fuentes rechazadas porque ya se tenian si certificamos que no son
+otra vez del tgsc y utilizarla como prueba de acierto o fallo independiente». `examen_externo.py` saca las
+horas de tienda citadas en las notas de la app (Fraterworks, Première Peau, Scentspiracy…), aparta las que
+repiten la cifra de TGSC (17 de 100) y examina los métodos con las 83 propias. Solo 9 caen en materiales con
+TGSC y PerfuMate, así que no decide nada (`examen-externo.md`).
+
+De las fuentes descartadas en la tarea A (S-RPA `encargos/hechos/E-20261203-1..3`), solo **Bierling et al.
+2025** (Sci. Data, 74 moléculas, panel propio de intensidad, datos en Zenodo 14727277) da fuerza sin copiar a
+TGSC; `odor-strength` sale de TGSC. Para horas no queda ninguna descartada: las independientes son las que se
+quedaron (fichas de Takasago, Givaudan, Kao y Bedoukian; Hosokawa y Shibamoto). Zenodo y GitHub dan 403 desde
+la nube: se bajan desde el PC.
