@@ -15,7 +15,7 @@ import { MaterialPicker } from "../ui/MaterialPicker";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
 import { Button } from "../Button";
 import type { SourceBottle } from "./calc";
-import { nominalPercent, shortName } from "./grid";
+import { bottleChoice, nominalPercent, shortName } from "./grid";
 import { factoryBottleOf } from "../db/factory";
 import { bottleCheck, describeRow, groupsOf, labelOf, rowState, shareText, stillToPour, tally, type RowState, type WeighDiluent, type WeighRow } from "./weigh";
 import { ImportDilutions } from "./ImportDilutions";
@@ -355,7 +355,8 @@ function WeighLine({
   const colours = material ? coloursOf(data.catalog, material) : null;
   const name = nameOf(row.materialId);
   const many = row.diluents.length > 1;
-  const showFrom = row.sourceId !== null;
+  // Where it is weighed from, always in view when it has bottles (2026-12-03): pure or any live one, made at home too.
+  const showFrom = sources.length > 0;
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuList = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -413,7 +414,7 @@ function WeighLine({
                 <option value="">{t.pure}</option>
                 {sources.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {t.fromBottle(nominalPercent(d.fraction, d.label), d.diluents.map((x) => short(x.diluentId)).join(" + "))}
+                    {t.fromBottle(bottleChoice(d, short))}
                   </option>
                 ))}
               </select>
@@ -433,7 +434,7 @@ function WeighLine({
             onChange={(v) => change((r) => ({ ...r, total: v }))}
           />
         </div>
-        {scaleBox(row.weighed, goalMaterial, t.aria.materialWeighed(name), (v) => change((r) => ({ ...r, weighed: v })), showFrom ? t.fromTheBottle : t.head.material)}
+        {scaleBox(row.weighed, goalMaterial, t.aria.materialWeighed(name), (v) => change((r) => ({ ...r, weighed: v })), row.sourceId ? t.fromTheBottle : t.head.material)}
         <div className="weigh-result r" title={state.diff ? t.diff(percent(state.diff, 2)) : (why ?? undefined)}>
           {state.real ? <strong className="fig">{fixedRatio(state.real.fraction.mul(Ratio.of(100n)), 2)} %</strong> : <span className={`weigh-state ${state.status}`}>{words}</span>}
           {onPrint && (
@@ -474,11 +475,6 @@ function WeighLine({
                 } else if (e.key === "Tab") onMenu(false);
               }}
             >
-              {sources.length > 0 && (
-                <button type="button" role="menuitem" onClick={act(() => change((r) => ({ ...r, sourceId: r.sourceId ? null : sources[0].id })))}>
-                  {showFrom ? t.menu.fromPure : t.menu.fromBottle}
-                </button>
-              )}
               <button
                 type="button"
                 role="menuitem"
