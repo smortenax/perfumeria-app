@@ -1,6 +1,6 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Dilution } from "../db/catalog";
-import { decimal } from "../format/numbers";
+import { dateTime, decimal } from "../format/numbers";
 
 /**
  * «Dilutions» as a grid (V3-79): one card per material of yours, with a chip per dilution. A dilution
@@ -71,4 +71,14 @@ export function nominalPercent(fraction: Ratio, label: string | null): string {
 export function shortName(m: { readonly name: string; readonly abbreviation: string | null } | undefined): string {
   if (!m) return "—";
   return m.name.replace(/\s*\([^)]*\)\s*$/, "") || m.name;
+}
+
+/**
+ * A bottle to weigh from, as the pickers list it (the user, 2026-12-03: «el puro · 10 % DPG, 10-oct»): its
+ * strength, its diluents and the day it was made, so two bottles of one % are told apart.
+ */
+export function bottleChoice(d: Dilution, diluent: (id: string) => string): string {
+  const day = d.madeOn ? new Date(`${d.madeOn}T12:00:00`) : null;
+  const made = day && !Number.isNaN(day.getTime()) ? dateTime(day, { day: "numeric", month: "short", year: "2-digit" }) : null;
+  return [`${nominalPercent(d.fraction, d.label)} ${d.diluents.map((x) => diluent(x.diluentId)).join(" + ")}`, made].filter((x) => x).join(" · ");
 }

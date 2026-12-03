@@ -1,10 +1,10 @@
 import { Ratio } from "../../core/arith/ratio";
 import type { IfraData, IfraMaterial, IfraSubstance } from "../../core/ifra";
 import { DILUENTS, type Material } from "../../core/model/material";
-import { parseCsvRecords } from "../../lib/csv";
+import { parseCsvRecords } from "../csv";
 import type { Provenance } from "./provenance";
 import { plantName, variantsOf } from "./plants";
-import { casForm, fold, normalize, searchCatalog } from "../../lib/search";
+import { casForm, fold, normalize, searchCatalog } from "../search";
 
 // The search is shared with every material picker of the app (lib/search.ts); read from here as before.
 export { casForm, fold, normalize, searchCatalog };

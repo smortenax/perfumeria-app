@@ -1,7 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { comboFieldProps, comboKey, optionId } from "../combobox";
 import type { PickOption } from "../db/material-search";
-import { searchCatalog } from "../lib/search";
+import type { CatalogEntry } from "../lib/catalog/catalog";
+import { indexesOf, materialResults, type MaterialResult } from "../lib/catalog/results";
+import { MaterialResultRow } from "./MaterialResultRow";
 import "./MaterialPicker.css";
 
 /**
@@ -9,17 +11,20 @@ import "./MaterialPicker.css";
  * move the highlight, Enter or Tab picks it (the first, until the arrows move it), a click picks the row. Used wherever a
  * material is picked from a list: «Add & weigh», «New dilution», «Add strip», the planner.
  *
- * It ranks as the bench's add bar does (2026-11-26; the user: «el buscador de diluciones … no funciona igual ni se basa en la
- * lista de la misma manera que el buscar materiales en la formulacion»): the same `searchCatalog` over the same fields
- * (db/material-search.ts): every word, in any order, in a name, other name, bottle, abbreviation, CAS, species or INCI, with or
- * without accents; then names written close to it. With nothing typed, the options in their order.
+ * It is the bench's add bar's search (2026-12-03; the user: «usa el mismo buscador que usa el de formulacion, sin necesariamente
+ * lo de ifra pero con los comentarios de fabricante y demas… la misma lista y el mismo formato»): the same entries
+ * (db/v3-repository.ts), the same rows (lib/catalog/results.ts) drawn the same way (MaterialResultRow), with the naturals of
+ * a plant and a material's makers each in one row with its chips. `options` says which materials it offers, and their order
+ * with nothing typed. IFRA's state is the formula's, and is left out here.
  */
 export function MaterialPicker(props: {
   label: string;
   placeholder: string;
   options: readonly PickOption[];
+  /** The bench's entries (searchEntriesOf). */
+  entries: readonly CatalogEntry[];
   onPick: (id: string) => void;
-  /** At most this many results (30). */
+  /** At most this many results (10 while typing, as the add bar; 30 with nothing typed). */
   limit?: number;
   /** The list only once something is typed (the last row of «Add & weigh», V3-96). */
   quietWhenEmpty?: boolean;
@@ -28,11 +33,22 @@ export function MaterialPicker(props: {
 }) {
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
+  /** The chip each plant's or maker's row is on, when moved from where it starts. */
+  const [chips, setChips] = useState<Record<string, number>>({});
   const listId = useId();
   const list = useRef<HTMLUListElement>(null);
-  const limit = props.limit ?? 30;
-  const shown = query.trim() ? searchCatalog(props.options, query, limit) : props.quietWhenEmpty ? [] : props.options.slice(0, limit);
+  const offered = useMemo(() => new Set(props.options.map((o) => o.id)), [props.options]);
+  const byKey = useMemo(() => new Map(props.entries.map((e) => [e.material.key, e])), [props.entries]);
+  const pool = useMemo(() => props.entries.filter((e) => offered.has(e.material.key)), [props.entries, offered]);
+  const indexes = useMemo(() => indexesOf(pool), [pool]);
+  const browse = useMemo(() => props.options.map((o) => byKey.get(o.id)).filter((e): e is CatalogEntry => e !== undefined), [props.options, byKey]);
+  const shown: MaterialResult[] =
+    query.trim() || !props.quietWhenEmpty
+      ? materialResults(pool, query, { library: "all", limit: props.limit ?? (query.trim() ? 10 : 30), ...(query.trim() ? {} : { browse }) }, indexes)
+      : [];
+  const onChip = (r: MaterialResult): MaterialResult => (r.plant ? r.plant.options[chips[r.plant.key] ?? r.plant.at] : r);
   const active = Math.min(at, Math.max(shown.length - 1, 0));
+  const pick = (r: MaterialResult) => props.onPick(r.material.key);
   useEffect(() => {
     list.current?.querySelector(`[id="${optionId(listId, active)}"]`)?.scrollIntoView?.({ block: "nearest" });
   }, [active, listId]);
@@ -49,6 +65,7 @@ export function MaterialPicker(props: {
           onChange={(e) => {
             setQuery(e.target.value);
             setAt(0);
+            setChips({});
           }}
           onKeyDown={(e) => {
             const action = comboKey(e.key, active, shown.length, e.shiftKey);
@@ -58,7 +75,7 @@ export function MaterialPicker(props: {
               setAt(action.to);
             } else if (action.kind === "choose") {
               e.preventDefault();
-              props.onPick(shown[action.at].id);
+              pick(onChip(shown[action.at]));
             } else if (query !== "") {
               // Escape empties the search first, as a search field does.
               e.preventDefault();
@@ -68,24 +85,39 @@ export function MaterialPicker(props: {
           }}
         />
       </label>
-      <ul ref={list} className="pick-list picker-list" role="listbox" id={listId} aria-label={props.label}>
-        {shown.map((m, i) => (
-          <li
-            key={m.id}
-            id={optionId(listId, i)}
-            role="option"
-            aria-selected={i === active}
-            className={i === active ? "picker-option active" : "picker-option"}
-            onMouseEnter={() => setAt(i)}
-            // The focus stays in the field.
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => props.onPick(m.id)}
-          >
-            <span className="picker-name">{m.name}</span>
-            {m.detail && <span className="picker-detail">{m.detail}</span>}
-          </li>
-        ))}
-      </ul>
+      {/* The bench's look (bench/bench.css, under .bench-root as ui/Dialog.tsx), laid in the page instead of floating. */}
+      <div className="bench-root dialog-host">
+        <div className="results picker-results">
+          <ul ref={list} className="results-list" role="listbox" id={listId} aria-label={props.label}>
+            {shown.map((row, i) => {
+              const r = onChip(row);
+              return (
+                <li
+                  key={row.plant?.key ?? row.material.key}
+                  id={optionId(listId, i)}
+                  role="option"
+                  aria-selected={i === active}
+                  className={[i === active ? "active" : "", row.plant ? "plant-row" : ""].join(" ").trim() || undefined}
+                  onMouseEnter={() => setAt(i)}
+                  // The focus stays in the field.
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    pick(r);
+                  }}
+                >
+                  <MaterialResultRow
+                    result={r}
+                    plant={row.plant}
+                    active={i === active}
+                    onMark={(to) => row.plant && setChips({ ...chips, [row.plant.key]: to })}
+                    onChoose={pick}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }

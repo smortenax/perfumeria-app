@@ -10,7 +10,7 @@ import { Ratio } from "../src/core/arith/ratio";
 import { formatPercent } from "../src/core/display";
 import { checkIfra, type IfraData, type IfraReport } from "../src/core/ifra";
 import { IfraSummary } from "../src/bench/IfraBox";
-import { v3IdOf } from "../src/bench/v3-repository";
+import { v3IdOf } from "../src/db/v3-repository";
 import type { Catalog } from "../src/db/catalog";
 import { SupabaseConnector } from "../src/db/connector";
 import { addEvent, createFormula, createWorkbench, loadFormula, type NewFormula } from "../src/db/formulas";

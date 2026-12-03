@@ -1,5 +1,5 @@
 import { DILUENTS, type Material } from "../core/model/material";
-import type { ModelVersion } from "./data/repository";
+import type { ModelVersion } from "../lib/catalog/repository";
 import { updateUserData, userData, type Dilution, type MaterialPrefs, type OwnDiluent } from "./store";
 
 /**

@@ -1,11 +1,11 @@
-import { engineMaterial } from "../db/formulas";
-import type { IfraCardState } from "../db/to-ifra";
+import { engineMaterial } from "./formulas";
+import type { IfraCardState } from "./to-ifra";
 import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { texts as appTexts } from "../i18n/en";
-import type { GlossaryData } from "../db/useGlossary";
-import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "./data/catalog";
-import { searchFieldsOf } from "../db/material-search";
-import type { MaterialRepository } from "./data/repository";
+import type { GlossaryData } from "./useGlossary";
+import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "../lib/catalog/catalog";
+import { searchFieldsOf } from "./material-search";
+import type { MaterialRepository } from "../lib/catalog/repository";
 import { texts } from "../i18n/bench";
 
 /**
@@ -112,4 +112,18 @@ export function v3IdOf(data: Pick<GlossaryData, "catalog">): (key: string) => st
     if (found.length !== 1) throw new Error(`the diluent ${key} is ${found.length ? "more than one" : "not one"} of the common materials`);
     return found[0].id;
   };
+}
+
+const searchCache = new WeakMap<object, { readonly states: object; readonly entries: readonly CatalogEntry[] }>();
+
+/**
+ * The entries every search of a material reads (2026-12-03): the add bar's, so a picker of the dilutions finds and
+ * shows a material as the formula does. Made once per catalog and IFRA states.
+ */
+export function searchEntriesOf(data: GlossaryData): readonly CatalogEntry[] {
+  const hit = searchCache.get(data.catalog);
+  if (hit && hit.states === data.ifraStates) return hit.entries;
+  const entries = repositoryOfV3(data).entries;
+  searchCache.set(data.catalog, { states: data.ifraStates, entries });
+  return entries;
 }

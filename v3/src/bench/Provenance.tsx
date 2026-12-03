@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { texts } from "../i18n/bench";
-import type { DocRef, Provenance } from "./data/provenance";
+import type { DocRef, Provenance } from "../lib/catalog/provenance";
 import { Chip } from "../ui/Chip";
 
 const t = texts.provenance;

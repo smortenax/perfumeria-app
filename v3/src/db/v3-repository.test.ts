@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
-import type { GlossaryData } from "../db/useGlossary";
+import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "./catalog";
+import type { GlossaryData } from "./useGlossary";
 import { parseCsvRecords } from "../lib/csv";
-import { makerIndex } from "./data/plants";
-import { DILUENT_NAMES, repositoryOfV3, v3IdOf } from "./v3-repository";
+import { makerIndex } from "../lib/catalog/plants";
+import { DILUENT_NAMES, repositoryOfV3, searchEntriesOf, v3IdOf } from "./v3-repository";
+import { materialResults } from "../lib/catalog/results";
 
 /** Plan v3, step 8.2: the workbench's bar over the v3's catalog. Each case says the rule it checks. */
 
@@ -70,5 +71,27 @@ describe("the v3's catalog in the bar (8.2)", () => {
     // The Spanish names of before still work: a copy loaded before batch 36 has them.
     const old = v3IdOf({ catalog: catalogOf([material("e", "Etanol", { solvent: true }), material("t", "Triacetina", { solvent: true }), material("b", "Benzoato de bencilo", { solvent: true })]) });
     expect(["solv:alcohol", "solv:triacetina", "solv:bb"].map(old)).toEqual(["e", "t", "b"]);
+  });
+});
+
+describe("one search for the formula and the dilutions (2026-12-03: «la misma lista y el mismo formato»)", () => {
+  const data = dataOf([hedione, myHedione, linalool, myLinalool, dpg]);
+  const entries = searchEntriesOf(data);
+
+  it("is made once per catalog, and is the bench's own entries", () => {
+    expect(searchEntriesOf(data)).toBe(entries);
+    expect(entries.map((e) => e.material.key)).toEqual(repositoryOfV3(data).entries.map((e) => e.material.key));
+  });
+
+  it("your version and its common are one row, with a chip per maker, as in the add bar; the shop's name it was found by is said", () => {
+    const shop = dataOf([hedione, { ...myHedione, product: "Hedione Firmenich 1kg" }]);
+    const rows = materialResults(searchEntriesOf(shop), "firmenich", { library: "all" });
+    expect(rows.map((r) => [r.material.key, r.plant?.options.map((o) => o.form), r.shopName])).toEqual([["my-hed", ["general", "Perfumiarz"], "Hedione Firmenich 1kg"]]);
+  });
+
+  it("the dilutions keep out what they do not offer: the diluents", () => {
+    const offered = entries.filter((e) => e.group !== "diluent");
+    expect(materialResults(offered, "dpg", { library: "all" })).toEqual([]);
+    expect(materialResults(entries, "dpg", { library: "all" }).map((r) => r.material.key)).toEqual(["dpg-id"]);
   });
 });

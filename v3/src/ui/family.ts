@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { MaterialFamily } from "./data/catalog";
+import type { MaterialFamily } from "../lib/catalog/catalog";
 import { texts } from "../i18n/bench";
 
 const t = texts.family;

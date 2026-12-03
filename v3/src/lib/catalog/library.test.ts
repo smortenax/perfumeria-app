@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { inMyLibrary } from "./library";
-import { maeseKeys } from "../db/maese";
+import { maeseKeys } from "../../db/maese";
 
 const entry = (key: string, group: "own" | "diluent" | "base") => ({ group, material: { key } }) as never;
 

@@ -1,4 +1,4 @@
-import type { ModelVersion } from "./data/repository";
+import type { ModelVersion } from "../lib/catalog/repository";
 import { readStored, readStoredJson, writeStored } from "../storage";
 
 /**

@@ -11,7 +11,7 @@ import { addEvent, copyFormula, deleteFormula, freezeFormula, FormulaInUse, type
 import type { LocalDatabase } from "../db/local/database";
 import { createMaterial } from "../db/materials";
 import type { GlossaryData } from "../db/useGlossary";
-import { casForm } from "./data/catalog";
+import { casForm } from "../lib/catalog/catalog";
 import { Toast } from "../Toast";
 import { LoadError, Loading } from "../ScreenState";
 import { texts } from "../i18n/bench";
@@ -51,7 +51,7 @@ import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
 import { undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, type Pour } from "./usage-bar";
-import { repositoryOfV3, v3IdOf } from "./v3-repository";
+import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
 import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";

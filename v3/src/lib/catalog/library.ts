@@ -1,4 +1,4 @@
-import type { CatalogEntry } from "./data/catalog";
+import type { CatalogEntry } from "./catalog";
 
 /**
  * Which library the add bar's search looks in (the user, 2026-11-14: the button «debería alternar entre la
