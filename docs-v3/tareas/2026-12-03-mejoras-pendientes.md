@@ -97,6 +97,13 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   ofrecen fuentes para 2 cosas al menos perfumiarz por ejemplo o scentfriends tienen calificadores para fuerza
   descripcion aromatica incluso scentfriends tiene algunas de recomendacion de uso». Entran en el inventario
   como fuentes de tienda (fuerza, descripción, uso recomendado), cada una con su escala para calibrarla en B.
+- **Webs que propone el usuario (2026-12-03), por evaluar en el inventario:** «creo que muchas suman
+  relevancia». [Benchmark Formulations](https://benchmarkformulations.com/), [ScenTree](https://www.scentree.co/en/sources.html)
+  (fichas por material y sus fuentes), [PerfumerHQ](https://perfumerhq.com/), [PubChem](https://pubchem.ncbi.nlm.nih.gov/)
+  (ya se usa para identidad), [Flavornet](https://flavornet.vercel.app/), [AromaDb](https://aromadb.cimapbioinfo.in/)
+  (ya en la lista de A), SuperScent / OdorDB y [Leffingwell](http://www.leffingwell.com/products.htm) (ya vía Pyrfume;
+  mirar si sus productos traen más). Algunas hablan de **combinaciones de materiales y acordes**: es un campo
+  nuevo (pairings), que el inventario apunta aparte. Por cada una: qué campos da, si copia a TGSC, licencia.
 - **Hecho cuando:** `inventario-datasets.md` con la tabla campo × fuente y la lista de huecos; nada escrito
   en `v3/datos/`.
 - **Para lanzar:** «Tarea A de docs-v3/tareas/2026-12-03-mejoras-pendientes.md: inventario de datasets y
