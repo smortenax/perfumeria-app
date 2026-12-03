@@ -1,5 +1,7 @@
 # Estado de la v3
 
+**2026-12-03 (rama `claude/project-thread-h2m8ny`):** bandeja de mejoras en `docs-v3/tareas/2026-12-03-mejoras-pendientes.md`: análisis de la fuerza (dos escalas), familias y abreviaturas a medio cerrar, lista maestra de datasets, buscadores, y archivar material, frascos y etiquetas; ocho tareas (A-H) listas para lanzar. Solo documentación.
+
 **2026-12-02 (rama `claude/project-thread-kg67tx`):** tandas 75 y 76 (PR #120, fusionada y publicada): el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz; la 76 es de cuenta y **falta cargarla desde el PC**. Labels › Materials guarda todos los batches en un desplegable («casillero»), con los de antes del 25-11 sacados de tus frascos, uno por día, sin guardar copias.
 
 *Actualizado el 2026-12-01. Como máximo 30 líneas: qué está hecho y qué sigue.*
