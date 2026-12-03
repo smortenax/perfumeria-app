@@ -93,6 +93,10 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   habitual de las moléculas en las fichas de las casas (Takasago, Bedoukian, Givaudan, Symrise, Kao,
   dsm-firmenich) y en el RIFM (percentil 95 en perfume fino). **Para la fuerza y las horas de los naturales
   no hay fuente pública nueva** más allá de Première Peau (tarea I).
+- **Fuentes que faltaban: las distribuidoras.** El usuario, 2026-12-03: «las propias distribuidoras si
+  ofrecen fuentes para 2 cosas al menos perfumiarz por ejemplo o scentfriends tienen calificadores para fuerza
+  descripcion aromatica incluso scentfriends tiene algunas de recomendacion de uso». Entran en el inventario
+  como fuentes de tienda (fuerza, descripción, uso recomendado), cada una con su escala para calibrarla en B.
 - **Hecho cuando:** `inventario-datasets.md` con la tabla campo × fuente y la lista de huecos; nada escrito
   en `v3/datos/`.
 - **Para lanzar:** «Tarea A de docs-v3/tareas/2026-12-03-mejoras-pendientes.md: inventario de datasets y
@@ -109,6 +113,17 @@ cualquier momento, a la vez que la cadena; G, después de que se fusione o cierr
   `strength` se queda como dato de origen o desaparece de la interfaz.
 - **Hecho cuando:** decisión V3-n escrita; `fuerza-propuesta.csv` con la cifra por material y sus
   fuentes; una tanda sin aprobar. Después, el orbe, la ficha, los filtros y el planificador leen solo la cifra.
+- **Método (2026-12-03, en el hilo «Mejoras pendientes de la app tras la hoja maestra»):** el usuario propuso
+  tres maneras (fracción directa, peso por confianza en la fuente, peso por precisión de la escala) y quedó
+  abierto a otras. *Propuesta de la sesión:* calibrar cada escala con los materiales que comparten fuente
+  (no la fracción), dar a cada dato un margen que junte precisión de la escala y confianza en la fuente, media
+  ponderada por la inversa del margen al cuadrado, lo copiado vota una vez, y «estimada» si hay una sola fuente
+  o las fuentes se separan. El usuario: «vale lanza este metodo como prueba y para empezar de esta manera
+  tambien se mira la fiabilidad de fuentes».
+- **Prueba hecha (2026-12-03):** `migracion-v3/web/fuerza/` (`LEEME.md`, `resultados.md`,
+  `fuerza-prueba.csv`). Solo lectura. «medium» de TGSC = 6 y «high» = 8 de PerfuMate; la escala de 10 no sale
+  más fiable que la palabra (±1,2 frente a ±0,8, medido en 95 CAS); PerfuMate copia las horas de TGSC en el
+  45 % de los CAS comunes; 453 de 609 comunes tendrían cifra (hoy 395).
 
 ### C · Cerrar familias y abreviaturas
 - **Qué:** pasar por el usuario los tres CSV pendientes (§2), meterlos en una tanda, y proponer abreviatura
