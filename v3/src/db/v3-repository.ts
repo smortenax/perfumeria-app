@@ -113,3 +113,17 @@ export function v3IdOf(data: Pick<GlossaryData, "catalog">): (key: string) => st
     return found[0].id;
   };
 }
+
+const searchCache = new WeakMap<object, { readonly states: object; readonly entries: readonly CatalogEntry[] }>();
+
+/**
+ * The entries every search of a material reads (2026-12-03): the add bar's, so a picker of the dilutions finds and
+ * shows a material as the formula does. Made once per catalog and IFRA states.
+ */
+export function searchEntriesOf(data: GlossaryData): readonly CatalogEntry[] {
+  const hit = searchCache.get(data.catalog);
+  if (hit && hit.states === data.ifraStates) return hit.entries;
+  const entries = repositoryOfV3(data).entries;
+  searchCache.set(data.catalog, { states: data.ifraStates, entries });
+  return entries;
+}

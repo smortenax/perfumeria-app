@@ -13,6 +13,7 @@ import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { MaterialPicker } from "../ui/MaterialPicker";
 import { diluentsOf, inMyBench, pickOptionsOf } from "../db/material-search";
+import { searchEntriesOf } from "../db/v3-repository";
 import { Button } from "../Button";
 import type { SourceBottle } from "./calc";
 import { bottleChoice, nominalPercent, shortName } from "./grid";
@@ -260,6 +261,7 @@ export function AddWeigh({
               label={t.add}
               placeholder={t.add}
               options={materials}
+              entries={searchEntriesOf(data)}
               quietWhenEmpty
               hideLabel
               limit={8}

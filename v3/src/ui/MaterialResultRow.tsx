@@ -28,49 +28,50 @@ export function MaterialResultRow(props: {
   const { result: r, plant } = props;
   return (
     <>
-          {r.icon &&
-            (() => {
-              // The icon carries the family's colour, and says it on hover (P48).
-              const look = familyLook(r.family);
-              const title = r.code && r.code !== r.icon ? `${r.code} · ${look.title}` : look.title;
-              return <FamilyIcon icon={{ text: r.icon, mark: r.iconMark, type: r.iconType }} family={r.family} title={title} />;
-            })()}
-          <span className="result-name">
-            <span className="primary">
-              {plant ? plant.name : r.material.name}
-              {r.kind === "material" && r.documented !== undefined && (
-                <span className="documented" title={t.documented(r.documented)}>
-                  ✓
-                </span>
-              )}
-              {r.tradeCode && (
-                <span className="trade-code">
-                  <IconText text={r.tradeCode} mark={r.iconMark} />
-                </span>
-              )}
+      {r.icon &&
+        (() => {
+          // The icon carries the family's colour, and says it on hover (P48).
+          const look = familyLook(r.family);
+          const title = r.code && r.code !== r.icon ? `${r.code} · ${look.title}` : look.title;
+          return <FamilyIcon icon={{ text: r.icon, mark: r.iconMark, type: r.iconType }} family={r.family} title={title} />;
+        })()}
+      <span className="result-name">
+        <span className="primary">
+          {plant ? plant.name : r.material.name}
+          {r.kind === "material" && r.documented !== undefined && (
+            <span className="documented" title={t.documented(r.documented)}>
+              ✓
             </span>
-            {r.chemicalName && <span className="chemical">{r.chemicalName}</span>}
-            {r.glossaryName && <span className="chemical">{t.inGlossary(r.glossaryName)}</span>}
-            {r.shopName && <span className="chemical">{t.inShop(r.shopName)}</span>}
-            {props.ifra && r.standardName && (
-              <span className="standard">
-                {r.standardName} · {t.standard}
-              </span>
-            )}
+          )}
+          {r.tradeCode && (
+            <span className="trade-code">
+              <IconText text={r.tradeCode} mark={r.iconMark} />
+            </span>
+          )}
+        </span>
+        {r.chemicalName && <span className="chemical">{r.chemicalName}</span>}
+        {r.glossaryName && <span className="chemical">{t.inGlossary(r.glossaryName)}</span>}
+        {r.shopName && <span className="chemical">{t.inShop(r.shopName)}</span>}
+        {props.ifra && r.standardName && (
+          <span className="standard">
+            {r.standardName} · {t.standard}
           </span>
-          {r.tag && <Chip tone="quiet">{r.tag}</Chip>}
-          {r.kind === "material" && r.maese && (
-            <Chip tone="quiet" className="maese-pill" title={t.maeseHelp}>
-              {t.maese}
-            </Chip>
-          )}
-          {props.ifra && r.state && (
-            <span className={`state state-${r.state}`} title={t.stateHelp[r.state]}>
-              {t.state[r.state]}
-            </span>
-          )}
-          {r.cas && <span className="num cas">{r.cas}</span>}
-          {plant && <PlantChips plant={plant} on={r} active={props.active} onMark={props.onMark} onChoose={props.onChoose} />}
+        )}
+      </span>
+      {r.tag && <Chip tone="quiet">{r.tag}</Chip>}
+      {!plant && r.maker && <Chip tone="quiet">{r.maker}</Chip>}
+      {r.kind === "material" && r.maese && (
+        <Chip tone="quiet" className="maese-pill" title={t.maeseHelp}>
+          {t.maese}
+        </Chip>
+      )}
+      {props.ifra && r.state && (
+        <span className={`state state-${r.state}`} title={t.stateHelp[r.state]}>
+          {t.state[r.state]}
+        </span>
+      )}
+      {r.cas && <span className="num cas">{r.cas}</span>}
+      {plant && <PlantChips plant={plant} on={r} active={props.active} onMark={props.onMark} onChoose={props.onChoose} />}
     </>
   );
 }
@@ -100,25 +101,25 @@ function PlantChips(props: {
   return (
     <>
       {forms.length > 1 && (
-      <span className="plant-forms">
-        {forms.map((f) => {
-          const at = plant.options.findIndex((o) => (o.form ?? "") === f);
-          const first = plant.options[at];
-          const several = plant.options.filter((o) => (o.form ?? "") === f).length > 1;
-          return (
-            <button
-              key={f}
-              type="button"
-              tabIndex={-1}
-              className={["form-chip", f === form ? "on" : "", first.state === "sin-dato" ? "nodata" : ""].join(" ").trim()}
-              title={`${first.code ?? ""} · ${first.material.name}`}
-              onMouseDown={(e) => press(e, () => (several && f !== form ? props.onMark(at) : props.onChoose(f === form ? on : first)))}
-            >
-              {formLabel(f)}
-            </button>
-          );
-        })}
-      </span>
+        <span className="plant-forms">
+          {forms.map((f) => {
+            const at = plant.options.findIndex((o) => (o.form ?? "") === f);
+            const first = plant.options[at];
+            const several = plant.options.filter((o) => (o.form ?? "") === f).length > 1;
+            return (
+              <button
+                key={f}
+                type="button"
+                tabIndex={-1}
+                className={["form-chip", f === form ? "on" : "", first.state === "sin-dato" ? "nodata" : ""].join(" ").trim()}
+                title={`${first.code ?? ""} · ${first.material.name}`}
+                onMouseDown={(e) => press(e, () => (several && f !== form ? props.onMark(at) : props.onChoose(f === form ? on : first)))}
+              >
+                {formLabel(f)}
+              </button>
+            );
+          })}
+        </span>
       )}
       {props.active && variants.length > 1 && (
         <span className="plant-variants">
@@ -140,4 +141,3 @@ function PlantChips(props: {
     </>
   );
 }
-
