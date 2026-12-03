@@ -2,7 +2,8 @@ import { useId, useMemo, useState } from "react";
 import { Button } from "../Button";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
-import { bottleChoice, shortName } from "./grid";
+import { shortName } from "./grid";
+import { startingText } from "./starting";
 import { matchDilutionPlan, readDilutionPlan, weighRowsOf, withChoice, type PlanChoice, type PlanMatch } from "./plan-import";
 import type { WeighRow } from "./weigh";
 import { readXlsxRows } from "../lib/xlsx";
@@ -130,7 +131,7 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
                         )}
                         {m.by === "similar" && <span className="hint"> {t.similar}</span>}
                         {/* Then where it is weighed from (2026-12-03): pure or any live bottle of it; the sheet only proposed one. */}
-                        {m.materialId && (m.sources.length > 0 || unsourced) && (
+                        {m.materialId && (m.sources.length > 1 || unsourced) && (
                           <select
                             className="import-from"
                             aria-label={t.pickSource(p.material)}
@@ -138,16 +139,14 @@ export function ImportDilutions({ data, userId, newKey, onAdd, onCancel }: { dat
                             onChange={(e) => e.target.value !== "?" && choose(p.line, { sourceId: e.target.value || null })}
                           >
                             {unsourced && <option value="?">{t.pick}</option>}
-                            <option value="">{t.pure}</option>
-                            {m.sources.map((id) => (
-                              <option key={id} value={id}>
-                                {bottleChoice(bottleOf(id)!, solventName)}
+                            {m.sources.map((x) => (
+                              <option key={x.id ?? ""} value={x.id ?? ""}>
+                                {startingText(data.catalog, m.materialId!, x, solventName, texts.dilutions.weigh.start)}
                               </option>
                             ))}
                           </select>
                         )}
                         {source && m.sourceOff.length > 0 && <span className="hint"> {t.sourceOff(p.fromPct, p.fromDiluent, m.sourceOff)}</span>}
-                        {m.factoryHint && <span className="hint import-problem"> · {t.pureButFactory(bottleOf(m.factoryHint)?.label ?? "")}</span>}
                       </td>
                       <td className="num">{p.fractionPct} %</td>
                       <td className="num">{[p.bottleMl ? `${p.bottleMl} ml` : null, p.batchG ? `${p.batchG} g` : null].filter(Boolean).join(" · ") || "—"}</td>

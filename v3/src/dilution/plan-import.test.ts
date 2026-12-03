@@ -244,9 +244,10 @@ describe("the factory diluent (the user, 2026-11-25: «que se tenga en cuenta el
     ]);
   });
 
-  it("a row said pure of a material that came made points at its factory bottle, without stopping it", () => {
-    expect([found[3].factoryHint, found[3].problems]).toEqual(["cocoa-10", []]);
-    expect(found[4].factoryHint).toBeNull();
+  it("a row said pure of a material that came made starts from the material as you have it (its factory bottle), without stopping it", () => {
+    // The user, 2026-12-03: «la opcion de puro no es hardcodeado el material puro sino el default de como tengo el material».
+    expect([found[3].sourceId, found[3].problems]).toEqual(["cocoa-10", []]);
+    expect(found[4].sourceId).toBeNull();
   });
 
   it("the Spanish header «Diluyente de fábrica»", () => {
@@ -292,7 +293,7 @@ describe("first the material, then the bottle (the user, 2026-12-03: «primero e
 
   it("the sheet's % finds your closest bottle, made at home, and says it is not that exact %", () => {
     expect([found[0].materialId, found[0].sourceId, found[0].sourceOff, found[0].problems]).toEqual(["guaiacol", "guaiacol-10", ["percent"], []]);
-    expect(found[0].sources).toEqual(["guaiacol-1", "guaiacol-10"]);
+    expect(found[0].sources.map((x) => x.id)).toEqual([null, "guaiacol-1", "guaiacol-10"]);
   });
 
   it("«Guaiacol 10 %» in the material column: the guaiacol is found, and its 10 % proposed", () => {
