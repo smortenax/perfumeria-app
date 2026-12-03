@@ -6,7 +6,8 @@
  * it changes no row. It deletes only what a batch lists in its borrar.csv (table, id), approved as
  * the rest, and only rows of your account: what you add in the app stays yours. It changes single
  * cells with its cambiar.csv (table, id, column, before, after), only where the cell still says
- * `before`: what you changed in the app since stays as you left it.
+ * `before`: what you changed in the app since stays as you left it. An empty `before` or `after` is
+ * an empty cell (null): batch 80 archives a bottle (archived_at, from empty to a date).
  *
  *   node migracion-v3/cargar-laboratorio.ts <the email of your account>                (the local Supabase)
  *   node migracion-v3/cargar-laboratorio.ts <email> --prueba                           (loads and undoes it: a check)
@@ -164,8 +165,8 @@ try {
               where owner_id = ${owner} and name = ${before} and ${id ? db`id = ${id}::uuid` : db`based_on_id is not null`}
               returning id`
           : await db`
-              update ${db(table)} set ${db(column)} = ${after}
-              where id = ${id}::uuid and ${db(owned)} = ${owner} and ${db(column)} = ${before}
+              update ${db(table)} set ${db(column)} = ${after === "" ? null : after}
+              where id = ${id}::uuid and ${db(owned)} = ${owner} and ${before === "" ? db`${db(column)} is null` : db`${db(column)} = ${before}`}
               returning id`;
       if (changed.length === 0) continue;
       found++;

@@ -1,0 +1,10 @@
+table,id,column,before,after
+lab_dilutions,01119a8c-8026-5286-b8eb-842f8d9d9ec0,solvent,DPG/IPM,PG
+lab_dilutions,a1efb817-bdfe-53b5-8731-926ae5ea3998,fraction,0.001,0.1
+lab_dilutions,a1efb817-bdfe-53b5-8731-926ae5ea3998,label,"al 0,1 %",al 10 %
+lab_dilutions,a1efb817-bdfe-53b5-8731-926ae5ea3998,description,"Laboratorio, operaciones/diluciones.md:1759 (commit 7c7fe20) · total 4 g · corregido por el laboratorio el 2026-10-22: de 10 % a 0,100 % · lleva 9,9 % del disolvente de fábrica (no consta cuál), sin reparto: va dentro del DPG (dipropilenglicol) · pesos nominales: el laboratorio no tiene aún los reales","Laboratorio, operaciones/diluciones.md:1759 (commit 7c7fe20) · 0,400 g de Narcisse Oxyacetate puro + 3,600 g de DPG = 4,000 g: al 10 %, como su cabecera · pesos nominales: el laboratorio no tiene los reales · la corrección del 2026-10-22 (a 0,100 %) suponía el de fábrica al 1 %, y es puro (tanda 81: el usuario, 2026-12-03, con el bote delante: «el narciso oxiacetate en el frasco que me viene aquí pone 5 mililitros neat, o sea que viene puro. Y en cambio es el otro, que es el vinyl sulfurol, que pone 5 mililitros, 1% de PG»)."
+lab_dilutions,cef549da-7a57-5b08-a2b9-fdcd6287ac0f,fraction,0.01,1
+lab_dilutions,cef549da-7a57-5b08-a2b9-fdcd6287ac0f,label,"de fábrica, al 1 %","de fábrica, puro"
+lab_dilutions,cef549da-7a57-5b08-a2b9-fdcd6287ac0f,description,"Laboratorio, operaciones/diluciones.md:1759 (corrección del 2026-10-22) (commit 7c7fe20) · disolvente de fábrica: no consta; queda sin diluyentes","Puro: «5 ml neat» en el bote (el usuario, 2026-12-03, con el bote delante: «el narciso oxiacetate en el frasco que me viene aquí pone 5 mililitros neat, o sea que viene puro. Y en cambio es el otro, que es el vinyl sulfurol, que pone 5 mililitros, 1% de PG»). La tanda 25 lo daba al 1 % por la corrección del laboratorio del 2026-10-22, que lo confundió con el Vinyl Sulfurol. Archivado: puro es el material tal cual."
+lab_dilutions,cef549da-7a57-5b08-a2b9-fdcd6287ac0f,archived_at,,2026-12-03T12:00:00+01:00
+lab_dilution_diluents,d278959d-cdbb-5ce5-9b4e-d9d8b8284d44,fraction,0.999,0.9
