@@ -128,7 +128,6 @@
     "bench/Bench.tsx": 1145,
     "core/ifra.ts": 635,
     "db/formulas.ts": 613,
-    "db/local/schema.ts": 614,
     "db/materials.ts": 678,
     "glossary/Glossary.tsx": 633,
     "tasting/Tasting.tsx": 928

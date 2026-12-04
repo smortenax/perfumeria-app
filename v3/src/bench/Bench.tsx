@@ -57,7 +57,7 @@ import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";
 import { formulaCsv, formulaFileName } from "../export/formula";
 import { PrintFormula } from "../export/PrintFormula";
-import { TrialLabelDoor } from "../labels/TrialLabel";
+import { AllergenLabelDoor, TrialLabelDoor } from "../labels/TrialLabel";
 import { trialOf, weighingOf } from "./printouts";
 import { addToShopping, missingOf, removeFromShopping } from "../db/shopping";
 import { texts as appTexts } from "../i18n/en";
@@ -96,7 +96,6 @@ const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /** How long a formula may be missing from the copy before it is said: a sync brings it well within. */
 const MISSING_FOR_MS = 8000;
 const newId = (): string => crypto.randomUUID();
-
 /** Where this formula is used as a material (plan 8.1b). */
 type Uses = Awaited<ReturnType<typeof usesOfFormula>>;
 
@@ -778,6 +777,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             </svg>
           </button>
           <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
+          {finished && <AllergenLabelDoor formula={formula} name={shownHeader.name} data={props.data} />}
           <span className="options-wrap">
             <button ref={optionsButton} type="button" className="tool menu-btn" aria-label={texts.menu.options} title={texts.menu.options} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
