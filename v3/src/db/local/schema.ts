@@ -1,5 +1,7 @@
 import { DrizzleAppSchema } from "@powersync/drizzle-driver";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { list, timestamps } from "./columns";
+import { euAllergens, ifraSpecExclusions, ifraVariantRules } from "./schema-layers";
 
 /**
  * The browser's copy of the data (V3-9): the server's tables again (db/schema/), in SQLite.
@@ -8,8 +10,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
  * lists as JSON text. Every synced table has its own text id, a uuid.
  */
 
-const list = (name: string) => text(name, { mode: "json" }).$type<string[]>();
-const timestamps = { createdAt: text("created_at"), updatedAt: text("updated_at") };
+export * from "./schema-layers";
 
 export const materialCategories = sqliteTable("material_categories", {
   id: text("id").primaryKey(),
@@ -502,24 +503,6 @@ export const ifraAnnex = sqliteTable("ifra_annex", {
   ...timestamps,
 });
 
-export const ifraVariantRules = sqliteTable("ifra_variant_rules", {
-  id: text("id").primaryKey(),
-  standardId: text("standard_id"),
-  field: text("field"),
-  match: text("match"),
-  pattern: text("pattern"),
-  variant: text("variant"),
-  ...timestamps,
-});
-
-export const ifraSpecExclusions = sqliteTable("ifra_spec_exclusions", {
-  id: text("id").primaryKey(),
-  standardId: text("standard_id"),
-  process: text("process"),
-  note: text("note"),
-  ...timestamps,
-});
-
 /**
  * What Supabase refused to take (a broken rule, a row it does not allow): kept here, in this
  * browser only, instead of being dropped, so that nothing is lost in silence.
@@ -570,6 +553,7 @@ export const tables = {
   ifraAnnex,
   ifraVariantRules,
   ifraSpecExclusions,
+  euAllergens,
   dataVersion,
   uploadRejections,
 };
@@ -610,6 +594,7 @@ export const AppSchema = new DrizzleAppSchema({
   ifraAnnex,
   ifraVariantRules,
   ifraSpecExclusions,
+  euAllergens,
   dataVersion,
   uploadRejections: { tableDefinition: uploadRejections, options: { localOnly: true } },
 });
