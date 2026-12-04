@@ -20,8 +20,10 @@
 
 **Diluciones: «puro» es el material como lo tienes (2026-12-03, PR #129 y #130):** la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
 
+**Fórmula «Ylang · base» (tanda 82, PR #132, 2026-12-04):** el vial del fondo, 32 líneas por gotas, cargada en tu cuenta con `cargar-formula.ts`.
+
 **Tú, desde el PC (2026-12-03, PR #131):** `node migracion-v3/cargar-pendientes.ts <correo> --nube` carga de una vez las tandas de tu cuenta que faltan (53 a 81, con las nuevas 80 y 81: frascos del 18-19 nov y Narcisse Oxyacetate puro); la 78, cuando se apruebe, hay que añadirla a su lista. Probar en la P15 la etiqueta de prueba y la de cada frasco.
 
-**Próxima tanda libre: la 82** (79 a 81, ya en `main`).
+**Próxima tanda libre: la 83** (79 a 82, ya en `main`).
 
 **Arranque local, publicar y otros repos:** ver `estado-historico.md` («Arranque local», «A tener en cuenta») y `guia-git-desde-otro-repo.md`. Fusionar en `main` publica (V3-99); las tandas de cuenta y el `sync-config.yaml` de PowerSync, no.
