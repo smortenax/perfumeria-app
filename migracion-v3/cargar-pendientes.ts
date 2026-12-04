@@ -38,6 +38,7 @@ const PENDING = [
   "79-tus-frascos-de-fabrica",
   "80-frascos-18-19-nov",
   "81-narcisse-puro",
+  "82-formula-ylang-base", // a formula: loaded by cargar-formula.ts
 ];
 
 const email = process.argv[2];
@@ -57,15 +58,18 @@ const unapproved = (batch: string) =>
       return approved.filter((r) => r.tanda === batch && r.archivo === f).at(-1)?.sha256 !== hash;
     });
 
-/** cargar-laboratorio.ts for one batch; its lines, or it throws with them. */
+/** cargar-laboratorio.ts for one batch (cargar-formula.ts for a formula); its lines, or it throws with them. */
 function load(batch: string, check: boolean): string[] {
-  const args = ["migracion-v3/cargar-laboratorio.ts", email, `--tanda=${batch}`, ...(cloud ? ["--nube"] : []), ...(check ? ["--prueba"] : [])];
+  const script = existsSync(join("migracion-v3/tandas", batch, "formula.csv")) ? "migracion-v3/cargar-formula.ts" : "migracion-v3/cargar-laboratorio.ts";
+  const args = [script, email, `--tanda=${batch}`, ...(cloud ? ["--nube"] : []), ...(check ? ["--prueba"] : [])];
   const run = spawnSync(process.execPath, args, { encoding: "utf8" });
   const lines = `${run.stdout ?? ""}`.split(/\r?\n/).filter(Boolean);
   if (run.status !== 0) {
     // The error's own line (Node prints the stack and its version after it).
     const err = `${run.stderr ?? ""}`.split(/\r?\n/);
-    throw new Error(`${batch}${check ? " (prueba)" : ""}: ${err.find((l) => /^\w*Error\b/.test(l.trim()))?.trim() ?? (err.filter(Boolean).at(0) || "falló")}`);
+    const at = err.findIndex((l) => /^\w*Error\b/.test(l.trim()));
+    const message = at < 0 ? err.filter(Boolean).slice(0, 1) : err.slice(at, ((e) => (e < 0 ? undefined : e))(err.findIndex((l, i) => i > at && /^\s+at /.test(l))));
+    throw new Error(`${batch}${check ? " (prueba)" : ""}: ${message.join("\n").trim() || "falló"}`);
   }
   return lines;
 }

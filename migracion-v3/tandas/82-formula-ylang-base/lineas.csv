@@ -1,0 +1,33 @@
+id,line,name,material_id,mass_ug,pure,nominal,exact,made_on,made_from,made_to,dilution_id,drops,bottle_text
+01a23ec7-a4e8-7c11-a814-869f9bebdfa5,1,Luminide,48edbca7-e895-5ef4-aecc-684b44d82257,12800,false,0.1,0.099889,2026-10-26,,,,1,"10 % DPG (26-oct, 0,099889)"
+01a23ec7-a8d0-77e7-9d96-650746572bba,2,Dartanol,aeebc7ac-f0f1-5141-9eb0-61ebd9d346a6,12800,false,0.5,0.469239,2026-10-26,,,,1,"50 % etanol (26-oct, 0,469239)"
+01a23ec7-acb8-739a-a3d1-a634792542be,3,Maritima,a71403f6-f3f3-58e6-b939-baf06c89b71a,12800,false,0.01,0.010982,2026-10-07,,,,1,"1 % DPG (7-oct, 0,010982)"
+01a23ec7-b0a0-788c-a892-d417d6602cc0,4,Cumarina natural,0d17e735-24d9-5cda-936b-03fc31bc5d6e,12800,false,0.1,0.09,2026-09-23,,,,1,"10 % etanol (23-sep, 0,09)"
+01a23ec7-b488-7463-a0b4-772c2fc2442c,5,Clearwood,b0ef74c8-4525-50a0-b68f-aaf7e201fa57,12800,false,0.1,0.098297,2026-10-26,,,,1,"10 % etanol (26-oct, 0,098297)"
+01a23ec7-b870-7572-976e-c6fe5848b64a,6,Acetato de estiralilo,004114ce-5838-5383-94fb-5977a86c7472,25600,false,0.01,,,2026-11-25,2026-12-03,,2,1 % (tanda de diluciones 1-3 dic)
+01a23ec7-bc58-73ca-879d-018c4859515b,7,Delta-decalactona,6140b382-9197-518f-9daa-d2e654519b0a,12800,false,0.02,,,2026-11-25,2026-12-03,,1,2 % (frasco por localizar)
+01a23ec7-c040-7731-be13-f634372ab6d4,8,Bálsamo de tolú,0cd8da4b-f8ec-57a1-9c08-92c0bbe0ea9b,12800,false,0.4,,2026-10-07,,,,1,40 % DPG+etanol (7-oct)
+01a23ec7-c428-7d19-8467-ed4e6ad90d4a,9,Hydroxyambran,1ca31a8b-14cd-53e8-88eb-356bdbbcf9b1,12800,false,0.1,,,2026-11-25,2026-12-03,,1,10 % (desde el 50 % IPM; frasco por localizar)
+01a23ec7-c810-79a5-ba20-f05d0a1679ab,10,Salicilato de bencilo,1579f2dc-c839-58c9-bbcb-b368e9878d31,34100,true,,,,,,,2,puro (provisional en la app)
+01a23ec7-cbf8-7d5d-90f1-d3eeff9ef1ea,11,Amber Xtreme,e48a50cb-bc83-5ec9-8d71-ba6277ec7aaa,25600,false,0.01,,,2026-11-25,2026-12-03,,2,1 % (frasco por localizar)
+01a23ec7-cfe0-74b6-900b-bc4270af7a6c,12,Ambrocenide,95e94db4-83d6-5d35-b163-1ff66c69a832,25600,false,0.02,,,2026-11-25,2026-12-03,,2,2 % (frasco por localizar)
+01a23ec7-d3c8-7530-ae29-c40b38c17f4a,13,Ultravanil,1e450725-3557-5a7d-8948-d12e0ba43646,25600,false,0.01,,,2026-11-25,2026-12-03,,2,1 % (desde el 80 % DPG; por localizar)
+01a23ec7-d7b0-7654-9f80-bf898edc5efd,14,Gamma-valerolactona,0461137a-fd9a-53f0-b72f-31aff555da4b,25600,false,0.2,,,2026-11-25,2026-12-03,,2,20 % (por localizar)
+01a23ec7-db98-79a3-8b43-c562ce5aeb9a,15,Jara (láudano),b444bde9-8e54-5a1f-a938-76a4a8567b15,25600,false,0.2,0.199862,2026-10-28,,,,2,"20 % etanol (28-oct, 0,199862)"
+01a23ec7-df80-7038-b887-d32079ec75c9,16,Mirra,bcbe23fb-3a4b-5536-a165-b94287a97e99,25600,false,0.1,0.099744,2026-10-26,,,,2,"10 % etanol (26-oct, 0,099744)"
+01a23ec7-e368-7214-be34-b53a747cd8e5,17,Sandalmysore Core,9509f40b-2d5f-5287-8357-5fd691bec2b2,25600,false,0.5,0.497771,2026-10-26,,,,2,"50 % etanol (26-oct, 0,497771)"
+01a23ec7-e750-7d49-8c89-a45fea36b7c7,18,Ambroxan,8af211ef-e5ac-5aa9-8749-6d01440e693a,25600,false,0.05,,,2026-11-25,2026-12-03,,2,5 % (por localizar)
+01a23ec7-eb38-7455-94e6-e8b46beacbd5,19,Etil vainillina,1d76f09a-6f92-5ec3-8b13-40cc2d8ecd5e,38300,false,0.1,0.099981,2026-10-26,,,,3,"10 % etanol (26-oct, 0,099981)"
+01a23ec7-ef20-7fc1-b5e2-782400732cb0,20,Norlimbanol,eccddfdf-b4d2-5f10-aa0b-455e5fe6d354,38300,false,0.1,0.09931,2026-11-17,,,,3,"10 % etanol (17-nov, 0,09931; confirmado por el usuario)"
+01a23ec7-f308-7aa4-ab1b-36974c96e281,21,Polysantol,1e48a934-bee3-5924-bd64-c486e20733bd,38300,false,0.1,0.099936,2026-10-26,,,,3,"10 % etanol (26-oct, 0,099936)"
+01a23ec7-f6f0-7f15-ba89-92e38cccec3e,22,Benjuí Siam (resinoide),f3ed2528-77cc-5fce-86e7-8459e73a08e0,38300,false,0.4,0.399371,2026-10-06,,,,3,"40 % DPG+etanol (6-oct, 0,399371)"
+01a23ec7-fad8-7ed1-9dce-92fa7cb1331d,23,Cedramber,51a36885-dfcf-5222-a41b-1c1972991bc7,38300,false,0.1,0.100237,2026-10-31,,,,3,"10 % etanol (31-oct, 0,100237)"
+01a23ec7-fec0-79d8-8afd-287375de2886,24,Habanolide,3c2e00ec-52c2-5578-bc4b-cdcee866a4a1,38300,false,0.1,0.099636,2026-10-31,,,,3,"10 % etanol (31-oct, 0,099636)"
+01a23ec8-02a8-73d1-b140-9f7c29dfc33d,25,Javanol,787b0e3a-443f-58f8-bcd2-9cdf8dd6ae30,51100,false,0.1,0.099638,2026-10-31,,,,4,"10 % etanol (31-oct, 0,099638)"
+01a23ec8-0690-7c44-9e70-034d0829d4b2,26,Ambrox DL,3f797334-7c7d-5e43-956f-09a3aa1a03ff,51100,false,0.02,,,2026-11-25,2026-12-03,,4,2 % (por localizar)
+01a23ec8-0a78-7438-9aa5-e7a52cec6d1a,27,Ambrettolide,7d454a34-e4e1-5889-bd97-02bbd75738b2,51100,false,0.1,0.10081,2026-10-07,,,,4,"10 % DPG (7-oct, 0,10081)"
+01a23ec8-0e60-7e7a-a6f5-9d7d5dded2b3,28,Scentolide,e7e28071-773f-5e71-9f72-3b69ebddaed4,51100,false,0.05,,,2026-11-25,2026-12-03,,4,5 % (por localizar)
+01a23ec8-1248-71c3-ba9b-8e9e8366c719,29,Ambrox Super,3968433f-4ae9-5e08-a0ee-db3a4f9eae08,63900,false,0.05,,,2026-11-25,2026-12-03,,5,5 % (por localizar)
+01a23ec8-1630-73a0-b21d-20cacb5ea87a,30,Ambermor,00985efe-b947-5a20-8f85-990c8f672a3c,63900,false,0.05,0.05,2026-09-23,,,17d958d5-9f59-531f-81a7-3fcb6ebf4974,5,"5 % etanol (23-sep, 0,05)"
+01a23ec8-1a18-7c3d-8c4e-578432c37aa4,31,Auranone,a924f079-2a85-5628-b005-810d4822442a,85200,true,,,,,,,5,puro
+01a23ec8-1e00-791e-a69f-29917eeb9931,32,Isobutavan,3ce03b4b-84ff-5323-8bba-c4d9c5c56f71,63900,false,0.1,0.100006,2026-10-26,,,,5,"10 % etanol (26-oct, 0,100006)"
