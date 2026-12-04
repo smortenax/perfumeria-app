@@ -379,6 +379,20 @@
       "when": 1795638829165,
       "tag": "20261125203349_guidance_regime",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796355229757,
+      "tag": "20261204033349_eu_allergens",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796355230394,
+      "tag": "20261204033350_eu_allergens_rls",
+      "breakpoints": true
     }
   ]
 }

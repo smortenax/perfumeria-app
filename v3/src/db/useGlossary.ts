@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { IfraData } from "../core/ifra";
 import type { Catalog } from "./catalog";
+import { type EuAllergen, loadEuAllergens } from "./eu-allergens";
 import { type IfraLayer, loadIfraLayer } from "./ifra-layer";
 import type { LocalDatabase } from "./local/database";
 import { type FormulaRecord, loadFormulas, loadWorkbenches, type Workbench } from "./formulas";
@@ -13,6 +14,8 @@ export interface GlossaryData {
   readonly catalog: Catalog;
   readonly layer: IfraLayer;
   readonly ifra: IfraData;
+  /** The EU's fragrance allergens (Annex III): the label of a finished perfume. */
+  readonly allergens: readonly EuAllergen[];
   readonly index: SearchIndex;
   /** Each material's own IFRA state (V3-25), for its line and the filter. */
   readonly ifraStates: ReadonlyMap<string, IfraCardState>;
@@ -25,7 +28,7 @@ export interface GlossaryData {
 const CATALOG_TABLES = [
   "materials", "material_categories", "material_components", "regulations", "material_doses", "material_descriptors",
   "material_relations", "material_references", "lab_materials", "lab_dilutions", "lab_dilution_diluents", "lab_evaluations", "lab_axes",
-  "ifra_standards", "ifra_limits", "ifra_substances", "ifra_annex", "ifra_variant_rules", "ifra_spec_exclusions", "data_version",
+  "ifra_standards", "ifra_limits", "ifra_substances", "ifra_annex", "ifra_variant_rules", "ifra_spec_exclusions", "eu_allergens", "data_version",
 ];
 /**
  * Your workbenches and formulas: read apart, and only them. Editing a formula (its name, a pour)
@@ -38,9 +41,9 @@ type CatalogPart = Omit<GlossaryData, "workbenches" | "formulas">;
 type FormulaPart = Pick<GlossaryData, "workbenches" | "formulas">;
 
 async function readCatalog(local: LocalDatabase): Promise<CatalogPart> {
-  const [catalog, layer] = await Promise.all([loadCatalog(local.db, local.userId), loadIfraLayer(local.db)]);
+  const [catalog, layer, allergens] = await Promise.all([loadCatalog(local.db, local.userId), loadIfraLayer(local.db), loadEuAllergens(local.db)]);
   const ifraStates = new Map([...catalog.materials.keys()].map((id) => [id, ifraCard(catalog, layer, id)]));
-  return { catalog, layer, ifra: toIfra(catalog, layer), index: indexCatalog(catalog), ifraStates };
+  return { catalog, layer, ifra: toIfra(catalog, layer), allergens, index: indexCatalog(catalog), ifraStates };
 }
 
 async function readFormulas(local: LocalDatabase): Promise<FormulaPart> {

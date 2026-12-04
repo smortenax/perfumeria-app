@@ -73,6 +73,8 @@ streams:
       - SELECT * FROM ifra_annex
       - SELECT * FROM ifra_variant_rules
       - SELECT * FROM ifra_spec_exclusions
+      # The EU's fragrance allergens (Annex III), a regulation layer like IFRA's.
+      - SELECT * FROM eu_allergens
 
   # The exactness check of step 3.1: only who subscribes to it (the database tests), never
   # the app, which does not subscribe.

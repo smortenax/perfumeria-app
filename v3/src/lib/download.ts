@@ -7,6 +7,7 @@ const TYPES = {
   csv: "text/csv;charset=utf-8",
   json: "application/json;charset=utf-8",
   markdown: "text/markdown;charset=utf-8",
+  svg: "image/svg+xml;charset=utf-8",
 } as const;
 
 export type DownloadKind = keyof typeof TYPES;

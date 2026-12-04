@@ -59,7 +59,7 @@ export const GUIDANCE = "guidance";
 export const GUIDANCE_KEY = "guia:";
 
 /** The member a component is: a material of the catalog, or a substance by its CAS (or its name, without one). */
-const childOf = (c: Component): string => c.componentId ?? (c.componentCas ? `cas:${c.componentCas}` : `name:${fold(c.componentName ?? "")}`);
+export const childOf = (c: Component): string => c.componentId ?? (c.componentCas ? `cas:${c.componentCas}` : `name:${fold(c.componentName ?? "")}`);
 
 /** A material with what it inherits from the common one it is based on (V3-5). */
 export interface Effective {
@@ -109,7 +109,7 @@ interface Identity {
 }
 
 /** A member of a material's tree, with its IFRA read from the layer and its own regulations. */
-interface Node {
+export interface Node {
   readonly id: string;
   readonly name: string;
   readonly kind: MaterialKind | "substance";
@@ -236,7 +236,7 @@ function constituentsOf(layer: IfraLayer, identity: Identity): Component[] {
 }
 
 /** The members of the catalog as IFRA reads them, each built once. */
-function nodes(catalog: Catalog, layer: IfraLayer) {
+export function nodes(catalog: Catalog, layer: IfraLayer) {
   const cache = new Map<string, Node>();
   const names = new Map<string, string>();
   // V3-113: the CAS of a name, when exactly one common molecule with a CAS goes by it.

@@ -2197,3 +2197,25 @@ aceite como rinde la planta, como si fuera 1:1».
   como V3-29.
 - **Todo es literatura:** sale acotado, nunca dentro (V3-7). El certificado de análisis del frasco
   manda sobre esto en cuanto llega.
+
+## V3-122 · Los alérgenos de la UE de un perfume terminado (pedida por el usuario el 2026-12-04; la lectura es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-04): «dentro de la fórmula haya una función que te calcule exactamente
+los alérgenos que se tienen que declarar … cuando lo dé como perfume, le puedo dar un botón que sea
+crear la etiqueta de alérgenos, y si se puede crear en etiqueta o si no se hace en QR, o que como mínimo
+haya la información de texto de los alérgenos»; «no hace falta que esté para todas las cosas, solo para
+lo que se hace perfume, porque si no va a quedar muy caótico». Resuelve lo que V3-56 dejó aparte.
+
+**Lectura (propuesta de la sesión):**
+
+- **Qué es:** el Anexo III del Reglamento (CE) 1223/2009 tal como lo dejó el 2023/1545: 81 entradas
+  (moléculas y aceites enteros) que se declaran en la lista de ingredientes por encima del 0,001 % del
+  producto final en lo que se queda en la piel. No es IFRA (topes de uso) ni la SDS/CLP (peligro del
+  concentrado). Tanda 83, tabla `eu_allergens`, capa de regulación aparte, como la de IFRA.
+- **Cómo se cuenta:** con el motor de IFRA, cada entrada como una «sustancia» con su umbral de tope,
+  sobre el lote final (con el alcohol). Se suma venga de donde venga; un aceite de la lista se declara
+  por su nombre y además por lo que lleva. Una cifra de literatura cuenta su máximo: si solo el peor
+  caso pasa el umbral, se declara igual, marcado con «*». Lo que no tiene composición se nombra aparte.
+- **Dónde:** solo en las fórmulas marcadas «terminada»: un botón en la cabecera del banco abre la
+  lista, de más a menos, con el texto para copiar y un QR de ese texto. Cómo va a la etiqueta (texto o
+  QR en la P15) queda para cuando el usuario lo decida.

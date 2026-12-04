@@ -9,6 +9,7 @@ export const LIST_COLUMNS: Readonly<Record<string, readonly string[]>> = {
   material_categories: ["aliases"],
   ifra_substances: ["synonyms"],
   ifra_annex: ["natural_other_cas"],
+  eu_allergens: ["names", "cas", "species", "parts"],
   formulas: ["markers"],
   macerations: ["checked"],
   tasting_moments: ["reviewed"],
