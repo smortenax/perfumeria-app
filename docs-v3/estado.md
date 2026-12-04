@@ -12,8 +12,6 @@
 
 **La app (en `main` y publicada):** errores, descargas, chips y botones (B6-B9, PR #117); unidades mg ↔ g en toda la app; imprimir la etiqueta de cada frasco al pesarlo; Labels en Materials / Formulas (PR #114); IFRA «con margen» y «justo» (V3-114, PR #112). **Sigue:** C10-C12 (tokens, `:root`, decimales del %) con el assessment de diseño; los conmutadores segmentados y el selector de diluyente (B5); lote 2 del peinado técnico (V3-111).
 
-**Labels y ajenjo (2026-12-02, PR #120 y #122, en `main`):** el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz (tandas 75 y 76); Labels › Materials guarda todos los batches en un desplegable, con los de antes del 25-11 sacados de tus frascos, uno por día.
-
 **Bandeja de mejoras (2026-12-03, PR #126):** `docs-v3/tareas/2026-12-03-mejoras-pendientes.md`: fuerza (dos escalas), familias y abreviaturas, lista maestra de datasets, buscadores, archivar; ocho tareas (A-H) listas para lanzar.
 
 **Diluciones (2026-12-03, PR #125, en `main`):** primero el material y luego el frasco de partida, con el más cercano propuesto; Diluciones usa el buscador del formulador.

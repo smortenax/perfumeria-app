@@ -2,6 +2,8 @@
 
 *Lo que `estado.md` dejó al podarse a 30 líneas (2026-12-02). Las entradas, como estaban, la más nueva arriba; no se mantiene al día.*
 
+**Labels y ajenjo (2026-12-02, PR #120 y #122, en `main`):** el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz (tandas 75 y 76); Labels › Materials guarda todos los batches en un desplegable, con los de antes del 25-11 sacados de tus frascos, uno por día.
+
 
 **Tanda 70, un CAS para los constituyentes que IFRA no leía (cuenta, 2026-12-01; rama `claude/project-thread-lxyzol`, sin aprobar):** el usuario, 2026-11-30: «es mas importante el tema de tener todo ifra de materiales usados en orden». Auditoría de tus 216 materiales (la de la #111): 176 resueltos, 40 no. Esta tanda rellena el CAS de 16 constituyentes con solo nombre (tandas 28, 31, 40), citando si sale del documento, de la app o de una inferencia, y cierra Wormwood Oil, Auranone, Orris Givco, mirra, Ambrarome y Timbersilk. **Sigue:** aprobarla (`aprobar.ts --cuenta`) y cargarla desde el PC; los 17 sin datos (bases y naturales) piden documentos; el plan, en el hilo «Ordenar el IFRA de los materiales». **Tanda 74 (común, misma rama):** Suederal, «IFRA 51: no restriction for category 4» según Fraterworks y Olfatorium, como `declares-none` de literatura (V3-108): deja de ser «sin datos» y sale acotado. **Tandas 72 (común) y 73 (cuenta), V3-121:** el usuario eligió «Por el aceite de la planta»: cuatro tinturas (cardamomo verde, villoso, ambreta y canela) y dos aislados (geraniol y eucaliptol al 98 %) salen acotados; con 70 a 73, 188 de 216 resueltos. Quedan Eugenol 98 % y cumarina natural (certificado de Maese).
 
