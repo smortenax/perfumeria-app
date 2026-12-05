@@ -160,3 +160,7 @@
     text-align: left;
   }
 }
+/* What the script hides stays hidden, whatever display a row or a section has. */
+.pp [hidden] {
+  display: none !important;
+}

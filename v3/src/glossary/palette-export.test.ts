@@ -130,4 +130,14 @@ describe("the palette page to share", () => {
     expect(html).not.toContain("</script><b>");
     expect(html.match(/<\/script>/g)?.length).toBe(2);
   });
+
+  it("writes the list in the page, grouped by family, so it reads where scripts do not run (the iPhone's Files)", () => {
+    const html = paletteHtml(paletteRows(catalog, paletteMaterials(catalog)), new Date("2026-12-05T12:00:00Z"));
+    expect(html.match(/class="pp-row"/g)?.length).toBe(2);
+    expect(html).toContain('<span class="pp-name">Alpha ionone</span>');
+    expect(html).toContain("5 days");
+    expect(html).toContain("Comes at 10 % DPG");
+    expect(html).toMatch(/Floral <small>1<\/small>[\s\S]*No family <small>1<\/small>/);
+    expect(html).toContain('id="pp-tools" hidden');
+  });
 });
