@@ -49,7 +49,7 @@ writeFileSync(
   join(OUT, "informe.md"),
   `# Tanda 85 · Tu Benzyl salicylate, de verdad
 
-*Generada por \`migracion-v3/tanda-85-tu-salicilato-de-bencilo.ts\` sobre \`${BASE}\` (2026-12-05). De tu cuenta: se aprueba con \`--cuenta\` y se carga desde tu PC con \`cargar-pendientes.ts\` o con \`cargar-laboratorio.ts <correo> --nube --tanda=${OUT.split("/").pop()}\`. Sin aprobar.*
+*Generada por \`migracion-v3/tanda-85-tu-salicilato-de-bencilo.ts\` sobre \`${BASE}\` (2026-12-05). De tu cuenta: se aprueba con \`--cuenta\` y se carga desde tu PC con \`cargar-pendientes.ts\` o con \`cargar-laboratorio.ts <correo> --nube --tanda=${OUT.split("/").pop()}\`. Aprobada el 2026-12-05 («Aprobar la 85»).*
 
 **Por qué:** ${SAID}. Hasta hoy la app solo lo tenía como dos provisionales que la tanda 10 creó desde tus fórmulas viejas: sin datos, sin IFRA y repetidos.
 

@@ -1,6 +1,6 @@
 # Tanda 85 · Tu Benzyl salicylate, de verdad
 
-*Generada por `migracion-v3/tanda-85-tu-salicilato-de-bencilo.ts` sobre `38b7c62` (2026-12-05). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-pendientes.ts` o con `cargar-laboratorio.ts <correo> --nube --tanda=85-tu-salicilato-de-bencilo`. Sin aprobar.*
+*Generada por `migracion-v3/tanda-85-tu-salicilato-de-bencilo.ts` sobre `38b7c62` (2026-12-05). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-pendientes.ts` o con `cargar-laboratorio.ts <correo> --nube --tanda=85-tu-salicilato-de-bencilo`. Aprobada el 2026-12-05 («Aprobar la 85»).*
 
 **Por qué:** el usuario, 2026-12-05: «Benzil sí que tengo material en la última fórmula lo usé». Hasta hoy la app solo lo tenía como dos provisionales que la tanda 10 creó desde tus fórmulas viejas: sin datos, sin IFRA y repetidos.
 
