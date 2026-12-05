@@ -102,15 +102,18 @@ describe("the palette page to share", () => {
       m("g", "Guaiacol", { cas: "90-05-1", descriptors: [{ id: "x", source: "web", text: "Glooshi: a curl of dry campfire smoke" }] }),
     ],
     {
-      v: [bottle("d1", Ratio.of(1, 10), { diluents: [{ id: "x", diluentId: "dpg", massUg: null, fraction: Ratio.of(9, 10) }] }), bottle("d2", Ratio.of(1), {})],
-      g: [bottle("d3", Ratio.of(1, 100), { solvent: "Ethanol" }), bottle("d4", Ratio.of(1, 10), { archivedAt: "2026-11-01" })],
+      v: [
+        bottle("d1", Ratio.of(1, 10), { label: "de fábrica, al 10 %", diluents: [{ id: "x", diluentId: "dpg", massUg: null, fraction: Ratio.of(9, 10) }] }),
+        bottle("d2", Ratio.of(1, 100), { label: "al 1 %", sourceDilutionId: "d1" }),
+      ],
+      g: [bottle("d3", Ratio.of(1, 100), { solvent: "Ethanol" }), bottle("d4", Ratio.of(1, 10), { label: "de fábrica", archivedAt: "2026-11-01" })],
     },
   );
 
-  it("one row a material: what your version leaves empty from its common one, the bottles in use, the smell in a few words", () => {
+  it("one row a material: what your version leaves empty from its common one, how it came if diluted (not your dilutions), the smell in a few words", () => {
     expect(paletteRows(catalog, paletteMaterials(catalog))).toEqual([
-      { name: "Alpha ionone", cas: "127-41-3", family: "floral", tier: "heart_base", hours: 112, impact: 6, description: "violet, woody", bottles: ["neat", "10 % DPG"] },
-      { name: "Guaiacol", cas: "90-05-1", family: null, tier: null, hours: null, impact: null, description: "a curl of dry campfire smoke", bottles: ["1 % Ethanol"] },
+      { name: "Alpha ionone", cas: "127-41-3", family: "floral", tier: "heart_base", hours: 112, impact: 6, description: "violet, woody", asItCame: "10 % DPG" },
+      { name: "Guaiacol", cas: "90-05-1", family: null, tier: null, hours: null, impact: null, description: "a curl of dry campfire smoke", asItCame: null },
     ]);
   });
 
@@ -120,7 +123,7 @@ describe("the palette page to share", () => {
   });
 
   it("is one page with its data and its script, and nothing in the data can close the script", () => {
-    const html = paletteHtml([{ name: "</script><b>", cas: null, family: null, tier: null, hours: null, impact: null, description: "", bottles: [] }], new Date("2026-12-05T12:00:00Z"));
+    const html = paletteHtml([{ name: "</script><b>", cas: null, family: null, tier: null, hours: null, impact: null, description: "", asItCame: null }], new Date("2026-12-05T12:00:00Z"));
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
     expect(html).toContain("1 material · 2026-12-05");
     expect(html).toContain("--surface-raised");

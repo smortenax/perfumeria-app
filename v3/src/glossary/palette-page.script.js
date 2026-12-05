@@ -49,7 +49,7 @@
     return '<div class="pp-row">' + dot(f) +
       '<div><span class="pp-name">' + esc(r.name) + "</span>" + (r.cas ? '<span class="pp-cas">' + esc(r.cas) + "</span>" : "") + "</div>" +
       '<div class="pp-meta">' + (r.tier ? '<span class="pp-tier">' + esc(data.tiers[r.tier] || r.tier) + "</span> " : "") + hours(r.hours) + " " + impact(r.impact) +
-      (r.bottles.length ? '<div class="pp-bottles">' + esc(fill(t.bottles, r.bottles.join(" · "))) + "</div>" : "") + "</div>" +
+      (r.asItCame ? '<div class="pp-bottles">' + esc(fill(t.asItCame, r.asItCame)) + "</div>" : "") + "</div>" +
       '<div class="pp-desc">' + (r.description ? esc(r.description) : '<span class="pp-none">' + esc(t.noDescription) + "</span>") + "</div></div>";
   };
   var byName = function (a, b) { return a.name.localeCompare(b.name); };
@@ -64,7 +64,7 @@
     var any = Object.keys(chosen).some(function (k) { return chosen[k]; });
     var list = rows.filter(function (r) {
       return (!any || chosen[r.family]) && (!tier.value || r.tier === tier.value) &&
-        (!q || fold(r.name + " " + (r.cas || "") + " " + r.description + " " + r.bottles.join(" ")).indexOf(q) >= 0);
+        (!q || fold(r.name + " " + (r.cas || "") + " " + r.description + " " + (r.asItCame || "")).indexOf(q) >= 0);
     });
     list.sort(sorts[sort.value]);
     $("pp-shown").textContent = list.length === rows.length ? t.showingAll : fill(t.showing, list.length);

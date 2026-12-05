@@ -1,5 +1,6 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog, CatalogMaterial, Dilution, Family, Tier } from "../db/catalog";
+import { isFactoryBottle } from "../db/factory";
 import { PALETTE } from "../families/palette";
 import { decimal, dayOf } from "../format/numbers";
 import { texts } from "../i18n/en";
@@ -14,7 +15,7 @@ import { familyStems, inherited, traitsOf } from "./traits";
  * filtrar … para un compañero que quiere ver los materiales que tengo … una pequeña descripción y el
  * buscador»): the palette as one HTML file that opens anywhere, without the app or a network. Two
  * lines a material: its family's colour, its name, CAS, where it sits (top, heart, base), its hours on
- * a blotter, its impact and your bottles; under it, what it smells of, in a few words. No IFRA, no
+ * a blotter, its impact and, if it came diluted, how; under it, what it smells of, in a few words. No IFRA, no
  * physical data. A search, the families to pick and an order, written in plain JavaScript in the page.
  */
 
@@ -29,8 +30,11 @@ export interface PaletteRow {
   readonly impact: number | null;
   /** The facets, or else the first descriptor without its source; cut at a word. */
   readonly description: string;
-  /** «10 % DPG», «1 % Ethanol + DPG», «neat». */
-  readonly bottles: readonly string[];
+  /**
+   * How it came, only when it came diluted (the user, 2026-12-05: «para las botellas solo guarda las
+   * diluciones de los materiales que tienen dilución de fábrica»): «1 % DPG». Your own dilutions, not.
+   */
+  readonly asItCame: string | null;
 }
 
 const MAX_DESCRIPTION = 140;
@@ -56,7 +60,6 @@ const diluentName = (m: CatalogMaterial | undefined) => (m ? m.abbreviation?.tri
 
 export function bottleText(catalog: Catalog, d: Dilution): string {
   const diluents = d.diluents.length > 0 ? d.diluents.map((x) => diluentName(catalog.materials.get(x.diluentId))).filter((x) => x).join(" + ") : (d.solvent?.trim() ?? "");
-  if (!diluents && d.fraction.num === d.fraction.den) return texts.glossary.palettePage.neat;
   return [percentText(d.fraction), diluents].filter((x) => x).join(" ");
 }
 
@@ -69,7 +72,9 @@ export function paletteRows(catalog: Catalog, selection: PaletteSelection): Pale
     const base = m.basedOnId ? catalog.materials.get(m.basedOnId) : undefined;
     const descriptor = (m.descriptors.length > 0 ? m.descriptors : (base?.descriptors ?? []))[0]?.text;
     const description = facets?.trim() ? facets : descriptor ? withoutSource(descriptor) : "";
-    const bottles = [...liveBottles(catalog, m.id)].sort((a, b) => b.fraction.cmp(a.fraction)).map((d) => bottleText(catalog, d));
+    const factory = liveBottles(catalog, m.id)
+      .filter((d) => !d.sourceDilutionId && isFactoryBottle(d) && d.fraction.lt(Ratio.ONE))
+      .sort((a, b) => (b.madeOn ?? "").localeCompare(a.madeOn ?? ""))[0];
     return {
       name: names.get(m.id) ?? m.name,
       cas: inherited(catalog, m, "cas"),
@@ -78,7 +83,7 @@ export function paletteRows(catalog: Catalog, selection: PaletteSelection): Pale
       hours: traits.hours,
       impact: traits.strength === null ? null : traits.strength + 1,
       description: shortText(description),
-      bottles: [...new Set(bottles)],
+      asItCame: factory ? bottleText(catalog, factory) : null,
     };
   });
 }

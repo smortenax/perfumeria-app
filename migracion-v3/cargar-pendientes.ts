@@ -39,6 +39,7 @@ const PENDING = [
   "80-frascos-18-19-nov",
   "81-narcisse-puro",
   "82-formula-ylang-base", // a formula: loaded by cargar-formula.ts
+  "84-archivar-repetidos",
 ];
 
 const email = process.argv[2];
