@@ -88,16 +88,63 @@ export function paletteRows(catalog: Catalog, selection: PaletteSelection): Pale
   });
 }
 
-/** JSON that is safe inside a <script>: no «</script>» can close it early. */
-const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+const fill = (text: string, n: string | number) => text.replace("{n}", String(n));
 
-/** The whole page, one file: the app's tokens and the page's style, the rows as data, and the script that draws them. */
+/** Hours on a blotter as a person reads them: «8 h», «12 days», «> 2 weeks». */
+export function hoursText(h: number | null): string {
+  const t = texts.glossary.palettePage;
+  if (h === null) return "";
+  if (h < 1) return t.underAnHour;
+  if (h < 48) return `${Math.round(h)} h`;
+  if (h < 24 * 14) return fill(t.days, Math.round(h / 24));
+  return t.overTwoWeeks;
+}
+
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+interface FamilyEntry {
+  readonly key: Family | null;
+  readonly name: string;
+  readonly colour: string | null;
+}
+
+const dot = (f: FamilyEntry) => `<span class="pp-dot"${f.colour ? ` style="--dot:${f.colour}"` : ""}></span>`;
+
+function rowHtml(r: PaletteRow, f: FamilyEntry, order: number): string {
+  const t = texts.glossary.palettePage;
+  const tiers = texts.sheet.tiers as Record<string, string>;
+  const on = r.impact === null ? 0 : Math.round(r.impact / 2);
+  const impact = r.impact === null ? "" : `<span class="pp-impact" title="${escapeHtml(fill(t.impact, r.impact))}">${"●".repeat(on)}<i>${"●".repeat(5 - on)}</i></span>`;
+  const text = fold([r.name, r.cas ?? "", r.description, r.asItCame ?? ""].join(" "));
+  return `<div class="pp-row" data-family="${r.family ?? ""}" data-order="${order}" data-tier="${r.tier ?? ""}" data-hours="${r.hours ?? ""}" data-impact="${r.impact ?? ""}" data-name="${escapeHtml(r.name)}" data-text="${escapeHtml(text)}">${dot(f)}<div><span class="pp-name">${escapeHtml(r.name)}</span>${r.cas ? `<span class="pp-cas">${escapeHtml(r.cas)}</span>` : ""}</div><div class="pp-meta">${r.tier ? `<span class="pp-tier">${escapeHtml(tiers[r.tier] ?? r.tier)}</span> ` : ""}${hoursText(r.hours)} ${impact}${r.asItCame ? `<div class="pp-bottles">${escapeHtml(fill(t.asItCame, r.asItCame))}</div>` : ""}</div><div class="pp-desc">${r.description ? escapeHtml(r.description) : `<span class="pp-none">${escapeHtml(t.noDescription)}</span>`}</div></div>`;
+}
+
+/**
+ * The whole page, one file: the app's tokens and the page's style, and the list already written in the
+ * HTML, grouped by family. It reads without JavaScript (the user, 2026-12-05: «no me va el HTML en
+ * iPhone»: the iPhone's Files and its preview do not run scripts, and the list used to be drawn by
+ * one). Where scripts run, the search, the families and the order appear and only show, hide and
+ * reorder those rows.
+ */
 export function paletteHtml(rows: readonly PaletteRow[], date: Date): string {
   const t = texts.glossary.palettePage;
+  const tiers = texts.sheet.tiers as Record<string, string>;
   const day = dayOf(date);
-  const families = [...PALETTE.values()].sort((a, b) => a.order - b.order).map((f) => ({ key: f.family, name: f.name, colour: f.light }));
-  const data = { rows, families, tiers: texts.sheet.tiers, t: { ...t, count: undefined } };
+  const known: FamilyEntry[] = [...PALETTE.values()].sort((a, b) => a.order - b.order).map((f) => ({ key: f.family, name: f.name, colour: f.light }));
+  const families = [...known, { key: null, name: t.noFamily, colour: null }].filter((f) => rows.some((r) => r.family === f.key));
+  const byName = (a: PaletteRow, b: PaletteRow) => a.name.localeCompare(b.name, "en");
+  const body = families
+    .map((f) => {
+      const list = rows.filter((r) => r.family === f.key).sort(byName);
+      return `<section class="pp-section" data-family="${f.key ?? ""}"><h2 class="pp-group">${dot(f)}${escapeHtml(f.name)} <small>${list.length}</small></h2>\n${list.map((r) => rowHtml(r, f, rows.indexOf(r))).join("\n")}</section>`;
+    })
+    .join("\n");
+  const option = (value: string, label: string) => `<option value="${value}">${escapeHtml(label)}</option>`;
+  const chips = families
+    .map((f) => `<button type="button" class="pp-chip" aria-pressed="false" data-family="${f.key ?? ""}">${dot(f)}${escapeHtml(f.name)} <small>${rows.filter((r) => r.family === f.key).length}</small></button>`)
+    .join("");
+  const said = { showingAll: t.showingAll, showing: t.showing, nothing: t.nothing };
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,16 +159,22 @@ ${pageCss}
 <body class="pp">
 <header class="pp-head">
 <h1>${escapeHtml(t.title)}</h1>
-<p class="pp-sub">${escapeHtml(t.count(rows.length))} · ${day} · <span id="pp-shown"></span></p>
+<p class="pp-sub">${escapeHtml(t.count(rows.length))} · ${day}<span id="pp-shown"></span></p>
+<div class="pp-tools" id="pp-tools" hidden>
 <div class="pp-bar">
 <input type="search" id="pp-q" placeholder="${escapeHtml(t.search)}" aria-label="${escapeHtml(t.search)}">
-<select id="pp-tier" aria-label="${escapeHtml(t.anyTier)}"></select>
-<select id="pp-sort" aria-label="${escapeHtml(t.byFamily)}"></select>
+<select id="pp-tier" aria-label="${escapeHtml(t.anyTier)}">${option("", t.anyTier)}${Object.entries(tiers).map(([k, v]) => option(k, v)).join("")}</select>
+<select id="pp-sort" aria-label="${escapeHtml(t.byFamily)}">${option("family", t.byFamily)}${option("name", t.byName)}${option("hours", t.byHours)}${option("impact", t.byImpact)}</select>
 </div>
-<div class="pp-chips" id="pp-chips"></div>
+<div class="pp-chips" id="pp-chips">${chips}</div>
+</div>
 </header>
-<main class="pp-list" id="pp-list"></main>
-<script id="pp-data" type="application/json">${scriptJson(data)}</script>
+<main class="pp-list" id="pp-list">
+${body}
+<div class="pp-flat" id="pp-flat" hidden></div>
+<p class="pp-empty" id="pp-empty" hidden></p>
+</main>
+<script id="pp-said" type="application/json">${JSON.stringify(said).replace(/</g, "\\u003c")}</script>
 <script>
 ${pageScript}
 </script>
