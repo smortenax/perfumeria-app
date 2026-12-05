@@ -2219,3 +2219,28 @@ lo que se hace perfume, porque si no va a quedar muy caótico». Resuelve lo que
 - **Dónde:** solo en las fórmulas marcadas «terminada»: un botón en la cabecera del banco abre la
   lista, de más a menos, con el texto para copiar y un QR de ese texto. Cómo va a la etiqueta (texto o
   QR en la P15) queda para cuando el usuario lo decida.
+
+## V3-123 · La paleta es lo que tienes, y se comparte como una página (pedida por el usuario el 2026-12-05; la regla es propuesta de la sesión, aprobada)
+
+**Literal del usuario** (2026-12-05): «hay algún material que simplemente no tengo y que está ahí, figura
+ahí en la paleta … tendría que haber una función de exportar la paleta, pero de una manera un poco más
+comprensible»; «un file en HTML que tenga un buscador y que te deje como filtrar … para un compañero que
+quiere ver los materiales que tengo … una pequeña descripción y el buscador». Ante el plan: «Todo eso
+bien u la paleta perfecto lo único es revisar antes todos los materiales por consistencia a ver si de
+verdad los tengo y cortar duplicados como salicilato de bencilo».
+
+**Por qué fallaba:** la paleta sacaba todo material a tu nombre. Se colaban los provisionales que creó
+la importación de tus fórmulas viejas (22: nombres de una fórmula, no frascos, como Benzyl salicylate
+dos veces o «trufa abs»), los disolventes y lo gastado o archivado; y no salían los comunes marcados
+«lo tengo».
+
+**La regla (propuesta de la sesión, aprobada):** tus versiones y materiales propios, y los comunes con
+«lo tengo» si no tienes ya una versión suya; nunca una fórmula congelada, un disolvente ni lo
+«depleted» o «archived»; un provisional, solo con un frasco tuyo o con «lo tengo»; dos con el mismo
+nombre, tienda y producto, uno (el que tiene frascos). Lo que queda fuera se lista al final del
+Markdown con su porqué (`glossary/palette-export.ts`).
+
+**La página:** «Share palette (.html)» descarga un solo archivo que se abre sin la app ni red
+(`glossary/palette-page.ts`): dos líneas por material (color de la familia, nombre, CAS, salida,
+corazón o fondo, horas en tira, impacto en cinco puntos y tus frascos; debajo, las facetas o el primer
+descriptor), con buscador, familias y orden. Sin IFRA ni datos físicos. En inglés, como la app (V3-71).
