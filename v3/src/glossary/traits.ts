@@ -29,7 +29,7 @@ export function bandOfHours(hours: number): number {
   return DURATION_BANDS.findIndex((b) => hours < b.to);
 }
 
-function inherited<K extends keyof CatalogMaterial>(catalog: Catalog, material: CatalogMaterial, key: K): CatalogMaterial[K] | null {
+export function inherited<K extends keyof CatalogMaterial>(catalog: Catalog, material: CatalogMaterial, key: K): CatalogMaterial[K] | null {
   let m: CatalogMaterial | undefined = material;
   for (let i = 0; m && i < 10; i++) {
     if (m[key] !== null && m[key] !== undefined) return m[key];
