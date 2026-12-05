@@ -18,7 +18,7 @@
 
 **Diluciones: «puro» es el material como lo tienes (2026-12-03, PR #129 y #130):** la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
 
-**La paleta es lo que tienes, y se comparte (V3-123, tandas 84 y 85, PR #135, 2026-12-05):** fuera provisionales, disolventes y lo archivado; un HTML con buscador para compartir.
+**La paleta es lo que tienes, y se comparte (V3-123, tandas 84 y 85, PR #135, 2026-12-05):** fuera provisionales, disolventes y lo archivado; un HTML con buscador para compartir, que se lee también en el iPhone (PR #136: las filas van escritas en el HTML).
 
 **Alérgenos de la UE de un perfume terminado (V3-122, tanda 83, PR #134, 2026-12-04):** las 81 entradas del Anexo III en la tabla `eu_allergens`; `db/to-allergens.ts` calcula lo que hay que declarar.
 
