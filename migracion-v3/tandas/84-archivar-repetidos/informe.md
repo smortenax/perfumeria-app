@@ -1,6 +1,6 @@
 # Tanda 84 · Archivar tus materiales repetidos: el segundo Mugwort y «casis»
 
-*Generada por `migracion-v3/tanda-84-archivar-repetidos.ts` (2026-12-05). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-pendientes.ts` o con `cargar-laboratorio.ts <correo> --nube --tanda=84-archivar-repetidos`. Sin aprobar.*
+*Generada por `migracion-v3/tanda-84-archivar-repetidos.ts` (2026-12-05). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-pendientes.ts` o con `cargar-laboratorio.ts <correo> --nube --tanda=84-archivar-repetidos`. Aprobada el 2026-12-05 («Aprobar la 84»).*
 
 **Por qué:** el usuario, 2026-12-05, en el hilo «Arreglar la paleta y exportarla legible»: «revisar antes todos los materiales por consistencia a ver si de verdad los tengo y cortar duplicados»; y sobre «casis»: «Cassis is casis base».
 
