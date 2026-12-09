@@ -39,3 +39,7 @@ migracion-v3/subir-cuenta/
 
 # Tus credenciales con valores (docs-v3/credenciales-desde-otro-repo.md): solo en tu PC
 credenciales.local.md
+
+# La hoja maestra (migracion-v3/maestra): pesa y lleva textos que no se redistribuyen; se regenera con maestra.py
+migracion-v3/maestra/afirmaciones.csv
+migracion-v3/maestra/maestra.sqlite
