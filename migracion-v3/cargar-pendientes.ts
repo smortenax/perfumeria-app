@@ -35,6 +35,7 @@ const PENDING = [
   "70-tus-nombres-constituyentes",
   "73-tus-aislados-guia",
   "76-tu-frasco-de-ajenjo",
+  "78-tu-eugenol-guia",
   "79-tus-frascos-de-fabrica",
   "80-frascos-18-19-nov",
   "81-narcisse-puro",
