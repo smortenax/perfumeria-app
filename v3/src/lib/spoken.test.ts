@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
-import { spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
+import { isSurePick, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
 
 describe("a mass said aloud (2026-12-10: «sí que simplemente digo los miligramos»)", () => {
   it("reads digits, as the recognizer writes them", () => {
@@ -60,5 +60,18 @@ describe("commands", () => {
     expect(spokenCommand("corrige frasco")).toBe("bottle");
     expect(spokenCommand("para")).toBe("stop");
     expect(spokenCommand("siguiente bergamota")).toBeNull();
+  });
+});
+
+describe("a dictated name is taken only when it is sure", () => {
+  const r = (...names: string[]) => ({ folded: names });
+  it("one result, or the first named exactly that", () => {
+    expect(isSurePick([r("acetilpirazine")], "acetilpiracina")).toBe(true);
+    expect(isSurePick([r("bergamot"), r("bergamotfcf")], "Bergamot")).toBe(true);
+  });
+  it("not when two are named that, or none is", () => {
+    expect(isSurePick([r("iso e super"), r("isoesuper")], "isoesuper")).toBe(false);
+    expect(isSurePick([r("bergamotfcf"), r("bergamotitaly")], "bergamota")).toBe(false);
+    expect(isSurePick([], "x")).toBe(false);
   });
 });

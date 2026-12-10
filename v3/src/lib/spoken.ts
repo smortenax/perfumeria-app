@@ -1,5 +1,6 @@
 import type { Ratio } from "../core/arith/ratio";
 import { parseMass, parsePercent, type MassUnit } from "../core/arith/units";
+import { fold } from "./search";
 
 /**
  * What a dictated phrase says, one field at a time (the user, 2026-12-10: «primero identificando el material y luego
@@ -150,4 +151,17 @@ const COMMANDS: Record<string, SpokenCommand> = {
 /** A command, when the whole phrase is one; null otherwise (then it fills the field being dictated). */
 export function spokenCommand(text: string): SpokenCommand | null {
   return COMMANDS[spokenWords(text).join(" ")] ?? null;
+}
+
+/**
+ * Whether a dictated name can be taken without asking (the user, 2026-12-10: «algún tipo de guardarraíl para que no te vaya
+ * a la opción siempre ahí más rápido»): only when one result is left, or the first is named exactly that (one of its names,
+ * folded as the search folds them) and the second is not. Otherwise the list stays open for a click.
+ */
+export function isSurePick(results: readonly { readonly folded: readonly string[] }[], text: string): boolean {
+  if (results.length === 1) return true;
+  if (results.length === 0) return false;
+  const said = fold(text);
+  const named = (r: { readonly folded: readonly string[] }) => r.folded.includes(said);
+  return named(results[0]) && !named(results[1]);
 }
