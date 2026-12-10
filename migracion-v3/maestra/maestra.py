@@ -698,7 +698,7 @@ def web_rows(name):
 TKPDF = os.path.join(A.pc, 'pdf', 'takasago-compendium-2022.pdf') if A.pc else ''
 TKV = {}  # (material, campo) -> valor del PDF, para comparar con la lectura web
 if TKPDF and os.path.exists(TKPDF):
-    L = subprocess.run(['pdftotext', '-layout', TKPDF, '-'], capture_output=True, text=True).stdout.split('\n')
+    L = subprocess.run(['pdftotext', '-enc', 'UTF-8', '-layout', TKPDF, '-'], capture_output=True, text=True, encoding='utf-8')  # en Windows, sin esto se lee con la codificación del sistema.stdout.split('\n')
     heads = [i for i, l in enumerate(L) if re.match(r'^\s{30,}CAS No\.\s+(\S+)\s*$', l)]
     TKU = FUENTE['takasago']['url']
     for j, h in enumerate(heads):

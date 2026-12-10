@@ -4,8 +4,11 @@
   `sh migracion-v3/maestra/bajar.sh <crudos>` (Pyrfume, odt-prediction-ml y Metabolites 2025, en commits fijos; en
   Windows, desde Git Bash) y
   `python -I migracion-v3/maestra/maestra.py --crudos <crudos> --lab ../Perfumery --shrpa <SHRPA> --pc <carpeta del PC>`.
-  Necesita Python con `rdkit` y `pdfplumber` (`pip install rdkit pdfplumber`) y `pdftotext` (Poppler) para el PDF de
-  Takasago. `maestra.csv`, `informe.md` y las tablas del repo salen con ella. Sin `--pc` o sin `--shrpa`, la hoja sale
+  Necesita Python con `rdkit` (2026.09.3, la versión con que se hizo) y `pdfplumber` (`pip install rdkit pdfplumber`) y
+  `pdftotext` **de Poppler** para el PDF de Takasago (en Windows, `winget install oschwartz10612.Poppler`; el `pdftotext`
+  de Git es el de Xpdf y lee la tabla distinto: en Git Bash, la carpeta de Poppler tiene que ir antes en el `PATH`). En el
+  PC del usuario: carpeta del PC `C:\Users\SERGI\Claude\Projects\maestra-bajar\bajado`, SHRPA en
+  `C:\Users\SERGI\Claude\Projects\SHRPA` y crudos en `C:\Users\SERGI\maestra-crudos`. `maestra.csv`, `informe.md` y las tablas del repo salen con ella. Sin `--pc` o sin `--shrpa`, la hoja sale
   sin esa parte y el informe lo dice arriba.
 - **Determinista:** dos ejecuciones con las mismas entradas dan los mismos bytes en los CSV y el informe (la sqlite se
   rehace cada vez).

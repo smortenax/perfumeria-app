@@ -147,9 +147,9 @@ camino hasta SHRPA"». La forma y sus reglas, en `migracion-v3/maestra/informe-f
       campos en disputa de la app; relaciones, referencias y composición de la app y del laboratorio; tus lecturas
       en tira (laboratorio y app vía SHRPA); las páginas de tienda de `SHRPA/sources/shops/` (Perfumiarz, Maese Lab,
       Olfatorium suelta y Harrison Joseph, 205 productos; la página del kit de Olfatorium no se lee).
-- [ ] **(tú, desde el PC) Regenerar con `--pc`:** la hoja de la PR salió en la nube, sin PubChem por PUG REST,
-      ClassyFire ni los PDF de Takasago y Zarzo (206 filas pierden la categoría química de ClassyFire hasta
-      entonces). El comando, en `informe-fijo.md`; se hace commit en la misma rama, o después en otra.
+- [x] **Regenerada desde el PC con `--pc` y `--shrpa`** (2026-12-10, commit fff4ccb): dos ejecuciones dan los mismos
+      bytes; frente a `main` solo cambian `fuentes`, el nombre de la casa en `uso` y `horas_texto`, y Trisamber.
+      Hace falta el `pdftotext` de Poppler (el de Git lee distinto Takasago); las rutas, en `informe-fijo.md`.
 - [ ] **El origen de lo que copia la app, por la tanda que lo cargó** (punto 8 de la auditoría), no por el texto de
       la cita (`origin_of`): sin hacer.
 - [ ] **(tú) Dónde vivirán en SHRPA los datos de olor y física** una vez elegidos: opciones A (propiedades del
