@@ -42,4 +42,5 @@ credenciales.local.md
 
 # La hoja maestra (migracion-v3/maestra): pesa y lleva textos que no se redistribuyen; se regenera con maestra.py
 migracion-v3/maestra/afirmaciones.csv
+migracion-v3/maestra/claims.csv
 migracion-v3/maestra/maestra.sqlite

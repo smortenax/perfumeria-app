@@ -2278,3 +2278,17 @@ mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»
   hay que poner, escalado al lote que se diga. Un clic lo pone en la barra con la cifra en gris; lo vertido se tacha.
 - La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
 
+
+## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
+
+**Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada
+material y cada parámetro. Recoge y no decide. Seguirá existiendo como recopilación, y más adelante sus datos se
+elegirán y se exportarán a SHRPA»; «rehacer maestra.py para que dé la forma propuesta»; «En los naturales, el CAS solo
+da un candidato en matches, no una asignación»; «Una fuente por casa»; y, en la tarjeta («¿Qué hace maestra.csv con lo
+que en un natural solo casa por CAS?»): «Lo cuenta, como hoy».
+
+- `migracion-v3/maestra/` da `sources`, `subjects`, `claims` y `matches`, y `fields.csv` (en inglés, con su capa de
+  SHRPA). `maestra.csv` es una vista con las columnas de siempre, porque SHRPA la lee.
+- Un candidato (natural por CAS, CAS en más de un material, CAS de la ficha distinto) cuenta en la vista como hoy; al
+  exportar a SHRPA solo valdrán las asignaciones.
+- **Sigue abierto:** dónde viven en SHRPA los datos de olor y física elegidos (opciones A, B y C de la auditoría).

@@ -4,7 +4,9 @@
 
 **Alcance:** 609 materiales: los 609 comunes de `v3/datos/materials.csv` y los 111 de tu laboratorio (`biblioteca/materiales.sqlite`), de los que 111 son versión de un común (se juntan en su fila, por la tanda 8: tu versión y su común) y 0 van en fila propia (`lab:…`). 214 moléculas, 395 naturales y bases. No entra ningún material nuevo de los datasets.
 
-**Afirmaciones:** 32456, de 19 fuentes. Cada una con su valor tal como lo da la fuente, su unidad y base, la cita y la URL. Un vacío no se escribe.
+**Lo que se recoge** (las tablas, que no deciden nada): 28 fuentes (`sources.csv`), 3956 sujetos (`subjects.csv`: lo que cada fuente describe, con sus palabras; 209 de ellos son un producto, no el material), 4186 asignaciones (`matches.csv`: 3264 asignadas, 922 candidatas, 2 solo en SHRPA) y 42173 afirmaciones (`claims.csv`), con 86 campos (`fields.csv`). **Sin `--pc`:** faltan PubChem por PUG REST, ClassyFire y los PDF de Takasago y Zarzo (Zarzo sale entonces de su lectura web). Se regenera desde tu PC con el comando de «Cómo se hace».
+
+**La vista por material** (`afirmaciones.csv` y `maestra.csv`): 44079 afirmaciones en 609 materiales, de 26 fuentes. Cuenta lo asignado y, por decisión tuya (2026-12-10: «Lo cuenta, como hoy»), los candidatos. Las columnas de `maestra.csv` son las de siempre (SHRPA la lee); lo que la hoja empezó a leer el 2026-12-10 (identidad de los naturales, relaciones, referencias, composición, tus tiras, las tiendas) está en `claims.csv` y no cambia la vista, salvo la columna `fuentes`.
 
 ## Cobertura por campo
 
@@ -19,62 +21,139 @@
 | horas_tira | 374 | 191 | 35 | 27 |
 | uso | 273 | 184 | — | — |
 | uso_p95_rifm | 18 | 18 | — | — |
-| horas_texto | 42 | 41 | — | — |
+| horas_texto | 23 | 23 | — | — |
 | sustantividad_zarzo | 24 | 0 | — | — |
 | dilucion_recomendada | 354 | 191 | — | — |
-| peso_molecular | 212 | 209 | 128 | 0 |
-| formula | 213 | 210 | 206 | 2 |
+| peso_molecular | 211 | 208 | 120 | 0 |
+| formula | 212 | 209 | 207 | 1 |
 | presion_vapor_mmhg_25c | 201 | 197 | 7 | 76 |
 | ebullicion_c | 193 | 191 | 0 | 0 |
 | logp | 211 | 209 | 67 | 123 |
 | densidad | 234 | 206 | 81 | 0 |
-| categoria_quimica | 209 | 208 | — | — |
+| categoria_quimica | 201 | 201 | — | — |
 
 La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen por mayoría de 2 o más votos.
 
-## Qué fuente da cada campo (afirmaciones)
+## Qué fuente da cada campo (afirmaciones de la vista)
 
 | Campo | Materiales | Fuentes (afirmaciones) |
 |---|---|---|
 | abreviatura | 106 | app 106 |
-| cas | 514 | app 621, laboratorio 115, casas 38 |
+| appearance | 201 | app 175, laboratorio 105, perfumiarz 98, maese-lab 50, olfatorium 23 |
+| blend_effect | 119 | app 109, laboratorio 106 |
+| cas | 515 | app 621, laboratorio 115, perfumiarz 85, maese-lab 80, olfatorium 30, givaudan 20, symrise 8, dsm-firmenich 7, harrison-joseph 7, bedoukian 2, kao 1 |
 | casa | 119 | app 110, laboratorio 33 |
-| categoria_quimica | 209 | classyfire 206, rdkit 201 |
+| categoria_quimica | 201 | rdkit 201 |
+| chemotype | 18 | app 13, laboratorio 13, maese-lab 9 |
+| clashes | 13 | app 24, laboratorio 24 |
+| code | 12 | app 12, laboratorio 6 |
+| combines | 103 | laboratorio 1014, app 948 |
+| component | 79 | app 443, laboratorio 239 |
+| confidence | 605 | app 605, laboratorio 111 |
+| cost | 1 | app 1, laboratorio 1 |
 | densidad | 234 | tgsc 292, app 119, laboratorio 80 |
-| descripcion | 515 | app 1862, laboratorio 1118, perfumate 567, tgsc 390, leffingwell 135, arctander 42 |
-| descriptor | 372 | perfumate 3168, tgsc 2202, leffingwell 442, sigma 417, casas 144, takasago 88 |
+| descripcion | 515 | app 1862, laboratorio 1118, perfumate 567, tgsc 389, leffingwell 135, arctander 42 |
+| descriptor | 372 | perfumate 3168, tgsc 2197, leffingwell 442, sigma 417, givaudan 77, symrise 33, dsm-firmenich 24, bedoukian 9, kao 1 |
 | descriptor_dravnieks | 33 | dravnieks 34 |
+| diffusion | 48 | app 46, laboratorio 46 |
 | dilucion_recomendada | 354 | perfumate 542, app 82, laboratorio 78 |
+| dilution_text | 25 | olfatorium 25 |
+| disputed_fields | 205 | app 205 |
 | ebullicion | 193 | opera 197 |
-| facetas | 107 | laboratorio 107 |
+| facetas | 137 | app 137, laboratorio 107 |
 | familia | 489 | app 489 |
 | familia_perfumate | 343 | perfumate 1910 |
 | familia_texto | 108 | laboratorio 108 |
 | fig_detalle | 137 | app 137 |
 | fig_primario | 321 | fig 699 |
 | fig_secundario | 321 | fig 1398 |
-| formula | 213 | tgsc 299, pubchem 206, rdkit 201, app 120, laboratorio 71 |
+| form | 389 | app 389, laboratorio 37 |
+| formula | 212 | tgsc 299, rdkit 201, app 120, laboratorio 71 |
 | frescor_zarzo | 24 | zarzo2013 24 |
-| fuerza_palabra | 299 | app 297, tgsc 114 |
+| fuerza_palabra | 299 | app 297, tgsc 113 |
 | fuerza_palabra_lab | 106 | laboratorio 106 |
-| horas_tira | 375 | app 350, perfumate 306, tgsc 206, laboratorio 94, casas 23, takasago 22 |
+| geographic_origin | 410 | app 363, maese-lab 64, laboratorio 29, olfatorium 11 |
+| handling | 140 | app 136, laboratorio 107 |
+| horas_tira | 375 | app 350, perfumate 306, tgsc 205, laboratorio 94, givaudan 20, bedoukian 2, kao 1 |
 | impacto | 435 | perfumate 542, app 395 |
+| inci | 558 | app 494, perfumiarz 98, maese-lab 66, laboratorio 44 |
+| incompatibilities | 23 | app 23, laboratorio 20 |
+| is_solvent | 609 | app 609 |
+| isomers | 84 | laboratorio 81, app 80 |
 | logp | 211 | tgsc 292, opera 197 |
-| nombre | 609 | fig 699, app 609, perfumate 567, laboratorio 111, arctander 43 |
-| peso_molecular | 212 | tgsc 297, pubchem 230, app 120, laboratorio 71, takasago 22 |
+| maker | 98 | perfumiarz 198 |
+| melting_point | 41 | app 41, laboratorio 25 |
+| nombre | 609 | fig 699, app 609, perfumate 567, maese-lab 132, laboratorio 111, perfumiarz 99, arctander 43, olfatorium 25, harrison-joseph 12 |
+| odor_description | 170 | perfumiarz 99, olfatorium 44, maese-lab 37, harrison-joseph 12 |
+| odor_target | 8 | app 8, laboratorio 8 |
+| part | 372 | app 372, laboratorio 30, maese-lab 20, olfatorium 9 |
+| peso_molecular | 211 | tgsc 297, pubchem 201, app 120, laboratorio 71 |
+| physical_state | 416 | app 416, laboratorio 108 |
 | presion_vapor | 201 | opera 197, app 91, laboratorio 55 |
-| presion_vapor_texto | 128 | app 120, laboratorio 78, takasago 22 |
-| pubchem_cid | 209 | pubchem 407 |
+| presion_vapor_texto | 120 | app 120, laboratorio 78 |
+| process | 371 | app 371, laboratorio 30, maese-lab 14, olfatorium 9 |
+| pubchem_cid | 201 | pubchem 201 |
+| purity_text | 48 | maese-lab 48 |
+| reference | 32 | app 91, laboratorio 91 |
+| role | 131 | app 128, laboratorio 105 |
+| shop_sheet | 47 | maese-lab 55, olfatorium 43, harrison-joseph 9 |
 | sinonimo | 595 | app 2881, laboratorio 1049 |
+| sizes | 197 | perfumiarz 99, maese-lab 66, olfatorium 48, harrison-joseph 12 |
+| smelling_tip | 1 | tiras 2 |
 | smiles | 201 | pubchem 201 |
+| solubility | 165 | app 165, laboratorio 105 |
+| species | 367 | app 367, laboratorio 29, olfatorium 11 |
+| stability | 116 | app 111, laboratorio 103 |
+| strength_score | 98 | perfumiarz 99 |
+| substitute | 59 | laboratorio 118, app 109 |
 | sustantividad_zarzo | 24 | zarzo2013 76 |
+| synthesis | 23 | app 23, laboratorio 5 |
+| tasting_sheet | 106 | tiras 117 |
+| tier | 354 | app 351, laboratorio 108, perfumiarz 99 |
 | tipo | 609 | app 609, laboratorio 111 |
 | umbral | 86 | odt_ml 86 |
 | umbral_medio_no_dicho | 34 | metabolites2025 34 |
 | umbral_texto | 25 | app 25, laboratorio 25 |
-| uso | 273 | app 605, laboratorio 483, tgsc 114, casas 31, takasago 22 |
+| user_axis | 108 | tiras 264 |
+| user_status | 107 | tiras 119 |
+| uso | 273 | app 605, laboratorio 483, tgsc 113, givaudan 20, symrise 8, bedoukian 2, kao 1 |
 | uso_p95 | 18 | rifm 18 |
-| xlogp3 | 205 | pubchem 205 |
+
+## Los sujetos y su asignación
+
+| Fuente | Sujetos | De ellos, productos | Asignaciones | Candidatas | Materiales de la hoja que alcanza |
+|---|---|---|---|---|---|
+| app | 609 | 0 | 609 | 0 | 609 |
+| laboratorio | 111 | 0 | 111 | 0 | 111 |
+| tiras | 214 | 0 | 214 | 0 | 108 |
+| fig | 595 | 0 | 699 | 495 | 321 |
+| tgsc | 591 | 0 | 595 | 15 | 216 |
+| leffingwell | 135 | 0 | 135 | 0 | 135 |
+| sigma | 127 | 0 | 140 | 56 | 137 |
+| arctander | 43 | 0 | 43 | 0 | 43 |
+| dravnieks | 34 | 0 | 34 | 0 | 33 |
+| perfumate | 460 | 0 | 567 | 338 | 343 |
+| pubchem | 201 | 0 | 201 | 0 | 201 |
+| rdkit | 201 | 0 | 201 | 0 | 201 |
+| opera | 216 | 0 | 218 | 16 | 212 |
+| odt_ml | 86 | 0 | 86 | 1 | 86 |
+| metabolites2025 | 48 | 0 | 48 | 0 | 48 |
+| zarzo2013 | 24 | 0 | 24 | 0 | 24 |
+| givaudan | 20 | 3 | 20 | 0 | 20 |
+| dsm-firmenich | 7 | 0 | 7 | 1 | 7 |
+| symrise | 8 | 1 | 8 | 0 | 8 |
+| kao | 1 | 0 | 1 | 0 | 1 |
+| bedoukian | 2 | 0 | 2 | 0 | 2 |
+| rifm | 18 | 0 | 18 | 0 | 18 |
+| perfumiarz | 100 | 100 | 100 | 0 | 98 |
+| maese-lab | 67 | 67 | 67 | 0 | 66 |
+| olfatorium | 25 | 25 | 25 | 0 | 25 |
+| harrison-joseph | 13 | 13 | 13 | 0 | 13 |
+
+Candidatas: 1, porque el CAS de la ficha (0063314-79-4) no es el del material; 7, porque el CAS está en más de un material de la hoja; 914, porque natural: el CAS cubre aceite, absoluto, tintura… (S-17). En la vista cuentan como asignadas; al exportar a SHRPA solo valdrán las asignadas.
+
+Fichas de casa que son de un producto diluido (su uso es del producto, no del material): Ultravanil (0.8 en DPG); Levistamel (0.25 en TEC); Sandela (0.85 en IPM); Filbertone (0.01 en TEC).
+
 
 ## Disputas
 
@@ -85,7 +164,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 - **ebullición: 0.** 
 - **logP: 123.** Musk dimethyl indane (5.37 (opera); 5 (pubchem)); Polysantol (4.05 (opera); 3.8 (pubchem)); Ethyl Maltol (0.63 (opera); 0.8 (pubchem)); Veramoss (2.05 (opera); 2.3 (pubchem)); Hydroxycitronellol (2.91 (opera); 1.9 (pubchem)); Nerol (3.56 (opera); 2.9 (pubchem)) …
 - **densidad: 0.** 
-- **fórmula: 2.** DPG (dipropylene glycol) (C6H14O3 (pubchem, rdkit) | C12H28O6 (pubchem)); Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (app:repo, tgsc))
+- **fórmula: 1.** Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (app:repo, tgsc))
 - **familia: 22** empates que desempata la palabra principal (V3-120); 8 en que la familia de la hoja no es la de la app: Winter savory, essential oil (app spicy → green); Neroli, reduction (app floral → citrus); Melissa officinalis (aerial parts), essential oil (app green → citrus); Artemisia dracunculus (plant), essential oil (app spicy → green); Angelica archangelica (root), essential oil (app animal → spicy); Tea tree, essential oil (app spicy → green); Opopanax, essential oil (app spicy → gourmand); Ambergris, commercial tincture (purified) (app animal → woody)
 
 La lista completa, en `maestra.csv` (columnas `*_estado` y `*_valores`). Las cifras de distinta base no se comparan: la presión de vapor en texto, la dilución y el uso se listan, no se votan.
@@ -95,26 +174,52 @@ La lista completa, en `maestra.csv` (columnas `*_estado` y `*_valores`). Las cif
 - **umbral de olor:** faltan en 523 (129 moléculas, 394 naturales y bases).
 - **horas en tira:** faltan en 235 (23 moléculas, 212 naturales y bases).
 - **uso habitual:** faltan en 336 (30 moléculas, 306 naturales y bases).
-- **peso molecular:** faltan en 397 (5 moléculas, 392 naturales y bases).
+- **peso molecular:** faltan en 398 (6 moléculas, 392 naturales y bases).
 - **presión de vapor:** faltan en 408 (17 moléculas, 391 naturales y bases).
-- **categoría química:** faltan en 400 (6 moléculas, 394 naturales y bases).
-## Las lecturas web, comprobadas contra el PDF
-
-Con los PDF bajados desde el PC (`--pc`), Takasago y Zarzo se leen con script y su lectura web deja de usarse. Lo que dijo la lectura web frente al PDF:
-
-- **zarzo2013:** 100 cifras, 0 distintas del PDF.
-
+- **categoría química:** faltan en 408 (13 moléculas, 395 naturales y bases).
 ## Cómo se hace y qué se sube
 
-- **Un comando:** `sh migracion-v3/maestra/bajar.sh <crudos>` (Pyrfume, odt-prediction-ml y el repositorio de
-  Metabolites 2025, en commits fijos) y `python3 -I migracion-v3/maestra/maestra.py --crudos <crudos> --lab <perfumeria-lab> --pc <carpeta del PC>`
-  (la de `bajar_pc.py`; `maestra.csv` e `informe.md` del repo salen con ella).
-  Dos ejecuciones dan los mismos bytes en los CSV y el informe (la sqlite se rehace cada vez).
-- **En el repo:** el script, `fuentes.csv`, `maestra.csv`, este informe y `lecturas/` (lo leído en la web, con su cita).
-  **Fuera del repo** (`.gitignore`): `afirmaciones.csv` (8,7 MB) y `maestra.sqlite` (10 MB), porque pesan y llevan
-  las descripciones de TGSC, Leffingwell, Arctander y PerfuMate, que no se pueden redistribuir (el repo es público). Se
-  regeneran con el comando de arriba; la copia de hoy está en los archivos del proyecto, `maestra-materiales/`.
-- **Nada entra en la app** ni en `v3/datos/`: eso es la tarea E.
+- **En tu PC, con todo** (lo que la nube no alcanza: PubChem, ClassyFire y los PDF, en la carpeta de `bajar_pc.py`):
+  `sh migracion-v3/maestra/bajar.sh <crudos>` (Pyrfume, odt-prediction-ml y Metabolites 2025, en commits fijos; en
+  Windows, desde Git Bash) y
+  `python -I migracion-v3/maestra/maestra.py --crudos <crudos> --lab ../Perfumery --shrpa <SHRPA> --pc <carpeta del PC>`.
+  Necesita Python con `rdkit` y `pdfplumber` (`pip install rdkit pdfplumber`) y `pdftotext` (Poppler) para el PDF de
+  Takasago. `maestra.csv`, `informe.md` y las tablas del repo salen con ella. Sin `--pc` o sin `--shrpa`, la hoja sale
+  sin esa parte y el informe lo dice arriba.
+- **Determinista:** dos ejecuciones con las mismas entradas dan los mismos bytes en los CSV y el informe (la sqlite se
+  rehace cada vez).
+- **Nada entra en la app** ni en `v3/datos/`, ni en SHRPA, ni en el laboratorio: eso es la tarea E y, para SHRPA, un
+  método suyo que leerá `claims` y `matches`.
+
+## La forma de la hoja (desde el 2026-12-10)
+
+Rehecha tras la auditoría frente a SHRPA (2026-12-10): la hoja **recoge y no decide**. Cuatro tablas que solo
+recogen y unas vistas que se generan y nunca se editan, como `views/` en SHRPA.
+
+| Archivo | Una fila es | En el repo |
+|---|---|---|
+| `sources.csv` | Una fuente: `kind` (dataset, casa, tienda, literatura, tú, cálculo), `supplier` (el `SUP-` de SHRPA), `version` y `read_on`. Una fuente por casa: Givaudan, dsm-firmenich, Symrise, Kao, Bedoukian, Takasago | Sí |
+| `fields.csv` | Un campo, en inglés: su unidad, la capa de SHRPA a la que irá y el nombre que tiene en la hoja | Sí |
+| `subjects.csv` | Lo que la fuente describe, con sus palabras: `subject_key` (`tgsc:rw1234`, la URL de la ficha, el `PRD-` de la tienda), `name_in_source`, `cas_in_source`, `form_in_source`, `subject_level` (material o producto) y, si es un producto, `concentration_fraction` y `diluent` | Sí |
+| `matches.csv` | Un sujeto asignado a un material de la hoja: `sheet_id`, `shrpa_id` (con `--shrpa`), `matched_by` (CAS, nombre, SMILES, id, el producto de SHRPA) y `status`. **En los naturales, y si un CAS está en más de un material, el CAS solo da un candidato**, no una asignación | Sí |
+| `claims.csv` | Una afirmación: `claim_id` (hash estable de fuente, sujeto, campo, valor y condición), `field`, `value_original` y `value`, `unit`, `value_min`, `value_typical` y `value_max` (el uso, en fracción 0-1), `basis`, `concentration_fraction`, `diluent`, `medium`, `temperature_c`, `estimated`, `read_on` | **No** (lleva textos de TGSC, Leffingwell, Arctander, PerfuMate, las casas y tus fichas de cata) |
+| `maestra.csv` | Vista: un material, con las columnas de siempre (SHRPA la lee en `add-material` y `port`) | Sí |
+| `afirmaciones.csv` | Vista: cada afirmación en cada material al que se asigna su sujeto (la lee `pruebas/metodos.py`) | No |
+| `maestra.sqlite` | Todas las tablas y vistas, para consultar | No |
+
+- **La vista cuenta los candidatos como asignados** (el usuario, 2026-12-10, en la tarjeta: «Lo cuenta, como hoy»):
+  `maestra.csv` sale como antes. Al exportar a SHRPA solo valdrán las asignadas.
+- **Lo nuevo no cambia la vista:** la identidad de los naturales (especie, parte, proceso, quimiotipo), INCI, origen,
+  forma, isómeros, facetas, tier, difusión, papel, efecto en la mezcla, la física y el manejo, las combinaciones, los
+  sustitutos y choques, los perfumes de referencia y la composición (de la app y del laboratorio), tus lecturas en tira
+  (laboratorio y app) y las páginas de tienda de SHRPA están en `claims.csv`. En `maestra.csv` solo suman a `fuentes`.
+- **Las tiendas** (Perfumiarz, Maese Lab, Olfatorium suelta, Harrison Joseph): el sujeto es el producto de SHRPA
+  (`PRD-`), asignado al material que SHRPA ya le dio. Cada línea de la ficha va tal cual; la dilución, si la dicen el
+  título o la línea «Dilución». La página del kit de Olfatorium no describe cada material: no se lee.
+- **Fichas de casa de un producto diluido** (su uso es del producto, no del material): Ultravanil 80 % en DPG,
+  Levistamel 25 % en TEC, Sandela 85 % en IPM y Filbertone 1 % en TEC, con su fracción y su diluyente en el sujeto.
+- **Dónde vivirán en SHRPA** los datos de olor y de física una vez elegidos sigue **sin decidir** (opciones A, B y C de
+  la auditoría): `fields.csv` los marca como «perfil (sin decidir)», y la forma sirve para las tres.
 
 ## Reglas aplicadas
 
