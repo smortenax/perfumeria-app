@@ -167,3 +167,55 @@
   justify-content: flex-end;
   gap: var(--space-8);
 }
+/* The arrow down the right side of a plan (2026-12-10: «una línea vertical que sea una flecha como para avanzar»). */
+.plan-next {
+  position: fixed;
+  top: var(--space-16);
+  right: 0;
+  bottom: var(--space-16);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  width: var(--space-40);
+  border: 1px solid var(--border-control);
+  border-right: 0;
+  border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--text-default);
+  font: inherit;
+  cursor: pointer;
+}
+.plan-next:hover {
+  background: var(--text-default);
+  color: var(--surface-base);
+}
+.plan-next-text {
+  writing-mode: vertical-rl;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.plan-next-arrow {
+  font-size: var(--size-text-xl);
+}
+.plan-start-step {
+  display: grid;
+  gap: var(--space-16);
+}
+@media (max-width: 860px) {
+  .plan-next {
+    top: auto;
+    left: 0;
+    flex-direction: row;
+    width: auto;
+    height: var(--size-target);
+    bottom: 0;
+    border-right: 1px solid var(--border-control);
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  }
+  .plan-next-text {
+    writing-mode: horizontal-tb;
+  }
+}

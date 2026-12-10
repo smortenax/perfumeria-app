@@ -2308,3 +2308,8 @@ derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, si
   gramos: no se escala. Lo mínimo que puedes pesar se guarda en este navegador, no en la cuenta.
 - «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
   en una fórmula nueva del banco que elijas.
+
+**Ajuste (2026-12-10, tras probarlo):** el usuario: «la parte de empezar una fórmula con este plan… está por encima de la
+parte de dictado y de selección, cuando lo que importa al principio es el dictado y selección… que vivan en sitios
+separados». El plan se abre en el dictado y la selección; una flecha vertical a la derecha lleva a «Start a formula», con
+«Make it at» y las fórmulas del plan, y una flecha atrás vuelve al plan.
