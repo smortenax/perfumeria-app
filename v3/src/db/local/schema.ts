@@ -307,6 +307,9 @@ export const formulaPlanLines = sqliteTable("formula_plan_lines", {
   shape: text("shape"),
   position: integer("position"),
   groupName: text("group_name"),
+  /** Weighed on the scale (2026-12-10), in micrograms of the bottle `dilution_id`; null for a line in drops. */
+  massUg: text("mass_ug"),
+  dilutionId: text("dilution_id"),
   ...timestamps,
 });
 

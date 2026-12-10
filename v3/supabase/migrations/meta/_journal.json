@@ -393,6 +393,13 @@
       "when": 1796355230394,
       "tag": "20261204033350_eu_allergens_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1796868987522,
+      "tag": "20261210021627_plan_mass",
+      "breakpoints": true
     }
   ]
 }

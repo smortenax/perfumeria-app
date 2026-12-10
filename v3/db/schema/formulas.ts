@@ -225,6 +225,13 @@ export const formulaPlanLines = pgTable(
      * and shown: the weight of a group is still to be decided (the proposal's point 4).
      */
     groupName: text("group_name"),
+    /**
+     * Weighed on the scale, drop by drop (the user, 2026-12-10: «hacerlo los miligramos en la báscula gota a gota, tal y como
+     * se van aplicando»): what the scale said, in micrograms, of the bottle in `dilution_id`. null: a line in drops (`parts`).
+     */
+    massUg: bigint("mass_ug", { mode: "bigint" }),
+    /** The bottle it was weighed from; null for the material as you have it (its factory bottle, when it has one, has its id). */
+    dilutionId: uuid("dilution_id").references(() => labDilutions.id, { onDelete: "set null" }),
     ...timestamps,
   },
   (t) => [
@@ -232,6 +239,7 @@ export const formulaPlanLines = pgTable(
     index("formula_plan_lines_formula_idx").on(t.formulaId),
     unique("formula_plan_lines_material").on(t.formulaId, t.materialId),
     check("formula_plan_lines_parts", sql`${t.parts} >= 0`),
+    check("formula_plan_lines_mass", sql`${t.massUg} is null or ${t.massUg} > 0`),
     check("formula_plan_lines_shape", sql`${t.shape} is null or ${t.shape} in ('fleeting', 'top', 'heart', 'plateau', 'linear')`),
   ],
 );

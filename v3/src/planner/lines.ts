@@ -21,11 +21,39 @@ export interface ShownLine extends PlanLine {
   readonly fallback: ShapeId | null;
   /** The group an imported plan put it in (V3-100): only shown. */
   readonly group: string | null;
+  /** Weighed on the scale (2026-12-10): what it said, in micrograms of its bottle; null in drops or not yet weighed. */
+  readonly massUg: bigint | null;
+  /** The bottle it is weighed from; null for the material as you have it. */
+  readonly dilutionId: string | null;
+  /** The bottle's pure matter (1 as you have it); null when the bottle is no longer in the copy. */
+  readonly fraction: Ratio | null;
+  /** In a weighed plan, what it still lacks to count: its mass, or a bottle that is there. null when it counts. */
+  readonly pending: "mass" | "bottle" | null;
 }
+
+/**
+ * A plan is weighed (2026-12-10) unless it counts drops: then some line has drops and none has a mass. An empty plan,
+ * and one whose lines were all added to weigh, is weighed.
+ */
+export const isWeighedPlan = (rows: readonly Pick<PlanRow, "massUg" | "parts">[]): boolean =>
+  rows.some((r) => r.massUg !== null) || !rows.some((r) => r.parts.sign() > 0);
+
+/** The bottle's pure matter: 1 for the material as you have it; null for a bottle that is not among the material's. */
+export function fractionOf(catalog: Catalog, materialId: string, dilutionId: string | null): Ratio | null {
+  if (dilutionId === null) return Ratio.ONE;
+  return catalog.dilutions?.get(materialId)?.find((d) => d.id === dilutionId)?.fraction ?? null;
+}
+
+const UG_PER_MG = Ratio.of(1000);
 
 /** The plan's rows with their materials' data. A material not in the copy keeps its line, with nothing known. */
 export function planLinesOf(catalog: Catalog, rows: readonly PlanRow[]): ShownLine[] {
+  const weighed = isWeighedPlan(rows);
   return rows.map((r) => {
+    const fraction = fractionOf(catalog, r.materialId, r.dilutionId);
+    const pending = !weighed ? null : r.massUg === null ? "mass" : fraction === null ? "bottle" : null;
+    // A weighed line counts by its pure matter, in mg (mass × the bottle's fraction): the parts are only relative.
+    const parts = !weighed ? r.parts : pending === null ? Ratio.of(r.massUg!).mul(fraction!).div(UG_PER_MG) : Ratio.ZERO;
     const m = catalog.materials.get(r.materialId);
     const hours = m ? inherited(catalog, m, "tenacityHours") : null;
     const fallback = m
@@ -37,13 +65,17 @@ export function planLinesOf(catalog: Catalog, rows: readonly PlanRow[]): ShownLi
       rowId: r.id,
       name: m?.name ?? "—",
       family,
-      parts: r.parts,
+      parts,
       impact: m ? inherited(catalog, m, "impact") : null,
       hours,
       shape: r.shape ?? fallback,
       picked: r.shape,
       fallback,
       group: r.groupName,
+      massUg: r.massUg,
+      dilutionId: r.dilutionId,
+      fraction,
+      pending,
     };
   });
 }
@@ -81,3 +113,43 @@ export function againstPlan(
   }));
   return [...planned, ...extra];
 }
+
+/** One material waiting on the bench (2026-12-10: «una especie de cola encima del buscador»), in the plan's order. */
+export interface QueueItem {
+  readonly materialId: string;
+  readonly name: string;
+  /** The bottle of the plan; null for the material as you have it. */
+  readonly dilutionId: string | null;
+  /** What to put of that bottle for the batch, in micrograms, exact; null for a plan in drops or a line not weighed. */
+  readonly targetUg: Ratio | null;
+  /** The pure matter it carries for the batch, in micrograms; null as above. */
+  readonly pureUg: Ratio | null;
+  /** Already poured in the formula. */
+  readonly done: boolean;
+}
+
+/**
+ * The plan as a queue for the bench: each line with what to weigh, scaled to `batchUg` (the whole mixture as weighed in
+ * the plan, bottles with their diluents, goes to that); null keeps the plan's own amounts. A line weighed from another
+ * bottle on the bench keeps its pure matter (`targetFor`). Done is what the formula already has.
+ */
+export function planQueue(catalog: Catalog, rows: readonly PlanRow[], batchUg: bigint | null, poured: ReadonlySet<string>): QueueItem[] {
+  const lines = planLinesOf(catalog, rows);
+  const weighed = isWeighedPlan(rows);
+  const total = Ratio.sum(lines.filter((l) => l.pending === null && l.massUg !== null).map((l) => Ratio.of(l.massUg!)));
+  const k = batchUg === null || total.isZero() ? Ratio.ONE : Ratio.of(batchUg).div(total);
+  return lines.map((l) => {
+    const counts = weighed && l.pending === null && l.massUg !== null;
+    return {
+      materialId: l.key,
+      name: l.name,
+      dilutionId: l.dilutionId,
+      targetUg: counts ? Ratio.of(l.massUg!).mul(k) : null,
+      pureUg: counts ? Ratio.of(l.massUg!).mul(l.fraction!).mul(k) : null,
+      done: poured.has(l.key),
+    };
+  });
+}
+
+/** What to put of another bottle to carry the same pure matter: pure ÷ its fraction. */
+export const targetFor = (pureUg: Ratio, fraction: Ratio): Ratio => pureUg.div(fraction);

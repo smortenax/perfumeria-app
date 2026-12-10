@@ -20,6 +20,13 @@ export interface PlanRow {
   readonly position: number;
   /** The block, link or floor it belongs to, as an imported plan names it (V3-100); null without one. */
   readonly groupName: string | null;
+  /**
+   * What the scale said, in micrograms of the bottle `dilutionId` (the user, 2026-12-10: «hacerlo los miligramos en la báscula
+   * gota a gota»); null in a line counted in drops, or one not weighed yet.
+   */
+  readonly massUg: bigint | null;
+  /** The bottle it is weighed from; null for the material as you have it. */
+  readonly dilutionId: string | null;
 }
 
 const stamp = () => new Date().toISOString();
@@ -30,6 +37,12 @@ async function ownFormula(db: LocalDb, ownerId: string, formulaId: string) {
   if (!f) throw new Error("not one of your formulas");
 }
 
+const massOf = (text: string | null | undefined): bigint | null => {
+  if (!text || !/^\d+$/.test(text.trim())) return null;
+  const v = BigInt(text.trim());
+  return v > 0n ? v : null;
+};
+
 /** The plan of one of your formulas, in the order it was written. */
 export async function loadPlan(db: LocalDb, ownerId: string, formulaId: string): Promise<PlanRow[]> {
   const rows = await db
@@ -37,7 +50,7 @@ export async function loadPlan(db: LocalDb, ownerId: string, formulaId: string):
     .from(local.formulaPlanLines)
     .where(and(eq(local.formulaPlanLines.formulaId, formulaId), eq(local.formulaPlanLines.ownerId, ownerId)));
   return rows
-    .map((r) => ({ id: r.id, materialId: r.materialId ?? "", parts: ratioFromNumeric(r.parts) ?? Ratio.ZERO, shape: isShape(r.shape) ? r.shape : null, position: r.position ?? 0, groupName: r.groupName ?? null }))
+    .map((r) => ({ id: r.id, materialId: r.materialId ?? "", parts: ratioFromNumeric(r.parts) ?? Ratio.ZERO, shape: isShape(r.shape) ? r.shape : null, position: r.position ?? 0, groupName: r.groupName ?? null, massUg: massOf(r.massUg), dilutionId: r.dilutionId ?? null }))
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
 }
 
@@ -88,10 +101,75 @@ export async function copyPlan(db: LocalDb, ownerId: string, fromId: string, toI
       shape: l.shape,
       position: l.position,
       groupName: l.groupName,
+      massUg: l.massUg?.toString() ?? null,
+      dilutionId: l.dilutionId,
       createdAt: stamp(),
       updatedAt: stamp(),
     });
   }
+}
+
+/**
+ * A line weighed on the scale (2026-12-10), added at the end: its material, the bottle it is weighed from (null: as you have
+ * it) and, when already said, what the scale shows. Its parts stay 0: a weighed line counts by its mass. Returns its id.
+ */
+export async function addWeighedLine(
+  db: LocalDb,
+  ownerId: string,
+  formulaId: string,
+  line: { readonly materialId: string; readonly dilutionId: string | null; readonly massUg: bigint | null },
+): Promise<string> {
+  await ownFormula(db, ownerId, formulaId);
+  const plan = await loadPlan(db, ownerId, formulaId);
+  if (plan.some((l) => l.materialId === line.materialId)) throw new Error("that material is already in the plan");
+  if (line.massUg !== null && line.massUg <= 0n) throw new RangeError("a mass is above 0");
+  const id = crypto.randomUUID();
+  const position = plan.reduce((max, l) => Math.max(max, l.position + 1), 0);
+  await db.insert(local.formulaPlanLines).values({
+    id,
+    ownerId,
+    formulaId,
+    materialId: line.materialId,
+    parts: "0",
+    shape: null,
+    position,
+    massUg: line.massUg?.toString() ?? null,
+    dilutionId: line.dilutionId,
+    createdAt: stamp(),
+    updatedAt: stamp(),
+  });
+  return id;
+}
+
+/**
+ * Changes one field of a line and leaves the others as they are (the user, 2026-12-10: «se pueda cambiar al frasco correcto
+ * sin que se quite el material y sin que se quiten los gramos»). A new material takes the bottle the caller says (its own
+ * bottles are not the old one's); the shape goes back to the new material's default.
+ */
+export async function editPlanLine(
+  db: LocalDb,
+  ownerId: string,
+  formulaId: string,
+  lineId: string,
+  change: { readonly materialId: string; readonly dilutionId: string | null } | { readonly dilutionId: string | null } | { readonly massUg: bigint | null },
+): Promise<void> {
+  const plan = await loadPlan(db, ownerId, formulaId);
+  const line = plan.find((l) => l.id === lineId);
+  if (!line) throw new Error("not a line of this plan");
+  let set: Partial<typeof local.formulaPlanLines.$inferInsert>;
+  if ("materialId" in change) {
+    if (plan.some((l) => l.id !== lineId && l.materialId === change.materialId)) throw new Error("that material is already in the plan");
+    set = { materialId: change.materialId, dilutionId: change.dilutionId, shape: null };
+  } else if ("massUg" in change) {
+    if (change.massUg !== null && change.massUg <= 0n) throw new RangeError("a mass is above 0");
+    set = { massUg: change.massUg?.toString() ?? null };
+  } else {
+    set = { dilutionId: change.dilutionId };
+  }
+  await db
+    .update(local.formulaPlanLines)
+    .set({ ...set, updatedAt: stamp() })
+    .where(and(eq(local.formulaPlanLines.id, lineId), eq(local.formulaPlanLines.ownerId, ownerId)));
 }
 
 /** A line to write into a plan: its material, exact parts, its shape (null: the default) and its group. */

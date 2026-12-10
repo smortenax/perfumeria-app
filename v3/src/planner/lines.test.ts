@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
-import { againstPlan, planLinesOf } from "./lines";
+import { againstPlan, isWeighedPlan, planLinesOf, planQueue, targetFor } from "./lines";
 
 const FIELDS: MaterialFields = {
   solvent: false, aliases: [], cas: null, otherCas: [], species: null, part: null, process: null, chemotype: null, inci: null,
@@ -18,7 +18,7 @@ const benzoin = material("Benzoin resinoid", { family: "gourmand", tier: "base",
 const mine = material("My benzoin", { ownerId: "me", basedOnId: "Benzoin resinoid" });
 const bare = material("Bare", { kind: "provisional" });
 const catalog = { materials: new Map([benzoin, mine, bare].map((m) => [m.id, m])) } as unknown as Catalog;
-const row = (materialId: string, parts: number, shape: "heart" | null = null) => ({ id: `row-${materialId}`, materialId, parts: Ratio.of(parts), shape, position: 0, groupName: null });
+const row = (materialId: string, parts: number, shape: "heart" | null = null) => ({ id: `row-${materialId}`, materialId, parts: Ratio.of(parts), shape, position: 0, groupName: null, massUg: null, dilutionId: null });
 
 describe("the plan's lines with their materials (V3-98)", () => {
   it("takes impact, hours, family and the default shape, from the material it is based on too", () => {
@@ -52,5 +52,49 @@ describe("what is weighed against the plan", () => {
       ["b", "1/4", null],
       ["c", null, "2/5"],
     ]);
+  });
+});
+
+describe("a plan weighed on the scale (2026-12-10: «los miligramos en la báscula gota a gota»)", () => {
+  const tenth = { id: "b10", fraction: Ratio.of(1, 10), diluents: [{ id: "x", diluentId: "dpg", massUg: null, fraction: Ratio.of(9, 10) }] };
+  const withBottles = { ...catalog, dilutions: new Map([["Benzoin resinoid", [tenth]]]) } as unknown as Catalog;
+  const weighed = (materialId: string, massUg: bigint | null, dilutionId: string | null = null) => ({ ...row(materialId, 0), massUg, dilutionId });
+
+  it("is weighed when a line has a mass, or no line has drops", () => {
+    expect(isWeighedPlan([])).toBe(true);
+    expect(isWeighedPlan([row("Bare", 3)])).toBe(false);
+    expect(isWeighedPlan([weighed("Bare", null)])).toBe(true);
+    expect(isWeighedPlan([row("Bare", 3), weighed("My benzoin", 1000n)])).toBe(true);
+  });
+
+  it("counts each line by its pure matter: the mass times its bottle's fraction", () => {
+    const [b, m] = planLinesOf(withBottles, [weighed("Benzoin resinoid", 40_000n, "b10"), weighed("My benzoin", 20_000n)]);
+    expect(b.parts.eq(Ratio.of(4))).toBe(true); // 40 mg of the 10 % bottle: 4 mg of benzoin
+    expect(m.parts.eq(Ratio.of(20))).toBe(true);
+    expect(b.pending).toBeNull();
+  });
+
+  it("a line not weighed, or from a bottle that is gone, does not count, and says why", () => {
+    const [a, b] = planLinesOf(withBottles, [weighed("My benzoin", null), weighed("Benzoin resinoid", 1000n, "gone")]);
+    expect(a.pending).toBe("mass");
+    expect(b.pending).toBe("bottle");
+    expect(a.parts.isZero() && b.parts.isZero()).toBe(true);
+  });
+
+  it("goes to the bench as a queue, scaled to the batch, in the plan's order", () => {
+    const rows = [weighed("Benzoin resinoid", 40_000n, "b10"), weighed("My benzoin", 60_000n), weighed("Bare", null)];
+    const q = planQueue(withBottles, rows, 1_000_000n, new Set(["My benzoin"]));
+    expect(q.map((i) => i.materialId)).toEqual(["Benzoin resinoid", "My benzoin", "Bare"]);
+    expect(q[0].targetUg!.eq(Ratio.of(400_000))).toBe(true); // 40 of 100 mg → 400 of 1 g
+    expect(q[0].pureUg!.eq(Ratio.of(40_000))).toBe(true);
+    expect(q[1]).toMatchObject({ done: true });
+    expect(q[2]).toMatchObject({ targetUg: null, done: false });
+    // From the pure bottle instead, the same benzoin: 40 mg.
+    expect(targetFor(q[0].pureUg!, Ratio.ONE).eq(Ratio.of(40_000))).toBe(true);
+    expect(planQueue(withBottles, rows, null, new Set())[0].targetUg!.eq(Ratio.of(40_000))).toBe(true);
+  });
+
+  it("a plan in drops goes as a queue without amounts", () => {
+    expect(planQueue(catalog, [row("Bare", 3)], 1_000_000n, new Set())[0]).toMatchObject({ targetUg: null, pureUg: null });
   });
 });
