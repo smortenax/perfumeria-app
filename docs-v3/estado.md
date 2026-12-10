@@ -12,7 +12,7 @@
 
 **Issue #7 y TGSC (PR #115, en `main`):** falta lo del fabricante de Clearwood, Exaltolide Total, Gálbano, las tres tinturas de Maese y Shangralide; el encargo para Gemini, en `migracion-v3/web/botes-26-oct/encargo-gemini.md`. TGSC se lee desde el navegador del PC.
 
-**Datasets de materiales (V3-116 a V3-120):** tanda 71 (72 familias) aprobada; sigue `term-map-revisar.csv` (61) y la primera tanda de consenso. Plan: `docs-v3/tareas/2026-12-01-datasets.md`.
+**Datasets de materiales y hoja maestra (V3-116 a V3-120):** tanda 71 (72 familias) cargada y publicada; la hoja maestra, en `main` (PR #128). **Todo lo pendiente, en una sola lista para ir tachando: `docs-v3/tareas/2026-12-10-seguimiento-datasets.md`** (familias, CAS, completar la hoja, tandas y decisiones abiertas).
 
 **La app (en `main` y publicada):** errores, descargas, chips y botones (B6-B9, PR #117); unidades mg ↔ g en toda la app; imprimir la etiqueta de cada frasco al pesarlo; Labels en Materials / Formulas (PR #114); IFRA «con margen» y «justo» (V3-114, PR #112). **Sigue:** C10-C12 (tokens, `:root`, decimales del %) con el assessment de diseño; los conmutadores segmentados y el selector de diluyente (B5); lote 2 del peinado técnico (V3-111).
 
