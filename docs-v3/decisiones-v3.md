@@ -2309,6 +2309,11 @@ derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, si
 - «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
   en una fórmula nueva del banco que elijas.
 
+**Ajuste (2026-12-10, tras probarlo):** el usuario: «la parte de empezar una fórmula con este plan… está por encima de la
+parte de dictado y de selección, cuando lo que importa al principio es el dictado y selección… que vivan en sitios
+separados». El plan se abre en el dictado y la selección; una flecha vertical a la derecha lleva a «Start a formula», con
+«Make it at» y las fórmulas del plan, y una flecha atrás vuelve al plan.
+
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
 **Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada
