@@ -2308,6 +2308,7 @@ derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, si
   gramos: no se escala. Lo mínimo que puedes pesar se guarda en este navegador, no en la cuenta.
 - «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
   en una fórmula nueva del banco que elijas.
+
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
 **Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada
