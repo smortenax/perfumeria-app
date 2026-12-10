@@ -2,6 +2,7 @@ import { DrizzleAppSchema } from "@powersync/drizzle-driver";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { list, timestamps } from "./columns";
 import { euAllergens, ifraSpecExclusions, ifraVariantRules } from "./schema-layers";
+import { formulaPlanLines, plans } from "./schema-plans";
 
 /**
  * The browser's copy of the data (V3-9): the server's tables again (db/schema/), in SQLite.
@@ -11,6 +12,7 @@ import { euAllergens, ifraSpecExclusions, ifraVariantRules } from "./schema-laye
  */
 
 export * from "./schema-layers";
+export * from "./schema-plans";
 
 export const materialCategories = sqliteTable("material_categories", {
   id: text("id").primaryKey(),
@@ -264,6 +266,7 @@ export const formulas = sqliteTable("formulas", {
   finalBatchUg: text("final_batch_ug"),
   markers: list("markers"),
   role: text("role"),
+  planId: text("plan_id"),
   ...timestamps,
 });
 
@@ -294,22 +297,6 @@ export const macerations = sqliteTable("macerations", {
   startedOn: text("started_on"),
   endedOn: text("ended_on"),
   checked: text("checked", { mode: "json" }).$type<number[]>(),
-  ...timestamps,
-});
-
-/** The plan of a formula (V3-98): its materials in relative parts, and the shape the user picked. */
-export const formulaPlanLines = sqliteTable("formula_plan_lines", {
-  id: text("id").primaryKey(),
-  ownerId: text("owner_id"),
-  formulaId: text("formula_id"),
-  materialId: text("material_id"),
-  parts: text("parts"),
-  shape: text("shape"),
-  position: integer("position"),
-  groupName: text("group_name"),
-  /** Weighed on the scale (2026-12-10), in micrograms of the bottle `dilution_id`; null for a line in drops. */
-  massUg: text("mass_ug"),
-  dilutionId: text("dilution_id"),
   ...timestamps,
 });
 
@@ -548,6 +535,7 @@ export const tables = {
   shoppingItems,
   macerations,
   formulaPlanLines,
+  plans,
   labEvaluations,
   labAxes,
   ifraStandards,
@@ -589,6 +577,7 @@ export const AppSchema = new DrizzleAppSchema({
   shoppingItems,
   macerations,
   formulaPlanLines,
+  plans,
   labEvaluations,
   labAxes,
   ifraStandards,

@@ -674,7 +674,7 @@
 
   .material {
     position: relative;
-    flex: 2 1 300px;
+    flex: 1 1 240px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -1769,6 +1769,13 @@
     top: calc(100% + 4px);
     right: 0;
     width: 240px;
+  }
+
+  /* Export ▾ and Mark ▾ open to the right of their button, moved back only to stay in the window (V3-125). */
+  .menu-pop.options.start {
+    right: auto;
+    left: 0;
+    transform: translateX(var(--shift, 0px));
   }
 
   /* The IFRA panel (P57), under the composition, as long as it needs. */
@@ -2883,6 +2890,8 @@
 
   .head-actions {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--space-8);
     margin-left: auto;
   }
@@ -2892,6 +2901,55 @@
     height: var(--size-target);
     background: var(--panel);
     color: var(--ink);
+  }
+
+  /* A button with a word, not an icon (V3-125): Remove weight, Export ▾, Mark ▾, Notes. */
+  .formula-head .tool.word {
+    width: auto;
+    min-height: var(--size-target);
+    padding: 0 var(--space-12);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    white-space: nowrap;
+  }
+
+  /* The path and the buttons on one row, the name, the intention and the notes on the next (V3-125). */
+  .formula-head .bench-crumbs {
+    flex: 1 1 auto;
+  }
+
+  .head-break {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .formula-head .intention-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .formula-head .intention-card .label {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .formula-head .intention-card textarea {
+    height: 1.5em;
+  }
+
+  .notes-door {
+    flex: none;
+  }
+
+  .notes-pop {
+    top: calc(100% + 4px);
+    right: 0;
+    width: min(26rem, calc(100vw - 24px));
+    height: 10rem;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   /* The plan's door (V3-100): a word, not an icon, so it is found without remembering it. */
@@ -3244,7 +3302,122 @@
 
   .add-go {
     flex: none;
-    padding-top: 26px;
+  }
+
+  /* The bar without labels over its fields (2026-12-10): the material, with its «+» beside it. */
+  .material-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .material-row .material-field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Where it pours from (2026-12-10, the approved sketch): small boxes with the strength above, one line below. */
+  .bottle-pick {
+    flex: 2 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .bottle-pills,
+  .bottle-under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .bottle-pills {
+    min-height: var(--size-target);
+  }
+
+  .bottle-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    min-height: 32px;
+    padding: 0 var(--space-10);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--font-figures);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    align-items: center;
+  }
+
+  .bottle-pill small {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .bottle-pill[aria-pressed="true"],
+  .bottle-pill.more.on {
+    background: var(--accent-default);
+    border-color: var(--accent-default);
+    color: var(--text-on-accent);
+  }
+
+  .bottle-pill.twin {
+    box-shadow: inset 0 0 0 1px var(--accent-default);
+  }
+
+  .bottle-pill.more {
+    border-style: dashed;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .bottle-pick .percent-field {
+    width: 104px;
+    min-height: 32px;
+  }
+
+  .bottle-pick .new-bottle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bottle-line {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .bottle-under .diluent-chips {
+    min-height: 0;
+    gap: var(--space-4);
+  }
+
+  .diluent-pill {
+    min-height: 28px;
+    padding: 0 var(--space-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface-sunken);
+    color: var(--ink);
+    font-size: var(--text-xs);
+  }
+
+  .diluent-pill[aria-pressed="true"] {
+    background: var(--panel);
+    border-color: var(--ink);
+    font-weight: 700;
+  }
+
+  .diluent-pill.more {
+    border-style: dashed;
+    background: none;
+    color: var(--muted);
   }
 
   /* Under the material, what the formula carries of it, its margin and its usual use (V3-73). */

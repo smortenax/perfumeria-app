@@ -41,6 +41,7 @@ export interface FormulaRecord {
   readonly finalBatchUg: bigint | null;
   readonly markers: readonly FormulaMarker[];
   readonly role: string | null;
+  readonly planId: string | null; // The plan it was started from (V3-125); null when it was not.
   readonly createdAt: string | null;
   /** When its header last changed (its steps say when they were made). */
   readonly updatedAt: string | null;
@@ -59,6 +60,7 @@ export interface NewFormula {
   readonly finalBatchUg?: bigint | null;
   readonly markers?: readonly FormulaMarker[];
   readonly role?: string | null;
+  readonly planId?: string | null;
 }
 
 /** One event as written (decisions §3.4): the engine's changes, by material id. */
@@ -161,6 +163,7 @@ export async function createFormula(db: LocalDb, ownerId: string, input: NewForm
     finalBatchUg: text(input.finalBatchUg),
     markers,
     role: input.role?.trim() || null,
+    planId: input.planId ?? null,
     createdAt: stamp,
     updatedAt: stamp,
   });
@@ -231,6 +234,7 @@ export async function copyFormula(
     workBatchUg: source.workBatchUg,
     finalBatchUg: source.finalBatchUg,
     role: source.role,
+    planId: source.planId,
   });
   const events = (await db.select().from(local.formulaEvents).where(eq(local.formulaEvents.formulaId, sourceId))).sort((a, b) => (a.id < b.id ? -1 : 1));
   const renamed = new Map<string, string>();
@@ -352,6 +356,7 @@ export async function loadFormulas(db: LocalDb, ownerId: string): Promise<Formul
     finalBatchUg: f.finalBatchUg ? bigintFromText(f.finalBatchUg) : null,
     markers: (f.markers ?? []) as FormulaMarker[],
     role: f.role,
+    planId: f.planId ?? null,
     createdAt: f.createdAt,
     updatedAt: f.updatedAt,
   }));
@@ -551,14 +556,9 @@ export async function moveFormula(db: LocalDb, ownerId: string, formulaId: strin
   await ownWorkbench(db, ownerId, workbenchId);
   const all = await loadFormulas(db, ownerId);
   const moving = new Set([formulaId]);
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const f of all) {
-      if (f.parentId && moving.has(f.parentId) && !moving.has(f.id)) {
-        moving.add(f.id);
-        grew = true;
-      }
-    }
+  for (let size = 0; size !== moving.size; ) { // its versions, and theirs, until none is added
+    size = moving.size;
+    for (const f of all) if (f.parentId && moving.has(f.parentId)) moving.add(f.id);
   }
   const stamp = now();
   for (const id of moving) await db.update(local.formulas).set({ workbenchId, updatedAt: stamp }).where(eq(local.formulas.id, id));

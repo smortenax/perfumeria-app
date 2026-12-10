@@ -1,13 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
 import type { LocalDatabase } from "../db/local/database";
+import { useLastBottles } from "../db/last-bottles";
 import { fixedRatio } from "../format/numbers";
 import { texts } from "../i18n/en";
 import { MassInput } from "../ui/MassInput";
 import { mgToUg } from "../format/mass";
 import { bottleOptions } from "./bottles";
-import { againstPlan, planLinesOf, planQueue, type Against, type QueueItem } from "./lines";
+import { againstPlan, planLinesOf, planQueue, targetFor, type Against, type QueueItem } from "./lines";
 import { usePlan } from "./Planner";
 import "./plan-queue.css";
 
@@ -19,7 +20,15 @@ export function usePlanOnBench(
   formulaId: string,
   catalog: Catalog,
   weighed: readonly { readonly key: string; readonly name: string; readonly massUg: Ratio; readonly solvent: boolean }[],
-): { readonly plan: ReturnType<typeof usePlan>; readonly against: Against[]; readonly poured: ReadonlySet<string> } {
+  batchUg: bigint | null = null,
+): {
+  readonly plan: ReturnType<typeof usePlan>;
+  readonly against: Against[];
+  readonly poured: ReadonlySet<string>;
+  readonly lastBottles: ReadonlyMap<string, string>;
+  /** What the plan still has to weigh (V3-125), for the composition's grey lines: its bottle and what to put. */
+  readonly pending: readonly PendingLine[];
+} {
   const plan = usePlan(local, formulaId);
   const poured = useMemo(() => new Set(weighed.filter((w) => w.massUg.sign() > 0).map((w) => w.key)), [weighed]);
   const against = useMemo(() => {
@@ -28,60 +37,144 @@ export function usePlanOnBench(
     const lines = planLinesOf(catalog, plan).filter((l) => l.pending === null);
     return againstPlan(lines.map((l) => ({ key: l.key, name: l.name, parts: l.parts })), weighed);
   }, [plan, weighed, catalog]);
-  return { plan, against, poured };
+  // The bottle you weighed last of each material: the add bar starts from it (2026-12-10).
+  const pending = useMemo(
+    () =>
+      planQueue(catalog, plan, batchUg, poured)
+        .filter((i) => !i.done)
+        .map((i) => ({ key: i.materialId, name: i.name, bottle: bottleOptions(catalog, i.materialId).find((b) => b.id === i.dilutionId)?.pill ?? "—", toPut: i.targetUg ? mg(i.targetUg) : null })),
+    [catalog, plan, batchUg, poured],
+  );
+  return { plan, against, poured, lastBottles: useLastBottles(local), pending };
+}
+
+/** A plan line not weighed yet, as the composition shows it in grey (V3-125). */
+export interface PendingLine {
+  readonly key: string;
+  readonly name: string;
+  readonly bottle: string;
+  /** What to put, in mg; null in a plan in drops. */
+  readonly toPut: string | null;
 }
 
 /** A mass in mg, to the milligram the scale shows: rounded only here. */
-const mg = (ug: Ratio, places = 0) => `${fixedRatio(ug.div(Ratio.of(1000)), places)} mg`;
+const mgText = (ug: Ratio) => fixedRatio(ug.div(Ratio.of(1000)), ug.cmp(Ratio.of(10_000)) < 0 ? 1 : 0);
+const mg = (ug: Ratio) => `${mgText(ug)} mg`;
 
 /**
- * The plan as a queue over the bench's search (the user, 2026-12-10: «una especie de cola encima del buscador donde se
- * vayan poniendo los materiales automáticamente»): each material in the plan's order, with its bottle and what to put,
- * scaled to the batch. A click puts it in the add bar with that figure faint in the box; what is poured is marked done.
+ * The plan's steps on the bench (V3-125; the user, 2026-12-10: «una especie de cola… donde se vayan poniendo los materiales
+ * automáticamente»): each material in the plan's order with its bottle and what to put, scaled to the formula's batch (what
+ * «Make it at» set). The step that comes is open: its bottles, the box for what the scale says and «Add»; about four
+ * steps are in view, and the list scrolls to the one that comes. A step can be chosen out of order.
  */
-export function PlanQueue(props: {
+export function PlanSteps(props: {
   catalog: Catalog;
   plan: ReturnType<typeof usePlan>;
   poured: ReadonlySet<string>;
-  /** Puts the material in the add bar, with its bottle (null: as you have it) and what to put, in mg (null: none). */
-  onPick: (item: QueueItem, goalMg: string | null) => void;
+  /** The formula's work batch: the plan is scaled to it; null keeps the plan's amounts. */
+  batchUg: bigint | null;
+  name: string;
+  /** Pours the material from that bottle (null: as you have it), what the scale said in micrograms. */
+  onPour: (materialId: string, dilutionId: string | null, massUg: bigint) => void;
 }) {
-  const [batch, setBatch] = useState("");
-  const batchUg = batch.trim() === "" ? null : mgToUg(batch);
-  const items = useMemo(() => planQueue(props.catalog, props.plan, batchUg, props.poured), [props.catalog, props.plan, batchUg, props.poured]);
+  const items = useMemo(() => planQueue(props.catalog, props.plan, props.batchUg, props.poured), [props.catalog, props.plan, props.batchUg, props.poured]);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const current = items.find((i) => i.materialId === chosen && !i.done) ?? items.find((i) => !i.done) ?? null;
+  const [bottles, setBottles] = useState<ReadonlyMap<string, string | null>>(new Map());
+  const [mass, setMass] = useState("");
+  const open = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    open.current?.scrollIntoView({ block: "nearest" });
+  }, [current?.materialId]);
   if (items.length === 0) return null;
-  const next = items.find((i) => !i.done);
-  const bottleName = (i: QueueItem) => bottleOptions(props.catalog, i.materialId).find((b) => b.id === i.dilutionId)?.label ?? "—";
-  const pick = (i: QueueItem) => props.onPick(i, i.targetUg ? fixedRatio(i.targetUg.div(Ratio.of(1000)), 0) : null);
+  const bottleOf = (i: QueueItem) => (bottles.has(i.materialId) ? bottles.get(i.materialId)! : i.dilutionId);
+  const optionsOf = (i: QueueItem) => bottleOptions(props.catalog, i.materialId);
+  // Another bottle carries the same pure matter: what to put of it is pure ÷ its strength.
+  const targetOf = (i: QueueItem) => {
+    const o = optionsOf(i).find((b) => b.id === bottleOf(i));
+    return i.pureUg && o ? targetFor(i.pureUg, o.fraction) : i.targetUg;
+  };
+  const pour = (i: QueueItem) => {
+    const typed = mass.trim() === "" ? null : mgToUg(mass);
+    const goal = targetOf(i);
+    const ug = typed ?? (goal ? goal.num / goal.den : null);
+    if (ug === null || ug <= 0n) return;
+    props.onPour(i.materialId, bottleOf(i), ug);
+    setMass("");
+    setChosen(null);
+  };
   return (
-    <section className="plan-queue" aria-label={t.title}>
-      <div className="plan-queue-head">
-        <strong>{t.title}</strong>
-        <label className="plan-queue-batch" title={t.batchHelp}>
-          {t.batch}
-          <MassInput base="mg" value={batch} onChange={setBatch} aria-label={t.batch} />
-        </label>
-        {next ? (
-          <button type="button" className="plan-queue-next" onClick={() => pick(next)}>
-            {t.next}: {next.name}
-          </button>
-        ) : (
-          <span className="muted">{t.allDone}</span>
-        )}
+    <section className="plan-steps" aria-label={t.head(props.name)}>
+      <div className="plan-steps-row plan-steps-headings" aria-hidden="true">
+        <span />
+        <span>{t.head(props.name)}</span>
+        <span>{t.bottle}</span>
+        <span className="num">{t.toPut}</span>
+        <span>{t.scale}</span>
       </div>
-      <ol className="plan-queue-items">
-        {items.map((i) => (
-          <li key={i.materialId} className={[i.done ? "done" : "", i === next ? "next" : ""].join(" ").trim() || undefined}>
-            <button type="button" title={t.pick(i.name)} onClick={() => pick(i)}>
-              <span className="plan-queue-name">{i.name}</span>
-              <small>
-                {bottleName(i)} · {i.targetUg ? t.put(mg(i.targetUg)) : t.noAmount}
-                {i.pureUg && i.targetUg && !i.pureUg.eq(i.targetUg) ? ` (${t.pure(mg(i.pureUg, 3))})` : ""}
-                {i.done ? ` · ${t.done}` : ""}
-              </small>
-            </button>
-          </li>
-        ))}
+      <ol className="plan-steps-list">
+        {items.map((i) => {
+          const isOpen = i === current;
+          const options = optionsOf(i);
+          const goal = targetOf(i);
+          const pill = options.find((b) => b.id === bottleOf(i))?.pill ?? "—";
+          return (
+            <li key={i.materialId} ref={isOpen ? open : undefined} className={`plan-steps-row${isOpen ? " open" : ""}${i.done ? " done" : ""}`}>
+              <span className="plan-steps-mark" aria-hidden="true">
+                {i.done ? "✓" : isOpen ? "›" : "○"}
+              </span>
+              {isOpen ? (
+                <strong className="plan-steps-name">{i.name}</strong>
+              ) : i.done ? (
+                <span className="plan-steps-name">{i.name}</span>
+              ) : (
+                <button type="button" className="plan-steps-name" title={t.step(i.name)} onClick={() => setChosen(i.materialId)}>
+                  {i.name}
+                </button>
+              )}
+              <span className="plan-steps-bottles">
+                {isOpen ? (
+                  options.map((b) => (
+                    <button
+                      key={b.id ?? `neat-${b.pill}`}
+                      type="button"
+                      className="plan-steps-pill"
+                      aria-pressed={b.id === bottleOf(i)}
+                      title={b.detail}
+                      onClick={() => setBottles((now) => new Map(now).set(i.materialId, b.id))}
+                    >
+                      {b.pill}
+                    </button>
+                  ))
+                ) : (
+                  <span className="plan-steps-pill" aria-pressed="true">
+                    {pill}
+                  </span>
+                )}
+              </span>
+              <span className="num figure">{goal ? mg(goal) : t.noAmount}</span>
+              {isOpen ? (
+                <span className="plan-steps-weigh">
+                  <MassInput
+                    base="mg"
+                    value={mass}
+                    placeholder={goal ? mgText(goal) : undefined}
+                    onChange={setMass}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") pour(i);
+                    }}
+                    aria-label={t.massOf(i.name)}
+                  />
+                  <button type="button" className="plan-steps-add" title={t.addTitle(i.name)} disabled={mass.trim() === "" && goal === null} onClick={() => pour(i)}>
+                    {t.add}
+                  </button>
+                </span>
+              ) : (
+                <span className="muted">{i.done ? t.weighed : "—"}</span>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

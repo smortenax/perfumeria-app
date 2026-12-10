@@ -1,3 +1,4 @@
+import "./composition-plan.css";
 import { useState, type ReactNode } from "react";
 import type { Composition, Line, Part } from "../core/compose";
 import { formatPercent } from "../core/display";
@@ -66,6 +67,8 @@ export function CompositionCard(props: {
   onAgain?: (material: Material) => void;
   /** The tier of a material (V3-41), for the list by notes (F3); without it, there is no such list. */
   tierOf?: (key: string) => string | null | undefined;
+  /** What the plan still has to weigh (V3-125): grey, striped lines after the weighed ones, with what to put. */
+  pending?: readonly { readonly key: string; readonly name: string; readonly bottle: string; readonly toPut: string | null }[];
 }) {
   const [grouped, setGroupedState] = useState(rememberedByNote);
   const setGrouped = (next: boolean) => {
@@ -257,7 +260,10 @@ export function CompositionCard(props: {
     <div className="card composition">
       <div className="composition-head">
         <span className="composition-title">{t.title}</span>
-        <span className="muted small">{t.count(aromatic.length)}</span>
+        <span className="muted small">
+          {t.count(aromatic.length)}
+          {props.pending?.length ? ` · ${t.toWeighCount(props.pending.length)}` : ""}
+        </span>
         <span className="view-switch right" role="radiogroup" aria-label={t.viewLabel}>
           {(["aromatic", "bottle", "parts"] as const).map((v) => (
             <button
@@ -297,6 +303,15 @@ export function CompositionCard(props: {
               ))
             : shown.map(row)
         )}
+        {props.pending?.map((p) => (
+          <div key={`plan-${p.key}`} className="row-pending" title={t.pendingTitle}>
+            <span className="row-name">
+              {p.name} · {t.toWeigh}
+            </span>
+            <span className="num">{p.bottle}</span>
+            <span className="num">{p.toPut ?? "—"}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

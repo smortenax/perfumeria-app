@@ -633,33 +633,41 @@
 .planner-bottles {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
+/* A bottle is a small box with its strength (2026-12-10): several fit in a line; what goes with it is below, once. */
 .planner-bottle {
-  display: grid;
-  text-align: left;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--surface-raised);
   color: var(--text-default);
-  font: inherit;
+  font-family: var(--font-figures);
   font-size: var(--size-text-sm);
+  font-weight: 600;
   line-height: 1.2;
-  padding: var(--space-4) var(--space-8);
+  padding: var(--space-2) var(--space-8);
+  white-space: nowrap;
   cursor: pointer;
 }
 .planner-bottle small {
-  color: var(--text-muted);
-  font-family: var(--font-figures);
+  font-family: var(--font-body);
   font-size: var(--size-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.75;
 }
 .planner-bottle.on {
   background: var(--text-default);
   border-color: var(--text-default);
   color: var(--text-on-accent);
 }
-.planner-bottle.on small {
-  color: var(--surface-chip);
+.planner-bottle-detail {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
 }
 .planner-tag {
   background: var(--status-amber-bg);
@@ -691,4 +699,9 @@
   .planner-grid-row > :nth-child(4) {
     grid-column: 2 / -1;
   }
+}
+
+/* A plan on its own (V3-125): «Plans /» before its name. */
+.planner-crumb {
+  color: var(--text-muted);
 }

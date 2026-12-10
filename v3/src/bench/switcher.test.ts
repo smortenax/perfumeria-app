@@ -3,7 +3,7 @@ import type { FormulaRecord, Workbench } from "../db/formulas";
 import { switchBenches, switchFormulas } from "./switcher";
 
 const f = (id: string, name: string, workbenchId: string, parentId: string | null = null, markers: FormulaRecord["markers"] = []): FormulaRecord => ({
-  id, name, workbenchId, parentId, intention: "", notes: "", containerCapacityMl: null, containerTareUg: null, workBatchUg: null, finalBatchUg: null, markers, role: null, createdAt: null, updatedAt: null,
+  id, name, workbenchId, parentId, intention: "", notes: "", containerCapacityMl: null, containerTareUg: null, workBatchUg: null, finalBatchUg: null, markers, role: null, planId: null, createdAt: null, updatedAt: null,
 });
 const bench = (id: string, name: string): Workbench => ({ id, name, notes: null });
 

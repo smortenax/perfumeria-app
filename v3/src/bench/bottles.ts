@@ -20,6 +20,8 @@ export interface BottleChoice {
   readonly diluents: readonly { readonly id: keyof typeof DILUENTS; readonly share: Ratio }[];
   /** It came made (db/factory.ts): the material is poured from it by default. */
   readonly factory: boolean;
+  /** The day it was made, as kept («2026-10-15»); null when unknown. */
+  readonly madeOn?: string | null;
 }
 
 /** A percent as a cell of the bar writes it: «9.97», without trailing zeros. */
@@ -39,7 +41,7 @@ export function bottlesFor(data: Pick<GlossaryData, "catalog">, materialKey: str
     .flatMap((d): BottleChoice[] => {
       const diluents = d.diluents.map((x) => ({ id: barIdOf(x.diluentId), share: x.fraction }));
       if (diluents.some((x) => x.id === null)) return [];
-      return [{ id: d.id, label: d.label ?? `${percentCell(d.fraction)} %`, fraction: d.fraction, diluents: diluents as BottleChoice["diluents"], factory: !d.sourceDilutionId && isFactoryBottle(d) }];
+      return [{ id: d.id, label: d.label ?? `${percentCell(d.fraction)} %`, fraction: d.fraction, diluents: diluents as BottleChoice["diluents"], factory: !d.sourceDilutionId && isFactoryBottle(d), madeOn: d.madeOn }];
     })
     .sort((a, b) => a.fraction.cmp(b.fraction));
 }

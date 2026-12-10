@@ -23,7 +23,6 @@ import {
   prefsOf,
   rememberLast,
   rememberName,
-  sameDilution,
   type DiluentId,
   type Dilution,
   type MaterialPrefs,
@@ -34,6 +33,7 @@ import { MaterialChip } from "../ui/FamilyIcon";
 import { newId } from "./state";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
+import { BottlePills } from "./BottlePills";
 import { shortName } from "../dilution/grid";
 import { LIBRARIES, type Library } from "../lib/catalog/library";
 import { materialResults, type MaterialResult } from "../lib/catalog/results";
@@ -221,6 +221,8 @@ export function AddBar(props: {
   insight?: ReactNode;
   /** The material's orb, as everywhere else in the app (V3-73); without one, its icon. */
   orbOf?: (key: string) => ReactNode;
+  /** The bottle you weighed last of a material (db/last-bottles.ts): the bar starts from it. */
+  lastBottle?: (materialKey: string) => string | undefined;
   /** Opens a new dilution of the material in Dilutions (V3-73: «un +»); without it, the «+» is off. */
   onNewBottle?: (materialKey: string) => void;
 }) {
@@ -254,7 +256,6 @@ export function AddBar(props: {
   const [menu, setMenu] = useState(false);
   /** The slot whose diluent menu is open (0 the top one, 1 the bottom one, 2 + i the extra i), or null. */
   const [otherOpen, setOtherOpen] = useState<number | null>(null);
-  const [moreOpen, setMoreOpen] = useState(false);
   /** The last % written, for when «Neat» is let go. */
   const [lastPercent, setLastPercent] = useState("10");
   const [ownName, setOwnName] = useState("");
@@ -264,7 +265,6 @@ export function AddBar(props: {
   const quantityRef = useRef<HTMLInputElement>(null);
   const percentRef = useRef<HTMLInputElement>(null);
   const otherRef = useRef<HTMLDivElement>(null);
-  const moreRef = useRef<HTMLDivElement>(null);
   // Focus goes back to «+» as its menu closes, so a dialog opened from it returns there (audit F-13).
   const plusRef = useRef<HTMLButtonElement>(null);
 
@@ -367,13 +367,6 @@ export function AddBar(props: {
   useEffect(() => {
     if (otherOpen !== null) otherRef.current?.querySelector<HTMLElement>("button, input")?.focus();
   }, [otherOpen]);
-  useEffect(() => {
-    if (moreOpen) moreRef.current?.querySelector<HTMLElement>("button")?.focus();
-  }, [moreOpen]);
-
-  const current: Dilution = mix ? mixDilution(mix) : { percent, diluent };
-  // The bar says when the dilution is the one used last with this material.
-  const isLast = prefs.last !== undefined && (mix ? sameDilution(prefs.last, current) : samePercent(prefs.last.percent, percent));
 
   const results: Result[] = useMemo(() => {
     // Spaces as the provisional key takes them: «sandalmysore  core» is «Sandalmysore Core» (P44).
@@ -432,18 +425,21 @@ export function AddBar(props: {
     const lastMix = knownMix(p.last);
     setMix(lastMix && mixFrom(lastMix));
     setExtras([]);
-    useBottle(props.bottles?.(material.key).find((b) => b.factory) ?? null); // V3-112: what came made pours from its factory bottle, never as pure
+    // The bottle you weighed last of it, while you have it (2026-12-10); if none, what came made pours from its factory bottle (V3-112).
+    const mine = props.bottles?.(material.key) ?? [];
+    useBottle(mine.find((b) => b.id === props.lastBottle?.(material.key)) ?? mine.find((b) => b.factory) ?? null);
     setOtherOpen(null);
-    setMoreOpen(false);
     props.onSelect?.(material);
   };
 
   /** Your bottles of the chosen material (V3-67), and what pressing one does: its exact figures in the cells. */
   const bottles = selected && props.bottles ? props.bottles(selected.key) : [];
+  const lastId = selected ? props.lastBottle?.(selected.key) : undefined;
+  // What «other %» says, when it is exactly one of your bottles of one diluent.
+  const twin = !bottle && !pure && !mix ? bottles.find((b) => b.diluents.length === 1 && b.diluents[0].id === diluent && percentCell(b.fraction) === percent.trim().replace(",", ".")) : undefined;
   const useBottle = (b: BottleChoice | null) => {
     setError(null); if (!b) return setBottle(null); // none: no bottle is chosen
     setOtherOpen(null);
-    setMoreOpen(false);
     setBottle(b);
     const [first, second, ...more] = b.diluents;
     if (!second) {
@@ -622,83 +618,59 @@ export function AddBar(props: {
       add();
     }
   };
-  const bottleButton = (b: BottleChoice) => (
-    <button
-      key={b.id}
-      type="button"
-      className="bottle-choice"
-      aria-pressed={bottle?.id === b.id}
-      title={t.bottleHelp(`${percentCell(b.fraction)} %`, b.diluents.map((d) => nameOf(d.id)).join(" + "))}
-      onClick={() => {
-        setMoreOpen(false);
-        if (bottle?.id === b.id) setBottle(null);
-        else useBottle(b);
+  /** The other diluents, the user's provisional ones and a new one, for the diluent slot that opened it. */
+  const diluentMenu = () => (
+    <div
+      className="menu-pop diluent-menu"
+      ref={otherRef}
+      role="menu"
+      aria-label={t.otherDiluent}
+      onKeyDown={(e) => {
+        const items = [...(otherRef.current?.querySelectorAll<HTMLElement>("button, input") ?? [])];
+        const at = items.indexOf(document.activeElement as HTMLElement);
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setOtherOpen(null);
+        } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          items[(at + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+        }
       }}
     >
-      <b>{b.label}</b>
-      <small className="num">
-        {percentCell(b.fraction)} % · {b.diluents.map((d) => shortName({ name: nameOf(d.id), abbreviation: null })).join(" + ")}
-      </small>
-    </button>
+      {others.map((d) => (
+        <button key={d.id} type="button" className="menuitem" role="menuitem" onClick={() => pickDiluent(d.id)}>
+          {d.name}
+          {d.own && <span className="muted tiny"> · {t.provisionalDiluent}</span>}
+        </button>
+      ))}
+      <input
+        className="own-diluent"
+        value={ownName}
+        placeholder={t.ownDiluent}
+        aria-label={t.ownDiluent}
+        onChange={(e) => setOwnName(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && ownName.trim() !== "") {
+            e.preventDefault();
+            pickDiluent(addOwnDiluent(ownName));
+          }
+        }}
+      />
+    </div>
   );
 
   return (
     <div className="card add-form">
       <div className="material">
-        <div className="field-label">
-          <label htmlFor="add-material">{t.material}</label>
-          {/* A small «+» beside the label: a new material or a formula as one (P49). */}
-          <span className="more">
-            <button ref={plusRef} type="button" className="tool plus" title={t.more} aria-label={t.more} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d="M8 3v10M3 8h10" />
-              </svg>
-            </button>
-            {menu && (
-              <span
-                className="menu-pop"
-                onMouseLeave={() => setMenu(false)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") {
-                    e.preventDefault();
-                    setMenu(false);
-                  }
-                }}
-              >
-                <button
-                  type="button"
-                  className="menuitem"
-                  onClick={() => {
-                    setMenu(false);
-                    plusRef.current?.focus();
-                    props.onQuickMaterial();
-                  }}
-                >
-                  {t.quickMaterial}
-                </button>
-                {props.onFormulaAsMaterial && (
-                  <button
-                    type="button"
-                    className="menuitem"
-                    onClick={() => {
-                      setMenu(false);
-                      plusRef.current?.focus();
-                      props.onFormulaAsMaterial?.();
-                    }}
-                  >
-                    {t.formulaAsMaterial}
-                  </button>
-                )}
-              </span>
-            )}
-          </span>
-        </div>
+        {/* No label above it: the field says what it takes (2026-12-10: «los enunciantes… son contextuales»). */}
+        <div className="material-row">
         <div className={selected ? "field material-field chosen" : "field material-field"}>
           <input
             id="add-material"
             ref={searchRef}
             value={query}
-            placeholder={t.search}
+            placeholder={t.searchMaterial}
+            aria-label={t.material}
             autoComplete="off"
             {...comboFieldProps(resultsId, open, results.length, highlight)}
             onChange={(e) => {
@@ -759,6 +731,51 @@ export function AddBar(props: {
             </button>
           )}
         </div>
+            <span className="more">
+              <button ref={plusRef} type="button" className="tool plus" title={t.more} aria-label={t.more} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M8 3v10M3 8h10" />
+                </svg>
+              </button>
+              {menu && (
+                <span
+                  className="menu-pop"
+                  onMouseLeave={() => setMenu(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      setMenu(false);
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="menuitem"
+                    onClick={() => {
+                      setMenu(false);
+                      plusRef.current?.focus();
+                      props.onQuickMaterial();
+                    }}
+                  >
+                    {t.quickMaterial}
+                  </button>
+                  {props.onFormulaAsMaterial && (
+                    <button
+                      type="button"
+                      className="menuitem"
+                      onClick={() => {
+                        setMenu(false);
+                        plusRef.current?.focus();
+                        props.onFormulaAsMaterial?.();
+                      }}
+                    >
+                      {t.formulaAsMaterial}
+                    </button>
+                  )}
+                </span>
+              )}
+            </span>
+        </div>
         {open && results.length > 0 && (
           <div className="results">
             {/* What the search takes in, while searching (P49). Pressing a switch keeps the focus in the bar. Outside the
@@ -816,99 +833,120 @@ export function AddBar(props: {
         {props.insight}
       </div>
 
-      <div className="quantity">
-        <label className="field-label" htmlFor="add-quantity">
-          {t.quantity(unit)}
-        </label>
-        <MassInput
-          look="bench"
-          id="add-quantity"
-          inputRef={quantityRef}
-          value={quantity}
-          base={unit}
-          unit={unit}
-          onUnit={(next) => {
-            setQuantity(convertMassText(quantity, unit, next));
-            setUnit(next);
-          }}
-          placeholder={goal ? convertMassText(goal, "mg", unit) : "0"}
-          onChange={setQuantity}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && e.ctrlKey) {
-              e.preventDefault();
-              add();
-            } else if (e.key === "Enter") {
-              e.preventDefault();
-              focusPercent();
-            }
-          }}
-        />
-      </div>
-
-      <div className="dilution">
-        <label className="field-label" htmlFor="add-percent">
-          {t.dilution}
-          {isLast && !bottle && <span className="hint">{t.src.last}</span>}
-        </label>
-        <PercentInput
-          look="bench"
-          off={pure}
-          id="add-percent"
-          inputRef={percentRef}
-          value={percentText}
-          placeholder="–"
-          aria-describedby={!mix && assumed && samePercent(assumed.percent, percent) ? "add-assumed" : undefined}
-          onChange={typePercent}
-          onKeyDown={addOnEnter}
-        />
-        <button type="button" className="neat-toggle" aria-pressed={pure} onClick={toggleNeat}>
-          {t.pureButton}
-        </button>
-        {!mix && assumed && samePercent(assumed.percent, percent) && (
-          <span id="add-assumed" className="dilution-note muted tiny" title={`${t.assumedHelp} ${assumed.source}`}>
-            {t.assumed(assumed.percent, assumed.why, assumed.diluent.toUpperCase())}
-          </span>
-        )}
-      </div>
-
-      <div className="bottles-col">
-        <span className="field-label">{t.yourBottles}</span>
-        <div className="bottle-row-choices">
-          {!selected ? (
-            <span className="muted small bottle-none">{t.chooseFirst}</span>
-          ) : bottles.length === 0 ? (
-            <span className="muted small bottle-none">{t.noBottles}</span>
-          ) : (
-            bottles.slice(0, 2).map(bottleButton)
-          )}
-          {bottles.length > 2 && (
-            <span className="more-bottles">
-              <button
-                type="button"
-                className={bottles.slice(2).some((b) => b.id === bottle?.id) ? "more-btn on" : "more-btn"}
-                aria-expanded={moreOpen}
-                onClick={() => setMoreOpen(!moreOpen)}
-              >
-                {t.moreBottles(bottles.length - 2)}
-              </button>
-              {moreOpen && (
-                <div
-                  ref={moreRef}
-                  className="menu-pop bottle-menu"
-                  role="group"
-                  aria-label={t.bottles}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      e.preventDefault();
-                      setMoreOpen(false);
-                    }
-                  }}
-                >
-                  {bottles.slice(2).map(bottleButton)}
-                </div>
-              )}
-            </span>
-          )}
+      <BottlePills
+        bottles={selected ? bottles : null}
+        mode={bottle ? "bottle" : pure ? "neat" : "other"}
+        chosen={bottle}
+        lastId={lastId}
+        twin={twin}
+        nameOf={nameOf}
+        onBottle={useBottle}
+        onNeat={() => !pure && toggleNeat()}
+        onOther={() => {
+          edited();
+          if (pure) setPercent(lastPercent || "10");
+          setTimeout(focusPercent);
+        }}
+        percent={
+          <PercentInput
+            look="bench"
+            id="add-percent"
+            inputRef={percentRef}
+            value={percentText}
+            placeholder="–"
+            aria-label={t.dilution}
+            aria-describedby={!mix && assumed && samePercent(assumed.percent, percent) ? "add-assumed" : undefined}
+            onChange={typePercent}
+            onKeyDown={addOnEnter}
+          />
+        }
+        diluents={
+          <>
+            {mix ? (
+              <div className="diluent-chips" role="group" aria-label={t.diluentGroup}>
+                {pure ? (
+                  <span className="muted small diluent-none">{t.neatNoDiluent}</span>
+                ) : (
+                  <>
+                    {diluentChips.map((c) => (
+                      <span key={c.slot} className="diluent-chip">
+                        <span className="other-wrap">
+                          <button
+                            type="button"
+                            className="diluent-name"
+                            title={t.changeDiluent}
+                            aria-expanded={otherOpen === c.slot}
+                            onClick={() => setOtherOpen(otherOpen === c.slot ? null : c.slot)}
+                          >
+                            {nameOf(c.id)}
+                            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                              <path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </button>
+                          {otherOpen === c.slot && diluentMenu()}
+                        </span>
+                        {mix &&
+                          (c.percent !== null ? (
+                            <label className="diluent-percent num">
+                              <input
+                                value={c.percent}
+                                inputMode="decimal"
+                                autoComplete="off"
+                                placeholder="–"
+                                aria-label={t.mixFirstPercent(nameOf(c.id))}
+                                onChange={(e) => typeChip(c.slot, e.target.value)}
+                                onKeyDown={addOnEnter}
+                              />
+                              %
+                            </label>
+                          ) : (
+                            <span className={rest !== null && rest.sign() <= 0 ? "diluent-rest over" : "diluent-rest"} title={t.mixRestHelp(nameOf(c.id))}>
+                              {rest === null ? t.theRest : t.mixRest(rest.sign() > 0 ? dilutionText(rest) : "0 %")}
+                            </span>
+                          ))}
+                        {mix && (
+                          <button type="button" className="diluent-remove" aria-label={t.removeDiluent(nameOf(c.id))} title={t.removeDiluent(nameOf(c.id))} onClick={() => removeChip(c.slot)}>
+                            <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                              <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
+                            </svg>
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                    {others.length > 0 && (
+                      <button type="button" className="add-diluent" onClick={addDiluent}>
+                        {t.addDiluent}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="diluent-chips" role="group" aria-label={t.diluentGroup}>
+                {allDiluents.map((d) => (
+                  <button key={d.id} type="button" className="diluent-pill" aria-pressed={d.id === diluent} title={d.own ? t.provisionalDiluent : undefined} onClick={() => (edited(), setDiluent(d.id))}>
+                    {shortName({ name: d.name, abbreviation: null })}
+                  </button>
+                ))}
+                <button type="button" className="diluent-pill more" onClick={addDiluent}>
+                  {t.mixDiluents}
+                </button>
+                <span className="other-wrap">
+                  <button type="button" className="diluent-pill more" aria-expanded={otherOpen === 0} onClick={() => setOtherOpen(otherOpen === 0 ? null : 0)}>
+                    {t.otherDiluentShort}
+                  </button>
+                  {otherOpen === 0 && diluentMenu()}
+                </span>
+              </div>
+            )}
+            {!mix && assumed && samePercent(assumed.percent, percent) && (
+              <span id="add-assumed" className="dilution-note muted tiny" title={`${t.assumedHelp} ${assumed.source}`}>
+                {t.assumed(assumed.percent, assumed.why, assumed.diluent.toUpperCase())}
+              </span>
+            )}
+          </>
+        }
+        newBottle={
           <button
             ref={newBottleRef}
             type="button"
@@ -922,108 +960,34 @@ export function AddBar(props: {
               <path d="M8 3v10M3 8h10" />
             </svg>
           </button>
-        </div>
+        }
+      />
+
+      <div className="quantity">
+        <MassInput
+          look="bench"
+          id="add-quantity"
+          aria-label={t.quantity(unit)}
+          inputRef={quantityRef}
+          value={quantity}
+          base={unit}
+          unit={unit}
+          onUnit={(next) => {
+            setQuantity(convertMassText(quantity, unit, next));
+            setUnit(next);
+          }}
+          placeholder={goal ? convertMassText(goal, "mg", unit) : "0"}
+          onChange={setQuantity}
+          onKeyDown={(e) => {
+            // The bottle comes before the mass now (2026-12-10): Enter here adds.
+            if (e.key === "Enter") {
+              e.preventDefault();
+              add();
+            }
+          }}
+        />
       </div>
 
-      <div className="diluents-col">
-        <span className="field-label">{bottle ? t.diluentsFromBottle : t.diluents}</span>
-        <div className="diluent-chips" role="group" aria-label={t.diluentGroup}>
-          {pure ? (
-            <span className="muted small diluent-none">{t.neatNoDiluent}</span>
-          ) : (
-            <>
-              {diluentChips.map((c) => (
-                <span key={c.slot} className="diluent-chip">
-                  <span className="other-wrap">
-                    <button
-                      type="button"
-                      className="diluent-name"
-                      title={t.changeDiluent}
-                      aria-expanded={otherOpen === c.slot}
-                      onClick={() => setOtherOpen(otherOpen === c.slot ? null : c.slot)}
-                    >
-                      {nameOf(c.id)}
-                      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                        <path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </button>
-                    {otherOpen === c.slot && (
-                      <div
-                        className="menu-pop diluent-menu"
-                        ref={otherRef}
-                        role="menu"
-                        aria-label={t.otherDiluent}
-                        onKeyDown={(e) => {
-                          const items = [...(otherRef.current?.querySelectorAll<HTMLElement>("button, input") ?? [])];
-                          const at = items.indexOf(document.activeElement as HTMLElement);
-                          if (e.key === "Escape") {
-                            e.preventDefault();
-                            setOtherOpen(null);
-                          } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                            e.preventDefault();
-                            items[(at + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
-                          }
-                        }}
-                      >
-                        {others.map((d) => (
-                          <button key={d.id} type="button" className="menuitem" role="menuitem" onClick={() => pickDiluent(d.id)}>
-                            {d.name}
-                            {d.own && <span className="muted tiny"> · {t.provisionalDiluent}</span>}
-                          </button>
-                        ))}
-                        <input
-                          className="own-diluent"
-                          value={ownName}
-                          placeholder={t.ownDiluent}
-                          aria-label={t.ownDiluent}
-                          onChange={(e) => setOwnName(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" && ownName.trim() !== "") {
-                              e.preventDefault();
-                              pickDiluent(addOwnDiluent(ownName));
-                            }
-                          }}
-                        />
-                      </div>
-                    )}
-                  </span>
-                  {mix &&
-                    (c.percent !== null ? (
-                      <label className="diluent-percent num">
-                        <input
-                          value={c.percent}
-                          inputMode="decimal"
-                          autoComplete="off"
-                          placeholder="–"
-                          aria-label={t.mixFirstPercent(nameOf(c.id))}
-                          onChange={(e) => typeChip(c.slot, e.target.value)}
-                          onKeyDown={addOnEnter}
-                        />
-                        %
-                      </label>
-                    ) : (
-                      <span className={rest !== null && rest.sign() <= 0 ? "diluent-rest over" : "diluent-rest"} title={t.mixRestHelp(nameOf(c.id))}>
-                        {rest === null ? t.theRest : t.mixRest(rest.sign() > 0 ? dilutionText(rest) : "0 %")}
-                      </span>
-                    ))}
-                  {mix && (
-                    <button type="button" className="diluent-remove" aria-label={t.removeDiluent(nameOf(c.id))} title={t.removeDiluent(nameOf(c.id))} onClick={() => removeChip(c.slot)}>
-                      <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                        <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
-                      </svg>
-                    </button>
-                  )}
-                </span>
-              ))}
-              {others.length > 0 && (
-                <button type="button" className="add-diluent" onClick={addDiluent}>
-                  {t.addDiluent}
-                </button>
-              )}
-            </>
-          )}
-        </div>
-      </div>
 
       <div className="add-go">
         <button type="button" className="add-btn" onClick={() => add()}>
