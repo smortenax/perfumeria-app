@@ -22,6 +22,7 @@ interface Recognition {
   continuous: boolean;
   interimResults: boolean;
   processLocally?: boolean;
+  phrases?: unknown[];
   onresult: ((e: ResultEvent) => void) | null;
   onerror: ((e: { readonly error: string }) => void) | null;
   onend: (() => void) | null;
@@ -31,7 +32,9 @@ interface Recognition {
 interface RecognitionClass {
   new (): Recognition;
   available?: (o: { langs: string[]; processLocally: boolean }) => Promise<string>;
+  install?: (o: { langs: string[]; processLocally: boolean }) => Promise<boolean>;
 }
+type PhraseClass = new (phrase: string, boost: number) => unknown;
 
 const recognitionClass = (): RecognitionClass | undefined => {
   if (typeof window === "undefined") return undefined;
@@ -56,16 +59,33 @@ export async function listen(handlers: {
   readonly onError?: (error: string) => void;
   readonly onEnd?: () => void;
   readonly lang?: string;
+  /**
+   * Words to weigh (the user, 2026-12-10: «que los materiales estén muy ponderados»): Chrome's contextual biasing. It
+   * works with the recognizer on the device; where the browser refuses it, it listens without them.
+   */
+  readonly phrases?: readonly string[];
+  /** Where it listens: on this device (with the phrases), or through the browser's servers; and whether the device model is being installed. */
+  readonly onMode?: (mode: "local" | "server" | "installing") => void;
 }): Promise<Listening> {
   const Class = recognitionClass();
   if (!Class) throw new Error("this browser cannot dictate");
   const lang = handlers.lang ?? "es-ES";
   let local = false;
+  let installing = false;
   try {
-    local = (await Class.available?.({ langs: [lang], processLocally: true })) === "available";
+    const state = await Class.available?.({ langs: [lang], processLocally: true });
+    local = state === "available";
+    // The device's model can be downloaded once: asked for now, used from the next time.
+    if (state === "downloadable" && Class.install) {
+      installing = true;
+      void Class.install({ langs: [lang], processLocally: true }).catch(() => undefined);
+    }
   } catch {
     local = false;
   }
+  handlers.onMode?.(local ? "local" : installing ? "installing" : "server");
+  const Phrase = (window as unknown as { SpeechRecognitionPhrase?: PhraseClass }).SpeechRecognitionPhrase;
+  let weigh = local && Phrase !== undefined && (handlers.phrases?.length ?? 0) > 0;
   let stopped = false;
   const start = () => {
     const r = new Class();
@@ -73,6 +93,13 @@ export async function listen(handlers: {
     r.continuous = true;
     r.interimResults = true;
     if (local) r.processLocally = true;
+    if (weigh && Phrase) {
+      try {
+        r.phrases = (handlers.phrases ?? []).slice(0, 500).map((p) => new Phrase(p, 3));
+      } catch {
+        weigh = false;
+      }
+    }
     r.onresult = (e) => {
       let hearing = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -87,6 +114,11 @@ export async function listen(handlers: {
     r.onerror = (e) => {
       // A silence is not an error: it starts again.
       if (e.error === "no-speech" || e.error === "aborted") return;
+      // The browser cannot weigh words here: it goes on without them.
+      if (e.error === "phrases-not-supported" && weigh) {
+        weigh = false;
+        return;
+      }
       stopped = true;
       handlers.onError?.(e.error);
     };

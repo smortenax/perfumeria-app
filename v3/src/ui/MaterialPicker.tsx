@@ -42,6 +42,8 @@ export function MaterialPicker(props: {
   autoFocus?: boolean;
   /** Escape with nothing written, or leaving the field: the caller closes it. */
   onCancel?: () => void;
+  /** The result said by its place, from 1 («el primero», «el dos»: the plan, 2026-12-10); `n` tells two sayings apart. */
+  choose?: { readonly index: number; readonly n: number } | null;
 }) {
   const [query, setQuery] = useState(props.initialQuery ?? "");
   const checkHeard = useRef<string | null>(null);
@@ -76,6 +78,12 @@ export function MaterialPicker(props: {
     const entries = shown.map((r) => byKey.get(onChip(r).material.key)).filter((e): e is CatalogEntry => e !== undefined);
     if (isSurePick(entries, query)) pick(onChip(shown[0]));
   });
+  // A result said by its number.
+  useEffect(() => {
+    const r = props.choose ? shown[props.choose.index - 1] : undefined;
+    if (r) pick(onChip(r));
+    // Only when a number is said, not when the results change.
+  }, [props.choose]);
   useEffect(() => {
     list.current?.querySelector(`[id="${optionId(listId, active)}"]`)?.scrollIntoView?.({ block: "nearest" });
   }, [active, listId]);
