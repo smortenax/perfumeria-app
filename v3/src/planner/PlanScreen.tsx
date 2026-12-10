@@ -5,7 +5,7 @@ import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
-import { Planner } from "./Planner";
+import { Planner, usePlan } from "./Planner";
 import { FromThisPlan, StartFromPlan } from "./StartFromPlan";
 
 const t = texts.plans;
@@ -29,6 +29,10 @@ export function PlanScreen(props: {
   const plan = data.plans.find((p) => p.id === props.id);
   const formula = plan ? undefined : data.formulas.find((f) => f.id === props.id);
   const [dialog, setDialog] = useState<"rename" | "delete" | null>(null);
+  // Two places that need not share the screen (the user, 2026-12-10: «que vivan en sitios separados»): first the plan
+  // (dictate and pick), then, past the arrow on the right, starting a formula from it.
+  const [step, setStep] = useState<"plan" | "start">("plan");
+  const rows = usePlan(local, props.id);
   const started = plan ? data.formulas.filter((f) => f.planId === plan.id) : [];
   return (
     <>
@@ -56,15 +60,42 @@ export function PlanScreen(props: {
           onClose={() => setDialog(null)}
         />
       )}
-      <Planner
-        data={data}
-        local={local}
-        formulaId={props.id}
-        onBack={() => props.onBack(plan !== undefined)}
-        onImport={props.onImport}
-        above={(rows) =>
-          plan ? (
-            <>
+      {plan && step === "start" ? (
+        <div className="planner plan-start-step">
+          <header className="planner-head">
+            <button type="button" className="planner-back" aria-label={t.backToPlan} title={t.backToPlan} onClick={() => setStep("plan")}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 3L5 8l5 5" />
+              </svg>
+            </button>
+            <span className="planner-crumb">
+              {t.crumb} / {plan.name} /
+            </span>
+            <h1>{t.startShort}</h1>
+          </header>
+          {rows.length > 0 ? (
+            <StartFromPlan
+              catalog={data.catalog}
+              plan={plan}
+              rows={rows}
+              workbenches={data.workbenches}
+              started={started}
+              onStart={(input) => startFormula(local.db, local.userId, plan.id, input).then(props.onOpenFormula, props.fail)}
+            />
+          ) : (
+            <p className="muted">{t.emptyPlan}</p>
+          )}
+          <FromThisPlan formulas={started} onOpen={props.onOpenFormula} />
+        </div>
+      ) : (
+        <Planner
+          data={data}
+          local={local}
+          formulaId={props.id}
+          onBack={() => props.onBack(plan !== undefined)}
+          onImport={props.onImport}
+          above={() =>
+            plan ? (
               <span className="plan-own-actions">
                 <Button variant="secondary" onClick={() => setDialog("rename")}>
                   {t.rename}
@@ -73,31 +104,29 @@ export function PlanScreen(props: {
                   {t.delete}
                 </Button>
               </span>
-              {rows.length > 0 && (
-                <StartFromPlan
-                  catalog={data.catalog}
-                  plan={plan}
-                  rows={rows}
-                  workbenches={data.workbenches}
-                  started={started}
-                  onStart={(input) => startFormula(local.db, local.userId, plan.id, input).then(props.onOpenFormula, props.fail)}
-                />
-              )}
-              <FromThisPlan formulas={started} onOpen={props.onOpenFormula} />
-            </>
-          ) : formula && rows.length > 0 ? (
-            <span className="plan-own-actions">
-              <Button
-                variant="secondary"
-                title={t.saveAsPlanTitle}
-                onClick={() => void planFromFormula(local.db, local.userId, formula.id, formula.name).then(props.onOpenPlan, props.fail)}
-              >
-                {t.saveAsPlan}
-              </Button>
-            </span>
-          ) : null
-        }
-      />
+            ) : formula && rows.length > 0 ? (
+              <span className="plan-own-actions">
+                <Button
+                  variant="secondary"
+                  title={t.saveAsPlanTitle}
+                  onClick={() => void planFromFormula(local.db, local.userId, formula.id, formula.name).then(props.onOpenPlan, props.fail)}
+                >
+                  {t.saveAsPlan}
+                </Button>
+              </span>
+            ) : null
+          }
+        />
+      )}
+      {/* The arrow on the right: from the plan to starting a formula from it. */}
+      {plan && step === "plan" && (
+        <button type="button" className="plan-next" title={t.start} onClick={() => setStep("start")}>
+          <span className="plan-next-text">{t.startArrow(started.length)}</span>
+          <span className="plan-next-arrow" aria-hidden="true">
+            →
+          </span>
+        </button>
+      )}
     </>
   );
 }
