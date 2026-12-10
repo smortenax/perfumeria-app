@@ -11,6 +11,7 @@ export const texts = {
     intention: "Intention",
     intentionPlaceholder: "What this formula is for",
     notes: "Notes",
+    notesCount: (n: number) => `Notes · ${n}`,
     notesPlaceholder: "What you think of it, what to try next",
     unsaved: "not saved",
     savesOnAdd: "saves itself in the library when you add",
@@ -74,7 +75,8 @@ export const texts = {
     edit: "Click to write, in grams",
     invalid: "Invalid figure",
     /** The bottle and its grams, folded into one line on a phone (audit F-06 L2). */
-    summary: (inBottle: string, tare: string | null) => `${inBottle} in the bottle · ${tare === null ? "bottle not weighed" : `tare ${tare}`}`,
+    summary: (inBottle: string, tare: string | null, work: string | null = null, final: string | null = null) =>
+      [`${inBottle} in the bottle`, work && `working batch ${work}`, final && `final batch ${final}`, tare === null ? "bottle not weighed" : `tare ${tare}`].filter(Boolean).join(" · "),
     showWeights: "The bottle and its grams",
   },
 
@@ -470,6 +472,9 @@ export const texts = {
   },
   menu: {
     options: "Options",
+    /** The bar of buttons beside the path (V3-125). */
+    export: "Export ▾",
+    mark: "Mark ▾",
     useFormula: "Use the formula…",
     save: "Save",
     saveAs: "Save as…",
@@ -599,6 +604,18 @@ export const texts = {
     unweighable: "Unweighable: less than 5 mg",
     weighError: (error: string) => `Weighing error: ±${error} (1 mg scale)`,
     close: "Close",
+  },
+
+  /** «Quitar peso» (V3-125): what came out of the bottle, without weighing what is left. */
+  removeWeight: {
+    button: "− Remove weight",
+    help: "What you took out of the bottle (a strip, a test): every line goes down by its share",
+    title: "Remove weight",
+    intro: "What you took out of the bottle: a strip, a test. Every line goes down by its share, so the proportions stay. No need to weigh what is left.",
+    label: "Taken out",
+    after: (before: string, after: string) => `${before} → ${after} in the bottle`,
+    tooMuch: "That is all there is, or more: write less than what is in the bottle",
+    invalid: "Write how much you took out: more than zero",
   },
 
   dialogs: {

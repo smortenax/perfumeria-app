@@ -2883,6 +2883,8 @@
 
   .head-actions {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--space-8);
     margin-left: auto;
   }
@@ -2892,6 +2894,55 @@
     height: var(--size-target);
     background: var(--panel);
     color: var(--ink);
+  }
+
+  /* A button with a word, not an icon (V3-125): Remove weight, Export ▾, Mark ▾, Notes. */
+  .formula-head .tool.word {
+    width: auto;
+    min-height: var(--size-target);
+    padding: 0 var(--space-12);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    white-space: nowrap;
+  }
+
+  /* The path and the buttons on one row, the name, the intention and the notes on the next (V3-125). */
+  .formula-head .bench-crumbs {
+    flex: 1 1 auto;
+  }
+
+  .head-break {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .formula-head .intention-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .formula-head .intention-card .label {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .formula-head .intention-card textarea {
+    height: 1.5em;
+  }
+
+  .notes-door {
+    flex: none;
+  }
+
+  .notes-pop {
+    top: calc(100% + 4px);
+    right: 0;
+    width: min(26rem, calc(100vw - 24px));
+    height: 10rem;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   /* The plan's door (V3-100): a word, not an icon, so it is found without remembering it. */

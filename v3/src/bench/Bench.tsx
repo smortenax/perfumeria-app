@@ -23,7 +23,7 @@ import { AgainstPlanCard, PlanQueue, usePlanOnBench } from "../planner/AgainstPl
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
-import { BenchChoiceDialog, FormulaPickerDialog, ReweighDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
+import { BenchChoiceDialog, FormulaPickerDialog, ReweighDialog, RemoveWeightDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { dilutionText, weighSummary } from "./format";
 import { NARROW, useMediaQuery } from "./narrow";
@@ -31,6 +31,7 @@ import { ownConcentration } from "../lib/recipe";
 import { GramsCard, IntentionCard, NameCard, NotesCard } from "./Header";
 import { HeadFigures } from "./HeadFigures";
 import { BenchSwitcher } from "./BenchSwitcher";
+import { Dropdown } from "./Dropdown";
 import { familyShares } from "../families/bar";
 import { coloursOf, familyOf as paletteFamilyOf } from "../families/palette";
 import { formulaSummary } from "./summary";
@@ -71,6 +72,7 @@ type Add = Extract<Change, { kind: "add" }>;
 type Dialog =
   | { kind: "mass"; line: Add }
   | { kind: "reweigh" }
+  | { kind: "removeWeight" }
   | { kind: "useFormula" }
   | { kind: "note" }
   | { kind: "quick" }
@@ -267,8 +269,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   // «New dilution» from the add bar's «+» (V3-79): a pop-up over the bench, of this material.
   const [bottleFor, setBottleFor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const optionsButton = useRef<HTMLButtonElement>(null);
   const [playing, setPlaying] = useState(false);
   const [frame, setFrame] = useState<number | null>(null);
   const [pending, setPending] = useState(0);
@@ -656,20 +656,13 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       } else if (!typing && e.ctrlKey && (key === "y" || (key === "z" && e.shiftKey))) {
         e.preventDefault();
         redo();
-      } else if (e.key === "Escape") {
-        setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Focus goes back to «Options» as the menu closes, so a dialog opened from it returns there (audit F-13).
-  const menuAction = (action: () => void) => () => {
-    setMenuOpen(false);
-    optionsButton.current?.focus();
-    action();
-  };
+
 
   const selectedIndex = formula.history.findIndex((c) => c.id === selectedId);
   const selected = selectedIndex >= 0 ? formula.history[selectedIndex] : null;
@@ -705,7 +698,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const weighFold = (
     <section className="weigh-fold" aria-label={texts.grams.showWeights}>
       <button type="button" className="card weigh-toggle" aria-expanded={weighOpen} aria-controls={weighOpen ? weighId : undefined} onClick={() => setWeighOpen(!weighOpen)}>
-        <span>{weighSummary(total, tare)}</span>
+        <span>{weighSummary(total, tare, formula.header.workBatchUg, formula.header.finalBatchUg)}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 3l4 4-4 4" />
         </svg>
@@ -745,11 +738,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             props.onOpen(id);
           }}
         />
-        <NameCard header={shownHeader} status={status} statusIsError={error !== null} onChange={typeHeader} onDone={doneTyping} />
-        <IntentionCard header={shownHeader} onChange={typeHeader} onDone={doneTyping} />
-        <NotesCard notes={props.record.notes} onSave={(notes) => write(() => updateFormula(local.db, owner, formulaId, { notes }))} />
+        {/* What is used often, as buttons beside the path (V3-125); the rest under ☰. */}
         <div className="head-actions">
-          {/* The plan's own door (V3-100, option B): always in the head, not only in «Options». */}
           {props.onPlan && (
             <button type="button" className="tool plan-door" title={appTexts.planner.open} onClick={props.onPlan}>
               {appTexts.planner.door}
@@ -769,104 +759,42 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           </button>
           <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
           {finished && <AllergenLabelDoor formula={formula} name={shownHeader.name} data={props.data} />}
-          <span className="options-wrap">
-            <button ref={optionsButton} type="button" className="tool menu-btn" aria-label={texts.menu.options} title={texts.menu.options} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <path d="M3 5h12M3 9h12M3 13h12" />
-              </svg>
-            </button>
-      {menuOpen && (
-        <div className="menu-pop options">
-          {props.onPlan && (
-            <button type="button" className="menuitem" onClick={menuAction(props.onPlan)}>
-              <span>{appTexts.planner.open}</span>
-            </button>
-          )}
-          <button type="button" className="menuitem" onClick={menuAction(() => setDialog({ kind: "saveAs" }))}>
-            <span>{texts.menu.saveAs}</span>
+          <button type="button" className="tool word" title={texts.removeWeight.help} disabled={empty} onClick={() => setDialog({ kind: "removeWeight" })}>
+            {texts.removeWeight.button}
           </button>
-          <button type="button" className="menuitem" disabled={empty} onClick={menuAction(() => setDialog({ kind: "freeze" }))}>
-            <span>{texts.menu.freeze}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(toggleAccord)}>
-            <span>{accord ? texts.menu.unmarkAccord : texts.menu.markAccord}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => toggleMarker("finished", !finished, finished ? texts.bench.unmarkedFinished : texts.bench.markedFinished))}>
-            <span>{finished ? texts.menu.unmarkFinished : texts.menu.markFinished}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => toggleMarker("favorite", !favorite, favorite ? texts.bench.unmarkedFavorite : texts.bench.markedFavorite))}>
-            <span>{favorite ? texts.menu.unmarkFavorite : texts.menu.markFavorite}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => toggleMarker("locked", !locked, locked ? texts.bench.unlocked : texts.bench.lockedNow))}>
-            <span>{locked ? texts.menu.unlock : texts.menu.lock}</span>
-          </button>
-          <button
-            type="button"
-            className="menuitem"
-            onClick={menuAction(() => write(() => (maceration ? endMaceration(local.db, owner, maceration.id) : startMaceration(local.db, owner, formulaId))))}
-          >
-            <span>{maceration ? appTexts.maceration.stop : appTexts.maceration.start}</span>
-          </button>
-          <button type="button" className="menuitem" disabled={props.data.workbenches.length < 2} onClick={menuAction(() => setDialog({ kind: "move" }))}>
-            <span>{texts.menu.move}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => setDialog({ kind: "role" }))}>
-            <span>{texts.menu.role}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => setDialog({ kind: "renameBench" }))}>
-            <span>{texts.menu.renameBench}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(exportJson)}>
-            <span>{texts.bench.exportJson}</span>
-          </button>
-          <button type="button" className="menuitem" disabled={empty} onClick={menuAction(exportCsv)}>
-            <span>{texts.bench.exportCsv}</span>
-          </button>
-          <button type="button" className="menuitem" disabled={empty} onClick={menuAction(() => setPrinting(true))}>
-            <span>{texts.bench.print}</span>
-          </button>
-          <div className="menu-sep" />
-          <button type="button" className="menuitem" disabled={empty} onClick={menuAction(() => {
-            setDialog({ kind: "useFormula" });
-            noteMissing();
-          })}>
-            <span>{texts.menu.useFormula}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(startReweigh)}>
-            <span>{texts.menu.reweigh}</span>
-          </button>
-          <button type="button" className="menuitem" onClick={menuAction(() => setDialog({ kind: "note" }))}>
-            <span>{texts.menu.note}</span>
-          </button>
-          <div className="menu-sep" />
-          <button type="button" className="menuitem" disabled={formula.history.length === 0} onClick={menuAction(undo)}>
-            <span>{texts.menu.undo}</span>
-            <span className="num key">Ctrl+Z</span>
-          </button>
-          <button type="button" className="menuitem" disabled={!canRedo} onClick={menuAction(redo)}>
-            <span>{texts.menu.redo}</span>
-            <span className="num key">Ctrl+Y</span>
-          </button>
-          {/* Where it is used as a material (plan 8.1b: «el corazón dice dónde se usa»). */}
-          {props.uses.length > 0 && (
-            <>
-              <div className="menu-sep" />
-              <span className="menu-note">{usedIn.length ? texts.menu.usedIn : texts.menu.notUsedYet(props.uses.map((u) => u.material))}</span>
-              {usedIn.map((u) => (
-                <button key={`${u.material}:${u.id}`} type="button" className="menuitem" onClick={menuAction(() => props.onOpen(u.id))}>
-                  <span>{texts.menu.openUse(formulaName(u.id), u.material)}</span>
-                </button>
-              ))}
-            </>
-          )}
-          <div className="menu-sep" />
-          <button type="button" className="menuitem danger" onClick={menuAction(() => setDialog({ kind: "delete" }))}>
-            <span>{texts.menu.delete}</span>
-          </button>
+          <Dropdown label={texts.menu.export} items={[
+            { label: texts.bench.exportJson, run: exportJson },
+            { label: texts.bench.exportCsv, run: exportCsv, disabled: empty },
+            { label: texts.bench.print, run: () => setPrinting(true), disabled: empty },
+          ]} />
+          <Dropdown label={texts.menu.mark} items={[
+            { label: accord ? texts.menu.unmarkAccord : texts.menu.markAccord, run: toggleAccord },
+            { label: finished ? texts.menu.unmarkFinished : texts.menu.markFinished, run: () => toggleMarker("finished", !finished, finished ? texts.bench.unmarkedFinished : texts.bench.markedFinished) },
+            { label: favorite ? texts.menu.unmarkFavorite : texts.menu.markFavorite, run: () => toggleMarker("favorite", !favorite, favorite ? texts.bench.unmarkedFavorite : texts.bench.markedFavorite) },
+            { label: locked ? texts.menu.unlock : texts.menu.lock, run: () => toggleMarker("locked", !locked, locked ? texts.bench.unlocked : texts.bench.lockedNow) },
+          ]} />
+          <Dropdown className="tool menu-btn" title={texts.menu.options} label={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" /></svg>} items={[
+            { label: texts.menu.saveAs, run: () => setDialog({ kind: "saveAs" }) },
+            { label: texts.menu.freeze, run: () => setDialog({ kind: "freeze" }), disabled: empty },
+            { label: maceration ? appTexts.maceration.stop : appTexts.maceration.start, run: () => write(() => (maceration ? endMaceration(local.db, owner, maceration.id) : startMaceration(local.db, owner, formulaId))) },
+            { label: texts.menu.move, run: () => setDialog({ kind: "move" }), disabled: props.data.workbenches.length < 2 },
+            { label: texts.menu.role, run: () => setDialog({ kind: "role" }) },
+            { label: texts.menu.renameBench, run: () => setDialog({ kind: "renameBench" }) },
+            { sep: true },
+            { label: texts.menu.useFormula, run: () => (setDialog({ kind: "useFormula" }), noteMissing()), disabled: empty },
+            { label: texts.menu.reweigh, run: startReweigh },
+            { label: texts.menu.note, run: () => setDialog({ kind: "note" }) },
+            // Where it is used as a material (plan 8.1b: «el corazón dice dónde se usa»).
+            ...(props.uses.length > 0 ? [{ sep: true } as const, { note: usedIn.length ? texts.menu.usedIn : texts.menu.notUsedYet(props.uses.map((u) => u.material)) }] : []),
+            ...usedIn.map((u) => ({ label: texts.menu.openUse(formulaName(u.id), u.material), run: () => props.onOpen(u.id) })),
+            { sep: true },
+            { label: texts.menu.delete, run: () => setDialog({ kind: "delete" }), danger: true },
+          ]} />
         </div>
-      )}
-          </span>
-        </div>
+        <span className="head-break" aria-hidden="true" />
+        <NameCard header={shownHeader} status={status} statusIsError={error !== null} onChange={typeHeader} onDone={doneTyping} />
+        <IntentionCard header={shownHeader} onChange={typeHeader} onDone={doneTyping} />
+        <NotesCard notes={props.record.notes} onSave={(notes) => write(() => updateFormula(local.db, owner, formulaId, { notes }))} />
       </header>
       <FamilyBar className="bench-families" shares={familyShares(view.composition?.parts ?? [], props.data.catalog)} />
       {maceration && notingCheck !== null && (
@@ -903,7 +831,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         </p>
       )}
 
-      {!narrow && (<>{figures}{weighRow}</>)}
+      {!narrow && (<>{figures}{weighFold}</>)}
 
       <PlanQueue catalog={props.data.catalog} plan={plan} poured={poured} onPick={(i, goal) => { const m = entryByKey.get(i.materialId)?.material; if (m) addBar.current?.select(m, { bottle: i.dilutionId, goalMg: goal }); }} />
       <AddBar
@@ -1059,6 +987,9 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           }}
           onClose={() => setDialog(null)}
         />
+      )}
+      {dialog?.kind === "removeWeight" && view.composition && (
+        <RemoveWeightDialog totalUg={view.composition.totalUg} onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })} onClose={() => setDialog(null)} />
       )}
       {dialog?.kind === "reweigh" && (
         <ReweighDialog

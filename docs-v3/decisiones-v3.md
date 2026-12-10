@@ -2278,3 +2278,23 @@ mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»
   hay que poner, escalado al lote que se diga. Un clic lo pone en la barra con la cifra en gris; lo vertido se tacha.
 - La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
 
+
+## V3-125 · El plan va antes que la fórmula, y el banco se limpia (pedida por el usuario el 2026-12-10; el cómo es propuesta de la sesión, aprobada por bocetos)
+
+El usuario, 2026-12-10: «el plan en cierta manera debería ir antes de la fórmula… del plan puedes pasar a una fórmula»;
+«la mitad del bloque de arriba de la pantalla es bastante ruido… notas, intención, información, es mucho texto, y con lo
+de Final Batch, Working Batch… se podría resumir en una línea corta»; «algunas de las opciones que hay arriba en el
+desplegable deberían ser simplemente botones»; un repesado que sea «simplemente quitar peso… pones 21, y entonces le has
+quitado 21 miligramos»; «export, que todo sea un desplegable»; «lo de undo y redo, quitarlo… dejarlo en botones». Tras los
+bocetos: «me parece bien, la parte de arriba con lo que son las opciones y con los desplegables»; los iconos y el
+historial, como estaban. Eligió en tarjeta construir primero la fase 1.
+
+**Fases (propuesta de la sesión; bocetos en `/mnt/project-files/diseno/plan-y-banco/`):**
+1. **Banco más limpio:** fila de botones junto a la ruta (Plan, deshacer, rehacer, etiquetas, Remove weight, Export ▾,
+   Mark ▾, ☰); nombre, intención y notas en una línea; los gramos en una línea que se abre; el ☰ con lo de poco uso.
+2. **El plan como cosa propia:** pestaña Plans; «Start a formula from this plan» con «Make it at» (escala lo que cae
+   y marca lo que queda por debajo de lo mínimo que puedes pesar, un mínimo que pone el usuario); fórmulas del plan.
+3. **Pestaña Plan del banco** (4 pasos a la vista, scroll al que toca) y lo pendiente en gris en la composición.
+4. **«Continue in a new formula»:** la mezcla, como bloque, a una fórmula nueva con la cantidad que se añade.
+
+**A futuro:** abrir el plan sobre una fórmula ya pesada, con la mezcla como un bloque («dejar pausado a futuro»).
