@@ -1,0 +1,56 @@
+/* The plan's queue over the bench's search (2026-12-10). */
+.plan-queue {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+}
+.plan-queue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+.plan-queue-batch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-muted);
+}
+.plan-queue-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan-queue-items button,
+.plan-queue-next {
+  display: grid;
+  text-align: left;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
+  color: var(--text-default);
+  font: inherit;
+  padding: var(--space-4) var(--space-8);
+  cursor: pointer;
+}
+.plan-queue-items small {
+  color: var(--text-muted);
+  font-family: var(--font-figures);
+  font-size: var(--size-text-xs);
+}
+.plan-queue-items .next button {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 1px;
+}
+.plan-queue-items .done button {
+  opacity: 0.55;
+}
+.plan-queue-items .done .plan-queue-name {
+  text-decoration: line-through;
+}

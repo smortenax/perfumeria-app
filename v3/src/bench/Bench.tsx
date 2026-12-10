@@ -19,9 +19,7 @@ import { AddBar, type AddBarHandle } from "./AddBar";
 import { BottleFrame } from "./Bottle";
 import { OdourMapPlaceholder, RepartoCard } from "./Charts";
 import { EvaporationCard } from "./EvaporationCard";
-import { AgainstPlanCard } from "../planner/AgainstPlanCard";
-import { againstPlan } from "../planner/lines";
-import { usePlan } from "../planner/Planner";
+import { AgainstPlanCard, PlanQueue, usePlanOnBench } from "../planner/AgainstPlanCard";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
@@ -396,16 +394,9 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       const m = props.data.catalog.materials.get(key);
       return m ? paletteFamilyOf(props.data.catalog, m) : null;
     });
-  // The plan, against what is weighed (V3-98): only when the formula has one.
-  const plan = usePlan(local, formulaId);
-  const against = useMemo(() => {
-    if (plan.length === 0) return [];
-    const nameOf = (id: string) => props.data.catalog.materials.get(id)?.name ?? "—";
-    return againstPlan(
-      plan.map((r) => ({ key: r.materialId, name: nameOf(r.materialId), parts: r.parts })),
-      (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })),
-    );
-  }, [plan, view.composition, props.data.catalog]);
+  // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
+  const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
+  const { plan, against, poured } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts);
   // What comes from Maese Lab's catalogue, marked in the bar's results (2026-11-14).
   const maese = useMemo(() => maeseKeys(props.data.catalog.materials.values()), [props.data.catalog]);
   const chemical = useMemo(() => new Map(repository.entries.filter((e) => e.tradeName).map((e) => [e.material.key, e.chemicalName])), [repository]);
@@ -915,6 +906,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       {!narrow && figures}
       {!narrow && weighRow}
 
+      <PlanQueue catalog={props.data.catalog} plan={plan} poured={poured} onPick={(i, goal) => { const m = entryByKey.get(i.materialId)?.material; if (m) addBar.current?.select(m, { bottle: i.dilutionId, goalMg: goal }); }} />
       <AddBar
         ref={addBar}
         entries={repository.entries}
