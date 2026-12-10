@@ -4,9 +4,9 @@
 
 **Alcance:** 609 materiales: los 609 comunes de `v3/datos/materials.csv` y los 111 de tu laboratorio (`biblioteca/materiales.sqlite`), de los que 111 son versión de un común (se juntan en su fila, por la tanda 8: tu versión y su común) y 0 van en fila propia (`lab:…`). 214 moléculas, 395 naturales y bases. No entra ningún material nuevo de los datasets.
 
-**Lo que se recoge** (las tablas, que no deciden nada): 28 fuentes (`sources.csv`), 3956 sujetos (`subjects.csv`: lo que cada fuente describe, con sus palabras; 209 de ellos son un producto, no el material), 4186 asignaciones (`matches.csv`: 3264 asignadas, 922 candidatas, 2 solo en SHRPA) y 42173 afirmaciones (`claims.csv`), con 86 campos (`fields.csv`). **Sin `--pc`:** faltan PubChem por PUG REST, ClassyFire y los PDF de Takasago y Zarzo (Zarzo sale entonces de su lectura web). Se regenera desde tu PC con el comando de «Cómo se hace».
+**Lo que se recoge** (las tablas, que no deciden nada): 28 fuentes (`sources.csv`), 4210 sujetos (`subjects.csv`: lo que cada fuente describe, con sus palabras; 209 de ellos son un producto, no el material), 4443 asignaciones (`matches.csv`: 3516 asignadas, 927 candidatas, 2 solo en SHRPA) y 43189 afirmaciones (`claims.csv`), con 86 campos (`fields.csv`).
 
-**La vista por material** (`afirmaciones.csv` y `maestra.csv`): 44079 afirmaciones en 609 materiales, de 26 fuentes. Cuenta lo asignado y, por decisión tuya (2026-12-10: «Lo cuenta, como hoy»), los candidatos. Las columnas de `maestra.csv` son las de siempre (SHRPA la lee); lo que la hoja empezó a leer el 2026-12-10 (identidad de los naturales, relaciones, referencias, composición, tus tiras, las tiendas) está en `claims.csv` y no cambia la vista, salvo la columna `fuentes`.
+**La vista por material** (`afirmaciones.csv` y `maestra.csv`): 45110 afirmaciones en 609 materiales, de 28 fuentes. Cuenta lo asignado y, por decisión tuya (2026-12-10: «Lo cuenta, como hoy»), los candidatos. Las columnas de `maestra.csv` son las de siempre (SHRPA la lee); lo que la hoja empezó a leer el 2026-12-10 (identidad de los naturales, relaciones, referencias, composición, tus tiras, las tiendas) está en `claims.csv` y no cambia la vista, salvo la columna `fuentes`.
 
 ## Cobertura por campo
 
@@ -21,16 +21,16 @@
 | horas_tira | 374 | 191 | 35 | 27 |
 | uso | 273 | 184 | — | — |
 | uso_p95_rifm | 18 | 18 | — | — |
-| horas_texto | 23 | 23 | — | — |
+| horas_texto | 42 | 41 | — | — |
 | sustantividad_zarzo | 24 | 0 | — | — |
 | dilucion_recomendada | 354 | 191 | — | — |
-| peso_molecular | 211 | 208 | 120 | 0 |
-| formula | 212 | 209 | 207 | 1 |
+| peso_molecular | 212 | 209 | 128 | 0 |
+| formula | 213 | 210 | 206 | 2 |
 | presion_vapor_mmhg_25c | 201 | 197 | 7 | 76 |
 | ebullicion_c | 193 | 191 | 0 | 0 |
 | logp | 211 | 209 | 67 | 123 |
 | densidad | 234 | 206 | 81 | 0 |
-| categoria_quimica | 201 | 201 | — | — |
+| categoria_quimica | 209 | 208 | — | — |
 
 La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen por mayoría de 2 o más votos.
 
@@ -43,7 +43,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | blend_effect | 119 | app 109, laboratorio 106 |
 | cas | 515 | app 621, laboratorio 115, perfumiarz 85, maese-lab 80, olfatorium 30, givaudan 20, symrise 8, dsm-firmenich 7, harrison-joseph 7, bedoukian 2, kao 1 |
 | casa | 119 | app 110, laboratorio 33 |
-| categoria_quimica | 201 | rdkit 201 |
+| categoria_quimica | 209 | classyfire 206, rdkit 201 |
 | chemotype | 18 | app 13, laboratorio 13, maese-lab 9 |
 | clashes | 13 | app 24, laboratorio 24 |
 | code | 12 | app 12, laboratorio 6 |
@@ -53,7 +53,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | cost | 1 | app 1, laboratorio 1 |
 | densidad | 234 | tgsc 292, app 119, laboratorio 80 |
 | descripcion | 515 | app 1862, laboratorio 1118, perfumate 567, tgsc 389, leffingwell 135, arctander 42 |
-| descriptor | 372 | perfumate 3168, tgsc 2197, leffingwell 442, sigma 417, givaudan 77, symrise 33, dsm-firmenich 24, bedoukian 9, kao 1 |
+| descriptor | 372 | perfumate 3168, tgsc 2197, leffingwell 442, sigma 417, takasago 88, givaudan 77, symrise 33, dsm-firmenich 24, bedoukian 9, kao 1 |
 | descriptor_dravnieks | 33 | dravnieks 34 |
 | diffusion | 48 | app 46, laboratorio 46 |
 | dilucion_recomendada | 354 | perfumate 542, app 82, laboratorio 78 |
@@ -68,13 +68,13 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | fig_primario | 321 | fig 699 |
 | fig_secundario | 321 | fig 1398 |
 | form | 389 | app 389, laboratorio 37 |
-| formula | 212 | tgsc 299, rdkit 201, app 120, laboratorio 71 |
+| formula | 213 | tgsc 299, pubchem 206, rdkit 201, app 120, laboratorio 71 |
 | frescor_zarzo | 24 | zarzo2013 24 |
 | fuerza_palabra | 299 | app 297, tgsc 113 |
 | fuerza_palabra_lab | 106 | laboratorio 106 |
 | geographic_origin | 410 | app 363, maese-lab 64, laboratorio 29, olfatorium 11 |
 | handling | 140 | app 136, laboratorio 107 |
-| horas_tira | 375 | app 350, perfumate 306, tgsc 205, laboratorio 94, givaudan 20, bedoukian 2, kao 1 |
+| horas_tira | 375 | app 350, perfumate 306, tgsc 205, laboratorio 94, takasago 22, givaudan 20, bedoukian 2, kao 1 |
 | impacto | 435 | perfumate 542, app 395 |
 | inci | 558 | app 494, perfumiarz 98, maese-lab 66, laboratorio 44 |
 | incompatibilities | 23 | app 23, laboratorio 20 |
@@ -87,12 +87,12 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | odor_description | 170 | perfumiarz 99, olfatorium 44, maese-lab 37, harrison-joseph 12 |
 | odor_target | 8 | app 8, laboratorio 8 |
 | part | 372 | app 372, laboratorio 30, maese-lab 20, olfatorium 9 |
-| peso_molecular | 211 | tgsc 297, pubchem 201, app 120, laboratorio 71 |
+| peso_molecular | 212 | tgsc 297, pubchem 230, app 120, laboratorio 71, takasago 22 |
 | physical_state | 416 | app 416, laboratorio 108 |
 | presion_vapor | 201 | opera 197, app 91, laboratorio 55 |
-| presion_vapor_texto | 120 | app 120, laboratorio 78 |
+| presion_vapor_texto | 128 | app 120, laboratorio 78, takasago 22 |
 | process | 371 | app 371, laboratorio 30, maese-lab 14, olfatorium 9 |
-| pubchem_cid | 201 | pubchem 201 |
+| pubchem_cid | 209 | pubchem 408 |
 | purity_text | 48 | maese-lab 48 |
 | reference | 32 | app 91, laboratorio 91 |
 | role | 131 | app 128, laboratorio 105 |
@@ -100,7 +100,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | sinonimo | 595 | app 2881, laboratorio 1049 |
 | sizes | 197 | perfumiarz 99, maese-lab 66, olfatorium 48, harrison-joseph 12 |
 | smelling_tip | 1 | tiras 2 |
-| smiles | 201 | pubchem 201 |
+| smiles | 202 | pubchem 202 |
 | solubility | 165 | app 165, laboratorio 105 |
 | species | 367 | app 367, laboratorio 29, olfatorium 11 |
 | stability | 116 | app 111, laboratorio 103 |
@@ -108,7 +108,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | substitute | 59 | laboratorio 118, app 109 |
 | sustantividad_zarzo | 24 | zarzo2013 76 |
 | synthesis | 23 | app 23, laboratorio 5 |
-| tasting_sheet | 106 | tiras 117 |
+| tasting_sheet | 107 | tiras 118 |
 | tier | 354 | app 351, laboratorio 108, perfumiarz 99 |
 | tipo | 609 | app 609, laboratorio 111 |
 | umbral | 86 | odt_ml 86 |
@@ -116,8 +116,9 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | umbral_texto | 25 | app 25, laboratorio 25 |
 | user_axis | 108 | tiras 264 |
 | user_status | 107 | tiras 119 |
-| uso | 273 | app 605, laboratorio 483, tgsc 113, givaudan 20, symrise 8, bedoukian 2, kao 1 |
+| uso | 273 | app 605, laboratorio 483, tgsc 113, takasago 22, givaudan 20, symrise 8, bedoukian 2, kao 1 |
 | uso_p95 | 18 | rifm 18 |
+| xlogp3 | 205 | pubchem 205 |
 
 ## Los sujetos y su asignación
 
@@ -133,12 +134,14 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | arctander | 43 | 0 | 43 | 0 | 43 |
 | dravnieks | 34 | 0 | 34 | 0 | 33 |
 | perfumate | 460 | 0 | 567 | 338 | 343 |
-| pubchem | 201 | 0 | 201 | 0 | 201 |
+| pubchem | 229 | 0 | 230 | 1 | 209 |
 | rdkit | 201 | 0 | 201 | 0 | 201 |
+| classyfire | 205 | 0 | 206 | 2 | 206 |
 | opera | 216 | 0 | 218 | 16 | 212 |
 | odt_ml | 86 | 0 | 86 | 1 | 86 |
 | metabolites2025 | 48 | 0 | 48 | 0 | 48 |
 | zarzo2013 | 24 | 0 | 24 | 0 | 24 |
+| takasago | 21 | 0 | 22 | 2 | 21 |
 | givaudan | 20 | 3 | 20 | 0 | 20 |
 | dsm-firmenich | 7 | 0 | 7 | 1 | 7 |
 | symrise | 8 | 1 | 8 | 0 | 8 |
@@ -150,7 +153,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | olfatorium | 25 | 25 | 25 | 0 | 25 |
 | harrison-joseph | 13 | 13 | 13 | 0 | 13 |
 
-Candidatas: 1, porque el CAS de la ficha (0063314-79-4) no es el del material; 7, porque el CAS está en más de un material de la hoja; 914, porque natural: el CAS cubre aceite, absoluto, tintura… (S-17). En la vista cuentan como asignadas; al exportar a SHRPA solo valdrán las asignadas.
+Candidatas: 1, porque el CAS de la ficha (0063314-79-4) no es el del material; 9, porque el CAS está en más de un material de la hoja; 917, porque natural: el CAS cubre aceite, absoluto, tintura… (S-17). En la vista cuentan como asignadas; al exportar a SHRPA solo valdrán las asignadas.
 
 Fichas de casa que son de un producto diluido (su uso es del producto, no del material): Ultravanil (0.8 en DPG); Levistamel (0.25 en TEC); Sandela (0.85 en IPM); Filbertone (0.01 en TEC).
 
@@ -164,7 +167,7 @@ Fichas de casa que son de un producto diluido (su uso es del producto, no del ma
 - **ebullición: 0.** 
 - **logP: 123.** Musk dimethyl indane (5.37 (opera); 5 (pubchem)); Polysantol (4.05 (opera); 3.8 (pubchem)); Ethyl Maltol (0.63 (opera); 0.8 (pubchem)); Veramoss (2.05 (opera); 2.3 (pubchem)); Hydroxycitronellol (2.91 (opera); 1.9 (pubchem)); Nerol (3.56 (opera); 2.9 (pubchem)) …
 - **densidad: 0.** 
-- **fórmula: 1.** Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (app:repo, tgsc))
+- **fórmula: 2.** DPG (dipropylene glycol) (C6H14O3 (pubchem, rdkit) | C12H28O6 (pubchem)); Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (app:repo, tgsc))
 - **familia: 22** empates que desempata la palabra principal (V3-120); 8 en que la familia de la hoja no es la de la app: Winter savory, essential oil (app spicy → green); Neroli, reduction (app floral → citrus); Melissa officinalis (aerial parts), essential oil (app green → citrus); Artemisia dracunculus (plant), essential oil (app spicy → green); Angelica archangelica (root), essential oil (app animal → spicy); Tea tree, essential oil (app spicy → green); Opopanax, essential oil (app spicy → gourmand); Ambergris, commercial tincture (purified) (app animal → woody)
 
 La lista completa, en `maestra.csv` (columnas `*_estado` y `*_valores`). Las cifras de distinta base no se comparan: la presión de vapor en texto, la dilución y el uso se listan, no se votan.
@@ -174,9 +177,15 @@ La lista completa, en `maestra.csv` (columnas `*_estado` y `*_valores`). Las cif
 - **umbral de olor:** faltan en 523 (129 moléculas, 394 naturales y bases).
 - **horas en tira:** faltan en 235 (23 moléculas, 212 naturales y bases).
 - **uso habitual:** faltan en 336 (30 moléculas, 306 naturales y bases).
-- **peso molecular:** faltan en 398 (6 moléculas, 392 naturales y bases).
+- **peso molecular:** faltan en 397 (5 moléculas, 392 naturales y bases).
 - **presión de vapor:** faltan en 408 (17 moléculas, 391 naturales y bases).
-- **categoría química:** faltan en 408 (13 moléculas, 395 naturales y bases).
+- **categoría química:** faltan en 400 (6 moléculas, 394 naturales y bases).
+## Las lecturas web, comprobadas contra el PDF
+
+Con los PDF bajados desde el PC (`--pc`), Takasago y Zarzo se leen con script y su lectura web deja de usarse. Lo que dijo la lectura web frente al PDF:
+
+- **zarzo2013:** 100 cifras, 0 distintas del PDF.
+
 ## Cómo se hace y qué se sube
 
 - **En tu PC, con todo** (lo que la nube no alcanza: PubChem, ClassyFire y los PDF, en la carpeta de `bajar_pc.py`):
