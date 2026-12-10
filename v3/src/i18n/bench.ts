@@ -11,6 +11,7 @@ export const texts = {
     intention: "Intention",
     intentionPlaceholder: "What this formula is for",
     notes: "Notes",
+    notesCount: (n: number) => `Notes · ${n}`,
     notesPlaceholder: "What you think of it, what to try next",
     unsaved: "not saved",
     savesOnAdd: "saves itself in the library when you add",
@@ -74,7 +75,8 @@ export const texts = {
     edit: "Click to write, in grams",
     invalid: "Invalid figure",
     /** The bottle and its grams, folded into one line on a phone (audit F-06 L2). */
-    summary: (inBottle: string, tare: string | null) => `${inBottle} in the bottle · ${tare === null ? "bottle not weighed" : `tare ${tare}`}`,
+    summary: (inBottle: string, tare: string | null, work: string | null = null, final: string | null = null) =>
+      [`${inBottle} in the bottle`, work && `working batch ${work}`, final && `final batch ${final}`, tare === null ? "bottle not weighed" : `tare ${tare}`].filter(Boolean).join(" · "),
     showWeights: "The bottle and its grams",
   },
 
@@ -181,6 +183,22 @@ export const texts = {
     theRest: "the rest",
     removeDiluent: (name: string) => `Remove ${name}`,
     addDiluent: "+ Diluent",
+    /** The bottle boxes (2026-12-10, the approved sketch): strength above, what goes with it below. */
+    searchMaterial: "Material, by name or CAS",
+    bottlesHere: "Choose the material: its bottles show here.",
+    neatPill: "neat",
+    pure100Pill: "100 %",
+    otherPercent: "other %",
+    factoryTag: "factory",
+    lastTag: "the last you weighed",
+    inDiluents: (names: string) => `in ${names}`,
+    madeOn: (day: string) => `made ${day}`,
+    asItCame: "as it came (factory)",
+    neatDetail: "as you have it · no diluent",
+    pure100Detail: "100 % neat · not as it came",
+    sameAsBottle: (pill: string) => `the same as your ${pill} bottle`,
+    mixDiluents: "mix…",
+    otherDiluentShort: "other…",
   },
 
   /** The card of the material chosen in the add bar, under it (P57). */
@@ -454,6 +472,9 @@ export const texts = {
   },
   menu: {
     options: "Options",
+    /** The bar of buttons beside the path (V3-125). */
+    export: "Export ▾",
+    mark: "Mark ▾",
     useFormula: "Use the formula…",
     save: "Save",
     saveAs: "Save as…",
@@ -491,6 +512,9 @@ export const texts = {
     byNote: "By note",
     notes: { top: "Top", heart: "Heart", base: "Base", unknown: "No note stated", diluents: "Diluents" } as Record<string, string>,
     count: (n: number) => `${n} ${n === 1 ? "material" : "materials"}`,
+    toWeighCount: (n: number) => `${n} to weigh`,
+    toWeigh: "to weigh",
+    pendingTitle: "In the plan, not weighed yet: what to put of its bottle",
     /** The base of the column, said with the switch (§1.1, P57): every number goes with its base. */
     baseAromatic: "mg neat · % of the aromatic matter",
     baseBottle: "mg neat · % of the bottle",
@@ -583,6 +607,33 @@ export const texts = {
     unweighable: "Unweighable: less than 5 mg",
     weighError: (error: string) => `Weighing error: ±${error} (1 mg scale)`,
     close: "Close",
+  },
+
+  /** «Quitar peso» (V3-125): what came out of the bottle, without weighing what is left. */
+  continueNew: {
+    button: "Continue in a new formula",
+    help: "The mix as it is now goes, as one block, into a new formula: you go on adding there",
+    title: "Continue in a new formula",
+    intro: "The mix as it is now is kept as a material, so what you change here later does not change it, and it goes into a new formula as one block. There you go on adding.",
+    name: "Name of the new formula",
+    nameOf: (name: string) => `${name} +`,
+    blockOf: (name: string) => `${name} (mix)`,
+    bench: "Bench",
+    amount: "How much of the mix goes in",
+    all: (g: string) => `All of it: ${g}`,
+    invalid: "Write how much of the mix goes in: more than zero",
+    nameNeeded: "The new formula needs a name",
+    go: "Continue",
+  },
+  removeWeight: {
+    button: "− Remove weight",
+    help: "What you took out of the bottle (a strip, a test): every line goes down by its share",
+    title: "Remove weight",
+    intro: "What you took out of the bottle: a strip, a test. Every line goes down by its share, so the proportions stay. No need to weigh what is left.",
+    label: "Taken out",
+    after: (before: string, after: string) => `${before} → ${after} in the bottle`,
+    tooMuch: "That is all there is, or more: write less than what is in the bottle",
+    invalid: "Write how much you took out: more than zero",
   },
 
   dialogs: {

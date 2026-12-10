@@ -34,6 +34,24 @@ export const workbenches = pgTable(
   (t) => [index("workbenches_owner_idx").on(t.ownerId), check("workbenches_name", sql`length(trim(${t.name})) > 0`)],
 );
 
+/**
+ * A plan of yours on its own (V3-125, the user, 2026-12-10: «el plan en cierta manera debería ir antes de la fórmula… del
+ * plan puedes pasar a una fórmula»): its lines are in formula_plan_lines, with its id; the formulas started from it carry it.
+ */
+export const plans = pgTable(
+  "plans",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    ownerId: owner(),
+    /** The workbench it was made for, when it was; a plan can stand alone. */
+    workbenchId: uuid("workbench_id").references(() => workbenches.id, { onDelete: "set null" }),
+    name: text("name").notNull(),
+    notes: text("notes").notNull().default(""),
+    ...timestamps,
+  },
+  (t) => [index("plans_owner_idx").on(t.ownerId), check("plans_name", sql`length(trim(${t.name})) > 0`)],
+);
+
 /** The markers that take a formula out to a general folder (V3-19, V3-20): a closed list. */
 export const FORMULA_MARKERS = ["accord", "finished", "favorite", "locked"] as const;
 
@@ -62,10 +80,13 @@ export const formulas = pgTable(
     markers: text("markers").array().notNull().default(sql`'{}'::text[]`),
     /** Its part in the workbench («corazón», «salida»): free and optional; the app does nothing with it (V3-20). */
     role: text("role"),
+    /** The plan it was started from (V3-125); null when it was not, or the plan is deleted. */
+    planId: uuid("plan_id").references(() => plans.id, { onDelete: "set null" }),
     ...timestamps,
   },
   (t) => [
     index("formulas_owner_idx").on(t.ownerId),
+    index("formulas_plan_idx").on(t.planId),
     index("formulas_workbench_idx").on(t.workbenchId),
     index("formulas_parent_idx").on(t.parentId),
     check("formulas_name", sql`length(trim(${t.name})) > 0`),
@@ -209,9 +230,9 @@ export const formulaPlanLines = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     ownerId: owner(),
-    formulaId: uuid("formula_id")
-      .notNull()
-      .references(() => formulas.id, { onDelete: "cascade" }),
+    /** The formula whose plan it is, or (V3-125) the plan of yours it belongs to: one of the two, never both. */
+    formulaId: uuid("formula_id").references(() => formulas.id, { onDelete: "cascade" }),
+    planId: uuid("plan_id").references(() => plans.id, { onDelete: "cascade" }),
     materialId: uuid("material_id")
       .notNull()
       .references(() => materials.id, { onDelete: "restrict" }),
@@ -237,7 +258,10 @@ export const formulaPlanLines = pgTable(
   (t) => [
     index("formula_plan_lines_owner_idx").on(t.ownerId),
     index("formula_plan_lines_formula_idx").on(t.formulaId),
+    index("formula_plan_lines_plan_idx").on(t.planId),
     unique("formula_plan_lines_material").on(t.formulaId, t.materialId),
+    unique("formula_plan_lines_plan_material").on(t.planId, t.materialId),
+    check("formula_plan_lines_holder", sql`num_nonnulls(${t.formulaId}, ${t.planId}) = 1`),
     check("formula_plan_lines_parts", sql`${t.parts} >= 0`),
     check("formula_plan_lines_mass", sql`${t.massUg} is null or ${t.massUg} > 0`),
     check("formula_plan_lines_shape", sql`${t.shape} is null or ${t.shape} in ('fleeting', 'top', 'heart', 'plateau', 'linear')`),

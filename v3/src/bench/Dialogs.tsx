@@ -401,3 +401,102 @@ export function UseFormulaDialog(props: {
     </Modal>
   );
 }
+
+/**
+ * «Remove weight» (V3-125; the user, 2026-12-10: «pones 21, y entonces le has quitado 21 miligramos»): what came out of the
+ * bottle, a strip or a test, without weighing what is left. It is the engine's reweigh with the bottle tared: what is left
+ * is what was there less what came out, and every line goes down by its share.
+ */
+export function RemoveWeightDialog(props: { totalUg: Ratio; onDone: (r: Reweigh) => void; onClose: () => void }) {
+  const t = texts.removeWeight;
+  const [value, setValue] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => input.current?.focus(), []);
+  const now = props.totalUg.num / props.totalUg.den;
+  let out: bigint | null = null;
+  try {
+    out = value.trim() === "" ? null : parseMass(value, "mg");
+  } catch {
+    out = null;
+  }
+  const left = out !== null && out > 0n && out < now ? now - out : null;
+  return (
+    <Modal
+      title={t.title}
+      error={error}
+      onCancel={props.onClose}
+      onAccept={() => {
+        if (out === null || out <= 0n) return setError(t.invalid);
+        if (left === null) return setError(t.tooMuch);
+        props.onDone({ grossUg: left, tareUg: 0n });
+        props.onClose();
+      }}
+    >
+      <p className="help">{t.intro}</p>
+      <label className="field">
+        <span>{t.label}</span>
+        <MassInput base="mg" inputRef={input} value={value} onChange={(v) => (setValue(v), setError(null))} />
+      </label>
+      {left !== null && <p className="help num">{t.after(formatGrams(props.totalUg, 3), formatGrams(Ratio.of(left), 3))}</p>}
+    </Modal>
+  );
+}
+
+/** «Continue in a new formula» (V3-125): its name, its bench and how much of the mix goes in (all of it, to start with). */
+export function ContinueDialog(props: {
+  name: string;
+  totalUg: Ratio;
+  benches: readonly { readonly id: string; readonly name: string }[];
+  bench: string;
+  onDone: (input: { readonly name: string; readonly blockName: string; readonly workbenchId: string; readonly massUg: bigint }) => void;
+  onClose: () => void;
+}) {
+  const t = texts.continueNew;
+  const all = props.totalUg.num / props.totalUg.den;
+  const [name, setName] = useState(t.nameOf(props.name));
+  const [bench, setBench] = useState(props.bench);
+  const [amount, setAmount] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  let massUg: bigint | null = all;
+  try {
+    massUg = amount.trim() === "" ? all : parseMass(amount, "mg");
+  } catch {
+    massUg = null;
+  }
+  return (
+    <Modal
+      title={t.title}
+      error={error}
+      acceptLabel={t.go}
+      onCancel={props.onClose}
+      onAccept={() => {
+        if (name.trim() === "") return setError(t.nameNeeded);
+        if (massUg === null || massUg <= 0n) return setError(t.invalid);
+        props.onDone({ name: name.trim(), blockName: t.blockOf(props.name), workbenchId: bench, massUg });
+        props.onClose();
+      }}
+    >
+      <p className="help">{t.intro}</p>
+      <label className="field">
+        <span>{t.name}</span>
+        <input value={name} onChange={(e) => (setName(e.target.value), setError(null))} />
+      </label>
+      <label className="field">
+        <span>{t.bench}</span>
+        <select value={bench} onChange={(e) => setBench(e.target.value)}>
+          {props.benches.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        <span>{t.amount}</span>
+        <MassInput base="mg" value={amount} placeholder={fixedRatio(props.totalUg.div(Ratio.of(1000)), 0)} onChange={(v) => (setAmount(v), setError(null))} />
+      </label>
+      <p className="help num">{t.all(formatGrams(props.totalUg, 3))}</p>
+    </Modal>
+  );
+}

@@ -1,6 +1,8 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import type { LocalDatabase } from "../db/local/database";
+import { useLastBottles } from "../db/last-bottles";
+import { useRefusedLine } from "./refused";
 import { addWeighedLine, editPlanLine, loadPlan, type PlanRow, removePlanLine, setPlanParts, setPlanShape } from "../db/plans";
 import { PALETTE } from "../families/palette";
 import type { GlossaryData } from "../db/useGlossary";
@@ -18,7 +20,7 @@ import { DropRow } from "./DropRow";
 import { WeighedPlan, type LineChange } from "./WeighedPlan";
 import { indexAt, level, MOMENTS, PERCEIVED_EXPONENT, PLATEAU_SLOW, profileAt, SHAPE_IDS, type ShapeId } from "./profile";
 import "./planner.css";
-import { dateTime, fixedNumber, today } from "../format/numbers";
+import { fixedNumber, today } from "../format/numbers";
 import { FailureNote } from "../FailureNote";
 import { downloadText } from "../lib/download";
 
@@ -52,48 +54,14 @@ export function usePlan(local: LocalDatabase, formulaId: string): readonly PlanR
   useEffect(() => {
     const abort = new AbortController();
     local.powerSync.watch(
-      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ?",
-      [formulaId],
+      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ? OR plan_id = ?",
+      [formulaId, formulaId],
       { onResult: () => void loadPlan(local.db, local.userId, formulaId).then(setRows) },
       { signal: abort.signal },
     );
     return () => abort.abort();
   }, [local, formulaId]);
   return rows;
-}
-
-/**
- * The last line of a plan the server refused (db/connector.ts keeps it in upload_rejections), in words: the line leaves
- * the copy at the next sync, and without this it would only vanish (2026-12-10: «cuando selecciono un material se me quita»).
- */
-function useRefusedLine(local: LocalDatabase): string | null {
-  const [refused, setRefused] = useState<string | null>(null);
-  useEffect(() => {
-    const abort = new AbortController();
-    local.powerSync.watch(
-      "SELECT error, rejected_at FROM upload_rejections WHERE table_name = 'formula_plan_lines' ORDER BY rejected_at DESC LIMIT 1",
-      [],
-      {
-        onResult: (r) => {
-          const row = r.rows?._array[0] as { error: string | null; rejected_at: string | null } | undefined;
-          if (!row) return setRefused(null);
-          // Only a recent one: an old refusal is not this session's.
-          if (!row.rejected_at || Date.now() - Date.parse(row.rejected_at) > 3_600_000) return setRefused(null);
-          let why = row.error ?? "";
-          try {
-            const e = JSON.parse(why) as { message?: string; details?: string; code?: string };
-            why = [e.code, e.message, e.details].filter(Boolean).join(" · ");
-          } catch {
-            // kept as it came
-          }
-          setRefused(t.refused(dateTime(new Date(row.rejected_at), { hour: "2-digit", minute: "2-digit" }), why));
-        },
-      },
-      { signal: abort.signal },
-    );
-    return () => abort.abort();
-  }, [local]);
-  return refused;
 }
 
 /** The moments the slider stops at, in hours: from just applied to 600 h, the TGSC top. */
@@ -108,6 +76,7 @@ const colour = (l: ShownLine) => (l.family ? (PALETTE.get(l.family)?.light ?? "v
 const pct = (x: number) => `${fixedNumber(x * 100, x < 0.1 ? 1 : 0)} %`;
 const when = (h: number) => (h === 0 ? t.justApplied : h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${h} h` : `${Math.round(h / 24)} days`);
 const hoursOf = (l: ShownLine) => (l.hours ? Number(l.hours.num) / Number(l.hours.den) : null);
+const NO_LAST: ReadonlyMap<string, string> = new Map();
 const shortName = (name: string) => name.split(",")[0];
 
 /**
@@ -115,13 +84,24 @@ const shortName = (name: string) => name.split(",")[0];
  * how they share the space by parts × impact, how each fades on a blotter, and how many compete at
  * each moment. Nothing here weighs: the bench compares what is weighed with it.
  */
-export function Planner(props: { data: GlossaryData; local: LocalDatabase; formulaId: string; onBack: () => void; onImport?: () => void }) {
+export function Planner(props: {
+  data: GlossaryData;
+  local: LocalDatabase;
+  /** A formula's id, or (V3-125) one of your plans'. */
+  formulaId: string;
+  onBack: () => void;
+  onImport?: () => void;
+  /** What goes above the lines: for a plan on its own (V3-125), «Start a formula from this plan» and its formulas. */
+  above?: (rows: readonly PlanRow[]) => ReactNode;
+}) {
   const { data, local, formulaId } = props;
   const rows = usePlan(local, formulaId);
   const lines = useMemo(() => planLinesOf(data.catalog, rows), [data.catalog, rows]);
   const [error, setError] = useState<string | null>(null);
-  const name = data.formulas.find((f) => f.id === formulaId)?.name ?? "";
+  const plan = data.plans.find((p) => p.id === formulaId);
+  const name = plan?.name ?? data.formulas.find((f) => f.id === formulaId)?.name ?? "";
   const refused = useRefusedLine(local);
+  const lastUsed = useLastBottles(local);
   const every = useMemo(() => pickOptionsOf(data.catalog, (m) => !m.solvent && (m.ownerId === null || m.ownerId === local.userId)), [data.catalog, local.userId]);
   const planned = useMemo(() => new Set(rows.map((r) => r.materialId)), [rows]);
   const options = useMemo(() => every.filter((o) => !planned.has(o.id)), [every, planned]);
@@ -143,8 +123,11 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
       options={options}
       optionsFor={optionsFor}
       entries={searchEntriesOf(data)}
+      lastUsed={lastUsed}
       error={error ?? refused}
       onBack={props.onBack}
+      ownPlan={plan !== undefined}
+      top={props.above?.(rows)}
       onImport={props.onImport}
       onExport={rows.length > 0 ? () => downloadPlan(name, planFile(data.catalog, name, rows)) : undefined}
       onAdd={(id) => write(() => setPlanParts(local.db, local.userId, formulaId, id, Ratio.ONE))}
@@ -168,8 +151,13 @@ export function PlannerView(props: {
   optionsFor: (key: string) => readonly PickOption[];
   /** The bench's entries, for the search (ui/MaterialPicker.tsx). */
   entries: readonly CatalogEntry[];
+  /** The bottle you weighed last of each material (db/last-bottles.ts); none in the examples. */
+  lastUsed?: ReadonlyMap<string, string>;
   error: string | null;
   onBack: () => void;
+  /** A plan on its own (V3-125): its name, under «Plans», and what goes above its lines. */
+  ownPlan?: boolean;
+  top?: ReactNode;
   /** «Import plan» and «Export plan» (V3-100); without them, the head shows neither. */
   onImport?: () => void;
   onExport?: () => void;
@@ -231,7 +219,8 @@ export function PlannerView(props: {
             <path d="M10 3L5 8l5 5" />
           </svg>
         </button>
-        <h1>{t.of(name)}</h1>
+        {props.ownPlan && <span className="planner-crumb">{texts.plans.crumb} /</span>}
+        <h1>{props.ownPlan ? name : t.of(name)}</h1>
         <span className="planner-tag">{t.onBlotter}</span>
         {(props.onImport || props.onExport) && (
           <span className="planner-io">
@@ -248,6 +237,7 @@ export function PlannerView(props: {
           </span>
         )}
       </header>
+      {props.top}
       <p className="planner-intro">{weighed ? t.weighedIntro : t.intro}</p>
       <FailureNote message={error} />
 
@@ -260,6 +250,7 @@ export function PlannerView(props: {
               options={props.options}
               optionsFor={props.optionsFor}
               entries={props.entries}
+              lastUsed={props.lastUsed ?? NO_LAST}
               onAdd={props.onAddWeighed}
               onEdit={props.onEdit}
               onShape={props.onShape}

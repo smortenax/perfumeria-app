@@ -2279,6 +2279,35 @@ mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»
 - La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
 
 
+## V3-125 · El plan va antes que la fórmula, y el banco se limpia (pedida por el usuario el 2026-12-10; el cómo es propuesta de la sesión, aprobada por bocetos)
+
+El usuario, 2026-12-10: «el plan en cierta manera debería ir antes de la fórmula… del plan puedes pasar a una fórmula»;
+«la mitad del bloque de arriba de la pantalla es bastante ruido… notas, intención, información, es mucho texto, y con lo
+de Final Batch, Working Batch… se podría resumir en una línea corta»; «algunas de las opciones que hay arriba en el
+desplegable deberían ser simplemente botones»; un repesado que sea «simplemente quitar peso… pones 21, y entonces le has
+quitado 21 miligramos»; «export, que todo sea un desplegable»; «lo de undo y redo, quitarlo… dejarlo en botones». Tras los
+bocetos: «me parece bien, la parte de arriba con lo que son las opciones y con los desplegables»; los iconos y el
+historial, como estaban. Eligió en tarjeta construir primero la fase 1.
+
+**Fases (propuesta de la sesión; bocetos en `/mnt/project-files/diseno/plan-y-banco/`):**
+1. **Banco más limpio:** fila de botones junto a la ruta (Plan, deshacer, rehacer, etiquetas, Remove weight, Export ▾,
+   Mark ▾, ☰); nombre, intención y notas en una línea; los gramos en una línea que se abre; el ☰ con lo de poco uso.
+2. **El plan como cosa propia:** pestaña Plans; «Start a formula from this plan» con «Make it at» (escala lo que cae
+   y marca lo que queda por debajo de lo mínimo que puedes pesar, un mínimo que pone el usuario); fórmulas del plan.
+3. **Pestaña Plan del banco** (4 pasos a la vista, scroll al que toca) y lo pendiente en gris en la composición.
+4. **«Continue in a new formula»:** la mezcla, como bloque, a una fórmula nueva con la cantidad que se añade.
+
+**A futuro:** abrir el plan sobre una fórmula ya pesada, con la mezcla como un bloque («dejar pausado a futuro»).
+
+**Construido (2026-12-10; el usuario: «primero se acaba todo y luego fusionar»; los desplegables Export y Mark, «hacia la
+derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, sin decidir por el usuario:
+- El plan propio es una tabla `plans`; sus líneas siguen en `formula_plan_lines`, con `plan_id` en vez de `formula_id`
+  (una de las dos). Una fórmula empezada desde un plan lleva `plan_id` y una copia de sus líneas: cambiar el plan después
+  no cambia la fórmula. Los planes de fórmula que ya había siguen igual; «Save as a plan» hace uno propio.
+- «Make it at» va al lote de trabajo de la fórmula, y la cola del banco escala el plan a él. Un plan en gotas no tiene
+  gramos: no se escala. Lo mínimo que puedes pesar se guarda en este navegador, no en la cuenta.
+- «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
+  en una fórmula nueva del banco que elijas.
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
 **Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada

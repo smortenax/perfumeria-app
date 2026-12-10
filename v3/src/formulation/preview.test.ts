@@ -6,7 +6,7 @@ import { type EventRow, previewsOf, sortFormulas } from "./preview";
 
 const f = (id: string, name: string, extra: Partial<FormulaRecord> = {}): FormulaRecord => ({
   id, name, workbenchId: "b", parentId: null, intention: "", notes: "", containerCapacityMl: null, containerTareUg: null,
-  workBatchUg: null, finalBatchUg: null, markers: [], role: null, createdAt: "2026-10-01T10:00:00Z", updatedAt: "2026-10-01T10:00:00Z", ...extra,
+  workBatchUg: null, finalBatchUg: null, markers: [], role: null, planId: null, createdAt: "2026-10-01T10:00:00Z", updatedAt: "2026-10-01T10:00:00Z", ...extra,
 });
 const e = (id: string, formulaId: string, kind: string, materialId: string | null, createdAt: string, target: string | null = null): EventRow => ({ id, formulaId, kind, materialId, target, createdAt });
 

@@ -6,6 +6,7 @@ import { type IfraLayer, loadIfraLayer } from "./ifra-layer";
 import type { LocalDatabase } from "./local/database";
 import { type FormulaRecord, loadFormulas, loadWorkbenches, type Workbench } from "./formulas";
 import { loadCatalog } from "./materials";
+import { loadPlans, type PlanRecord } from "./plan-records";
 import { indexCatalog, type SearchIndex } from "./search";
 import { ifraCard, type IfraCardState, toIfra } from "./to-ifra";
 
@@ -22,6 +23,8 @@ export interface GlossaryData {
   /** Your workbenches and formulas (phase 7), for the «Fórmulas» tab (V3-50). */
   readonly workbenches: readonly Workbench[];
   readonly formulas: readonly FormulaRecord[];
+  /** Your plans on their own (V3-125), for the «Plans» tab. */
+  readonly plans: readonly PlanRecord[];
 }
 
 /** The tables of the catalog and IFRA: when any of them changes (a sync, an edit), all of it is read again. */
@@ -35,10 +38,10 @@ const CATALOG_TABLES = [
  * must not read the whole catalog again (the test phase: typing a name re-read it on every key).
  * A formula's history is the workbench's to watch (bench/Bench.tsx), not this one's.
  */
-const FORMULA_TABLES = ["workbenches", "formulas"];
+const FORMULA_TABLES = ["workbenches", "formulas", "plans"];
 
-type CatalogPart = Omit<GlossaryData, "workbenches" | "formulas">;
-type FormulaPart = Pick<GlossaryData, "workbenches" | "formulas">;
+type CatalogPart = Omit<GlossaryData, "workbenches" | "formulas" | "plans">;
+type FormulaPart = Pick<GlossaryData, "workbenches" | "formulas" | "plans">;
 
 async function readCatalog(local: LocalDatabase): Promise<CatalogPart> {
   const [catalog, layer, allergens] = await Promise.all([loadCatalog(local.db, local.userId), loadIfraLayer(local.db), loadEuAllergens(local.db)]);
@@ -47,8 +50,8 @@ async function readCatalog(local: LocalDatabase): Promise<CatalogPart> {
 }
 
 async function readFormulas(local: LocalDatabase): Promise<FormulaPart> {
-  const [workbenches, formulas] = await Promise.all([loadWorkbenches(local.db, local.userId), loadFormulas(local.db, local.userId)]);
-  return { workbenches, formulas };
+  const [workbenches, formulas, plans] = await Promise.all([loadWorkbenches(local.db, local.userId), loadFormulas(local.db, local.userId), loadPlans(local.db, local.userId)]);
+  return { workbenches, formulas, plans };
 }
 
 export function useGlossary(local: LocalDatabase): GlossaryData | null {

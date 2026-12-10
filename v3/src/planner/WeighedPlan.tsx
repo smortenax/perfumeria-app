@@ -47,6 +47,8 @@ export function WeighedPlan(props: {
   /** The materials a line can change to: those not in the plan, and its own. */
   optionsFor: (key: string) => readonly PickOption[];
   entries: readonly CatalogEntry[];
+  /** The bottle you weighed last of each material, anywhere (db/last-bottles.ts). */
+  lastUsed: ReadonlyMap<string, string>;
   onAdd: (materialId: string, dilutionId: string | null) => Promise<string>;
   onEdit: (line: ShownLine, change: LineChange) => Promise<void>;
   onShape: (line: ShownLine, shape: ShapeId | null) => void;
@@ -78,7 +80,7 @@ export function WeighedPlan(props: {
     setEditing(null);
     setHeard(null);
     setChoose(null);
-    const dilutionId = startOf(props.catalog, materialId);
+    const dilutionId = startOf(props.catalog, materialId, props.lastUsed.get(materialId));
     const line = lineOf(lineId);
     if (line) {
       await props.onEdit(line, { materialId, dilutionId });
@@ -109,7 +111,7 @@ export function WeighedPlan(props: {
     if (!line) return setFocus({ lineId: null, field: "material" });
     remember(line.rowId, text);
     if (f.field === "bottle") {
-      const options = bottleOptions(props.catalog, line.key);
+      const options = bottleOptions(props.catalog, line.key, props.lastUsed.get(line.key));
       const what = spokenBottleChoice(text, options.length);
       const id = !what ? undefined : "index" in what ? options[what.index - 1]?.id : bottleSaid(props.catalog, line.key, what);
       if (id === undefined) return setNote(t.notUnderstood(t.fieldNames.bottle, text));
@@ -195,6 +197,7 @@ export function WeighedPlan(props: {
             key={l.rowId}
             n={i + 1}
             catalog={props.catalog}
+            lastUsed={props.lastUsed.get(l.key)}
             line={l}
             said={said.get(l.rowId) ?? null}
             listening={listening !== null && focus.lineId === l.rowId}
@@ -244,6 +247,7 @@ export function WeighedPlan(props: {
 function WeighedRow(props: {
   n: number;
   catalog: Catalog;
+  lastUsed: string | undefined;
   line: ShownLine;
   said: string | null;
   listening: boolean;
@@ -263,7 +267,8 @@ function WeighedRow(props: {
   const l = props.line;
   const [unit] = useMassUnit();
   const [typed, setTyped] = useState<string | null>(null);
-  const bottles = bottleOptions(props.catalog, l.key);
+  const bottles = bottleOptions(props.catalog, l.key, props.lastUsed);
+  const chosen = bottles.find((b) => b.id === l.dilutionId);
   const massShownText = typed ?? (l.massUg === null ? "" : massText(l.massUg, unit));
   // The mass is written when the box is left or Enter is pressed: what it says, or nothing when it is empty.
   const commit = () => {
@@ -321,24 +326,24 @@ function WeighedRow(props: {
       </div>
       <div className={cell("bottle")} role="cell">
         <div className="planner-bottles" role="radiogroup" aria-label={t.bottleOf(l.name)}>
-          {bottles.map((b) => {
-            const [strength, ...rest] = b.label.split(" · ");
-            return (
-              <button
-                key={b.id ?? ""}
-                type="button"
-                role="radio"
-                aria-checked={b.id === l.dilutionId}
-                className={b.id === l.dilutionId ? "planner-bottle on" : "planner-bottle"}
-                onFocus={() => props.onFocus("bottle")}
-                onClick={() => props.onEdit({ dilutionId: b.id })}
-              >
-                {strength}
-                {rest.length > 0 && <small>{rest.join(" · ")}</small>}
-              </button>
-            );
-          })}
+          {bottles.map((b) => (
+            <button
+              key={b.id ?? ""}
+              type="button"
+              role="radio"
+              aria-checked={b.id === l.dilutionId}
+              title={b.detail}
+              className={b.id === l.dilutionId ? "planner-bottle on" : "planner-bottle"}
+              onFocus={() => props.onFocus("bottle")}
+              onClick={() => props.onEdit({ dilutionId: b.id })}
+            >
+              {b.pill}
+              {b.factory && <small>{t.factoryTag}</small>}
+              {b.last && <small aria-label={t.lastUsed}>★</small>}
+            </button>
+          ))}
         </div>
+        {chosen && <div className="planner-bottle-detail">{chosen.last ? `${chosen.detail} · ${t.lastUsed}` : chosen.detail}</div>}
       </div>
       <div className={cell("mass")} role="cell" onFocus={() => props.onFocus("mass")} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && commit()}>
         <MassInput base={unit} value={massShownText} onChange={setTyped} aria-label={t.massOf(l.name)} />

@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { Button } from "../Button";
 import { FailureNote } from "../FailureNote";
 import { createFormula, updateFormula } from "../db/formulas";
+import { createPlan, updatePlan } from "../db/plan-records";
 import type { LocalDatabase } from "../db/local/database";
 import { loadPlan, replacePlan } from "../db/plans";
 import type { GlossaryData } from "../db/useGlossary";
@@ -27,6 +28,8 @@ export function ImportPlan(props: {
   formulaId?: string;
   /** Opened from a bench in Formulation: a new formula goes there. */
   workbenchId?: string;
+  /** From the «Plans» tab (V3-125): the new destination is a plan of its own, not a formula. */
+  asPlan?: boolean;
   onDone: (formulaId: string) => void;
   onCancel: () => void;
 }) {
@@ -39,8 +42,9 @@ export function ImportPlan(props: {
   const { lines, repeated } = chosenLines(matches, chosen);
 
   const here = props.formulaId ? data.formulas.find((f) => f.id === props.formulaId) : undefined;
-  const [where, setWhere] = useState<"new" | "existing">(here ? "existing" : "new");
-  const [target, setTarget] = useState<string>(here?.id ?? "");
+  const herePlan = props.formulaId ? data.plans.find((p) => p.id === props.formulaId) : undefined;
+  const [where, setWhere] = useState<"new" | "existing">(here || herePlan ? "existing" : "new");
+  const [target, setTarget] = useState<string>(here?.id ?? herePlan?.id ?? "");
   const [bench, setBench] = useState<string>(props.workbenchId ?? here?.workbenchId ?? data.workbenches[0]?.id ?? "");
   const [name, setName] = useState<string | null>(null);
   const [mode, setMode] = useState<"replace" | "add">("replace");
@@ -59,15 +63,20 @@ export function ImportPlan(props: {
     setName(null);
   };
   const newName = name ?? plan?.name ?? "";
-  const ready = plan !== null && lines.length > 0 && !saving && (where === "new" ? newName.trim() !== "" && bench !== "" : target !== "");
+  const ready = plan !== null && lines.length > 0 && !saving && (where === "new" ? newName.trim() !== "" && (props.asPlan || bench !== "") : target !== "");
   const confirm = async () => {
     if (!plan) return;
     setSaving(true);
     try {
       const note = t.note(plan.name ?? "—", plan.source, plan.created);
       let id = target;
+      const toPlan = data.plans.find((p) => p.id === target);
       if (where === "new") {
-        id = await createFormula(local.db, local.userId, { name: newName.trim(), workbenchId: bench, notes: note });
+        id = props.asPlan
+          ? await createPlan(local.db, local.userId, { name: newName.trim(), notes: note })
+          : await createFormula(local.db, local.userId, { name: newName.trim(), workbenchId: bench, notes: note });
+      } else if (toPlan) {
+        await updatePlan(local.db, local.userId, target, { notes: toPlan.notes.trim() ? `${toPlan.notes.trim()}\n${note}` : note });
       } else {
         const notes = data.formulas.find((f) => f.id === target)?.notes.trim() ?? "";
         await updateFormula(local.db, local.userId, target, { notes: notes ? `${notes}\n${note}` : note });
@@ -186,15 +195,15 @@ export function ImportPlan(props: {
           <fieldset className="import-plan-where">
             <legend>{t.destination}</legend>
             <label className="check">
-              <input type="radio" name="plan-where" checked={where === "new"} onChange={() => setWhere("new")} /> {t.toNew}
+              <input type="radio" name="plan-where" checked={where === "new"} onChange={() => setWhere("new")} /> {props.asPlan ? t.toNewPlan : t.toNew}
             </label>
             {where === "new" && (
-              <div className="pair">
+              <div className={props.asPlan ? undefined : "pair"}>
                 <label className="field" htmlFor={ids.name}>
                   {t.newName}
                   <input id={ids.name} value={newName} onChange={(e) => setName(e.target.value)} />
                 </label>
-                <label className="field" htmlFor={ids.bench}>
+                {!props.asPlan && <label className="field" htmlFor={ids.bench}>
                   {t.inBench}
                   <select id={ids.bench} value={bench} onChange={(e) => setBench(e.target.value)}>
                     {data.workbenches.map((w) => (
@@ -203,7 +212,7 @@ export function ImportPlan(props: {
                       </option>
                     ))}
                   </select>
-                </label>
+                </label>}
               </div>
             )}
             <label className="check">
@@ -215,6 +224,13 @@ export function ImportPlan(props: {
                   {t.which}
                   <select id={ids.which} value={target} onChange={(e) => setTarget(e.target.value)}>
                     <option value="">—</option>
+                    {[...data.plans]
+                      .sort((a, b) => a.name.localeCompare(b.name, "es"))
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {texts.plans.crumb}: {p.name}
+                        </option>
+                      ))}
                     {[...data.formulas]
                       .sort((a, b) => benchName(a.workbenchId).localeCompare(benchName(b.workbenchId), "es") || a.name.localeCompare(b.name, "es"))
                       .map((f) => (

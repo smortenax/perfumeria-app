@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, or } from "drizzle-orm";
 import { Ratio } from "../core/arith/ratio";
 import { SHAPE_IDS, type ShapeId } from "../planner/profile";
 import { numericFromRatio, ratioFromNumeric } from "./exact";
@@ -32,10 +32,21 @@ export interface PlanRow {
 const stamp = () => new Date().toISOString();
 const isShape = (s: unknown): s is ShapeId => typeof s === "string" && (SHAPE_IDS as readonly string[]).includes(s);
 
-async function ownFormula(db: LocalDb, ownerId: string, formulaId: string) {
-  const [f] = await db.select().from(local.formulas).where(and(eq(local.formulas.id, formulaId), eq(local.formulas.ownerId, ownerId)));
-  if (!f) throw new Error("not one of your formulas");
+/**
+ * What a plan's lines hang from (V3-125): one of your formulas, or one of your plans on its own. Their ids are uuids, so
+ * one id says which; the line takes it in its column.
+ */
+type Holder = { readonly formulaId: string; readonly planId?: undefined } | { readonly planId: string; readonly formulaId?: undefined };
+
+async function ownHolder(db: LocalDb, ownerId: string, holderId: string): Promise<Holder> {
+  const [f] = await db.select({ id: local.formulas.id }).from(local.formulas).where(and(eq(local.formulas.id, holderId), eq(local.formulas.ownerId, ownerId)));
+  if (f) return { formulaId: holderId };
+  const [p] = await db.select({ id: local.plans.id }).from(local.plans).where(and(eq(local.plans.id, holderId), eq(local.plans.ownerId, ownerId)));
+  if (p) return { planId: holderId };
+  throw new Error("not one of your formulas or plans");
 }
+
+const linesOf = (holderId: string) => or(eq(local.formulaPlanLines.formulaId, holderId), eq(local.formulaPlanLines.planId, holderId));
 
 const massOf = (text: string | null | undefined): bigint | null => {
   if (!text || !/^\d+$/.test(text.trim())) return null;
@@ -43,12 +54,9 @@ const massOf = (text: string | null | undefined): bigint | null => {
   return v > 0n ? v : null;
 };
 
-/** The plan of one of your formulas, in the order it was written. */
-export async function loadPlan(db: LocalDb, ownerId: string, formulaId: string): Promise<PlanRow[]> {
-  const rows = await db
-    .select()
-    .from(local.formulaPlanLines)
-    .where(and(eq(local.formulaPlanLines.formulaId, formulaId), eq(local.formulaPlanLines.ownerId, ownerId)));
+/** The plan of one of your formulas, or one of your plans (V3-125), in the order it was written. */
+export async function loadPlan(db: LocalDb, ownerId: string, holderId: string): Promise<PlanRow[]> {
+  const rows = await db.select().from(local.formulaPlanLines).where(and(linesOf(holderId), eq(local.formulaPlanLines.ownerId, ownerId)));
   return rows
     .map((r) => ({ id: r.id, materialId: r.materialId ?? "", parts: ratioFromNumeric(r.parts) ?? Ratio.ZERO, shape: isShape(r.shape) ? r.shape : null, position: r.position ?? 0, groupName: r.groupName ?? null, massUg: massOf(r.massUg), dilutionId: r.dilutionId ?? null }))
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
@@ -61,9 +69,9 @@ function decimal(parts: Ratio): string {
 }
 
 /** Adds a material to the plan, or sets its parts if it is already there. Returns the line's id. */
-export async function setPlanParts(db: LocalDb, ownerId: string, formulaId: string, materialId: string, parts: Ratio): Promise<string> {
-  await ownFormula(db, ownerId, formulaId);
-  const plan = await loadPlan(db, ownerId, formulaId);
+export async function setPlanParts(db: LocalDb, ownerId: string, holderId: string, materialId: string, parts: Ratio): Promise<string> {
+  const holder = await ownHolder(db, ownerId, holderId);
+  const plan = await loadPlan(db, ownerId, holderId);
   const there = plan.find((l) => l.materialId === materialId);
   if (there) {
     await db.update(local.formulaPlanLines).set({ parts: decimal(parts), updatedAt: stamp() }).where(eq(local.formulaPlanLines.id, there.id));
@@ -73,7 +81,7 @@ export async function setPlanParts(db: LocalDb, ownerId: string, formulaId: stri
   const position = plan.reduce((max, l) => Math.max(max, l.position + 1), 0);
   await db
     .insert(local.formulaPlanLines)
-    .values({ id, ownerId, formulaId, materialId, parts: decimal(parts), shape: null, position, createdAt: stamp(), updatedAt: stamp() });
+    .values({ id, ownerId, ...holder, materialId, parts: decimal(parts), shape: null, position, createdAt: stamp(), updatedAt: stamp() });
   return id;
 }
 
@@ -89,13 +97,14 @@ export async function removePlanLine(db: LocalDb, ownerId: string, lineId: strin
   await db.delete(local.formulaPlanLines).where(and(eq(local.formulaPlanLines.id, lineId), eq(local.formulaPlanLines.ownerId, ownerId)));
 }
 
-/** Copies a formula's plan to another of yours (a new version takes its mother's plan). */
+/** Copies a plan to another formula or plan of yours (a new version takes its mother's plan; V3-125, a formula started from a plan takes it). */
 export async function copyPlan(db: LocalDb, ownerId: string, fromId: string, toId: string): Promise<void> {
+  const holder = await ownHolder(db, ownerId, toId);
   for (const l of await loadPlan(db, ownerId, fromId)) {
     await db.insert(local.formulaPlanLines).values({
       id: crypto.randomUUID(),
       ownerId,
-      formulaId: toId,
+      ...holder,
       materialId: l.materialId,
       parts: decimal(l.parts),
       shape: l.shape,
@@ -116,11 +125,11 @@ export async function copyPlan(db: LocalDb, ownerId: string, fromId: string, toI
 export async function addWeighedLine(
   db: LocalDb,
   ownerId: string,
-  formulaId: string,
+  holderId: string,
   line: { readonly materialId: string; readonly dilutionId: string | null; readonly massUg: bigint | null },
 ): Promise<string> {
-  await ownFormula(db, ownerId, formulaId);
-  const plan = await loadPlan(db, ownerId, formulaId);
+  const holder = await ownHolder(db, ownerId, holderId);
+  const plan = await loadPlan(db, ownerId, holderId);
   if (plan.some((l) => l.materialId === line.materialId)) throw new Error("that material is already in the plan");
   if (line.massUg !== null && line.massUg <= 0n) throw new RangeError("a mass is above 0");
   const id = crypto.randomUUID();
@@ -128,7 +137,7 @@ export async function addWeighedLine(
   await db.insert(local.formulaPlanLines).values({
     id,
     ownerId,
-    formulaId,
+    ...holder,
     materialId: line.materialId,
     parts: "0",
     shape: null,
@@ -149,11 +158,11 @@ export async function addWeighedLine(
 export async function editPlanLine(
   db: LocalDb,
   ownerId: string,
-  formulaId: string,
+  holderId: string,
   lineId: string,
   change: { readonly materialId: string; readonly dilutionId: string | null } | { readonly dilutionId: string | null } | { readonly massUg: bigint | null },
 ): Promise<void> {
-  const plan = await loadPlan(db, ownerId, formulaId);
+  const plan = await loadPlan(db, ownerId, holderId);
   const line = plan.find((l) => l.id === lineId);
   if (!line) throw new Error("not a line of this plan");
   let set: Partial<typeof local.formulaPlanLines.$inferInsert>;
@@ -188,11 +197,11 @@ export interface NewPlanLine {
 export async function replacePlan(
   db: LocalDb,
   ownerId: string,
-  formulaId: string,
+  holderId: string,
   lines: readonly NewPlanLine[],
   mode: "replace" | "add" = "replace",
 ): Promise<void> {
-  await ownFormula(db, ownerId, formulaId);
+  const holder = await ownHolder(db, ownerId, holderId);
   const seen = new Set<string>();
   for (const l of lines) {
     if (seen.has(l.materialId)) throw new Error("a material appears twice in the plan");
@@ -200,13 +209,13 @@ export async function replacePlan(
     if (l.shape !== null && !isShape(l.shape)) throw new Error(`unknown shape: ${String(l.shape)}`);
     decimal(l.parts);
   }
-  const before = await loadPlan(db, ownerId, formulaId);
+  const before = await loadPlan(db, ownerId, holderId);
   await db.transaction(async (tx) => {
     const insert = (l: NewPlanLine, position: number) =>
       tx.insert(local.formulaPlanLines).values({
         id: crypto.randomUUID(),
         ownerId,
-        formulaId,
+        ...holder,
         materialId: l.materialId,
         parts: decimal(l.parts),
         shape: l.shape,
@@ -216,7 +225,7 @@ export async function replacePlan(
         updatedAt: stamp(),
       });
     if (mode === "replace") {
-      await tx.delete(local.formulaPlanLines).where(and(eq(local.formulaPlanLines.formulaId, formulaId), eq(local.formulaPlanLines.ownerId, ownerId)));
+      await tx.delete(local.formulaPlanLines).where(and(linesOf(holderId), eq(local.formulaPlanLines.ownerId, ownerId)));
       for (const [i, l] of lines.entries()) await insert(l, i);
       return;
     }
