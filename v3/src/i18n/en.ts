@@ -1238,7 +1238,8 @@ export const texts = {
       mass: (name: string | null) => `Listening · scale for ${name ?? "the last line"}`,
     } as Record<string, (name: string | null) => string>,
     dictateHelp: "Press to dictate: the material, then its bottle, then what the scale shows. Each goes to its own column.",
-    mode: { local: "on this computer, your materials weighted", server: "through Chrome's servers", installing: "Chrome is downloading its Spanish model: next time it listens on this computer" } as Record<string, string>,
+    /** What it is listening for, shown as the three steps, without numbers (the user, 2026-12-10). */
+    steps: { material: "Material", bottle: "Bottle", mass: "Weight" } as Record<string, string>,
     notUnderstood: (field: string, text: string) => `Did not catch the ${field} in «${text}»: say it again or pick it`,
     fieldNames: { material: "material", bottle: "bottle", mass: "mass" } as Record<string, string>,
     pure: "Pure",
