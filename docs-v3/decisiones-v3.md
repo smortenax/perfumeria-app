@@ -2298,3 +2298,13 @@ historial, como estaban. Eligió en tarjeta construir primero la fase 1.
 4. **«Continue in a new formula»:** la mezcla, como bloque, a una fórmula nueva con la cantidad que se añade.
 
 **A futuro:** abrir el plan sobre una fórmula ya pesada, con la mezcla como un bloque («dejar pausado a futuro»).
+
+**Construido (2026-12-10; el usuario: «primero se acaba todo y luego fusionar»; los desplegables Export y Mark, «hacia la
+derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, sin decidir por el usuario:
+- El plan propio es una tabla `plans`; sus líneas siguen en `formula_plan_lines`, con `plan_id` en vez de `formula_id`
+  (una de las dos). Una fórmula empezada desde un plan lleva `plan_id` y una copia de sus líneas: cambiar el plan después
+  no cambia la fórmula. Los planes de fórmula que ya había siguen igual; «Save as a plan» hace uno propio.
+- «Make it at» va al lote de trabajo de la fórmula, y la cola del banco escala el plan a él. Un plan en gotas no tiene
+  gramos: no se escala. Lo mínimo que puedes pesar se guarda en este navegador, no en la cuenta.
+- «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
+  en una fórmula nueva del banco que elijas.

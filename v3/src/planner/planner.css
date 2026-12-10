@@ -700,3 +700,8 @@
     grid-column: 2 / -1;
   }
 }
+
+/* A plan on its own (V3-125): «Plans /» before its name. */
+.planner-crumb {
+  color: var(--text-muted);
+}

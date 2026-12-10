@@ -1,56 +1,97 @@
-/* The plan's queue over the bench's search (2026-12-10). */
-.plan-queue {
+/* The plan's steps on the bench (V3-125): about four in view, the one that comes open. */
+.plan-steps {
   display: grid;
-  gap: var(--space-6);
-  padding: var(--space-8) var(--space-12);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-panel);
-  background: var(--surface-raised);
+  gap: var(--space-2);
 }
-.plan-queue-head {
-  display: flex;
-  flex-wrap: wrap;
+.plan-steps-row {
+  display: grid;
+  grid-template-columns: var(--space-20) minmax(0, 1.4fr) minmax(0, 1.4fr) 6rem minmax(12rem, 1fr);
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
 }
-.plan-queue-batch {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
+.plan-steps-headings {
   color: var(--text-muted);
+  font-size: var(--size-text-xs);
+  text-transform: uppercase;
+  border-bottom-color: var(--border-control);
 }
-.plan-queue-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
+.plan-steps-list {
+  max-height: calc(var(--size-target) * 5);
+  overflow-y: auto;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.plan-queue-items button,
-.plan-queue-next {
-  display: grid;
-  text-align: left;
-  border: 1px solid var(--border-control);
+.plan-steps-row.open {
+  border: 2px solid var(--text-default);
   border-radius: var(--radius-control);
-  background: var(--surface-sunken);
+  background: var(--surface-base);
+}
+.plan-steps-row.done .plan-steps-mark {
+  color: var(--status-green);
+}
+.plan-steps-row .num {
+  text-align: right;
+}
+.plan-steps-row .figure {
+  font-family: var(--font-figures);
+}
+button.plan-steps-name {
+  text-align: left;
+  border: 0;
+  background: transparent;
   color: var(--text-default);
   font: inherit;
-  padding: var(--space-4) var(--space-8);
+  padding: 0;
   cursor: pointer;
 }
-.plan-queue-items small {
-  color: var(--text-muted);
+.plan-steps-bottles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.plan-steps-pill {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-base);
+  color: var(--text-default);
+  font: inherit;
   font-family: var(--font-figures);
-  font-size: var(--size-text-xs);
+  font-size: var(--size-text-sm);
+  padding: var(--space-1) var(--space-8);
+  cursor: pointer;
 }
-.plan-queue-items .next button {
-  outline: 2px solid var(--accent-focus);
-  outline-offset: 1px;
+.plan-steps-pill[aria-pressed="true"] {
+  background: var(--text-default);
+  color: var(--surface-base);
 }
-.plan-queue-items .done button {
-  opacity: 0.55;
+.plan-steps-weigh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
 }
-.plan-queue-items .done .plan-queue-name {
-  text-decoration: line-through;
+.plan-steps-add {
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--text-default);
+  color: var(--surface-base);
+  font: inherit;
+  font-weight: 600;
+  padding: var(--space-6) var(--space-12);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.plan-steps-add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 700px) {
+  .plan-steps-row {
+    grid-template-columns: var(--space-20) minmax(0, 1fr) max-content;
+  }
+  .plan-steps-headings {
+    display: none;
+  }
 }

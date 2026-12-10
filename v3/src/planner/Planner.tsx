@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import type { LocalDatabase } from "../db/local/database";
 import { useLastBottles } from "../db/last-bottles";
@@ -54,8 +54,8 @@ export function usePlan(local: LocalDatabase, formulaId: string): readonly PlanR
   useEffect(() => {
     const abort = new AbortController();
     local.powerSync.watch(
-      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ?",
-      [formulaId],
+      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ? OR plan_id = ?",
+      [formulaId, formulaId],
       { onResult: () => void loadPlan(local.db, local.userId, formulaId).then(setRows) },
       { signal: abort.signal },
     );
@@ -84,12 +84,22 @@ const shortName = (name: string) => name.split(",")[0];
  * how they share the space by parts × impact, how each fades on a blotter, and how many compete at
  * each moment. Nothing here weighs: the bench compares what is weighed with it.
  */
-export function Planner(props: { data: GlossaryData; local: LocalDatabase; formulaId: string; onBack: () => void; onImport?: () => void }) {
+export function Planner(props: {
+  data: GlossaryData;
+  local: LocalDatabase;
+  /** A formula's id, or (V3-125) one of your plans'. */
+  formulaId: string;
+  onBack: () => void;
+  onImport?: () => void;
+  /** What goes above the lines: for a plan on its own (V3-125), «Start a formula from this plan» and its formulas. */
+  above?: (rows: readonly PlanRow[]) => ReactNode;
+}) {
   const { data, local, formulaId } = props;
   const rows = usePlan(local, formulaId);
   const lines = useMemo(() => planLinesOf(data.catalog, rows), [data.catalog, rows]);
   const [error, setError] = useState<string | null>(null);
-  const name = data.formulas.find((f) => f.id === formulaId)?.name ?? "";
+  const plan = data.plans.find((p) => p.id === formulaId);
+  const name = plan?.name ?? data.formulas.find((f) => f.id === formulaId)?.name ?? "";
   const refused = useRefusedLine(local);
   const lastUsed = useLastBottles(local);
   const every = useMemo(() => pickOptionsOf(data.catalog, (m) => !m.solvent && (m.ownerId === null || m.ownerId === local.userId)), [data.catalog, local.userId]);
@@ -116,6 +126,8 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
       lastUsed={lastUsed}
       error={error ?? refused}
       onBack={props.onBack}
+      ownPlan={plan !== undefined}
+      top={props.above?.(rows)}
       onImport={props.onImport}
       onExport={rows.length > 0 ? () => downloadPlan(name, planFile(data.catalog, name, rows)) : undefined}
       onAdd={(id) => write(() => setPlanParts(local.db, local.userId, formulaId, id, Ratio.ONE))}
@@ -143,6 +155,9 @@ export function PlannerView(props: {
   lastUsed?: ReadonlyMap<string, string>;
   error: string | null;
   onBack: () => void;
+  /** A plan on its own (V3-125): its name, under «Plans», and what goes above its lines. */
+  ownPlan?: boolean;
+  top?: ReactNode;
   /** «Import plan» and «Export plan» (V3-100); without them, the head shows neither. */
   onImport?: () => void;
   onExport?: () => void;
@@ -204,7 +219,8 @@ export function PlannerView(props: {
             <path d="M10 3L5 8l5 5" />
           </svg>
         </button>
-        <h1>{t.of(name)}</h1>
+        {props.ownPlan && <span className="planner-crumb">{texts.plans.crumb} /</span>}
+        <h1>{props.ownPlan ? name : t.of(name)}</h1>
         <span className="planner-tag">{t.onBlotter}</span>
         {(props.onImport || props.onExport) && (
           <span className="planner-io">
@@ -221,6 +237,7 @@ export function PlannerView(props: {
           </span>
         )}
       </header>
+      {props.top}
       <p className="planner-intro">{weighed ? t.weighedIntro : t.intro}</p>
       <FailureNote message={error} />
 

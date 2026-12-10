@@ -1,0 +1,169 @@
+/* «Start a formula from this plan» and the formulas started from it (V3-125). */
+.start-plan,
+.from-plan {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  padding: var(--space-16) var(--space-20);
+}
+.start-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(var(--size-sidebar), 1fr);
+  gap: var(--space-24);
+}
+@media (max-width: 860px) {
+  .start-plan {
+    grid-template-columns: 1fr;
+  }
+}
+.start-plan h2,
+.from-plan h2 {
+  font-size: var(--size-text-md);
+  margin: 0;
+}
+.start-plan-main,
+.start-plan-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+}
+.start-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.start-plan-size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.start-plan-grams {
+  width: 7ch;
+  text-align: right;
+  font-family: var(--font-figures);
+}
+.start-plan-presets {
+  display: inline-flex;
+  gap: var(--space-6);
+  margin-left: auto;
+}
+.start-plan-preset {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-base);
+  color: var(--text-default);
+  font: inherit;
+  font-family: var(--font-figures);
+  padding: var(--space-2) var(--space-10);
+  cursor: pointer;
+}
+.start-plan-preset[aria-pressed="true"] {
+  background: var(--text-default);
+  color: var(--surface-base);
+}
+.start-plan-slider {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+.start-plan-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--text-default);
+}
+/* Where every line can be weighed, along the track. */
+.start-plan-from {
+  position: absolute;
+  top: 0;
+  left: calc(var(--from) * 100%);
+  width: 2px;
+  height: var(--space-20);
+  background: var(--status-green);
+}
+.start-plan-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--text-muted);
+  font-size: var(--size-text-sm);
+}
+.start-plan-every {
+  color: var(--status-green);
+}
+.start-plan-lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+.start-plan-lines th {
+  text-align: left;
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--border-control);
+}
+.start-plan-lines td {
+  padding: var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.start-plan-lines .num {
+  text-align: right;
+}
+.start-plan-lines .figure {
+  font-family: var(--font-figures);
+}
+.start-plan-lines tr.below td {
+  background: var(--status-red-bg);
+}
+.start-plan-lines tr.below small,
+.start-plan-lines tr.below .strong {
+  color: var(--status-red);
+}
+.start-plan-lines .strong {
+  font-weight: 600;
+}
+.start-plan-min {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.start-plan-min input {
+  width: 8ch;
+  text-align: right;
+  font-family: var(--font-figures);
+}
+.from-plan {
+  display: grid;
+  gap: var(--space-10);
+}
+.from-plan ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.from-plan button {
+  display: grid;
+  gap: var(--space-2);
+  text-align: left;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+  color: var(--text-default);
+  font: inherit;
+  padding: var(--space-8) var(--space-14);
+  cursor: pointer;
+}
+.from-plan small {
+  color: var(--text-muted);
+}
+.plan-own-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}

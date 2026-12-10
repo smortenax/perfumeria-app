@@ -19,11 +19,14 @@ import { AddBar, type AddBarHandle } from "./AddBar";
 import { BottleFrame } from "./Bottle";
 import { OdourMapPlaceholder, RepartoCard } from "./Charts";
 import { EvaporationCard } from "./EvaporationCard";
-import { AgainstPlanCard, PlanQueue, usePlanOnBench } from "../planner/AgainstPlanCard";
+import { AgainstPlanCard, PlanSteps, usePlanOnBench } from "../planner/AgainstPlanCard";
+import { AddTabs } from "./AddTabs";
+import { pourOf } from "./plan-pour";
+import { continueInNewFormula } from "../db/continue";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
-import { BenchChoiceDialog, FormulaPickerDialog, ReweighDialog, RemoveWeightDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
+import { BenchChoiceDialog, ContinueDialog, FormulaPickerDialog, ReweighDialog, RemoveWeightDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { dilutionText, weighSummary } from "./format";
 import { NARROW, useMediaQuery } from "./narrow";
@@ -72,7 +75,7 @@ type Add = Extract<Change, { kind: "add" }>;
 type Dialog =
   | { kind: "mass"; line: Add }
   | { kind: "reweigh" }
-  | { kind: "removeWeight" }
+  | { kind: "removeWeight" } | { kind: "continue" }
   | { kind: "useFormula" }
   | { kind: "note" }
   | { kind: "quick" }
@@ -396,7 +399,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     });
   // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
   const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
-  const { plan, against, poured, lastBottles } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts);
+  const { plan, against, poured, lastBottles, pending: toWeigh } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
   // What comes from Maese Lab's catalogue, marked in the bar's results (2026-11-14).
   const maese = useMemo(() => maeseKeys(props.data.catalog.materials.values()), [props.data.catalog]);
   const chemical = useMemo(() => new Map(repository.entries.filter((e) => e.tradeName).map((e) => [e.material.key, e.chemicalName])), [repository]);
@@ -747,20 +750,21 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           )}
           <button type="button" className="tool" aria-label={texts.menu.undo} title={`${texts.menu.undo} (Ctrl+Z)`} disabled={formula.history.length === 0} onClick={undo}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 4L3 8l4 4" />
-              <path d="M3 8h8a4 4 0 0 1 0 8H9" />
+              <path d="M7 4L3 8l4 4M3 8h8a4 4 0 0 1 0 8H9" />
             </svg>
           </button>
           <button type="button" className="tool" aria-label={texts.menu.redo} title={`${texts.menu.redo} (Ctrl+Y)`} disabled={!canRedo} onClick={redo}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M11 4l4 4-4 4" />
-              <path d="M15 8H7a4 4 0 0 0 0 8h2" />
+              <path d="M11 4l4 4-4 4M15 8H7a4 4 0 0 0 0 8h2" />
             </svg>
           </button>
           <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
           {finished && <AllergenLabelDoor formula={formula} name={shownHeader.name} data={props.data} />}
           <button type="button" className="tool word" title={texts.removeWeight.help} disabled={empty} onClick={() => setDialog({ kind: "removeWeight" })}>
             {texts.removeWeight.button}
+          </button>
+          <button type="button" className="tool word" title={texts.continueNew.help} disabled={empty} onClick={() => setDialog({ kind: "continue" })}>
+            {texts.continueNew.button}
           </button>
           <Dropdown label={texts.menu.export} items={[
             { label: texts.bench.exportJson, run: exportJson },
@@ -811,11 +815,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           {macerating.due !== null && (
             <>
               {" "}
-              <button
-                type="button"
-                className="link"
-                onClick={() => setNotingCheck(macerating.due)}
-              >
+              <button type="button" className="link" onClick={() => setNotingCheck(macerating.due)}>
                 {appTexts.maceration.note(macerating.due)}
               </button>
             </>
@@ -833,7 +833,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       {!narrow && (<>{figures}{weighFold}</>)}
 
-      <PlanQueue catalog={props.data.catalog} plan={plan} poured={poured} onPick={(i, goal) => { const m = entryByKey.get(i.materialId)?.material; if (m) addBar.current?.select(m, { bottle: i.dilutionId, goalMg: goal }); }} />
+      <AddTabs all={plan.length} done={plan.filter((r) => poured.has(r.materialId)).length} plan={
+        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
       <AddBar
         ref={addBar}
         entries={repository.entries}
@@ -871,8 +872,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           />
         }
       />
-      {narrow && figures}
-      {narrow && weighFold}
+      </AddTabs>
+      {narrow && (<>{figures}{weighFold}</>)}
       <FailureNote message={view.error && `${texts.bench.computeError}: ${view.error}`} />
 
       <div className="bench-grid">
@@ -892,6 +893,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             familyOf={familyOf}
             tierOf={tierOf}
             onAgain={(m) => addBar.current?.select(m)}
+            pending={toWeigh}
           />
           <IfraPanel report={view.report} empty={empty} {...(ifraBase ? { base: ifraBase } : {})} onBase={setChosenBase} specifications={specifications} assumptions={assumptions} />
         </div>
@@ -988,17 +990,14 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           onClose={() => setDialog(null)}
         />
       )}
+      {dialog?.kind === "continue" && view.composition && (
+        <ContinueDialog name={shownHeader.name.trim() || texts.bench.untitled} totalUg={view.composition.totalUg} benches={props.data.workbenches} bench={props.record.workbenchId} onDone={(input) => write(() => continueInNewFormula(local.db, owner, formulaId, input).then(props.onOpen))} onClose={() => setDialog(null)} />
+      )}
       {dialog?.kind === "removeWeight" && view.composition && (
         <RemoveWeightDialog totalUg={view.composition.totalUg} onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })} onClose={() => setDialog(null)} />
       )}
       {dialog?.kind === "reweigh" && (
-        <ReweighDialog
-          tareUg={tare}
-          totalUg={view.composition?.totalUg ?? null}
-          help={texts.dialogs.reweighHelp}
-          onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })}
-          onClose={() => setDialog(null)}
-        />
+        <ReweighDialog tareUg={tare} totalUg={view.composition?.totalUg ?? null} help={texts.dialogs.reweighHelp} onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })} onClose={() => setDialog(null)} />
       )}
       {dialog?.kind === "useFormula" && !empty && (
         // The whole formula, whatever step of the history is being looked at.

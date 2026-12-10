@@ -442,3 +442,61 @@ export function RemoveWeightDialog(props: { totalUg: Ratio; onDone: (r: Reweigh)
     </Modal>
   );
 }
+
+/** «Continue in a new formula» (V3-125): its name, its bench and how much of the mix goes in (all of it, to start with). */
+export function ContinueDialog(props: {
+  name: string;
+  totalUg: Ratio;
+  benches: readonly { readonly id: string; readonly name: string }[];
+  bench: string;
+  onDone: (input: { readonly name: string; readonly blockName: string; readonly workbenchId: string; readonly massUg: bigint }) => void;
+  onClose: () => void;
+}) {
+  const t = texts.continueNew;
+  const all = props.totalUg.num / props.totalUg.den;
+  const [name, setName] = useState(t.nameOf(props.name));
+  const [bench, setBench] = useState(props.bench);
+  const [amount, setAmount] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  let massUg: bigint | null = all;
+  try {
+    massUg = amount.trim() === "" ? all : parseMass(amount, "mg");
+  } catch {
+    massUg = null;
+  }
+  return (
+    <Modal
+      title={t.title}
+      error={error}
+      acceptLabel={t.go}
+      onCancel={props.onClose}
+      onAccept={() => {
+        if (name.trim() === "") return setError(t.nameNeeded);
+        if (massUg === null || massUg <= 0n) return setError(t.invalid);
+        props.onDone({ name: name.trim(), blockName: t.blockOf(props.name), workbenchId: bench, massUg });
+        props.onClose();
+      }}
+    >
+      <p className="help">{t.intro}</p>
+      <label className="field">
+        <span>{t.name}</span>
+        <input value={name} onChange={(e) => (setName(e.target.value), setError(null))} />
+      </label>
+      <label className="field">
+        <span>{t.bench}</span>
+        <select value={bench} onChange={(e) => setBench(e.target.value)}>
+          {props.benches.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        <span>{t.amount}</span>
+        <MassInput base="mg" value={amount} placeholder={fixedRatio(props.totalUg.div(Ratio.of(1000)), 0)} onChange={(v) => (setAmount(v), setError(null))} />
+      </label>
+      <p className="help num">{t.all(formatGrams(props.totalUg, 3))}</p>
+    </Modal>
+  );
+}

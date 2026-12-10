@@ -512,6 +512,9 @@ export const texts = {
     byNote: "By note",
     notes: { top: "Top", heart: "Heart", base: "Base", unknown: "No note stated", diluents: "Diluents" } as Record<string, string>,
     count: (n: number) => `${n} ${n === 1 ? "material" : "materials"}`,
+    toWeighCount: (n: number) => `${n} to weigh`,
+    toWeigh: "to weigh",
+    pendingTitle: "In the plan, not weighed yet: what to put of its bottle",
     /** The base of the column, said with the switch (§1.1, P57): every number goes with its base. */
     baseAromatic: "mg neat · % of the aromatic matter",
     baseBottle: "mg neat · % of the bottle",
@@ -607,6 +610,21 @@ export const texts = {
   },
 
   /** «Quitar peso» (V3-125): what came out of the bottle, without weighing what is left. */
+  continueNew: {
+    button: "Continue in a new formula",
+    help: "The mix as it is now goes, as one block, into a new formula: you go on adding there",
+    title: "Continue in a new formula",
+    intro: "The mix as it is now is kept as a material, so what you change here later does not change it, and it goes into a new formula as one block. There you go on adding.",
+    name: "Name of the new formula",
+    nameOf: (name: string) => `${name} +`,
+    blockOf: (name: string) => `${name} (mix)`,
+    bench: "Bench",
+    amount: "How much of the mix goes in",
+    all: (g: string) => `All of it: ${g}`,
+    invalid: "Write how much of the mix goes in: more than zero",
+    nameNeeded: "The new formula needs a name",
+    go: "Continue",
+  },
   removeWeight: {
     button: "− Remove weight",
     help: "What you took out of the bottle (a strip, a test): every line goes down by its share",
