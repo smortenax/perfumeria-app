@@ -2,6 +2,8 @@
 
 *Lo que `estado.md` dejó al podarse a 30 líneas (2026-12-02). Las entradas, como estaban, la más nueva arriba; no se mantiene al día.*
 
+**Alérgenos de la UE de un perfume terminado (V3-122, tanda 83, PR #134, 2026-12-04):** las 81 entradas del Anexo III en la tabla `eu_allergens`; `db/to-allergens.ts` calcula lo que hay que declarar.
+
 **Fórmula «Ylang · base» (tanda 82, PR #132, 2026-12-04):** el vial del fondo, 32 líneas por gotas, cargada en tu cuenta con `cargar-formula.ts`.
 
 **Labels y ajenjo (2026-12-02, PR #120 y #122, en `main`):** el frasco nº 17 en etanol vuelve a tu ajenjo de Perfumiarz (tandas 75 y 76); Labels › Materials guarda todos los batches en un desplegable, con los de antes del 25-11 sacados de tus frascos, uno por día.

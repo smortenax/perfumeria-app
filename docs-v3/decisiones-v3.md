@@ -2244,3 +2244,37 @@ Markdown con su porqué (`glossary/palette-export.ts`).
 (`glossary/palette-page.ts`): dos líneas por material (color de la familia, nombre, CAS, salida,
 corazón o fondo, horas en tira, impacto en cinco puntos y tus frascos; debajo, las facetas o el primer
 descriptor), con buscador, familias y orden. Sin IFRA ni datos físicos. En inglés, como la app (V3-71).
+
+## V3-124 · El plan se pesa en mg, gota a gota, y se dicta campo a campo (decidida por el usuario el 2026-12-10; el cómo es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-10): «trabajar con partes es muy práctico, pero da a veces lugar a errores porque luego
+los materiales tienen diferentes pesos»; «el plan no fallaba en la intensidad … Es más bien por cómo funcionaban los
+pesos. Puede haber hasta un error del doble»; «yo diría de hacerlo los miligramos en la báscula gota a gota, tal y como
+se van aplicando»; «el dictado debería funcionar primero identificando el material y luego identificando los gramos …
+identificando también las diluciones»; «que no tenga que identificarlo todo de golpe, sino que se vaya identificando
+conforme lo agrego»; «si doy de alta un material y el frasco se ha puesto uno incorrecto, se pueda cambiar al frasco
+correcto sin que se quite el material y sin que se quiten los gramos»; «utilice el propio motor de búsqueda que ya hay
+… y utilice el dictado como únicamente leer la terminología»; «alguna especie de guardarraíl para que no te vaya a la
+opción siempre ahí más rápido»; «una especie de cola encima del buscador donde se vayan poniendo los materiales
+automáticamente»; «de estándar estuvieran en miligramos y que tengan un pequeño selector a la derecha». Ante el diseño:
+«empieza ya con todo».
+
+**Por qué:** una gota pesa según la tensión superficial, el gotero y el disolvente, no solo según la densidad (que tienen
+234 de los 609 comunes de la hoja maestra). Pasar gotas a masa metía un factor de hasta ×2 sin base. Pesar da la cifra de
+la báscula, con su error de pesada y nada más. Las gotas calculadas quedan para cuando los datos estén pulidos («a lo
+mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»).
+
+**Lo que hace (propuesta de la sesión):**
+- Cada línea del plan guarda **lo que marca la báscula** (`mass_ug`) y **el frasco** del que sale (`dilution_id`; vacío,
+  el material como lo tienes). Cuenta por su **materia pura** (masa × fracción exacta del frasco). Una línea sin masa
+  o con un frasco que ya no está no cuenta, y lo dice: nunca vale 0.
+- Un plan es «pesado» si una línea tiene masa o ninguna tiene gotas. Los planes en gotas siguen igual, con un botón para
+  pasarlos a mg sin perder las gotas.
+- **Dictado** (Web Speech API, es-ES; local si el navegador lo ofrece): material → frasco → mg → línea nueva. La voz solo
+  escribe en el buscador del formulador, que **elige solo cuando es seguro** (un único resultado, o el primero se llama
+  exactamente así y el segundo no). Si no, la lista espera un clic. Un frasco o una masa que no se entienden dejan el
+  campo como estaba y lo dicen. Órdenes: «siguiente», «material», «frasco», «peso», «para».
+- **En el banco**, encima de la barra de añadir, la **cola del plan**: cada material en su orden, con su frasco y lo que
+  hay que poner, escalado al lote que se diga. Un clic lo pone en la barra con la cifra en gris; lo vertido se tacha.
+- La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
+
