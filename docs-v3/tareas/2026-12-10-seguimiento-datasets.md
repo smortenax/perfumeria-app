@@ -150,8 +150,11 @@ camino hasta SHRPA"». La forma y sus reglas, en `migracion-v3/maestra/informe-f
 - [x] **Regenerada desde el PC con `--pc` y `--shrpa`** (2026-12-10, commit fff4ccb): dos ejecuciones dan los mismos
       bytes; frente a `main` solo cambian `fuentes`, el nombre de la casa en `uso` y `horas_texto`, y Trisamber.
       Hace falta el `pdftotext` de Poppler (el de Git lee distinto Takasago); las rutas, en `informe-fijo.md`.
-- [ ] **El origen de lo que copia la app, por la tanda que lo cargó** (punto 8 de la auditoría), no por el texto de
-      la cita (`origin_of`): sin hacer.
+- [x] **El origen de lo que copia la app, por la tanda que lo cargó** (punto 8 de la auditoría; el usuario,
+      2026-12-10: «adelante dos y luego uno»): columna `batch` en `claims.csv`; la tanda 7 (copia del laboratorio), la
+      43 y 44 (PerfuMate) y la 63 (TGSC) votan como su fuente. En `maestra.csv` cambian `uso` (238 filas), la densidad y
+      el peso molecular (80 y 71: la copia del laboratorio ya no suma un voto) y algunos textos; ninguna cifra elegida
+      cambia de valor; 79 densidades y un peso molecular pasan de ★ a «una fuente» (en las cifras del 2026-12-10, sin `--pc`).
 - [ ] **(tú) Dónde vivirán en SHRPA los datos de olor y física** una vez elegidos: opciones A (propiedades del
       material, recomendada en la auditoría), B (un archivo de perfil) o C (solo en la hoja). Sin decidir.
 - [ ] **El paso a SHRPA** (trabajo futuro): poner `matches.csv` al día con `data/id-map.csv`, un método de SHRPA que

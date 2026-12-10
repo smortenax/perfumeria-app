@@ -315,6 +315,46 @@ def origin_of(s):
     m = re.match(r'\W*(?:web: |lab: |appearance: )?([A-Za-zÀ-ÿ\' .&-]{2,30}?)[,:(]', s or '')
     return 'app:' + (m.group(1).strip().lower() if m else 'sin fuente')
 APPURL = 'https://github.com/smortenax/perfumeria-app/blob/main/v3/datos/materials.csv'
+
+# --- de qué tanda sale cada valor de lo común (punto 8 de la auditoría): una copia no vota dos veces.
+# Lo común salió por tandas (migracion-v3/tandas/). Para cada valor, la tanda que lo dejó como está; si esa tanda saca
+# todo de una sola fuente, el valor vota como esa fuente. Si no (las tandas de altas leen varias páginas), vota como la
+# fuente que cita su columna *_source, como hasta ahora.
+TANDAS = os.path.join(REPO, 'migracion-v3/tandas')
+TANDA_ORIGEN = {
+    '7-materiales': '=laboratorio',    # su informe: copia de `materials` del laboratorio, traducida a la v3
+    '43-impacto': 'perfumate',          # su informe: «Cada común gana el impacto que le da PerfuMate, tal cual»
+    '44-impacto-elegido': 'perfumate',  # su informe: el impacto de PerfuMate de los seis con varias entradas
+    '63-tgsc-pyrfume': 'tgsc',          # su informe: los descriptores de TGSC que publica Pyrfume
+}
+TRADUCCION = {'36-ingles'}  # solo tradujo el texto: el valor viene de la tanda anterior que lo puso
+PCOLS = ['tenacity_hours', 'strength', 'impact', 'threshold', 'recommended_dilution', 'molecular_weight', 'formula', 'density', 'vapor_pressure']
+def tandas():
+    return sorted([d for d in os.listdir(TANDAS) if os.path.isdir(os.path.join(TANDAS, d)) and re.match(r'^\d+-', d)], key=lambda d: int(d.split('-')[0]))
+HIST = collections.defaultdict(list)   # (id, columna) -> [(tanda, valor)] cada vez que cambia
+ROWT = {}                              # (tabla, id de fila) -> la primera tanda que la trae
+for t in tandas():
+    pm = os.path.join(TANDAS, t, 'materials.csv')
+    if os.path.exists(pm):
+        for r in rd(pm):
+            if r.get('id') not in app: continue
+            for c in PCOLS:
+                if c in r:
+                    h = HIST[(r['id'], c)]
+                    if not h or h[-1][1] != r[c]: h.append((t, r[c]))
+    for tb in ('material_doses', 'material_descriptors', 'material_relations', 'material_references', 'material_components'):
+        pt = os.path.join(TANDAS, t, tb + '.csv')
+        if os.path.exists(pt):
+            for r in rd(pt): ROWT.setdefault((tb, r.get('id')), t)
+def tanda_of(k, col):
+    h = HIST.get((k, col), [])
+    if not h or h[-1][1] != app[k][col]: return ''
+    i = len(h) - 1
+    while i > 0 and h[i][0] in TRADUCCION: i -= 1
+    return h[i][0]
+def ao(t, text):
+    """(origen, tanda): el de la tanda si saca todo de una fuente; si no, el de la cita."""
+    return (TANDA_ORIGEN.get(t) or origin_of(text)), t
 APP_SK = {}
 for k, m in M.items():
     r = m['app']
@@ -330,17 +370,24 @@ for k, m in M.items():
     claim(sk, 'abreviatura', r['abbreviation'], 'abreviatura', 'app', r['abbreviation_origin'] or 'abbreviation', APPURL)
     claim(sk, 'fig_detalle', r['family_detail'], 'texto', 'app', 'family_detail', APPURL)
     if num(r['tenacity_hours']) is not None:
-        claim(sk, 'horas_tira', num(r['tenacity_hours']), 'horas en tira (según su fuente)', 'app', r['tenacity_source'], APPURL, origen=origin_of(r['tenacity_source']), medium='blotter')
-    claim(sk, 'fuerza_palabra', r['strength'], 'palabra (escala TGSC)', 'app', r['strength_source'], APPURL, origen=origin_of(r['strength_source']))
-    claim(sk, 'impacto', r['impact'], 'impacto 1-10 (PerfuMate)', 'app', r['impact_source'], APPURL, origen=origin_of(r['impact_source']))
-    claim(sk, 'umbral_texto', r['threshold'], 'texto (cada uno con su unidad)', 'app', r['threshold'], APPURL, origen=origin_of(r['threshold']))
-    claim(sk, 'dilucion_recomendada', r['recommended_dilution'], 'texto', 'app', r['recommended_dilution'], APPURL, origen=origin_of(r['recommended_dilution']))
+        o, t = ao(tanda_of(k, 'tenacity_hours'), r['tenacity_source'])
+        claim(sk, 'horas_tira', num(r['tenacity_hours']), 'horas en tira (según su fuente)', 'app', r['tenacity_source'], APPURL, origen=o, medium='blotter', batch=t)
+    o, t = ao(tanda_of(k, 'strength'), r['strength_source'])
+    claim(sk, 'fuerza_palabra', r['strength'], 'palabra (escala TGSC)', 'app', r['strength_source'], APPURL, origen=o, batch=t)
+    o, t = ao(tanda_of(k, 'impact'), r['impact_source'])
+    claim(sk, 'impacto', r['impact'], 'impacto 1-10 (PerfuMate)', 'app', r['impact_source'], APPURL, origen=o, batch=t)
+    o, t = ao(tanda_of(k, 'threshold'), r['threshold'])
+    claim(sk, 'umbral_texto', r['threshold'], 'texto (cada uno con su unidad)', 'app', r['threshold'], APPURL, origen=o, batch=t)
+    o, t = ao(tanda_of(k, 'recommended_dilution'), r['recommended_dilution'])
+    claim(sk, 'dilucion_recomendada', r['recommended_dilution'], 'texto', 'app', r['recommended_dilution'], APPURL, origen=o, batch=t)
     ps = r['physical_sources']
-    po = origin_of(ps) if not ps.startswith('repo') else 'app:repo'
-    claim(sk, 'peso_molecular', num(r['molecular_weight']), 'g/mol', 'app', ps, APPURL, origen=po)
-    claim(sk, 'formula', re.sub(r'\s+', '', r['formula']), 'fórmula', 'app', ps, APPURL, origen=po)
-    claim(sk, 'densidad', num(r['density']), 'g/ml (temperatura no dicha)', 'app', ps, APPURL, origen=po)
-    claim(sk, 'presion_vapor_texto', r['vapor_pressure'], 'texto (cada uno con su unidad)', 'app', ps, APPURL, origen=po)
+    def po(col):
+        t = tanda_of(k, col)
+        return (TANDA_ORIGEN.get(t) or (origin_of(ps) if not ps.startswith('repo') else 'app:repo')), t
+    o, t = po('molecular_weight'); claim(sk, 'peso_molecular', num(r['molecular_weight']), 'g/mol', 'app', ps, APPURL, origen=o, batch=t)
+    o, t = po('formula'); claim(sk, 'formula', re.sub(r'\s+', '', r['formula']), 'fórmula', 'app', ps, APPURL, origen=o, batch=t)
+    o, t = po('density'); claim(sk, 'densidad', num(r['density']), 'g/ml (temperatura no dicha)', 'app', ps, APPURL, origen=o, batch=t)
+    o, t = po('vapor_pressure'); claim(sk, 'presion_vapor_texto', r['vapor_pressure'], 'texto (cada uno con su unidad)', 'app', ps, APPURL, origen=o, batch=t)
     # lo que la hoja no leía hasta el 2026-12-10 (auditoría: «Datos que ya tienes y la hoja no recoge»)
     for col, campo in [('species', 'species'), ('part', 'part'), ('process', 'process'), ('chemotype', 'chemotype'), ('inci', 'inci'), ('origin', 'geographic_origin'),
                        ('form', 'form'), ('code', 'code'), ('odor_target', 'odor_target'), ('synthesis', 'synthesis'), ('isomers', 'isomers'), ('facets', 'facetas'),
@@ -354,29 +401,31 @@ for k, m in M.items():
     if any(x.strip() for x in ev): claim(sk, 'evolution', '·'.join(x or '—' for x in ev), 'evolution_to_15m … evolution_beyond_24h', 'app', 'evolution_*', APPURL)
 for r in rd(os.path.join(REPO, 'v3/datos/material_descriptors.csv')):
     if r['material_id'] in APP_SK and not r['owner_id']:
-        claim(APP_SK[r['material_id']], 'descripcion', r['text'], 'texto', 'app', r['text'], APPURL.replace('materials.csv', 'material_descriptors.csv'), origen=origin_of(r['text']))
+        o, t = ao(ROWT.get(('material_descriptors', r['id']), ''), r['text'])
+        claim(APP_SK[r['material_id']], 'descripcion', r['text'], 'texto', 'app', r['text'], APPURL.replace('materials.csv', 'material_descriptors.csv'), origen=o, batch=t)
 BASES = {'concentrate': '% en concentrado', 'finished_product': '% en producto terminado', 'undeclared': '% (base sin declarar)'}
 for r in rd(os.path.join(REPO, 'v3/datos/material_doses.csv')):
     if r['material_id'] in APP_SK and not r['owner_id']:
         claim(APP_SK[r['material_id']], 'uso', 'min %s · típico %s · máx %s' % tuple(fmt(num(r[x]) * 100) if num(r[x]) is not None else '—' for x in ('min', 'typical', 'max')),
-              BASES.get(r['basis'], r['basis']), 'app', r['notes'] or r['source'], APPURL.replace('materials.csv', 'material_doses.csv'), origen=origin_of(r['notes']),
+              BASES.get(r['basis'], r['basis']), 'app', r['notes'] or r['source'], APPURL.replace('materials.csv', 'material_doses.csv'),
+              origen=ao(ROWT.get(('material_doses', r['id']), ''), r['source'] or r['notes'])[0], batch=ROWT.get(('material_doses', r['id']), ''),
               orig='min %s · typical %s · max %s (fracción)' % tuple(r[x] or '—' for x in ('min', 'typical', 'max')),
               value_min=num(r['min']), value_typical=num(r['typical']), value_max=num(r['max']))
 for r in rd(os.path.join(REPO, 'v3/datos/material_relations.csv')):
     if r['material_id'] in APP_SK and not r['owner_id']:
         other = (app[r['other_id']]['name'] + ' (' + r['other_id'] + ')') if r['other_id'] in app else (r['other_id'] or r['other_text'])
-        claim(APP_SK[r['material_id']], r['kind'], other, 'otro material', 'app', '%s; fuentes: %s' % (r['note'], r['sources']), APPURL.replace('materials.csv', 'material_relations.csv'), origen=origin_of(r['note']))
+        claim(APP_SK[r['material_id']], r['kind'], other, 'otro material', 'app', '%s; fuentes: %s' % (r['note'], r['sources']), APPURL.replace('materials.csv', 'material_relations.csv'), origen=origin_of(r['note']), batch=ROWT.get(('material_relations', r['id']), ''))
 for r in rd(os.path.join(REPO, 'v3/datos/material_references.csv')):
     if r['material_id'] in APP_SK and not r['owner_id']:
         claim(APP_SK[r['material_id']], 'reference', '%s · %s' % (r['perfume'], r['house']) if r['house'] else r['perfume'], 'perfume · casa', 'app', '%s; fuentes: %s' % (r['note'], r['sources']),
-              APPURL.replace('materials.csv', 'material_references.csv'), origen=origin_of(r['note']))
+              APPURL.replace('materials.csv', 'material_references.csv'), origen=origin_of(r['note']), batch=ROWT.get(('material_references', r['id']), ''))
 for r in rd(os.path.join(REPO, 'v3/datos/material_components.csv')):
     if r['material_id'] in APP_SK:
         nm = r['component_name'] or (app[r['component_id']]['name'] if r['component_id'] in app else r['component_id'])
         val = nm + (' (CAS %s)' % r['component_cas'] if r['component_cas'] else '')
         claim(APP_SK[r['material_id']], 'component', val, '%s, autoridad %s' % (r['amount_kind'], r['authority']), 'app', r['source'], APPURL.replace('materials.csv', 'material_components.csv'),
               origen=origin_of(r['source']), orig='%s: value %s, min %s, max %s (fracción)' % (val, r['value'] or '—', r['min'] or '—', r['max'] or '—'),
-              value_min=num(r['min']), value_typical=num(r['value']), value_max=num(r['max']), amount_kind=r['amount_kind'])
+              value_min=num(r['min']), value_typical=num(r['value']), value_max=num(r['max']), amount_kind=r['amount_kind'], batch=ROWT.get(('material_components', r['id']), ''))
 
 # --- tu laboratorio
 LABURL = 'https://github.com/smortenax/perfumeria-lab/blob/master/biblioteca/materiales.sqlite'
@@ -400,6 +449,7 @@ for k, m in M.items():
         for d in LABDB.execute('select * from material_dosages where material_id=? order by kind, typical_pct, max_pct', (lid,)):
             claim(sk, 'uso', 'min %s · típico %s · máx %s' % tuple(fmt(d[x]) if d[x] is not None else '—' for x in ('min_pct', 'typical_pct', 'max_pct')),
                   d['basis'] or '% (base sin declarar)', 'laboratorio', '%s (%s): %s' % (d['kind'], d['sources'], d['text']), LABURL,
+                  origen='tgsc' if 'TG' in re.split(r'[\s,;]+', d['sources'] or '') else 'laboratorio',
                   value_min=d['min_pct'] / 100 if d['min_pct'] is not None else None, value_typical=d['typical_pct'] / 100 if d['typical_pct'] is not None else None,
                   value_max=d['max_pct'] / 100 if d['max_pct'] is not None else None)
         for (src, text) in LABDB.execute('select source, text from material_descriptors where material_id=? order by source, text', (lid,)):
@@ -876,14 +926,17 @@ if SH:
 SK2K = collections.defaultdict(list)
 for (sk, _), m in MATCH.items():
     if m['sheet_id']: SK2K[sk].append(m['sheet_id'])
-labo = {}
+labo = {}; labv = {}
 for c in CLAIMS:
     if c['fuente'] == 'laboratorio':
-        for k in SK2K[c['subject_key']]: labo.setdefault((k, c['campo'] if c['campo'] != 'fuerza_palabra_lab' else 'fuerza_palabra'), c['origen'])
+        cp = c['campo'] if c['campo'] != 'fuerza_palabra_lab' else 'fuerza_palabra'
+        for k in SK2K[c['subject_key']]:
+            labo.setdefault((k, cp), c['origen']); labv.setdefault((k, cp, c['valor']), c['origen'])
 for c in CLAIMS:
     if c['origen'] == '=laboratorio':
         ks = SK2K[c['subject_key']]
-        c['origen'] = labo.get((ks[0], c['campo']), 'laboratorio') if ks else 'laboratorio'
+        # la misma afirmación en el laboratorio (una descripción concreta), y si no, lo que vota ese campo allí
+        c['origen'] = (labv.get((ks[0], c['campo'], c['valor'])) or labo.get((ks[0], c['campo']), 'laboratorio')) if ks else 'laboratorio'
 
 # ---------------------------------------------------------------- las columnas nuevas de cada afirmación (claims.csv)
 def basis_of(u):
@@ -940,6 +993,7 @@ def finish(c):
     row['concentration_fraction'] = fmt(num(fr)) if fr not in (None, '') and num(fr) is not None else ''
     row['diluent'] = dil; row['medium'] = medium; row['temperature_c'] = fmt(temp); row['estimated'] = est
     row['amount_kind'] = cd.pop('amount_kind', '') or ''
+    row['batch'] = cd.pop('batch', '') or ''
     row['unit_in_source'] = u
     row['origin'] = c['origen']; row['quote'] = c['cita']; row['url'] = c['url']
     row['read_on'] = FUENTE.get(c['fuente'], {}).get('read_on') or FUENTE.get(c['fuente'], {}).get('version', '')

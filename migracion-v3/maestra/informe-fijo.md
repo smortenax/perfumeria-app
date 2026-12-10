@@ -52,6 +52,12 @@ recogen y unas vistas que se generan y nunca se editan, como `views/` en SHRPA.
 - **Una copia no suma voto:** cada afirmación lleva su `origen`. Las horas de PerfuMate votan como TGSC; el peso y la
   fórmula de TGSC, como PubChem; la columna SGS de Zarzo, como TGSC; lo que la app y el laboratorio citan de TGSC,
   como TGSC; las cifras de Metabolites 2025 que coinciden al 5 % con odt-prediction-ml, como esa.
+- **Lo que copia la app vota según la tanda que lo cargó** (punto 8 de la auditoría, 2026-12-10): cada valor de lo
+  común lleva en `claims.csv` la tanda que lo dejó como está (`batch`; si la tanda 36 solo lo tradujo, la anterior). Si
+  esa tanda saca todo de una fuente, vota como ella: la 7 es copia del laboratorio (vota como la misma afirmación allí),
+  la 43 y la 44, PerfuMate, y la 63, TGSC. Si no, como la fuente que cita su columna, y en el uso, la columna `source`
+  (antes se leía la nota, que empieza por «Observed or recommended use»). El uso del laboratorio con `TG` en sus fuentes
+  vota como TGSC.
 - **Cifras:** si dos fuentes independientes difieren más de un 5 %, «en disputa» y no se elige (columnas `*_valores`).
   Solo se comparan cifras de la misma unidad: la presión de vapor en texto se lee solo si dice «mmHg @ 25 °C»; el
   umbral de Metabolites 2025 (mg/L, medio no dicho) va en su columna, aparte del umbral en agua.
