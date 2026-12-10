@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
 import type { LocalDatabase } from "../db/local/database";
+import { useLastBottles } from "../db/last-bottles";
 import { fixedRatio } from "../format/numbers";
 import { texts } from "../i18n/en";
 import { MassInput } from "../ui/MassInput";
@@ -19,7 +20,7 @@ export function usePlanOnBench(
   formulaId: string,
   catalog: Catalog,
   weighed: readonly { readonly key: string; readonly name: string; readonly massUg: Ratio; readonly solvent: boolean }[],
-): { readonly plan: ReturnType<typeof usePlan>; readonly against: Against[]; readonly poured: ReadonlySet<string> } {
+): { readonly plan: ReturnType<typeof usePlan>; readonly against: Against[]; readonly poured: ReadonlySet<string>; readonly lastBottles: ReadonlyMap<string, string> } {
   const plan = usePlan(local, formulaId);
   const poured = useMemo(() => new Set(weighed.filter((w) => w.massUg.sign() > 0).map((w) => w.key)), [weighed]);
   const against = useMemo(() => {
@@ -28,7 +29,8 @@ export function usePlanOnBench(
     const lines = planLinesOf(catalog, plan).filter((l) => l.pending === null);
     return againstPlan(lines.map((l) => ({ key: l.key, name: l.name, parts: l.parts })), weighed);
   }, [plan, weighed, catalog]);
-  return { plan, against, poured };
+  // The bottle you weighed last of each material: the add bar starts from it (2026-12-10).
+  return { plan, against, poured, lastBottles: useLastBottles(local) };
 }
 
 /** A mass in mg, to the milligram the scale shows: rounded only here. */

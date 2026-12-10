@@ -181,6 +181,22 @@ export const texts = {
     theRest: "the rest",
     removeDiluent: (name: string) => `Remove ${name}`,
     addDiluent: "+ Diluent",
+    /** The bottle boxes (2026-12-10, the approved sketch): strength above, what goes with it below. */
+    searchMaterial: "Material, by name or CAS",
+    bottlesHere: "Choose the material: its bottles show here.",
+    neatPill: "neat",
+    pure100Pill: "100 %",
+    otherPercent: "other %",
+    factoryTag: "factory",
+    lastTag: "the last you weighed",
+    inDiluents: (names: string) => `in ${names}`,
+    madeOn: (day: string) => `made ${day}`,
+    asItCame: "as it came (factory)",
+    neatDetail: "as you have it · no diluent",
+    pure100Detail: "100 % neat · not as it came",
+    sameAsBottle: (pill: string) => `the same as your ${pill} bottle`,
+    mixDiluents: "mix…",
+    otherDiluentShort: "other…",
   },
 
   /** The card of the material chosen in the add bar, under it (P57). */
