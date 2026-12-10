@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import { Ratio } from "../core/arith/ratio";
+import { isSurePick, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
+
+describe("a mass said aloud (2026-12-10: «sí que simplemente digo los miligramos»)", () => {
+  it("reads digits, as the recognizer writes them", () => {
+    expect(spokenMass("120", "mg")).toBe(120_000n);
+    expect(spokenMass("120 mg", "g")).toBe(120_000n);
+    expect(spokenMass("120mg", "g")).toBe(120_000n);
+    expect(spokenMass("0,12 gramos", "mg")).toBe(120_000n);
+    expect(spokenMass("1.234", "mg")).toBe(1_234_000n);
+    expect(spokenMass("2.5", "mg")).toBe(2_500n);
+  });
+  it("reads words", () => {
+    expect(spokenMass("ciento veinte", "mg")).toBe(120_000n);
+    expect(spokenMass("ciento veinte miligramos", "g")).toBe(120_000n);
+    expect(spokenMass("mil doscientos cuarenta y dos", "mg")).toBe(1_242_000n);
+    expect(spokenMass("cero coma ciento veinte gramos", "mg")).toBe(120_000n);
+    expect(spokenMass("cero coma cero cuatro dos gramos", "mg")).toBe(42_000n);
+    expect(spokenMass("treinta y cinco coma cinco", "mg")).toBe(35_500n);
+    expect(spokenMass("veintidós", "mg")).toBe(22_000n);
+  });
+  it("what is not a mass is nothing, never 0", () => {
+    expect(spokenMass("", "mg")).toBeNull();
+    expect(spokenMass("cero", "mg")).toBeNull();
+    expect(spokenMass("bergamota", "mg")).toBeNull();
+    expect(spokenMass("ciento perro", "mg")).toBeNull();
+    // Finer than a microgram: the scale cannot show it.
+    expect(spokenMass("0,0001", "mg")).toBeNull();
+  });
+});
+
+describe("a number", () => {
+  it("keeps the zeros after the comma", () => {
+    expect(spokenNumber(spokenWords("cero coma cero cero cinco"))).toBe("0.005");
+    expect(spokenNumber(spokenWords("coma cinco"))).toBe("0.5");
+  });
+});
+
+describe("a bottle said aloud", () => {
+  it("as you have it, the factory one, or a strength", () => {
+    expect(spokenBottle("puro")).toEqual({ kind: "asHad" });
+    expect(spokenBottle("Tal cual")).toEqual({ kind: "asHad" });
+    expect(spokenBottle("el de fábrica")).toEqual({ kind: "factory" });
+    expect(spokenBottle("al diez")).toEqual({ kind: "percent", fraction: Ratio.of(1, 10) });
+    expect(spokenBottle("al 10%")).toEqual({ kind: "percent", fraction: Ratio.of(1, 10) });
+    expect(spokenBottle("diez por ciento")).toEqual({ kind: "percent", fraction: Ratio.of(1, 10) });
+    expect(spokenBottle("al cero coma uno")).toEqual({ kind: "percent", fraction: Ratio.of(1, 1000) });
+    expect(spokenBottle("al uno coma cinco por ciento")).toEqual({ kind: "percent", fraction: Ratio.of(3, 200) });
+  });
+  it("says none when it is not a bottle", () => {
+    expect(spokenBottle("bergamota")).toBeNull();
+    expect(spokenBottle("al doscientos")).toBeNull();
+  });
+});
+
+describe("commands", () => {
+  it("are whole phrases only", () => {
+    expect(spokenCommand("Siguiente")).toBe("next");
+    expect(spokenCommand("corrige frasco")).toBe("bottle");
+    expect(spokenCommand("para")).toBe("stop");
+    expect(spokenCommand("siguiente bergamota")).toBeNull();
+  });
+});
+
+describe("a dictated name is taken only when it is sure", () => {
+  const r = (...names: string[]) => ({ folded: names });
+  it("one result, or the first named exactly that", () => {
+    expect(isSurePick([r("acetilpirazine")], "acetilpiracina")).toBe(true);
+    expect(isSurePick([r("bergamot"), r("bergamotfcf")], "Bergamot")).toBe(true);
+  });
+  it("not when two are named that, or none is", () => {
+    expect(isSurePick([r("iso e super"), r("isoesuper")], "isoesuper")).toBe(false);
+    expect(isSurePick([r("bergamotfcf"), r("bergamotitaly")], "bergamota")).toBe(false);
+    expect(isSurePick([], "x")).toBe(false);
+  });
+});

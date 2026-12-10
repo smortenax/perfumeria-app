@@ -430,7 +430,7 @@ export const texts = {
     asIsUnknown: "As it is: the working and the final batch are needed to know its concentration",
     required: "With a requirement: at another concentration",
     concentration: "Concentration in the final product (%)",
-    total: "Amount of final product (g)",
+    total: "Amount of final product",
     unreadable: "Write a valid amount and concentration (more than 0 and up to 100 %).",
     concentrate: (percent: string) => `Concentrate (${percent} of the total)`,
     alcohol: "Alcohol",
@@ -624,8 +624,8 @@ export const texts = {
     reweighWithBottle: (tare: string) => `With the bottle: you write the gross and the app subtracts the tare (${tare} g)`,
     reweighWithBottleNoTare: "With the bottle: its tare is needed, in «Bottle weight»",
     reweighTared: "With the bottle tared on the scale: you write what is left",
-    grossLabel: "Gross weight (g)",
-    netLabel: "What is left (g)",
+    grossLabel: "Gross weight",
+    netLabel: "What is left",
     needTare: "Reweighing needs the container's tare: write it in «Bottle weight».",
     tooLight: "The gross must be more than the tare.",
     tooHeavy: (max: string) =>
@@ -647,7 +647,7 @@ export const texts = {
     saveAsSameVial: "Still in the same vial?",
     sameVialYes: "Yes: the vial goes to the variation, and the original stays as a recipe with no vial",
     sameVialNo: "No: new vial, with its tare",
-    newTare: "Tare of the new vial (g)",
+    newTare: "Tare of the new vial",
     newCapacity: "Capacity of the new vial (mL, optional)",
   },
 } as const;

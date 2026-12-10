@@ -44,7 +44,8 @@ import { Chip, Pill } from "../ui/Chip";
 const t = texts.addBar;
 
 export interface AddBarHandle {
-  select(material: Material): void;
+  /** From the plan's queue (2026-12-10), also its bottle (null: as you have it) and the mg to put, faint in the box. */
+  select(material: Material, from?: { readonly bottle: string | null; readonly goalMg: string | null }): void;
   focus(): void;
   /** A bottle just made in the pop-up (V3-79): put it in the bar once it is in the list, and go back to the «+». */
   pickBottle(id: string): void;
@@ -57,7 +58,6 @@ type Result =
   | { kind: "formula"; id: string; name: string; place: string }
   /** What was typed cannot be a material: a CAS that is not in the glossary (P56). */
   | { kind: "note"; text: string };
-
 
 const samePercent = (a: string, b: string) => a.replace(",", ".") === b.replace(",", ".");
 
@@ -94,9 +94,7 @@ function readMix(
 ): { fraction: Ratio; diluent: Material; secondDiluent: SecondDiluent; moreDiluents?: SecondDiluent[] } | { error: string; at?: 0 | 1 } {
   const first = diluentMaterial(m.first);
   const second = diluentMaterial(m.second);
-  if (!first || !second || first.key === second.key) {
-    return { error: t.badDiluent };
-  }
+  if (!first || !second || first.key === second.key) return { error: t.badDiluent };
   const more: SecondDiluent[] = [];
   for (const x of extras) {
     const material = diluentMaterial(x.id);
@@ -117,9 +115,7 @@ function readMix(
   } catch {
     return { error: t.badPercent, at: 0 };
   }
-  if (fraction.eq(Ratio.ONE)) {
-    return { error: t.mixPure, at: 0 };
-  }
+  if (fraction.eq(Ratio.ONE)) return { error: t.mixPure, at: 0 };
   let share: Ratio;
   try {
     share = parsePercent(m.firstPercent);
@@ -171,7 +167,6 @@ function Switch(props: { checked: boolean; label: string; title?: string; classN
     </button>
   );
 }
-
 
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
@@ -238,6 +233,7 @@ export function AddBar(props: {
   /** The chip each plant's row is on, when the user moved it (P54): the index into its options. */
   const [chips, setChips] = useState<Record<string, number>>({});
   const [quantity, setQuantity] = useState("");
+  const [goal, setGoal] = useState<string | null>(null);
   // One unit for the whole app while it is open, and the same mass box as the dilutions (ui/MassInput.tsx): mg ↔ g rewrites the figure.
   const [unit, setUnit] = useMassUnit();
   const [prefs, setPrefs] = useState<MaterialPrefs>({ favorites: [] });
@@ -379,7 +375,6 @@ export function AddBar(props: {
   // The bar says when the dilution is the one used last with this material.
   const isLast = prefs.last !== undefined && (mix ? sameDilution(prefs.last, current) : samePercent(prefs.last.percent, percent));
 
-
   const results: Result[] = useMemo(() => {
     // Spaces as the provisional key takes them: «sandalmysore  core» is «Sandalmysore Core» (P44).
     const q = normalize(query.trim().replace(/\s+/g, " "));
@@ -418,6 +413,7 @@ export function AddBar(props: {
 
   const select = (material: Material) => {
     const p = prefsOf(material.key);
+    setGoal(null);
     setSelected(material);
     setQuery(material.name);
     setOpen(false);
@@ -479,8 +475,10 @@ export function AddBar(props: {
       pendingBottle.current = id;
       newBottleRef.current?.focus();
     },
-    select(material: Material) {
+    select(material: Material, from) {
       select(material);
+      if (from?.bottle) pendingBottle.current = from.bottle;
+      setGoal(from?.goalMg ?? null);
       quantityRef.current?.focus();
     },
     focus() {
@@ -833,7 +831,7 @@ export function AddBar(props: {
             setQuantity(convertMassText(quantity, unit, next));
             setUnit(next);
           }}
-          placeholder="0"
+          placeholder={goal ? convertMassText(goal, "mg", unit) : "0"}
           onChange={setQuantity}
           onKeyDown={(e) => {
             if (e.key === "Enter" && e.ctrlKey) {

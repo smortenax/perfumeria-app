@@ -4,6 +4,7 @@ import type { PickOption } from "../db/material-search";
 import type { CatalogEntry } from "../lib/catalog/catalog";
 import { indexesOf, materialResults, type MaterialResult } from "../lib/catalog/results";
 import { MaterialResultRow } from "./MaterialResultRow";
+import { isSurePick } from "../lib/spoken";
 import "./MaterialPicker.css";
 
 /**
@@ -30,8 +31,20 @@ export function MaterialPicker(props: {
   quietWhenEmpty?: boolean;
   /** The label as the field's accessible name only. */
   hideLabel?: boolean;
+  /**
+   * A name dictated (2026-12-10: «se ponga acetilpiracina en el buscador y te coja la guess más acertada»): it is written in
+   * the field as if typed, and taken only when it is sure (lib/spoken.ts isSurePick); otherwise the list waits for a click.
+   * `n` tells two dictations of the same word apart.
+   */
+  heard?: { readonly text: string; readonly n: number } | null;
+  /** What it starts with written (a line's material, to change it). */
+  initialQuery?: string;
+  autoFocus?: boolean;
+  /** Escape with nothing written, or leaving the field: the caller closes it. */
+  onCancel?: () => void;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(props.initialQuery ?? "");
+  const checkHeard = useRef<string | null>(null);
   const [at, setAt] = useState(0);
   /** The chip each plant's or maker's row is on, when moved from where it starts. */
   const [chips, setChips] = useState<Record<string, number>>({});
@@ -49,6 +62,20 @@ export function MaterialPicker(props: {
   const onChip = (r: MaterialResult): MaterialResult => (r.plant ? r.plant.options[chips[r.plant.key] ?? r.plant.at] : r);
   const active = Math.min(at, Math.max(shown.length - 1, 0));
   const pick = (r: MaterialResult) => props.onPick(r.material.key);
+  // A dictated name: written, then taken once its results are drawn, if it is sure.
+  useEffect(() => {
+    if (!props.heard) return;
+    setQuery(props.heard.text);
+    setAt(0);
+    setChips({});
+    checkHeard.current = props.heard.text;
+  }, [props.heard]);
+  useEffect(() => {
+    if (checkHeard.current === null || checkHeard.current !== query) return;
+    checkHeard.current = null;
+    const entries = shown.map((r) => byKey.get(onChip(r).material.key)).filter((e): e is CatalogEntry => e !== undefined);
+    if (isSurePick(entries, query)) pick(onChip(shown[0]));
+  });
   useEffect(() => {
     list.current?.querySelector(`[id="${optionId(listId, active)}"]`)?.scrollIntoView?.({ block: "nearest" });
   }, [active, listId]);
@@ -61,6 +88,8 @@ export function MaterialPicker(props: {
           value={query}
           placeholder={props.placeholder}
           autoComplete="off"
+          autoFocus={props.autoFocus}
+          onBlur={props.onCancel}
           {...comboFieldProps(listId, true, shown.length, active)}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -81,7 +110,7 @@ export function MaterialPicker(props: {
               e.preventDefault();
               setQuery("");
               setAt(0);
-            }
+            } else props.onCancel?.();
           }}
         />
       </label>

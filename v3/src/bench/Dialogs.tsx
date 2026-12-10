@@ -11,6 +11,7 @@ import { switchBenches, switchFormulas } from "./switcher";
 import { Choices, Modal } from "../ui/Dialog";
 import { fixedRatio } from "../format/numbers";
 import { FailureNote } from "../FailureNote";
+import { MassInput } from "../ui/MassInput";
 
 const t = texts.dialogs;
 
@@ -261,7 +262,7 @@ export function SaveAsDialog(props: {
             <>
               <label className="field">
                 <span>{t.newTare}</span>
-                <input value={tare} onChange={(e) => setTare(e.target.value)} />
+                <MassInput base="g" value={tare} onChange={setTare} />
               </label>
               <label className="field">
                 <span>{t.newCapacity}</span>
@@ -317,7 +318,7 @@ export function ReweighDialog(props: { tareUg: bigint | null; totalUg: Ratio | n
       />
       <label className="field">
         <span>{mode === "withBottle" ? t.grossLabel : t.netLabel}</span>
-        <input ref={input} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
+        <MassInput base="g" inputRef={input} value={value} onChange={setValue} />
       </label>
     </Modal>
   );
@@ -369,7 +370,7 @@ export function UseFormulaDialog(props: {
       )}
       <label className="field">
         <span>{u.total}</span>
-        <input inputMode="decimal" value={grams} onChange={(e) => setGrams(e.target.value)} />
+        <MassInput base="g" value={grams} onChange={setGrams} />
       </label>
       <FailureNote message={problem} />
       {result && (

@@ -480,3 +480,71 @@
 .import-plan .import-plan-where input[type="radio"] {
   width: auto;
 }
+
+/* The plan weighed on the scale, with dictation (2026-12-10). */
+.planner-weighed {
+  display: grid;
+  gap: var(--space-8);
+}
+.planner-dictate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.planner-dot.coloured {
+  background: var(--dot);
+}
+.planner-row.weighed {
+  grid-template-columns: 10px minmax(0, 1fr);
+}
+.planner-row.weighed .planner-fields {
+  grid-column: 2;
+}
+.planner-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+.planner .planner-fields select {
+  max-width: 100%;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text-default);
+  font: inherit;
+  padding: var(--space-4) var(--space-6);
+}
+.planner-material {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-default);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted var(--border-control);
+}
+.planner-fields .planner-remove {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+}
+.planner-heard {
+  font-style: italic;
+}
+/* The field the voice is writing in. */
+.planner .listening,
+.planner .listening select,
+.planner .listening input {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+.planner-new {
+  display: grid;
+  gap: var(--space-4);
+}

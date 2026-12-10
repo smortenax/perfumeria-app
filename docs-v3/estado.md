@@ -1,6 +1,8 @@
 # Estado de la v3
 
-*Actualizado el 2026-12-09. Como máximo 30 líneas: qué está hecho y qué sigue. Lo anterior, en `estado-historico.md`.*
+*Actualizado el 2026-12-10. Como máximo 30 líneas: qué está hecho y qué sigue. Lo anterior, en `estado-historico.md`.*
+
+**Plan pesado en mg y dictado (V3-124, 2026-12-10, rama `claude/project-thread-h3a59b`, PR a `main` sin fusionar):** el usuario: «hacerlo los miligramos en la báscula gota a gota». Cada línea del plan: material, frasco y mg, cada uno corregible sin tocar los otros; cuenta por materia pura. Dictado (Chrome, Web Speech API) campo a campo, que solo escribe en el buscador y elige solo cuando es seguro. Encima de la barra de añadir, la cola del plan escalada al lote. Columnas nuevas `mass_ug` y `dilution_id` (migración `20261210021627_plan_mass`): la Action las sube al fusionar; `sync-config.yaml` no cambia (`SELECT *`). **Sigue:** probarlo con tu voz en Chrome; nombres dichos en español de materiales con nombre inglés («bálsamo de tolú» no encuentra «Tolu balsam»); el total del encabezado del banco sigue en g. Diseño: `docs-v3/tareas/2026-12-10-plan-dictado.md`.
 
 **2026-12-03 (PR #128, en `main` desde el 2026-12-09; no publica nada): hoja maestra de materiales (tareas A y D).** El usuario: «MI hoja maestra de materiales, fuera de la app: junta lo que dicen todos los datasets … material a material». `migracion-v3/maestra/maestra.py` (un comando, determinista) junta, para los 609 comunes (tus 111 del laboratorio casan todos con uno), la app, el laboratorio, FIG, TGSC, Leffingwell, Sigma, Arctander, Dravnieks, PerfuMate, PubChem (vía Pyrfume), OPERA, dos fuentes de umbral (odt-prediction-ml y Metabolites 2025) y lo leído en la web (Zarzo 2013, Takasago, fichas de las casas, Bedoukian, RIFM): 31 566 afirmaciones con base, cita y origen; `maestra.csv` con el consenso, «★» o «en disputa». Cobertura, disputas, huecos y lo que hay que bajar desde el PC (403), en `migracion-v3/maestra/informe.md`. Nada entra en la app. Bajado desde tu PC (`bajar_pc.py`): PubChem, ClassyFire y los PDF de Takasago y Zarzo, ya leídos con script (la lectura web de Takasago había casado mal tres materiales). **Sigue:** los artículos del RIFM y dos fichas de casa, a mano; las lecturas web de casas y RIFM, sin comprobar. **Método para fuerza, horas y uso: sin decidir** (el usuario, 2026-12-09, en la tarjeta: «Fusionar, método por decidir»). Propuesta de la sesión: media calibrada (fuerza), geométrica (horas), TGSC primero (uso); se decide cuando el usuario haya puntuado 20 o 30 materiales.
 
@@ -21,8 +23,6 @@
 **Diluciones: «puro» es el material como lo tienes (2026-12-03, PR #129 y #130):** la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
 
 **La paleta es lo que tienes, y se comparte (V3-123, tandas 84 y 85, PR #135, 2026-12-05):** fuera provisionales, disolventes y lo archivado; un HTML con buscador para compartir, que se lee también en el iPhone (PR #136: las filas van escritas en el HTML).
-
-**Alérgenos de la UE de un perfume terminado (V3-122, tanda 83, PR #134, 2026-12-04):** las 81 entradas del Anexo III en la tabla `eu_allergens`; `db/to-allergens.ts` calcula lo que hay que declarar.
 
 **Tú, desde el PC (2026-12-03, PR #131):** `node migracion-v3/cargar-pendientes.ts <correo> --nube` carga de una vez las tandas de tu cuenta que faltan (53 a 81, con las nuevas 80 y 81: frascos del 18-19 nov y Narcisse Oxyacetate puro); la 78 ya está en su lista. Probar en la P15 la etiqueta de prueba y la de cada frasco. **Próxima tanda libre: la 86** (79 a 85, ya en `main`).
 
