@@ -773,7 +773,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             { label: favorite ? texts.menu.unmarkFavorite : texts.menu.markFavorite, run: () => toggleMarker("favorite", !favorite, favorite ? texts.bench.unmarkedFavorite : texts.bench.markedFavorite) },
             { label: locked ? texts.menu.unlock : texts.menu.lock, run: () => toggleMarker("locked", !locked, locked ? texts.bench.unlocked : texts.bench.lockedNow) },
           ]} />
-          <Dropdown className="tool menu-btn" title={texts.menu.options} label={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" /></svg>} items={[
+          <Dropdown align="end" className="tool menu-btn" title={texts.menu.options} label={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" /></svg>} items={[
             { label: texts.menu.saveAs, run: () => setDialog({ kind: "saveAs" }) },
             { label: texts.menu.freeze, run: () => setDialog({ kind: "freeze" }), disabled: empty },
             { label: maceration ? appTexts.maceration.stop : appTexts.maceration.start, run: () => write(() => (maceration ? endMaceration(local.db, owner, maceration.id) : startMaceration(local.db, owner, formulaId))) },

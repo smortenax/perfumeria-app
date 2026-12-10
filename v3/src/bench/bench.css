@@ -1771,6 +1771,13 @@
     width: 240px;
   }
 
+  /* Export ▾ and Mark ▾ open to the right of their button, moved back only to stay in the window (V3-125). */
+  .menu-pop.options.start {
+    right: auto;
+    left: 0;
+    transform: translateX(var(--shift, 0px));
+  }
+
   /* The IFRA panel (P57), under the composition, as long as it needs. */
   .ifra-panel {
     min-width: 0;
