@@ -165,3 +165,53 @@ export function isSurePick(results: readonly { readonly folded: readonly string[
   const named = (r: { readonly folded: readonly string[] }) => r.folded.includes(said);
   return named(results[0]) && !named(results[1]);
 }
+
+const ORDINALS: Record<string, number> = { primero: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5 };
+
+/**
+ * An option said by its number (the plan, 2026-12-10: the bottles and the doubtful names are numbered): «el tres», «la
+ * dos», «número cuatro», «opción 1», «segundo», or the number alone. null when it is not one, or past `max`.
+ */
+export function spokenIndex(text: string, max: number): number | null {
+  let words = spokenWords(text);
+  if (words.length > 1 && ["el", "la", "numero", "opcion", "num"].includes(words[0])) words = words.slice(1);
+  if (words.length > 1 && words[0] === "numero") words = words.slice(1);
+  if (words.length !== 1) return null;
+  const w = words[0];
+  const n = ORDINALS[w] ?? (/^\d+$/.test(w) ? Number(w) : w in UNITS ? UNITS[w] : null);
+  return n !== null && n >= 1 && n <= max ? n : null;
+}
+
+/** A bottle said aloud, among `count` numbered ones: «el tres» is the third; «al tres», 3 %. */
+export function spokenBottleChoice(text: string, count: number): { readonly index: number } | SpokenBottle | null {
+  const words = spokenWords(text);
+  const strength = words[0] === "al" || words[0] === "a" || words.includes("%") || words.includes("por");
+  const index = strength ? null : spokenIndex(text, count);
+  return index !== null ? { index } : spokenBottle(text);
+}
+
+/**
+ * How a material's name may sound said in Spanish, to weigh it in the recognizer (2026-12-10: «que los materiales estén
+ * muy ponderados cuando estoy en la fase de materiales»): «2-Acetylpyrazine» → «acetilpirazina». A rough guess, only
+ * for the recognizer; the search still finds the material by its own names.
+ */
+export function spokenForm(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\b\d+(,\d+)*-/g, "")
+    .replace(/[-_]/g, " ")
+    .replace(/ph/g, "f")
+    .replace(/th/g, "t")
+    .replace(/y/g, "i")
+    .replace(/k/g, "c")
+    .replace(/(\w)ine\b/g, "$1ina")
+    .replace(/(\w)one\b/g, "$1ona")
+    .replace(/(\w)ate\b/g, "$1ato")
+    .replace(/(\w)ide\b/g, "$1ido")
+    .replace(/(\w)ene\b/g, "$1eno")
+    .replace(/\s+/g, " ")
+    .trim();
+}

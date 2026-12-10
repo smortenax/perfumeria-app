@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
-import { isSurePick, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
+import { spokenBottleChoice, spokenForm, spokenIndex, isSurePick, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
 
 describe("a mass said aloud (2026-12-10: «sí que simplemente digo los miligramos»)", () => {
   it("reads digits, as the recognizer writes them", () => {
@@ -73,5 +73,33 @@ describe("a dictated name is taken only when it is sure", () => {
     expect(isSurePick([r("iso e super"), r("isoesuper")], "isoesuper")).toBe(false);
     expect(isSurePick([r("bergamotfcf"), r("bergamotitaly")], "bergamota")).toBe(false);
     expect(isSurePick([], "x")).toBe(false);
+  });
+});
+
+describe("options said by their number", () => {
+  it("reads «el tres», «segunda», a digit", () => {
+    expect(spokenIndex("el tres", 4)).toBe(3);
+    expect(spokenIndex("La dos", 4)).toBe(2);
+    expect(spokenIndex("segunda", 4)).toBe(2);
+    expect(spokenIndex("número 1", 4)).toBe(1);
+    expect(spokenIndex("uno", 4)).toBe(1);
+    expect(spokenIndex("cinco", 4)).toBeNull();
+    expect(spokenIndex("bergamota", 4)).toBeNull();
+  });
+  it("a bottle: «el tres» is the third, «al tres» is 3 %", () => {
+    expect(spokenBottleChoice("el tres", 4)).toEqual({ index: 3 });
+    expect(spokenBottleChoice("tres", 4)).toEqual({ index: 3 });
+    expect(spokenBottleChoice("al tres", 4)).toEqual({ kind: "percent", fraction: Ratio.of(3, 100) });
+    expect(spokenBottleChoice("al diez", 4)).toEqual({ kind: "percent", fraction: Ratio.of(1, 10) });
+    expect(spokenBottleChoice("puro", 4)).toEqual({ kind: "asHad" });
+  });
+});
+
+describe("how a name sounds in Spanish, for the recognizer", () => {
+  it("turns the English spelling into a Spanish one", () => {
+    expect(spokenForm("2-Acetylpyrazine")).toBe("acetilpirazina");
+    expect(spokenForm("Tolu balsam")).toBe("tolu balsam");
+    expect(spokenForm("DPG (dipropylene glycol)")).toBe("dpg");
+    expect(spokenForm("Iso E Super")).toBe("iso e super");
   });
 });

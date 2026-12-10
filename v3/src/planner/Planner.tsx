@@ -18,7 +18,7 @@ import { DropRow } from "./DropRow";
 import { WeighedPlan, type LineChange } from "./WeighedPlan";
 import { indexAt, level, MOMENTS, PERCEIVED_EXPONENT, PLATEAU_SLOW, profileAt, SHAPE_IDS, type ShapeId } from "./profile";
 import "./planner.css";
-import { fixedNumber, today } from "../format/numbers";
+import { dateTime, fixedNumber, today } from "../format/numbers";
 import { FailureNote } from "../FailureNote";
 import { downloadText } from "../lib/download";
 
@@ -62,6 +62,40 @@ export function usePlan(local: LocalDatabase, formulaId: string): readonly PlanR
   return rows;
 }
 
+/**
+ * The last line of a plan the server refused (db/connector.ts keeps it in upload_rejections), in words: the line leaves
+ * the copy at the next sync, and without this it would only vanish (2026-12-10: «cuando selecciono un material se me quita»).
+ */
+function useRefusedLine(local: LocalDatabase): string | null {
+  const [refused, setRefused] = useState<string | null>(null);
+  useEffect(() => {
+    const abort = new AbortController();
+    local.powerSync.watch(
+      "SELECT error, rejected_at FROM upload_rejections WHERE table_name = 'formula_plan_lines' ORDER BY rejected_at DESC LIMIT 1",
+      [],
+      {
+        onResult: (r) => {
+          const row = r.rows?._array[0] as { error: string | null; rejected_at: string | null } | undefined;
+          if (!row) return setRefused(null);
+          // Only a recent one: an old refusal is not this session's.
+          if (!row.rejected_at || Date.now() - Date.parse(row.rejected_at) > 3_600_000) return setRefused(null);
+          let why = row.error ?? "";
+          try {
+            const e = JSON.parse(why) as { message?: string; details?: string; code?: string };
+            why = [e.code, e.message, e.details].filter(Boolean).join(" · ");
+          } catch {
+            // kept as it came
+          }
+          setRefused(t.refused(dateTime(new Date(row.rejected_at), { hour: "2-digit", minute: "2-digit" }), why));
+        },
+      },
+      { signal: abort.signal },
+    );
+    return () => abort.abort();
+  }, [local]);
+  return refused;
+}
+
 /** The moments the slider stops at, in hours: from just applied to 600 h, the TGSC top. */
 const STOPS = [0, 0.25, 0.5, 1, 2, 4, 8, 12, 24, 48, 72, 120, 168, 300, 600];
 /** The stretches of the tastings (V3-42), as bands behind the charts. */
@@ -87,6 +121,7 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
   const lines = useMemo(() => planLinesOf(data.catalog, rows), [data.catalog, rows]);
   const [error, setError] = useState<string | null>(null);
   const name = data.formulas.find((f) => f.id === formulaId)?.name ?? "";
+  const refused = useRefusedLine(local);
   const every = useMemo(() => pickOptionsOf(data.catalog, (m) => !m.solvent && (m.ownerId === null || m.ownerId === local.userId)), [data.catalog, local.userId]);
   const planned = useMemo(() => new Set(rows.map((r) => r.materialId)), [rows]);
   const options = useMemo(() => every.filter((o) => !planned.has(o.id)), [every, planned]);
@@ -108,7 +143,7 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
       options={options}
       optionsFor={optionsFor}
       entries={searchEntriesOf(data)}
-      error={error}
+      error={error ?? refused}
       onBack={props.onBack}
       onImport={props.onImport}
       onExport={rows.length > 0 ? () => downloadPlan(name, planFile(data.catalog, name, rows)) : undefined}
@@ -216,7 +251,7 @@ export function PlannerView(props: {
       <p className="planner-intro">{weighed ? t.weighedIntro : t.intro}</p>
       <FailureNote message={error} />
 
-      <div className="planner-bench">
+      <div className={weighed ? "planner-bench weighed" : "planner-bench"}>
         <section className="planner-plan" aria-label={t.title}>
           {weighed ? (
             <WeighedPlan
