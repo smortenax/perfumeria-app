@@ -530,10 +530,23 @@
   font-family: var(--font-figures);
   font-size: var(--size-text-sm);
 }
-.planner-mode {
+.planner-steps {
   margin-left: auto;
+  display: flex;
+  gap: var(--space-6);
+}
+.planner-step-chip {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
   color: var(--text-muted);
   font-size: var(--size-text-xs);
+}
+.planner-step-chip.on {
+  background: var(--text-default);
+  border-color: var(--text-default);
+  color: var(--text-on-accent);
 }
 .planner-grid {
   display: grid;

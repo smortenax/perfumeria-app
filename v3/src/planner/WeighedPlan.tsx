@@ -61,7 +61,6 @@ export function WeighedPlan(props: {
   const [last, setLast] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [hearing, setHearing] = useState("");
-  const [mode, setMode] = useState<"local" | "server" | "installing" | null>(null);
   const [listening, setListening] = useState<Listening | null>(null);
   // The listener lives across renders: it reads the plan as it is now.
   const now = useRef({ focus, lines: props.lines, unit, heard });
@@ -128,7 +127,6 @@ export function WeighedPlan(props: {
     setLast(null);
     listen({
       phrases,
-      onMode: setMode,
       onPhrase: (text) => phrase(text),
       onHearing: setHearing,
       onError: (e) => {
@@ -172,7 +170,15 @@ export function WeighedPlan(props: {
             </>
           )}
         </div>
-        {listening && mode && <span className="planner-mode">{t.mode[mode]}</span>}
+        {listening && (
+          <span className="planner-steps" aria-hidden="true">
+            {(["material", "bottle", "mass"] as const).map((f) => (
+              <span key={f} className={f === focus.field ? "planner-step-chip on" : "planner-step-chip"}>
+                {t.steps[f]}
+              </span>
+            ))}
+          </span>
+        )}
       </div>
       {note && <p className="planner-warn">{note}</p>}
       <div className="planner-grid" role="table" aria-label={t.title}>
