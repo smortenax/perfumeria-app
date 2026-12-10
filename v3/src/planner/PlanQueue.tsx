@@ -32,7 +32,7 @@ export function usePlanOnBench(
 }
 
 /** A mass in mg, to the milligram the scale shows: rounded only here. */
-const mg = (ug: Ratio) => `${fixedRatio(ug.div(Ratio.of(1000)), 0)} mg`;
+const mg = (ug: Ratio, places = 0) => `${fixedRatio(ug.div(Ratio.of(1000)), places)} mg`;
 
 /**
  * The plan as a queue over the bench's search (the user, 2026-12-10: «una especie de cola encima del buscador donde se
@@ -76,7 +76,7 @@ export function PlanQueue(props: {
               <span className="plan-queue-name">{i.name}</span>
               <small>
                 {bottleName(i)} · {i.targetUg ? t.put(mg(i.targetUg)) : t.noAmount}
-                {i.pureUg && i.targetUg && !i.pureUg.eq(i.targetUg) ? ` (${t.pure(mg(i.pureUg))})` : ""}
+                {i.pureUg && i.targetUg && !i.pureUg.eq(i.targetUg) ? ` (${t.pure(mg(i.pureUg, 3))})` : ""}
                 {i.done ? ` · ${t.done}` : ""}
               </small>
             </button>

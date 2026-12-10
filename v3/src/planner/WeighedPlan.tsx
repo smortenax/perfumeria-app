@@ -276,7 +276,7 @@ function WeighedRow(props: {
         <span className={cls("mass")} onFocus={() => props.onFocus("mass")} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && commit()}>
           <MassInput base={unit} value={massShownText} onChange={setTyped} aria-label={t.massOf(l.name)} />
         </span>
-        <span className="planner-fig">{l.pending === null && l.massUg !== null && l.fraction && !l.fraction.eq(Ratio.ONE) ? t.pureOf(`${fixedRatio(l.parts, 1)} mg`) : ""}</span>
+        <span className="planner-fig">{l.pending === null && l.massUg !== null && l.fraction && !l.fraction.eq(Ratio.ONE) ? t.pureOf(`${fixedRatio(l.parts, 3)} mg`) : ""}</span>
         <button type="button" className="planner-remove" aria-label={t.remove(l.name)} title={t.remove(l.name)} onClick={props.onRemove}>
           ×
         </button>
