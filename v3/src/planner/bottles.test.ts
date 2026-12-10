@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
-import { bottleOptions, bottleSaid } from "./bottles";
+import { bottleOptions, bottleSaid, startOf } from "./bottles";
 
 const bottle = (id: string, fraction: Ratio, madeOn: string, label: string | null = null) => ({
   id, fraction, solvent: null, madeOn, description: null, label, materialMassUg: null, sourceDilutionId: null, archivedAt: null,
@@ -19,8 +19,10 @@ const catalog = {
 } as unknown as Catalog;
 
 describe("the bottles of a plan line", () => {
-  it("lists the material as you have it, then your bottles", () => {
-    expect(bottleOptions(catalog, "tolu").map((o) => o.id)).toEqual([null, "b1", "b10"]);
+  it("lists the material as you have it, then your bottles from strongest to weakest", () => {
+    // Was newest first; the user, 2026-12-10, approved a fixed order so each box stays in its place.
+    expect(bottleOptions(catalog, "tolu").map((o) => o.id)).toEqual([null, "b10", "b1"]);
+    expect(bottleOptions(catalog, "tolu").map((o) => o.pill)).toEqual(["neat", "10 %", "1 %"]);
   });
   it("finds the bottle said aloud: the closest strength, never one twice away", () => {
     expect(bottleSaid(catalog, "tolu", { kind: "percent", fraction: Ratio.of(1, 10) })).toBe("b10");
@@ -28,6 +30,12 @@ describe("the bottles of a plan line", () => {
     expect(bottleSaid(catalog, "tolu", { kind: "percent", fraction: Ratio.of(1, 4) })).toBeUndefined();
     expect(bottleSaid(catalog, "tolu", { kind: "asHad" })).toBeNull();
     expect(bottleSaid(catalog, "tolu", { kind: "factory" })).toBeNull();
+  });
+  it("starts from the bottle you weighed last, while you still have it", () => {
+    expect(startOf(catalog, "tolu", "b1")).toBe("b1");
+    expect(startOf(catalog, "tolu", "gone")).toBeNull();
+    expect(startOf(catalog, "musc")).toBe("f5");
+    expect(bottleOptions(catalog, "musc", "m1").map((o) => [o.pill, o.factory, o.last])).toEqual([["5 %", true, false], ["1 %", false, true], ["100 % neat", false, false]]);
   });
   it("takes «de fábrica» as the bottle it came in, at its strength", () => {
     expect(bottleOptions(catalog, "musc").map((o) => o.id)).toEqual(["f5", "m1", null]);

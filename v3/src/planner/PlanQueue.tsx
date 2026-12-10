@@ -51,7 +51,10 @@ export function PlanQueue(props: {
   const items = useMemo(() => planQueue(props.catalog, props.plan, batchUg, props.poured), [props.catalog, props.plan, batchUg, props.poured]);
   if (items.length === 0) return null;
   const next = items.find((i) => !i.done);
-  const bottleName = (i: QueueItem) => bottleOptions(props.catalog, i.materialId).find((b) => b.id === i.dilutionId)?.label ?? "—";
+  const bottleName = (i: QueueItem) => {
+    const b = bottleOptions(props.catalog, i.materialId).find((x) => x.id === i.dilutionId);
+    return b ? `${b.pill} · ${b.detail}` : "—";
+  };
   const pick = (i: QueueItem) => props.onPick(i, i.targetUg ? fixedRatio(i.targetUg.div(Ratio.of(1000)), 0) : null);
   return (
     <section className="plan-queue" aria-label={t.title}>

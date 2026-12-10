@@ -1,6 +1,8 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
-import { bottleChoice, shortName } from "../db/bottle-names";
+import type { Dilution } from "../db/catalog";
+import { nominalPercent, shortName } from "../db/bottle-names";
+import { dateTime } from "../format/numbers";
 import { defaultStart, startingPoints } from "../db/starting";
 import { percent } from "../format/numbers";
 import { texts } from "../i18n/en";
@@ -8,27 +10,65 @@ import type { SpokenBottle } from "../lib/spoken";
 
 const t = texts.planner;
 
-/** A bottle a plan line can be weighed from, as Dilutions lists them (db/starting.ts): as you have it first. */
+/**
+ * A bottle a plan line can be weighed from, as a small box (the user, 2026-12-10: «que no ocupe tanto espacio los cuadros y
+ * que quepan varios»): its strength in the box, and what goes with it (diluent, day) in one line below, for the chosen one.
+ */
 export interface BottleOption {
   /** The bottle, or null for the material itself. */
   readonly id: string | null;
-  readonly label: string;
+  /** What the box says: «neat», «1 %». */
+  readonly pill: string;
+  /** The bottle it came in («de fábrica»). */
+  readonly factory: boolean;
+  /** The one you weighed last of this material, anywhere. */
+  readonly last: boolean;
+  /** The line below the boxes when it is the chosen one: its diluents and the day it was made. */
+  readonly detail: string;
   /** Its pure matter: 1 for the material itself. */
   readonly fraction: Ratio;
 }
 
-export function bottleOptions(catalog: Catalog, materialId: string): BottleOption[] {
+const madeOn = (d: Dilution): string | null => {
+  const day = d.madeOn ? new Date(`${d.madeOn}T12:00:00`) : null;
+  return day && !Number.isNaN(day.getTime()) ? dateTime(day, { day: "numeric", month: "short", year: "2-digit" }) : null;
+};
+
+/**
+ * The boxes of a material, in a fixed order so each stays in its place: as you have it (neat, or its factory bottle), then
+ * your bottles from strongest to weakest, then 100 % neat for what came diluted. `lastUsed`: the bottle you weighed last.
+ */
+export function bottleOptions(catalog: Catalog, materialId: string, lastUsed?: string): BottleOption[] {
   const diluent = (id: string) => shortName(catalog.materials.get(id));
   const purity = catalog.materials.get(materialId)?.purity;
-  return startingPoints(catalog, materialId).map((p) => {
-    if (p.kind === "pure100") return { id: null, label: t.pure100, fraction: Ratio.ONE };
-    if (p.bottle) return { id: p.id, label: p.kind === "asHad" ? t.asHad(bottleChoice(p.bottle, diluent)) : bottleChoice(p.bottle, diluent), fraction: p.bottle.fraction };
-    return { id: null, label: t.asHad(purity ? `${t.neat} · ${percent(purity, 2)}` : t.neat), fraction: Ratio.ONE };
+  const points = startingPoints(catalog, materialId);
+  const mine = points.filter((p) => p.kind === "bottle").sort((a, b) => b.bottle!.fraction.cmp(a.bottle!.fraction));
+  return [...points.filter((p) => p.kind === "asHad"), ...mine, ...points.filter((p) => p.kind === "pure100")].map((p): BottleOption => {
+    if (p.kind === "pure100") return { id: null, pill: t.pure100, factory: false, last: false, detail: t.pure100Detail, fraction: Ratio.ONE };
+    if (p.bottle) {
+      const what = t.inDiluents(p.bottle.diluents.map((x) => diluent(x.diluentId)).join(" + "));
+      const day = madeOn(p.bottle);
+      return {
+        id: p.id,
+        pill: nominalPercent(p.bottle.fraction, p.bottle.label),
+        factory: p.kind === "asHad",
+        last: p.id === lastUsed,
+        detail: [what, p.kind === "asHad" ? t.fromFactory : day ? t.madeOn(day) : null].filter((x) => x).join(" · "),
+        fraction: p.bottle.fraction,
+      };
+    }
+    return { id: null, pill: t.neat, factory: false, last: false, detail: purity ? t.neatDetail(percent(purity, 2)) : t.neatDetail(null), fraction: Ratio.ONE };
   });
 }
 
-/** Where a new line starts: as you have it (its factory bottle, when it came diluted). */
-export const startOf = (catalog: Catalog, materialId: string): string | null => defaultStart(catalog, materialId);
+/**
+ * Where a new line starts: the bottle you weighed last of this material, while you still have it (the user, 2026-12-10:
+ * «que te ponga el último bote utilizado como default»); if none, as you have it (its factory bottle, when it came diluted).
+ */
+export function startOf(catalog: Catalog, materialId: string, lastUsed?: string): string | null {
+  const live = lastUsed !== undefined && startingPoints(catalog, materialId).some((p) => p.id === lastUsed);
+  return live ? lastUsed : defaultStart(catalog, materialId);
+}
 
 /**
  * The bottle a dictated phrase points to: as you have it, or the one closest to the strength said (by ratio: 9.9 % is
