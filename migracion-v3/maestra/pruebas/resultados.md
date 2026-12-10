@@ -68,7 +68,7 @@ Fuentes de fuerza: PerfuMate 435; TGSC 263; Tiendas (palabra) 41; Umbral (odt-ml
 
 ## Uso habitual (tope, % en concentrado)
 
-Se compara el **tope** de cada fuente (el máximo de su rango) solo entre fuentes que hablan de % en concentrado; las de producto terminado o sin base declarada no entran. Fuentes: tgsc 158; laboratorio 93; app:observed or recommended use 89; app:sin fuente 18; app:perfumersworld 17; app:perfumer's apprentice 15; app:perfumer's world 9; app:scentspiracy 9.
+Se compara el **tope** de cada fuente (el máximo de su rango) solo entre fuentes que hablan de % en concentrado; las de producto terminado o sin base declarada no entran. Fuentes: tgsc 228; laboratorio 63; app:fraterworks 13; app:scentfriends 2; app:scentspiracy 2; app:hekserij 1; app:iff 1; app:perflavory 1.
 
 ### Examen: contra el uso que da el fabricante (Givaudan, Symrise, Kao, Takasago…)
 
@@ -76,12 +76,12 @@ Materiales: 41.
 
 | puesto | método | error medio (log2: 1 = el doble o la mitad) | error mediano | gana el 1.º en |
 |---|---|---|---|---|
-| 1 | TGSC primero | 0.86 | 0.58 | — |
-| 2 | El tope más alto | 0.88 | 0.58 | 87 % |
-| 3 | Media geométrica de los topes | 0.91 | 0.75 | 78 % |
-| 4 | Laboratorio primero | 0.92 | 0.68 | 70 % |
-| 5 | El tope más bajo | 0.97 | 0.68 | 81 % |
-| 6 | Mediana de los topes | 0.97 | 0.85 | 93 % |
+| 1 | TGSC primero | 0.75 | 0.58 | — |
+| 2 | Mediana de los topes | 0.75 | 0.49 | 50 % |
+| 3 | El tope más alto | 0.77 | 0.58 | 87 % |
+| 4 | Media geométrica de los topes | 0.80 | 0.68 | 85 % |
+| 5 | El tope más bajo | 0.91 | 0.68 | 97 % |
+| 6 | Laboratorio primero | 0.92 | 0.68 | 98 % |
 
-RIFM, percentil 95 en perfume fino frente a la mediana de los topes en concentrado (7 materiales): Spearman 0.82. No se convierte una base en otra; solo se mira si ordenan igual.
+RIFM, percentil 95 en perfume fino frente a la mediana de los topes en concentrado (7 materiales): Spearman 0.79. No se convierte una base en otra; solo se mira si ordenan igual.
 

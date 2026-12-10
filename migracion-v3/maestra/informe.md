@@ -6,7 +6,7 @@
 
 **Lo que se recoge** (las tablas, que no deciden nada): 28 fuentes (`sources.csv`), 4210 sujetos (`subjects.csv`: lo que cada fuente describe, con sus palabras; 209 de ellos son un producto, no el material), 4443 asignaciones (`matches.csv`: 3516 asignadas, 927 candidatas, 2 solo en SHRPA) y 43189 afirmaciones (`claims.csv`), con 86 campos (`fields.csv`).
 
-**La vista por material** (`afirmaciones.csv` y `maestra.csv`): 45110 afirmaciones en 609 materiales, de 28 fuentes. Cuenta lo asignado y, por decisión tuya (2026-12-10: «Lo cuenta, como hoy»), los candidatos. Las columnas de `maestra.csv` son las de siempre (SHRPA la lee); lo que la hoja empezó a leer el 2026-12-10 (identidad de los naturales, relaciones, referencias, composición, tus tiras, las tiendas) está en `claims.csv` y no cambia la vista, salvo la columna `fuentes`.
+**La vista por material** (`afirmaciones.csv` y `maestra.csv`): 45111 afirmaciones en 609 materiales, de 28 fuentes. Cuenta lo asignado y, por decisión tuya (2026-12-10: «Lo cuenta, como hoy»), los candidatos. Las columnas de `maestra.csv` son las de siempre (SHRPA la lee); lo que la hoja empezó a leer el 2026-12-10 (identidad de los naturales, relaciones, referencias, composición, tus tiras, las tiendas) está en `claims.csv` y no cambia la vista, salvo la columna `fuentes`.
 
 ## Cobertura por campo
 
@@ -24,12 +24,12 @@
 | horas_texto | 42 | 41 | — | — |
 | sustantividad_zarzo | 24 | 0 | — | — |
 | dilucion_recomendada | 354 | 191 | — | — |
-| peso_molecular | 212 | 209 | 128 | 0 |
+| peso_molecular | 212 | 209 | 127 | 0 |
 | formula | 213 | 210 | 206 | 2 |
 | presion_vapor_mmhg_25c | 201 | 197 | 7 | 76 |
 | ebullicion_c | 193 | 191 | 0 | 0 |
 | logp | 211 | 209 | 67 | 123 |
-| densidad | 234 | 206 | 81 | 0 |
+| densidad | 234 | 206 | 2 | 0 |
 | categoria_quimica | 209 | 208 | — | — |
 
 La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen por mayoría de 2 o más votos.
@@ -116,7 +116,7 @@ La familia siempre tiene valor si la app la tenía; «★» cuenta las que salen
 | umbral_texto | 25 | app 25, laboratorio 25 |
 | user_axis | 108 | tiras 264 |
 | user_status | 107 | tiras 119 |
-| uso | 273 | app 605, laboratorio 483, tgsc 113, takasago 22, givaudan 20, symrise 8, bedoukian 2, kao 1 |
+| uso | 273 | app 606, laboratorio 483, tgsc 113, takasago 22, givaudan 20, symrise 8, bedoukian 2, kao 1 |
 | uso_p95 | 18 | rifm 18 |
 | xlogp3 | 205 | pubchem 205 |
 
@@ -167,7 +167,7 @@ Fichas de casa que son de un producto diluido (su uso es del producto, no del ma
 - **ebullición: 0.** 
 - **logP: 123.** Musk dimethyl indane (5.37 (opera); 5 (pubchem)); Polysantol (4.05 (opera); 3.8 (pubchem)); Ethyl Maltol (0.63 (opera); 0.8 (pubchem)); Veramoss (2.05 (opera); 2.3 (pubchem)); Hydroxycitronellol (2.91 (opera); 1.9 (pubchem)); Nerol (3.56 (opera); 2.9 (pubchem)) …
 - **densidad: 0.** 
-- **fórmula: 2.** DPG (dipropylene glycol) (C6H14O3 (pubchem, rdkit) | C12H28O6 (pubchem)); Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (app:repo, tgsc))
+- **fórmula: 2.** DPG (dipropylene glycol) (C6H14O3 (pubchem, rdkit) | C12H28O6 (pubchem)); Guaiyl acetate (acetylated palo santo) (unspecified (pubchem) | C17H28O2 (tgsc))
 - **familia: 22** empates que desempata la palabra principal (V3-120); 8 en que la familia de la hoja no es la de la app: Winter savory, essential oil (app spicy → green); Neroli, reduction (app floral → citrus); Melissa officinalis (aerial parts), essential oil (app green → citrus); Artemisia dracunculus (plant), essential oil (app spicy → green); Angelica archangelica (root), essential oil (app animal → spicy); Tea tree, essential oil (app spicy → green); Opopanax, essential oil (app spicy → gourmand); Ambergris, commercial tincture (purified) (app animal → woody)
 
 La lista completa, en `maestra.csv` (columnas `*_estado` y `*_valores`). Las cifras de distinta base no se comparan: la presión de vapor en texto, la dilución y el uso se listan, no se votan.
@@ -240,6 +240,12 @@ recogen y unas vistas que se generan y nunca se editan, como `views/` en SHRPA.
 - **Una copia no suma voto:** cada afirmación lleva su `origen`. Las horas de PerfuMate votan como TGSC; el peso y la
   fórmula de TGSC, como PubChem; la columna SGS de Zarzo, como TGSC; lo que la app y el laboratorio citan de TGSC,
   como TGSC; las cifras de Metabolites 2025 que coinciden al 5 % con odt-prediction-ml, como esa.
+- **Lo que copia la app vota según la tanda que lo cargó** (punto 8 de la auditoría, 2026-12-10): cada valor de lo
+  común lleva en `claims.csv` la tanda que lo dejó como está (`batch`; si la tanda 36 solo lo tradujo, la anterior). Si
+  esa tanda saca todo de una fuente, vota como ella: la 7 es copia del laboratorio (vota como la misma afirmación allí),
+  la 43 y la 44, PerfuMate, y la 63, TGSC. Si no, como la fuente que cita su columna, y en el uso, la columna `source`
+  (antes se leía la nota, que empieza por «Observed or recommended use»). El uso del laboratorio con `TG` en sus fuentes
+  vota como TGSC.
 - **Cifras:** si dos fuentes independientes difieren más de un 5 %, «en disputa» y no se elige (columnas `*_valores`).
   Solo se comparan cifras de la misma unidad: la presión de vapor en texto se lee solo si dice «mmHg @ 25 °C»; el
   umbral de Metabolites 2025 (mg/L, medio no dicho) va en su columna, aparte del umbral en agua.
