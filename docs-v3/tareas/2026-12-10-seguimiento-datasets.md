@@ -27,8 +27,8 @@ igual byte a byte salvo los finales de línea. No hace falta la carpeta comparti
 | Tabla de términos → FIG y lo que queda por revisar | `migracion-v3/web/datasets/term-map-propuesta.csv`, `term-map-revisar.csv` |
 | Cruce con el laboratorio y categoría química (RDKit) | `migracion-v3/web/datasets/cruce-laboratorio.csv` |
 | Tanda 71 (familias por consenso), con su informe | `migracion-v3/tandas/71-familias-consenso/` |
-| **Hoja maestra** (script, fuentes, consenso por material, informe) | `migracion-v3/maestra/` (`maestra.py`, `fuentes.csv`, `maestra.csv`, `informe.md`) |
-| `afirmaciones.csv` y `maestra.sqlite` (no se suben: pesan y llevan textos sin licencia) | Se regeneran con `maestra.py`; copia en los archivos del proyecto, `maestra-materiales/` |
+| **Hoja maestra** (script, tablas, vista por material, informe) | `migracion-v3/maestra/` (`maestra.py`, `sources.csv`, `fields.csv`, `subjects.csv`, `matches.csv`, `maestra.csv`, `informe.md`) |
+| `claims.csv`, `afirmaciones.csv` y `maestra.sqlite` (no se suben: pesan y llevan textos sin licencia) | Se regeneran con `maestra.py` (la copia de `maestra-materiales/` ya no está en los archivos del proyecto) |
 | Prueba de métodos de fuerza y horas | `migracion-v3/web/fuerza/` (`LEEME.md`, `resultados.md`, `metodos.py`) |
 | Bandeja de tareas A-J | `docs-v3/tareas/2026-12-03-mejoras-pendientes.md` |
 | Decisiones de datasets y familias | `decisiones-v3.md`, V3-116 a V3-120 |
@@ -53,6 +53,10 @@ igual byte a byte salvo los finales de línea. No hace falta la carpeta comparti
       disputa». En `main` desde el 2026-12-09 (PR #128). No escribe nada en la app.
 - [x] Revisión de CAS del laboratorio contra PubChem (perfumeria-lab PR #20 y #21): 67 `ok`, 11 `nombre-no-cuadra`,
       3 `cas-no-encontrado`, 1 `cas-falta`.
+- [x] **La hoja maestra, rehecha para SHRPA** (2026-12-10, rama `claude/project-thread-ot8g4s`, PR a `main`): tras la
+      auditoría «Hoja maestra de materiales frente a SHRPA». `maestra.py` da cuatro tablas que recogen y no deciden
+      (`sources`, `subjects`, `claims`, `matches`) y un vocabulario en inglés (`fields.csv`); `maestra.csv` es una
+      vista con las columnas de siempre. Ver §3.5.
 - [x] IBQ contrastada: 65442-31-1 es la 6-sec-butilquinoleína (perfumeria-lab PR #19). Aldehído del laboratorio
       renombrado a hexil cinámico.
 
@@ -114,7 +118,48 @@ sesión, pero ninguno escribe en `v3/datos/` sin una tanda aprobada.
       Robertet. Por cada una: qué campos da, si copia a TGSC y su licencia. Para buscar mucho, encargo para Gemini.
 - [ ] **Scrape de Première Peau** (tarea I): horas, intensidad y evolución de naturales. Desde el PC (403 en la
       nube); marcar `derivada_de: TGSC` lo que coincida.
-- [ ] **Combinaciones de materiales y acordes** (pairings): campo nuevo que algunas fuentes dan; apuntarlo aparte.
+- [x] **Combinaciones de materiales y acordes** (pairings): ya existían en la app y en el laboratorio
+      (`material_relations`); desde el 2026-12-10 la hoja las lee (`combines_with`, `clashes_with`, `substitute_for`).
+      Falta el de fuentes nuevas.
+
+### 3.5 La hoja maestra frente a SHRPA (auditoría del 2026-12-10)
+
+El usuario, 2026-12-10: «rehacer maestra.py para que dé la forma propuesta en la sección "La forma propuesta y el
+camino hasta SHRPA"». La forma y sus reglas, en `migracion-v3/maestra/informe-fijo.md` («La forma de la hoja»).
+
+- [x] Cuatro tablas: `sources.csv`, `subjects.csv`, `claims.csv` (no se sube) y `matches.csv`. Cada afirmación con
+      `claim_id` (hash estable), `value_original` y `value`, `unit`, `basis`, condiciones en columnas
+      (`concentration_fraction`, `diluent`, `medium`, `temperature_c`, `estimated`; el uso en `value_min`,
+      `value_typical`, `value_max`, en fracción 0-1), `read_on` y `subject_level`.
+- [x] `fields.csv`: 86 campos en inglés, con su unidad y su capa de SHRPA. Los de olor y física van como «perfil
+      (sin decidir)»: la forma sirve para las opciones A, B y C.
+- [x] `maestra.csv` es una vista con las mismas columnas. Frente a la de antes, sin `--pc` en los dos lados, solo
+      cambian `fuentes` (las casas, tus tiras y las tiendas), el uso y las horas en texto de las casas (dicen
+      «givaudan» en vez de «casas») y una fila (Trisamber: una descripción de TGSC contaba dos veces, una por CAS).
+- [x] Naturales: el CAS solo da un **candidato** (914 en `matches.csv`), y también un CAS que está en más de un
+      material (7) o el de una ficha distinto del del material (Muscenone Delta). **La vista los cuenta como hoy**
+      (el usuario, 2026-12-10, en la tarjeta: «Lo cuenta, como hoy»); al exportar solo valdrán los asignados.
+- [x] Una fuente por casa (Givaudan, dsm-firmenich, Symrise, Kao, Bedoukian; Takasago ya lo era), con su `SUP-`.
+      Las fichas de Ultravanil, Levistamel, Sandela y Filbertone son de un producto diluido (`subject_level`
+      producto, con fracción y diluyente).
+- [x] Lo que quedaba fuera, leído (en `claims.csv`, sin cambiar la vista): especie, parte, proceso, quimiotipo,
+      INCI, origen, forma, isómeros, síntesis, facetas, tier, difusión, papel, efecto, física y manejo, confianza y
+      campos en disputa de la app; relaciones, referencias y composición de la app y del laboratorio; tus lecturas
+      en tira (laboratorio y app vía SHRPA); las páginas de tienda de `SHRPA/sources/shops/` (Perfumiarz, Maese Lab,
+      Olfatorium suelta y Harrison Joseph, 205 productos; la página del kit de Olfatorium no se lee).
+- [x] **Regenerada desde el PC con `--pc` y `--shrpa`** (2026-12-10, commit fff4ccb): dos ejecuciones dan los mismos
+      bytes; frente a `main` solo cambian `fuentes`, el nombre de la casa en `uso` y `horas_texto`, y Trisamber.
+      Hace falta el `pdftotext` de Poppler (el de Git lee distinto Takasago); las rutas, en `informe-fijo.md`.
+- [x] **El origen de lo que copia la app, por la tanda que lo cargó** (punto 8 de la auditoría; el usuario,
+      2026-12-10: «adelante dos y luego uno»): columna `batch` en `claims.csv`; la tanda 7 (copia del laboratorio), la
+      43 y 44 (PerfuMate) y la 63 (TGSC) votan como su fuente. En `maestra.csv` cambian `uso` (238 filas), la densidad y
+      el peso molecular (80 y 71: la copia del laboratorio ya no suma un voto) y algunos textos; ninguna cifra elegida
+      cambia de valor; 79 densidades y un peso molecular pasan de ★ a «una fuente» (en las cifras del 2026-12-10, sin `--pc`).
+- [ ] **(tú) Dónde vivirán en SHRPA los datos de olor y física** una vez elegidos: opciones A (propiedades del
+      material, recomendada en la auditoría), B (un archivo de perfil) o C (solo en la hoja). Sin decidir.
+- [ ] **El paso a SHRPA** (trabajo futuro): poner `matches.csv` al día con `data/id-map.csv`, un método de SHRPA que
+      lea `claims` y `matches` y elija con una regla escrita, y decidir si `claims.csv` vive en
+      `SHRPA/sources/datasets/` (privado).
 
 ### 3.4 Del consenso a la app (tandas)
 
@@ -142,6 +187,7 @@ sesión, pero ninguno escribe en `v3/datos/` sin una tanda aprobada.
 | Tandas 20 y 21 (afirmaciones con ★) | §3.4; V3-70 |
 | Techo IFRA del hexil cinámico | §3.2 |
 | Qué fuentes nuevas buscar primero | §3.3 |
+| Dónde viven en SHRPA los datos de olor y física (A, B o C) | §3.5; auditoría «Hoja maestra de materiales frente a SHRPA» |
 
 ## 5. Ramas
 

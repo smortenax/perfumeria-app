@@ -1,0 +1,87 @@
+field,unit,shrpa_layer,hoja,nota
+abbreviation,text,sheet,abreviatura,abreviatura de la app
+appearance,text,"perfil (sin decidir: A, B o C)",appearance,
+blend_effect,text,"perfil (sin decidir: A, B o C)",blend_effect,
+boiling_point,°C,"perfil (sin decidir: A, B o C)",ebullicion,
+cas,CAS,material,cas,"CAS como dato, no como clave (S-17)"
+chemical_class,text,"perfil (sin decidir: A, B o C)",categoria_quimica,
+chemotype,text,material,chemotype,clave de un natural (S-17)
+clashes_with,text,relations,clashes,
+code,text,material,code,código comercial de una base
+combines_with,text,relations,combines,nombre o id del otro material
+component,fracción 0-1,product,component,lo que la fuente dice que lleva; nombre o CAS en value
+confidence,text,sheet,confidence,confianza de la app o del laboratorio en su ficha
+cost,text,product,cost,
+density,g/mL,"perfil (sin decidir: A, B o C)",densidad,"la temperatura, en temperature_c si la fuente la da"
+diffusion,text,"perfil (sin decidir: A, B o C)",diffusion,
+dilution_text,text,product,dilution_text,la dilución tal como la dice la tienda
+disputed_fields,lista JSON,sheet,disputed_fields,campos que la app ya tenía en duda
+dravnieks_profile,aplicabilidad 0-100,"perfil (sin decidir: A, B o C)",descriptor_dravnieks,los 5 primeros
+evaporation_index_appell,EI,"perfil (sin decidir: A, B o C)",sustantividad_zarzo:EI,"Zarzo 2013, tabla 3"
+evolution,intensidad 0-3 en 5 tramos,"perfil (sin decidir: A, B o C)",evolution,
+facets,text,"perfil (sin decidir: A, B o C)",facetas,
+family_app,"familia de la app (10, V3-76)","perfil (sin decidir: A, B o C)",familia,
+family_perfumate,familia de PerfuMate,"perfil (sin decidir: A, B o C)",familia_perfumate,con su % en la unidad de la fuente
+family_text,text,"perfil (sin decidir: A, B o C)",familia_texto,familia en texto libre (laboratorio)
+fig_detail,text,"perfil (sin decidir: A, B o C)",fig_detalle,family_detail de la app
+fig_primary,descriptor primario del FIG (27),"perfil (sin decidir: A, B o C)",fig_primario,
+fig_secondary,descriptor del FIG,"perfil (sin decidir: A, B o C)",fig_secundario,
+form,text,material,form,"aceite esencial, absoluto, resinoide…"
+formula,fórmula,"perfil (sin decidir: A, B o C)",formula,
+freshness_zarzo,Sfresh,"perfil (sin decidir: A, B o C)",frescor_zarzo,
+geographic_origin,text,product,geographic_origin,país o región
+handling,text,"perfil (sin decidir: A, B o C)",handling,
+house,text,material,casa,casa de una molécula o base
+impact,impacto 1-10 (PerfuMate),"perfil (sin decidir: A, B o C)",impacto,
+inci,text,material,inci,
+incompatibilities,text,"perfil (sin decidir: A, B o C)",incompatibilities,
+is_solvent,true · false,sheet,is_solvent,marca de la app: si es un disolvente
+isomers,text,material,isomers,"la forma isomérica (Hedione y Hedione HC, V3-70)"
+kind,molecule · natural · composition,material,tipo,
+logp,log,"perfil (sin decidir: A, B o C)",logp,log Kow de OPERA o XlogP3-AA de PubChem (vía TGSC): ver unidad_base
+maker,text,product,maker,el fabricante que nombra la tienda
+melting_point,°C,"perfil (sin decidir: A, B o C)",melting_point,
+molecular_weight,g/mol,"perfil (sin decidir: A, B o C)",peso_molecular,
+name,text,material,nombre,nombre del sujeto en la fuente (aliases)
+odor_description,text,"perfil (sin decidir: A, B o C)",descripcion,
+odor_descriptor,palabra de la fuente,"perfil (sin decidir: A, B o C)",descriptor,sin traducir (V3-82)
+odor_target,text,material,odor_target,qué quiere oler una composición
+odor_threshold,mg/L,"perfil (sin decidir: A, B o C)",umbral,en agua
+odor_threshold_medium_unstated,mg/L,"perfil (sin decidir: A, B o C)",umbral_medio_no_dicho,el medio no se dice
+odor_threshold_text,text,"perfil (sin decidir: A, B o C)",umbral_texto,cada uno con su unidad
+part,text,material,part,clave de un natural (S-17)
+physical_state,text,"perfil (sin decidir: A, B o C)",physical_state,
+process,text,material,process,clave de un natural (S-17)
+pubchem_cid,CID,material,pubchem_cid,
+purity_text,text,product,purity_text,la pureza tal como la dice la tienda
+recommended_dilution,text,"perfil (sin decidir: A, B o C)",dilucion_recomendada,
+reference_perfume,text,relations,reference,perfume · casa
+role,text,"perfil (sin decidir: A, B o C)",role,
+shop_sheet_other,text,product,shop_sheet,otra línea de la ficha de la tienda: «clave: valor»
+sizes,text,product,sizes,tamaños a la venta
+smelling_tip,text,user,smelling_tip,
+smiles,SMILES,material,smiles,
+solubility,text,"perfil (sin decidir: A, B o C)",solubility,
+species,text,material,species,clave de un natural (S-17)
+stability,text,"perfil (sin decidir: A, B o C)",stability,
+stains,text,"perfil (sin decidir: A, B o C)",stains,
+strength_score,puntos sobre 10 (la tienda),"perfil (sin decidir: A, B o C)",strength_score,SCENT STRENGTH de Perfumiarz
+strength_word,palabra (escala TGSC),"perfil (sin decidir: A, B o C)",fuerza_palabra,
+strength_word_lab,bajo · medio · alto · muy alto,"perfil (sin decidir: A, B o C)",fuerza_palabra_lab,
+substantivity_cs_poucher,CS 1-100,"perfil (sin decidir: A, B o C)",sustantividad_zarzo:CS,"Zarzo 2013, tabla 3"
+substantivity_si_zarzo,SI 0-100,"perfil (sin decidir: A, B o C)",sustantividad_zarzo:SI,"Zarzo 2013, tabla 3"
+substitute_for,text,relations,substitute,
+synonym,text,material,sinonimo,aliases
+synthesis,synthetic · natural · semisynthetic,material,synthesis,
+tasting_sheet,markdown,user,tasting_sheet,la ficha de cata entera
+tenacity_blotter,h,"perfil (sin decidir: A, B o C)",horas_tira,horas en tira; value vacío si la fuente no da una cifra
+tenacity_blotter_tgsc_via_zarzo,h,"perfil (sin decidir: A, B o C)",sustantividad_zarzo:SGS,la columna SGS de Zarzo son horas de TGSC
+tier,top · heart · base…,"perfil (sin decidir: A, B o C)",tier,
+use_level,fracción 0-1,"perfil (sin decidir: A, B o C)",uso,"en value_min, value_typical y value_max"
+use_p95,fracción 0-1,regulation,uso_p95,percentil 95 del RIFM
+user_axis,text,user,user_axis,
+user_reading,text,user,user_reading,"tu lectura, tal cual"
+user_status,text,user,user_status,"sin catar, catado…"
+vapor_pressure,mmHg,"perfil (sin decidir: A, B o C)",presion_vapor,a temperature_c
+vapor_pressure_text,text,"perfil (sin decidir: A, B o C)",presion_vapor_texto,
+xlogp3,log,"perfil (sin decidir: A, B o C)",xlogp3,

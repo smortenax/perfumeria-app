@@ -1,14 +1,49 @@
 ## Cómo se hace y qué se sube
 
-- **Un comando:** `sh migracion-v3/maestra/bajar.sh <crudos>` (Pyrfume, odt-prediction-ml y el repositorio de
-  Metabolites 2025, en commits fijos) y `python3 -I migracion-v3/maestra/maestra.py --crudos <crudos> --lab <perfumeria-lab> --pc <carpeta del PC>`
-  (la de `bajar_pc.py`; `maestra.csv` e `informe.md` del repo salen con ella).
-  Dos ejecuciones dan los mismos bytes en los CSV y el informe (la sqlite se rehace cada vez).
-- **En el repo:** el script, `fuentes.csv`, `maestra.csv`, este informe y `lecturas/` (lo leído en la web, con su cita).
-  **Fuera del repo** (`.gitignore`): `afirmaciones.csv` (8,7 MB) y `maestra.sqlite` (10 MB), porque pesan y llevan
-  las descripciones de TGSC, Leffingwell, Arctander y PerfuMate, que no se pueden redistribuir (el repo es público). Se
-  regeneran con el comando de arriba; la copia de hoy está en los archivos del proyecto, `maestra-materiales/`.
-- **Nada entra en la app** ni en `v3/datos/`: eso es la tarea E.
+- **En tu PC, con todo** (lo que la nube no alcanza: PubChem, ClassyFire y los PDF, en la carpeta de `bajar_pc.py`):
+  `sh migracion-v3/maestra/bajar.sh <crudos>` (Pyrfume, odt-prediction-ml y Metabolites 2025, en commits fijos; en
+  Windows, desde Git Bash) y
+  `python -I migracion-v3/maestra/maestra.py --crudos <crudos> --lab ../Perfumery --shrpa <SHRPA> --pc <carpeta del PC>`.
+  Necesita Python con `rdkit` (2026.09.3, la versión con que se hizo) y `pdfplumber` (`pip install rdkit pdfplumber`) y
+  `pdftotext` **de Poppler** para el PDF de Takasago (en Windows, `winget install oschwartz10612.Poppler`; el `pdftotext`
+  de Git es el de Xpdf y lee la tabla distinto: en Git Bash, la carpeta de Poppler tiene que ir antes en el `PATH`). En el
+  PC del usuario: carpeta del PC `C:\Users\SERGI\Claude\Projects\maestra-bajar\bajado`, SHRPA en
+  `C:\Users\SERGI\Claude\Projects\SHRPA` y crudos en `C:\Users\SERGI\maestra-crudos`. `maestra.csv`, `informe.md` y las tablas del repo salen con ella. Sin `--pc` o sin `--shrpa`, la hoja sale
+  sin esa parte y el informe lo dice arriba.
+- **Determinista:** dos ejecuciones con las mismas entradas dan los mismos bytes en los CSV y el informe (la sqlite se
+  rehace cada vez).
+- **Nada entra en la app** ni en `v3/datos/`, ni en SHRPA, ni en el laboratorio: eso es la tarea E y, para SHRPA, un
+  método suyo que leerá `claims` y `matches`.
+
+## La forma de la hoja (desde el 2026-12-10)
+
+Rehecha tras la auditoría frente a SHRPA (2026-12-10): la hoja **recoge y no decide**. Cuatro tablas que solo
+recogen y unas vistas que se generan y nunca se editan, como `views/` en SHRPA.
+
+| Archivo | Una fila es | En el repo |
+|---|---|---|
+| `sources.csv` | Una fuente: `kind` (dataset, casa, tienda, literatura, tú, cálculo), `supplier` (el `SUP-` de SHRPA), `version` y `read_on`. Una fuente por casa: Givaudan, dsm-firmenich, Symrise, Kao, Bedoukian, Takasago | Sí |
+| `fields.csv` | Un campo, en inglés: su unidad, la capa de SHRPA a la que irá y el nombre que tiene en la hoja | Sí |
+| `subjects.csv` | Lo que la fuente describe, con sus palabras: `subject_key` (`tgsc:rw1234`, la URL de la ficha, el `PRD-` de la tienda), `name_in_source`, `cas_in_source`, `form_in_source`, `subject_level` (material o producto) y, si es un producto, `concentration_fraction` y `diluent` | Sí |
+| `matches.csv` | Un sujeto asignado a un material de la hoja: `sheet_id`, `shrpa_id` (con `--shrpa`), `matched_by` (CAS, nombre, SMILES, id, el producto de SHRPA) y `status`. **En los naturales, y si un CAS está en más de un material, el CAS solo da un candidato**, no una asignación | Sí |
+| `claims.csv` | Una afirmación: `claim_id` (hash estable de fuente, sujeto, campo, valor y condición), `field`, `value_original` y `value`, `unit`, `value_min`, `value_typical` y `value_max` (el uso, en fracción 0-1), `basis`, `concentration_fraction`, `diluent`, `medium`, `temperature_c`, `estimated`, `read_on` | **No** (lleva textos de TGSC, Leffingwell, Arctander, PerfuMate, las casas y tus fichas de cata) |
+| `maestra.csv` | Vista: un material, con las columnas de siempre (SHRPA la lee en `add-material` y `port`) | Sí |
+| `afirmaciones.csv` | Vista: cada afirmación en cada material al que se asigna su sujeto (la lee `pruebas/metodos.py`) | No |
+| `maestra.sqlite` | Todas las tablas y vistas, para consultar | No |
+
+- **La vista cuenta los candidatos como asignados** (el usuario, 2026-12-10, en la tarjeta: «Lo cuenta, como hoy»):
+  `maestra.csv` sale como antes. Al exportar a SHRPA solo valdrán las asignadas.
+- **Lo nuevo no cambia la vista:** la identidad de los naturales (especie, parte, proceso, quimiotipo), INCI, origen,
+  forma, isómeros, facetas, tier, difusión, papel, efecto en la mezcla, la física y el manejo, las combinaciones, los
+  sustitutos y choques, los perfumes de referencia y la composición (de la app y del laboratorio), tus lecturas en tira
+  (laboratorio y app) y las páginas de tienda de SHRPA están en `claims.csv`. En `maestra.csv` solo suman a `fuentes`.
+- **Las tiendas** (Perfumiarz, Maese Lab, Olfatorium suelta, Harrison Joseph): el sujeto es el producto de SHRPA
+  (`PRD-`), asignado al material que SHRPA ya le dio. Cada línea de la ficha va tal cual; la dilución, si la dicen el
+  título o la línea «Dilución». La página del kit de Olfatorium no describe cada material: no se lee.
+- **Fichas de casa de un producto diluido** (su uso es del producto, no del material): Ultravanil 80 % en DPG,
+  Levistamel 25 % en TEC, Sandela 85 % en IPM y Filbertone 1 % en TEC, con su fracción y su diluyente en el sujeto.
+- **Dónde vivirán en SHRPA** los datos de olor y de física una vez elegidos sigue **sin decidir** (opciones A, B y C de
+  la auditoría): `fields.csv` los marca como «perfil (sin decidir)», y la forma sirve para las tres.
 
 ## Reglas aplicadas
 
@@ -17,6 +52,12 @@
 - **Una copia no suma voto:** cada afirmación lleva su `origen`. Las horas de PerfuMate votan como TGSC; el peso y la
   fórmula de TGSC, como PubChem; la columna SGS de Zarzo, como TGSC; lo que la app y el laboratorio citan de TGSC,
   como TGSC; las cifras de Metabolites 2025 que coinciden al 5 % con odt-prediction-ml, como esa.
+- **Lo que copia la app vota según la tanda que lo cargó** (punto 8 de la auditoría, 2026-12-10): cada valor de lo
+  común lleva en `claims.csv` la tanda que lo dejó como está (`batch`; si la tanda 36 solo lo tradujo, la anterior). Si
+  esa tanda saca todo de una fuente, vota como ella: la 7 es copia del laboratorio (vota como la misma afirmación allí),
+  la 43 y la 44, PerfuMate, y la 63, TGSC. Si no, como la fuente que cita su columna, y en el uso, la columna `source`
+  (antes se leía la nota, que empieza por «Observed or recommended use»). El uso del laboratorio con `TG` en sus fuentes
+  vota como TGSC.
 - **Cifras:** si dos fuentes independientes difieren más de un 5 %, «en disputa» y no se elige (columnas `*_valores`).
   Solo se comparan cifras de la misma unidad: la presión de vapor en texto se lee solo si dice «mmHg @ 25 °C»; el
   umbral de Metabolites 2025 (mg/L, medio no dicho) va en su columna, aparte del umbral en agua.

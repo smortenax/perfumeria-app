@@ -16,6 +16,11 @@ ap.add_argument('--bierling', default=os.path.join(M, '..', 'web', 'fuerza', 'ex
 A = ap.parse_args()
 csv.field_size_limit(10**9)
 CL = list(csv.DictReader(open(os.path.join(M, 'afirmaciones.csv'), encoding='utf-8')))
+# Desde el 2026-12-10 cada casa es su propia fuente (givaudan, dsm-firmenich…); aquí siguen votando juntas como «casas»
+CASAS = {'givaudan', 'dsm-firmenich', 'symrise', 'kao', 'bedoukian'}
+for c in CL:
+    if c['origen'] in CASAS: c['origen'] = 'casas'
+    if c['fuente'] in CASAS: c['fuente'] = 'casas'
 MAT = {r['id']: r for r in csv.DictReader(open(os.path.join(M, 'maestra.csv'), encoding='utf-8'))}
 CAP = 400.0
 rep = []
