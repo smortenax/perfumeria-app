@@ -1,7 +1,6 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
 import { bottleChoice, shortName } from "../db/bottle-names";
-import { factoryBottleOf } from "../db/factory";
 import { defaultStart, startingPoints } from "../db/starting";
 import { percent } from "../format/numbers";
 import { texts } from "../i18n/en";
@@ -32,12 +31,13 @@ export function bottleOptions(catalog: Catalog, materialId: string): BottleOptio
 export const startOf = (catalog: Catalog, materialId: string): string | null => defaultStart(catalog, materialId);
 
 /**
- * The bottle a dictated phrase points to: as you have it, the factory one, or the one closest to the strength said (by
- * ratio: 9.9 % is «al diez», never «al uno»). undefined when the material has no such bottle.
+ * The bottle a dictated phrase points to: as you have it, or the one closest to the strength said (by ratio: 9.9 % is
+ * «al diez», never «al uno»). «De fábrica» is as you have it (the user, 2026-12-10: «para el primer escalón del bote
+ * utilizaría el contexto de fábrica… es la manera en la que me lo suelo expresar»): its factory bottle, at the strength it
+ * came, or the material itself when it came neat. undefined when the material has no such bottle.
  */
 export function bottleSaid(catalog: Catalog, materialId: string, said: SpokenBottle): string | null | undefined {
-  if (said.kind === "asHad") return defaultStart(catalog, materialId);
-  if (said.kind === "factory") return factoryBottleOf(catalog, materialId)?.id;
+  if (said.kind === "asHad" || said.kind === "factory") return defaultStart(catalog, materialId);
   const options = bottleOptions(catalog, materialId);
   const far = (o: BottleOption) => {
     const r = o.fraction.div(said.fraction);

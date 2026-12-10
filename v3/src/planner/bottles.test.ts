@@ -10,9 +10,12 @@ const bottle = (id: string, fraction: Ratio, madeOn: string, label: string | nul
 const catalog = {
   materials: new Map([
     ["tolu", { id: "tolu", name: "Tolu balsam", purity: null }],
+    ["musc", { id: "musc", name: "Muscenone", purity: null }],
     ["dpg", { id: "dpg", name: "DPG (dipropylene glycol)", purity: null }],
   ]),
-  dilutions: new Map([["tolu", [bottle("b10", Ratio.of(99, 1000), "2026-11-01"), bottle("b1", Ratio.of(1, 100), "2026-11-02")]]]),
+  dilutions: new Map([["tolu", [bottle("b10", Ratio.of(99, 1000), "2026-11-01"), bottle("b1", Ratio.of(1, 100), "2026-11-02")]],
+    ["musc", [bottle("f5", Ratio.of(5, 100), "2026-10-01", "De fábrica, al 5 %"), bottle("m1", Ratio.of(1, 100), "2026-11-03")]],
+  ]),
 } as unknown as Catalog;
 
 describe("the bottles of a plan line", () => {
@@ -24,6 +27,13 @@ describe("the bottles of a plan line", () => {
     expect(bottleSaid(catalog, "tolu", { kind: "percent", fraction: Ratio.of(1, 100) })).toBe("b1");
     expect(bottleSaid(catalog, "tolu", { kind: "percent", fraction: Ratio.of(1, 4) })).toBeUndefined();
     expect(bottleSaid(catalog, "tolu", { kind: "asHad" })).toBeNull();
-    expect(bottleSaid(catalog, "tolu", { kind: "factory" })).toBeUndefined();
+    expect(bottleSaid(catalog, "tolu", { kind: "factory" })).toBeNull();
+  });
+  it("takes «de fábrica» as the bottle it came in, at its strength", () => {
+    expect(bottleOptions(catalog, "musc").map((o) => o.id)).toEqual(["f5", "m1", null]);
+    expect(bottleSaid(catalog, "musc", { kind: "factory" })).toBe("f5");
+    expect(bottleSaid(catalog, "musc", { kind: "asHad" })).toBe("f5");
+    expect(bottleSaid(catalog, "musc", { kind: "percent", fraction: Ratio.of(5, 100) })).toBe("f5");
+    expect(bottleSaid(catalog, "musc", { kind: "percent", fraction: Ratio.of(1, 100) })).toBe("m1");
   });
 });

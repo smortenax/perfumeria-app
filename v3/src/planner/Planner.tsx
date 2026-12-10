@@ -69,6 +69,9 @@ export function usePlan(local: LocalDatabase, formulaId: string): readonly PlanR
 function useRefusedLine(local: LocalDatabase): string | null {
   const [refused, setRefused] = useState<string | null>(null);
   useEffect(() => {
+    // Only one refused while this plan is open: an older one was already seen (the user, 2026-12-10: «esto sigue apareciendo
+    // aun aunque funcione»).
+    const opened = Date.now();
     const abort = new AbortController();
     local.powerSync.watch(
       "SELECT error, rejected_at FROM upload_rejections WHERE table_name = 'formula_plan_lines' ORDER BY rejected_at DESC LIMIT 1",
@@ -77,8 +80,7 @@ function useRefusedLine(local: LocalDatabase): string | null {
         onResult: (r) => {
           const row = r.rows?._array[0] as { error: string | null; rejected_at: string | null } | undefined;
           if (!row) return setRefused(null);
-          // Only a recent one: an old refusal is not this session's.
-          if (!row.rejected_at || Date.now() - Date.parse(row.rejected_at) > 3_600_000) return setRefused(null);
+          if (!row.rejected_at || Date.parse(row.rejected_at) < opened) return setRefused(null);
           let why = row.error ?? "";
           try {
             const e = JSON.parse(why) as { message?: string; details?: string; code?: string };
