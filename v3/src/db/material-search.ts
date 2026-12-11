@@ -83,6 +83,8 @@ export function shadowedByYours(catalog: Catalog): ReadonlySet<string> {
   for (const m of catalog.materials.values()) {
     if (m.basedOnId && m.ownerId !== null && m.kind !== "frozen" && m.status !== "archived") shadowed.add(m.basedOnId);
   }
+  // A common one with bottles of yours of its own (made on it in the app) stays: hiding it would hide them.
+  for (const id of shadowed) if ((catalog.dilutions?.get(id) ?? []).some((d) => !d.archivedAt)) shadowed.delete(id);
   return shadowed;
 }
 

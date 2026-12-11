@@ -27,6 +27,11 @@ describe("your own version stands for the common one (2026-12-11)", () => {
     expect(options.find((o) => o.id === "lab-es")!.search).toContain("rockrose");
   });
 
+  it("a common one with bottles of yours of its own stays in the picker", () => {
+    const withBottle = { ...catalog, dilutions: new Map([["vera", [{ id: "b", archivedAt: null }]]]) } as unknown as Catalog;
+    expect(pickOptionsOf(withBottle, () => true).some((o) => o.id === "vera")).toBe(true);
+  });
+
   it("a plan line on the common one goes to yours; with several, you pick", () => {
     const swaps = swapsOf(catalog, [row("vera"), row("lab"), row("cedar")]);
     expect(swaps.map((s) => [s.row.materialId, s.to?.id ?? null])).toEqual([["vera", "myvera"], ["lab", null]]);
