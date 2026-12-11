@@ -6,6 +6,9 @@ import { texts } from "../i18n/en";
 import { Button } from "../Button";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { Planner, usePlan } from "./Planner";
+import { UseYours } from "./UseYours";
+import { editPlanLine } from "../db/plans";
+import { useLastBottles } from "../db/last-bottles";
 import { FromThisPlan, StartFromPlan } from "./StartFromPlan";
 
 const t = texts.plans;
@@ -33,6 +36,7 @@ export function PlanScreen(props: {
   // (dictate and pick), then, past the arrow on the right, starting a formula from it.
   const [step, setStep] = useState<"plan" | "start">("plan");
   const rows = usePlan(local, props.id);
+  const lastUsed = useLastBottles(local);
   const started = plan ? data.formulas.filter((f) => f.planId === plan.id) : [];
   return (
     <>
@@ -94,8 +98,15 @@ export function PlanScreen(props: {
           formulaId={props.id}
           onBack={() => props.onBack(plan !== undefined)}
           onImport={props.onImport}
-          above={() =>
-            plan ? (
+          above={() => (
+            <>
+            <UseYours
+              catalog={data.catalog}
+              rows={rows}
+              lastUsed={lastUsed}
+              onSwap={(rowId, materialId, dilutionId) => editPlanLine(local.db, local.userId, props.id, rowId, { materialId, dilutionId }).catch(props.fail)}
+            />
+            {plan ? (
               <span className="plan-own-actions">
                 <Button variant="secondary" onClick={() => setDialog("rename")}>
                   {t.rename}
@@ -114,8 +125,9 @@ export function PlanScreen(props: {
                   {t.saveAsPlan}
                 </Button>
               </span>
-            ) : null
-          }
+            ) : null}
+            </>
+          )}
         />
       )}
       {/* The arrow on the right: from the plan to starting a formula from it. */}

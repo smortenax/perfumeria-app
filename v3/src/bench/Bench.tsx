@@ -837,7 +837,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
       <AddBar
         ref={addBar}
-        entries={repository.entries}
+        entries={repository.searchable}
         sessionMaterials={known}
         have={props.data.catalog.have}
         maese={maese}

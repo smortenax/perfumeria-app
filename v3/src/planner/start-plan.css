@@ -219,3 +219,17 @@
     writing-mode: horizontal-tb;
   }
 }
+/* Lines on a common material while you have your own (2026-12-11). */
+.use-yours {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--status-amber-line);
+  border-radius: var(--radius-panel);
+  background: var(--status-amber-bg);
+}
+.use-yours p,
+.use-yours ul {
+  margin: 0;
+}

@@ -1190,6 +1190,11 @@ export const texts = {
     formulaCard: (day: string, g: string | null) => [day, g].filter((x) => x).join(" · "),
   },
   planner: {
+    useYoursTitle: (n: number) => `${n} ${n === 1 ? "line is" : "lines are"} on the common material, and you have your own.`,
+    useYoursText: "Your bottles hang from your own: the common one has none. Move the lines to yours; what the scale said stays.",
+    useYoursLine: (common: string, yours: string) => `${common} → your ${yours}`,
+    useYoursSeveral: (common: string, yours: string) => `${common}: you have several (${yours}); pick one in its line`,
+    useYoursGo: (n: number) => `Use yours (${n})`,
     title: "Profile plan",
     open: "Plan the profile",
     door: "Plan",
