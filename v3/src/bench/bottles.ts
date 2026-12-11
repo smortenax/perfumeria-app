@@ -4,6 +4,7 @@ import type { GlossaryData } from "../db/useGlossary";
 import { DILUENT_NAMES } from "../db/v3-repository";
 import { fixedRatio } from "../format/numbers";
 import { isFactoryBottle } from "../db/factory";
+import type { SpokenBottle } from "../lib/spoken";
 
 /**
  * Your bottles of a material, as the add bar offers them (V3-67): a tab each, above the dilution.
@@ -44,4 +45,33 @@ export function bottlesFor(data: Pick<GlossaryData, "catalog">, materialKey: str
       return [{ id: d.id, label: d.label ?? `${percentCell(d.fraction)} %`, fraction: d.fraction, diluents: diluents as BottleChoice["diluents"], factory: !d.sourceDilutionId && isFactoryBottle(d), madeOn: d.madeOn }];
     })
     .sort((a, b) => a.fraction.cmp(b.fraction));
+}
+
+/**
+ * The bottles in the order the add bar shows them, which never moves (2026-12-10): the one that came made first, then
+ * yours from strongest to weakest.
+ */
+export function orderedBottles(bottles: readonly BottleChoice[]): BottleChoice[] {
+  const factory = bottles.find((b) => b.factory);
+  const mine = bottles.filter((b) => b !== factory).sort((a, b) => b.fraction.cmp(a.fraction));
+  return factory ? [factory, ...mine] : mine;
+}
+
+/**
+ * A bottle said aloud, among a material's (2026-12-11, the plan's dictation in the formula): by its place as the boxes
+ * show it («el primero»: «neat» first when nothing came made), «de fábrica», «puro» (as you have it: what came made, or
+ * neat), or a strength, which takes the closest of yours, never more than twice away. "neat" is the neat box; null, none.
+ */
+export function spokenBottleIn(bottles: readonly BottleChoice[], said: { readonly index: number } | SpokenBottle): BottleChoice | "neat" | null {
+  const ordered = orderedBottles(bottles);
+  const factory = ordered.find((b) => b.factory);
+  if ("index" in said) return (factory ? ordered : (["neat", ...ordered] as const))[said.index - 1] ?? null;
+  if (said.kind === "factory") return factory ?? null;
+  if (said.kind === "asHad" || said.fraction.eq(Ratio.ONE)) return factory ?? "neat";
+  const far = (b: BottleChoice) => {
+    const r = b.fraction.div(said.fraction);
+    return r.gt(Ratio.ONE) ? r : Ratio.ONE.div(r);
+  };
+  const best = [...ordered].sort((a, b) => far(a).cmp(far(b)))[0];
+  return best && !far(best).gt(Ratio.of(2)) ? best : null;
 }

@@ -98,6 +98,30 @@ export const texts = {
     D: "distillate",
   },
 
+  /** Dictation in the add bar (2026-12-11: the plan's, brought to the formula). */
+  dictation: {
+    dictate: "Dictate",
+    stop: "Stop",
+    noDictation: "This browser cannot dictate (Chrome can).",
+    error: (e: string) => `Dictation stopped: ${e}`,
+    help: "Press to dictate: the material, then its bottle, then what the scale shows; it is added and waits for the next.",
+    listening: {
+      material: () => "Listening · material",
+      bottle: (name: string | null) => `Listening · bottle of ${name ?? "the material"}`,
+      mass: (name: string | null) => `Listening · scale for ${name ?? "the material"}`,
+    } as Record<string, (name: string | null) => string>,
+    steps: { material: "Material", bottle: "Bottle", mass: "Weight" } as Record<string, string>,
+    heard: (text: string) => `heard «${text}»`,
+    /** What it heard, and what it took it to be among your words. */
+    understood: (heard: string, taken: string) => `heard «${heard}» → «${taken}»`,
+    notYours: (text: string) => `«${text}» is none of your materials: say it again or type it`,
+    notUnderstood: (field: string, text: string) => `Did not catch the ${field} in «${text}»: say it again or pick it`,
+    fieldNames: { material: "material", bottle: "bottle", mass: "mass" } as Record<string, string>,
+    added: (name: string, mass: string) => `Added ${mass} of ${name}`,
+    commands:
+      "Say the material. «material», «frasco», «peso»: back to a field; «siguiente»: let it go; «para»: stop. A name in doubt: «el primero», «la segunda».",
+  },
+
   addBar: {
     /** The plain variant of a form, among its variants (P54). */
     plainVariant: "plain",

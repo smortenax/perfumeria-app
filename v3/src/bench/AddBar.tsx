@@ -24,7 +24,6 @@ import {
   rememberLast,
   rememberName,
   type DiluentId,
-  type Dilution,
   type MaterialPrefs,
 } from "./prefs";
 import { proposedWeighing } from "./assumptions";
@@ -34,6 +33,7 @@ import { newId } from "./state";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { BottlePills } from "./BottlePills";
+import { DictationBar, surePick, type DictationTarget } from "./Dictation";
 import { shortName } from "../dilution/grid";
 import { LIBRARIES, type Library } from "../lib/catalog/library";
 import { materialResults, type MaterialResult } from "../lib/catalog/results";
@@ -41,6 +41,7 @@ import { MaterialResultRow } from "../ui/MaterialResultRow";
 import { FailureNote } from "../FailureNote";
 import { Chip, Pill } from "../ui/Chip";
 
+import { isBottle, mixDilution, mixFrom, readMix, restOf, samePercent, Switch, type Extra, type Mix } from "./add-mix";
 const t = texts.addBar;
 
 export interface AddBarHandle {
@@ -59,114 +60,6 @@ type Result =
   /** What was typed cannot be a material: a CAS that is not in the glossary (P56). */
   | { kind: "note"; text: string };
 
-const samePercent = (a: string, b: string) => a.replace(",", ".") === b.replace(",", ".");
-
-/**
- * A mixture of two diluents in the bar, while its switch is on (2026-10-08), as its cells say it:
- * the material's %, beside it the % of the first diluent (the upper one), and the second diluent,
- * which takes the rest.
- */
-interface Mix {
-  readonly percent: string;
-  readonly firstPercent: string;
-  readonly first: DiluentId;
-  readonly second: DiluentId;
-}
-
-const mixFrom = (d: Dilution): Mix | null =>
-  d.mix ? { percent: d.percent, firstPercent: d.mix.percent, first: d.diluent, second: d.mix.diluent } : null;
-
-const mixDilution = (m: Mix): Dilution => ({ percent: m.percent, diluent: m.first, mix: { percent: m.firstPercent, diluent: m.second } });
-
-/** A diluent added to a mixture beyond the two (V3-67): its diluent and its % of what is poured. */
-interface Extra {
-  readonly id: DiluentId;
-  readonly percent: string;
-}
-
-/**
- * The mixture read as `add` reads it: the fraction of pure matter and the diluents; or what is wrong,
- * and in which cell. The extra diluents (V3-67) carry their %, as the upper one; the lower one takes the rest.
- */
-function readMix(
-  m: Mix,
-  extras: readonly Extra[] = [],
-): { fraction: Ratio; diluent: Material; secondDiluent: SecondDiluent; moreDiluents?: SecondDiluent[] } | { error: string; at?: 0 | 1 } {
-  const first = diluentMaterial(m.first);
-  const second = diluentMaterial(m.second);
-  if (!first || !second || first.key === second.key) return { error: t.badDiluent };
-  const more: SecondDiluent[] = [];
-  for (const x of extras) {
-    const material = diluentMaterial(x.id);
-    if (!material || [first.key, second.key, ...more.map((d) => d.material.key)].includes(material.key)) {
-      return { error: t.badDiluent };
-    }
-    try {
-      const share = parsePercent(x.percent);
-      if (share.eq(Ratio.ONE)) throw new RangeError();
-      more.push({ material, fraction: share });
-    } catch {
-      return { error: t.badMixPercent(material.name) };
-    }
-  }
-  let fraction: Ratio;
-  try {
-    fraction = parsePercent(m.percent);
-  } catch {
-    return { error: t.badPercent, at: 0 };
-  }
-  if (fraction.eq(Ratio.ONE)) return { error: t.mixPure, at: 0 };
-  let share: Ratio;
-  try {
-    share = parsePercent(m.firstPercent);
-  } catch {
-    return { error: t.badMixPercent(first.name), at: 1 };
-  }
-  const rest = Ratio.ONE.sub(fraction).sub(share).sub(Ratio.sum(more.map((d) => d.fraction)));
-  if (rest.sign() <= 0) {
-    return { error: t.noRest(second.name), at: 1 };
-  }
-  return { fraction, diluent: first, secondDiluent: { material: second, fraction: rest }, ...(more.length ? { moreDiluents: more } : {}) };
-}
-
-/** What is left for the lower diluent, while every % can be read; null while not. */
-function restOf(m: Mix, extras: readonly Extra[] = []): Ratio | null {
-  try {
-    return Ratio.ONE.sub(parsePercent(m.percent))
-      .sub(parsePercent(m.firstPercent))
-      .sub(Ratio.sum(extras.map((x) => parsePercent(x.percent))));
-  } catch {
-    return null;
-  }
-}
-
-/** Whether a pour is exactly one of your bottles (V3-67): then it says it came from it. */
-function isBottle(b: BottleChoice, fraction: Ratio, diluents: readonly { key: string; share: Ratio }[]): boolean {
-  if (!b.fraction.eq(fraction) || b.diluents.length !== diluents.length) return false;
-  return b.diluents.every((d) => {
-    const key = diluentMaterial(d.id)?.key;
-    return diluents.some((x) => x.key === key && x.share.eq(d.share));
-  });
-}
-
-function Switch(props: { checked: boolean; label: string; title?: string; className?: string; onChange: (checked: boolean) => void }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={props.checked}
-      tabIndex={-1}
-      className={props.className ? `switch ${props.className}` : "switch"}
-      title={props.title}
-      onClick={() => props.onChange(!props.checked)}
-    >
-      <span className={props.checked ? "track on" : "track"}>
-        <span className="knob" />
-      </span>
-      {props.label}
-    </button>
-  );
-}
 
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
@@ -511,6 +404,42 @@ export function AddBar(props: {
     quantityRef.current?.focus();
   };
 
+  // The dictation (2026-12-11): it acts through the bar, as the bar is now.
+  const sessionNames = useMemo(() => props.sessionMaterials.map((m) => m.name), [props.sessionMaterials]);
+  const dictation = useRef<DictationTarget | null>(null);
+  const heardRef = useRef<{ readonly query: string; readonly alone?: string } | null>(null);
+  dictation.current = {
+    selected,
+    bottles,
+    hear(text, alone) {
+      heardRef.current = { query: text, alone };
+      setSelected(null);
+      setQuery(text);
+      setOpen(true);
+      setHighlight(0);
+      setChips({});
+    },
+    chooseResult(index) {
+      const r = results[index - 1];
+      if (!r || r.kind === "note") return false;
+      choose(onChip(r));
+      return true;
+    },
+    pickBottle: (b) => (b === "neat" ? !pure && toggleNeat() : useBottle(b)),
+    pour: (ug) => add(percent, ug),
+    release: () => release(),
+  };
+  // A dictated name is taken once its results are drawn, if it is sure; two words that together find nothing, the last alone.
+  useEffect(() => {
+    const h = heardRef.current;
+    if (!h || h.query !== query || selected) return;
+    const found = results.filter((r): r is MaterialResult => r.kind === "material");
+    heardRef.current = found.length === 0 && h.alone ? { query: h.alone } : null;
+    if (heardRef.current) return setQuery(heardRef.current.query);
+    const sure = surePick(found, query, byKey);
+    if (sure) choose(sure);
+  });
+
   const release = () => {
     setSelected(null);
     setQuery("");
@@ -518,7 +447,8 @@ export function AddBar(props: {
     props.onSelect?.(null);
   };
 
-  const add = (percentText = percent) => {
+  /** Adds the pour; `spokenUg`, the mass said aloud, in place of the box's. */
+  const add = (percentText = percent, spokenUg?: bigint) => {
     if (!selected) {
       setError(t.noMaterial);
       searchRef.current?.focus();
@@ -526,7 +456,7 @@ export function AddBar(props: {
     }
     let massUg: bigint;
     try {
-      massUg = parseMass(quantity, unit);
+      massUg = spokenUg ?? parseMass(quantity, unit);
     } catch {
       setError(t.badQuantity);
       quantityRef.current?.focus();
@@ -661,6 +591,7 @@ export function AddBar(props: {
 
   return (
     <div className="card add-form">
+      <DictationBar target={dictation} entries={props.entries} have={props.have} extraNames={sessionNames} />
       <div className="material">
         {/* No label above it: the field says what it takes (2026-12-10: «los enunciantes… son contextuales»). */}
         <div className="material-row">
