@@ -242,3 +242,6 @@ retirada-1-a-4,2026-10-14,"orko kill, 2026-10-14 (V3-34): «no sirven materiales
 77-ifra-documentos-gemini,2026-12-09,"S Mort, 2026-12-09, en la tarjeta del hilo: «Aprobar las dos y fusionar» (tandas 77 y 78, PR 121)",material_components.csv,4f69160bfde015be6e9e247a372820729aca7048c0b5c0cd329ee21676017e57
 77-ifra-documentos-gemini,2026-12-09,"S Mort, 2026-12-09, en la tarjeta del hilo: «Aprobar las dos y fusionar» (tandas 77 y 78, PR 121)",regulations.csv,16e89d858cfaf1750b1e7fbcc676f60ced99a2dd91a681295b27d47ef3c130a4
 78-tu-eugenol-guia,2026-12-09,"S Mort, 2026-12-09, en la tarjeta del hilo: «Aprobar las dos y fusionar» (tandas 77 y 78, PR 121)",material_components.csv,708fded984532c5f77df94836c80b096d9bfe1dd23756acdf613fcce80943600
+86-tus-frascos-exactos,2026-12-11,"S Mort, 2026-12-11, en la tarjeta del hilo: «Sí, aprueba y carga» (tanda 86)",cambiar.csv,d2a795302ac400e042e2e4bac5e6e38acda819eab5c3e87bcd69e1235afe7ddc
+86-tus-frascos-exactos,2026-12-11,"S Mort, 2026-12-11, en la tarjeta del hilo: «Sí, aprueba y carga» (tanda 86)",lab_dilution_diluents.csv,67b3987f554d90fe4546bc5ccec3256865b373d6b57fb73a2c2d722efa2cd2f5
+86-tus-frascos-exactos,2026-12-11,"S Mort, 2026-12-11, en la tarjeta del hilo: «Sí, aprueba y carga» (tanda 86)",lab_dilutions.csv,c9d0aa1a60df4c6f22d922fadc495befed1757a112e82ade050c314f20c959d3
