@@ -56,7 +56,26 @@ for (const f of ["origen/frascos-diluciones.csv", "cuenta/materiales.csv", "cuen
     process.exit(1);
   }
 }
-const list = read(join(OUT, "origen/frascos-diluciones.csv"));
+/**
+ * What the user corrected of the list, 2026-12-11. The wormwood: «en la Ajenjo hay una parte que era
+ * una muestra, que esa estaba al 5%, pero luego lo compré puro … tenía uno puro y lo he diluido … El
+ * que tenía de muestra ya se lo regalé a un amigo … no hace falta que haya un frasco del Ajenjo al
+ * 5%». So the 10 % hangs from the pure oil, not from the sample, and the sample goes out; the 1 %
+ * keeps its share of the 10 % (0,093032). The indole «at 0.1 %» (BTL-000525) says 99,27 % of the 1 %
+ * bottle, 0,9874 %; the user: «del indol tengo uno al 0,1%, porque diluí desde el 1%»: the weight of
+ * the list is wrong, and it stays out until its weights are known.
+ */
+const DROPPED: Readonly<Record<string, string>> = {
+  "BTL-000016": "la muestra de ajenjo al 5 %: ya no la tienes (la regalaste)",
+  "BTL-000525": "indol «at 0.1 %»: tu lista dice 99,27 % del frasco al 1 % (0,9874 %), y tú dices 0,1 %; faltan los pesos",
+};
+const FIXED: Readonly<Record<string, Partial<Row>>> = {
+  "BTL-000215": { hecho_de: "PRD-ajenjo-aceite-esencial-perfumiarz", pct_real: "9.9981" }, // 0,099981 of the pure oil
+  "BTL-000373": { pct_real: "0.930143239" }, // 0,093032 × 9,9981 %, rounded at 9 decimals
+};
+const list = read(join(OUT, "origen/frascos-diluciones.csv"))
+  .filter((r) => !DROPPED[r.frasco])
+  .map((r) => ({ ...r, ...FIXED[r.frasco] }) as Row);
 const accountMaterials = read(join(OUT, "cuenta/materiales.csv"));
 const accountBottles = read(join(OUT, "cuenta/frascos.csv"));
 const labBottles = parseCsvRecords(
@@ -391,6 +410,11 @@ writeFileSync(
 - El mismo frasco a otro %, sin cargar hasta que decidas: **${report.conflicts.length}**
 - Sin % en tu lista, a revisar antes de cargar: **${report.noPct.length}**
 - Materiales que no encuentro entre los tuyos: **${report.noMaterial.size}**
+
+## Corregido o apartado por lo que dijiste (2026-12-11)
+
+${Object.entries(DROPPED).map(([b, why]) => `- Fuera ${b}: ${why}.`).join("\n")}
+- El ajenjo al 10 % (BTL-000215) sale del aceite puro, no de la muestra: 9,9981 %, como en la app. El de 1 % (BTL-000373), 0,930143 %.
 
 ## A revisar antes de cargar
 
