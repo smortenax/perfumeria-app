@@ -399,7 +399,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     });
   // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
   const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
-  const { plan, against, poured, lastBottles, pending: toWeigh } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
+  const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
   // What comes from Maese Lab's catalogue, marked in the bar's results (2026-11-14).
   const maese = useMemo(() => maeseKeys(props.data.catalog.materials.values()), [props.data.catalog]);
   const chemical = useMemo(() => new Map(repository.entries.filter((e) => e.tradeName).map((e) => [e.material.key, e.chemicalName])), [repository]);
@@ -833,7 +833,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       {!narrow && (<>{figures}{weighFold}</>)}
 
-      <AddTabs all={plan.length} done={plan.filter((r) => poured.has(r.materialId)).length} plan={
+      <AddTabs all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} plan={
         <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
       <AddBar
         ref={addBar}

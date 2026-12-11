@@ -124,29 +124,37 @@ export interface QueueItem {
   readonly targetUg: Ratio | null;
   /** The pure matter it carries for the batch, in micrograms; null as above. */
   readonly pureUg: Ratio | null;
-  /** Already poured in the formula. */
+  /** Already poured in the formula: what it asked for (nine tenths of it, the scale's way), or anything of it in a plan in drops. */
   readonly done: boolean;
 }
+
+/** Done at nine tenths of the pure matter asked for: a pour a little short of the mark is the step done. */
+const DONE_AT = Ratio.of(9n, 10n);
 
 /**
  * The plan as a queue for the bench: each line with what to weigh, scaled to `batchUg` (the whole mixture as weighed in
  * the plan, bottles with their diluents, goes to that); null keeps the plan's own amounts. A line weighed from another
- * bottle on the bench keeps its pure matter (`targetFor`). Done is what the formula already has.
+ * bottle on the bench keeps its pure matter (`targetFor`). `poured` is the pure matter of each material the formula has
+ * already: the step asks for the rest (2026-12-11: a formula started in the plan's own bottle already has the plan's
+ * pours in it), and is done when it has (nearly) all.
  */
-export function planQueue(catalog: Catalog, rows: readonly PlanRow[], batchUg: bigint | null, poured: ReadonlySet<string>): QueueItem[] {
+export function planQueue(catalog: Catalog, rows: readonly PlanRow[], batchUg: bigint | null, poured: ReadonlyMap<string, Ratio>): QueueItem[] {
   const lines = planLinesOf(catalog, rows);
   const weighed = isWeighedPlan(rows);
   const total = Ratio.sum(lines.filter((l) => l.pending === null && l.massUg !== null).map((l) => Ratio.of(l.massUg!)));
   const k = batchUg === null || total.isZero() ? Ratio.ONE : Ratio.of(batchUg).div(total);
   return lines.map((l) => {
     const counts = weighed && l.pending === null && l.massUg !== null;
+    const has = poured.get(l.key) ?? Ratio.ZERO;
+    const asked = counts ? Ratio.of(l.massUg!).mul(l.fraction!).mul(k) : null;
+    const rest = asked === null ? null : asked.cmp(has) > 0 ? asked.sub(has) : Ratio.ZERO;
     return {
       materialId: l.key,
       name: l.name,
       dilutionId: l.dilutionId,
-      targetUg: counts ? Ratio.of(l.massUg!).mul(k) : null,
-      pureUg: counts ? Ratio.of(l.massUg!).mul(l.fraction!).mul(k) : null,
-      done: poured.has(l.key),
+      targetUg: rest === null ? null : rest.div(l.fraction!),
+      pureUg: rest,
+      done: has.sign() > 0 && (asked === null || has.cmp(asked.mul(DONE_AT)) >= 0),
     };
   });
 }

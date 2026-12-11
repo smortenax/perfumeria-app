@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { createFormula } from "./formulas";
+import { addEvent, createFormula, type NewEvent } from "./formulas";
 import * as local from "./local/schema";
 import type { LocalDb } from "./materials";
 import { copyPlan } from "./plans";
@@ -90,10 +90,17 @@ export async function startFormula(
   db: LocalDb,
   ownerId: string,
   planId: string,
-  input: { readonly name: string; readonly workbenchId: string; readonly batchUg: bigint | null },
+  input: {
+    readonly name: string;
+    readonly workbenchId: string;
+    readonly batchUg: bigint | null;
+    /** In the plan's own bottle (2026-12-11): what the plan weighed, poured in first (planner/plan-pours.ts); none, an empty bottle. */
+    readonly pours?: readonly NewEvent[];
+  },
 ): Promise<string> {
   const plan = await ownPlan(db, ownerId, planId);
   const id = await createFormula(db, ownerId, { name: input.name, workbenchId: input.workbenchId, planId, workBatchUg: input.batchUg, notes: plan.notes ?? "" });
   await copyPlan(db, ownerId, planId, id);
+  for (const pour of input.pours ?? []) await addEvent(db, ownerId, id, pour);
   return id;
 }

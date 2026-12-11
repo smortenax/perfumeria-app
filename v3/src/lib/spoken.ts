@@ -166,6 +166,17 @@ export function isSurePick(results: readonly { readonly folded: readonly string[
   return named(results[0]) && !named(results[1]);
 }
 
+/**
+ * Which chip of a row the words name (2026-12-11: «láudano» waits between your two; «láudano Marruecos» is Harrison
+ * Joseph's): the place of the only chip whose search text has every word, or null while none or several do. The words
+ * and the texts come normalized.
+ */
+export function namedChip(searches: readonly string[], query: string): number | null {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  const named = searches.flatMap((s, i) => (words.length > 0 && words.every((w) => s.includes(w)) ? [i] : []));
+  return named.length === 1 ? named[0] : null;
+}
+
 const ORDINALS: Record<string, number> = { primero: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5 };
 
 /**

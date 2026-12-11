@@ -10,6 +10,7 @@ import { UseYours } from "./UseYours";
 import { editPlanLine } from "../db/plans";
 import { useLastBottles } from "../db/last-bottles";
 import { FromThisPlan, StartFromPlan } from "./StartFromPlan";
+import { planPours } from "./plan-pours";
 
 const t = texts.plans;
 
@@ -84,7 +85,9 @@ export function PlanScreen(props: {
               rows={rows}
               workbenches={data.workbenches}
               started={started}
-              onStart={(input) => startFormula(local.db, local.userId, plan.id, input).then(props.onOpenFormula, props.fail)}
+              onStart={({ sameBottle, ...input }) =>
+                startFormula(local.db, local.userId, plan.id, { ...input, pours: sameBottle ? planPours(data.catalog, rows).pours : [] }).then(props.onOpenFormula, props.fail)
+              }
             />
           ) : (
             <p className="muted">{t.emptyPlan}</p>

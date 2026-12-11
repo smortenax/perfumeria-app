@@ -57,7 +57,7 @@ export function WeighedPlan(props: {
   const [unit] = useMassUnit();
   const [focus, setFocus] = useState<Focus>({ lineId: null, field: "material" });
   const [editing, setEditing] = useState<string | null>(null);
-  const [heard, setHeard] = useState<{ readonly lineId: string | null; readonly text: string; readonly n: number } | null>(null);
+  const [heard, setHeard] = useState<{ readonly lineId: string | null; readonly text: string; readonly n: number; readonly alone?: string } | null>(null);
   const [choose, setChoose] = useState<{ readonly lineId: string | null; readonly index: number; readonly n: number } | null>(null);
   const [said, setSaid] = useState<ReadonlyMap<string, string>>(new Map());
   const [last, setLast] = useState<string | null>(null);
@@ -104,7 +104,9 @@ export function WeighedPlan(props: {
       const place = h && h.lineId === f.lineId ? spokenIndex(text, 10) : null;
       if (place !== null) return setChoose({ lineId: f.lineId, index: place, n: ++count.current });
       if (f.lineId !== null) setEditing(f.lineId);
-      setHeard({ lineId: f.lineId, text, n: ++count.current });
+      // Still in doubt from the last name: this word picks among its options (lib MaterialPicker), or starts anew.
+      const doubt = h && h.lineId === f.lineId ? h.text : null;
+      setHeard(doubt ? { lineId: f.lineId, text: `${doubt} ${text}`, alone: text, n: ++count.current } : { lineId: f.lineId, text, n: ++count.current });
       return;
     }
     const line = lineOf(f.lineId) ?? lastLine;
@@ -253,7 +255,7 @@ function WeighedRow(props: {
   listening: boolean;
   active: (field: Field) => boolean;
   editing: boolean;
-  heard: { readonly text: string; readonly n: number } | null;
+  heard: { readonly text: string; readonly n: number; readonly alone?: string } | null;
   choose: { readonly index: number; readonly n: number } | null;
   optionsFor: (key: string) => readonly PickOption[];
   entries: readonly CatalogEntry[];

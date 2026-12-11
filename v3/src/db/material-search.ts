@@ -28,7 +28,11 @@ export function searchFieldsOf(catalog: Catalog, m: CatalogMaterial): SearchFiel
     abbreviation,
     cas,
     aliases,
-    search: normalize([abbreviation ?? "", ...names, cas, ...m.otherCas, ...(base?.otherCas ?? []), pick((x) => x.species) ?? "", pick((x) => x.inci) ?? ""].join(" ")),
+    // Who sells it and where it is from, so a second word picks among your versions (2026-12-11: «si digo laudo,
+    // que tiene que esperar a que diga, por ejemplo, de Marruecos o de España … o de Harrison Joseph o de Maese Lab»).
+    search: normalize(
+      [abbreviation ?? "", ...names, cas, ...m.otherCas, ...(base?.otherCas ?? []), pick((x) => x.species) ?? "", pick((x) => x.inci) ?? "", m.supplier ?? "", m.house ?? "", m.origin ?? "", m.originRegion ?? ""].join(" "),
+    ),
     folded: names.map(fold),
   };
 }

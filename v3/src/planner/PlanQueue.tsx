@@ -24,13 +24,16 @@ export function usePlanOnBench(
 ): {
   readonly plan: ReturnType<typeof usePlan>;
   readonly against: Against[];
-  readonly poured: ReadonlySet<string>;
+  /** The pure matter of each material the formula has (micrograms). */
+  readonly poured: ReadonlyMap<string, Ratio>;
+  /** The plan's materials whose step is done. */
+  readonly done: ReadonlySet<string>;
   readonly lastBottles: ReadonlyMap<string, string>;
   /** What the plan still has to weigh (V3-125), for the composition's grey lines: its bottle and what to put. */
   readonly pending: readonly PendingLine[];
 } {
   const plan = usePlan(local, formulaId);
-  const poured = useMemo(() => new Set(weighed.filter((w) => w.massUg.sign() > 0).map((w) => w.key)), [weighed]);
+  const poured = useMemo(() => new Map(weighed.filter((w) => w.massUg.sign() > 0).map((w) => [w.key, w.massUg] as const)), [weighed]);
   const against = useMemo(() => {
     if (plan.length === 0) return [];
     // A weighed plan counts by pure matter (planner/lines.ts); a line not weighed yet is left out, never 0.
@@ -38,14 +41,16 @@ export function usePlanOnBench(
     return againstPlan(lines.map((l) => ({ key: l.key, name: l.name, parts: l.parts })), weighed);
   }, [plan, weighed, catalog]);
   // The bottle you weighed last of each material: the add bar starts from it (2026-12-10).
+  const queue = useMemo(() => planQueue(catalog, plan, batchUg, poured), [catalog, plan, batchUg, poured]);
+  const done = useMemo(() => new Set(queue.filter((i) => i.done).map((i) => i.materialId)), [queue]);
   const pending = useMemo(
     () =>
-      planQueue(catalog, plan, batchUg, poured)
+      queue
         .filter((i) => !i.done)
         .map((i) => ({ key: i.materialId, name: i.name, bottle: bottleOptions(catalog, i.materialId).find((b) => b.id === i.dilutionId)?.pill ?? "—", toPut: i.targetUg ? mg(i.targetUg) : null })),
-    [catalog, plan, batchUg, poured],
+    [catalog, queue],
   );
-  return { plan, against, poured, lastBottles: useLastBottles(local), pending };
+  return { plan, against, poured, done, lastBottles: useLastBottles(local), pending };
 }
 
 /** A plan line not weighed yet, as the composition shows it in grey (V3-125). */
@@ -70,7 +75,7 @@ const mg = (ug: Ratio) => `${mgText(ug)} mg`;
 export function PlanSteps(props: {
   catalog: Catalog;
   plan: ReturnType<typeof usePlan>;
-  poured: ReadonlySet<string>;
+  poured: ReadonlyMap<string, Ratio>;
   /** The formula's work batch: the plan is scaled to it; null keeps the plan's amounts. */
   batchUg: bigint | null;
   name: string;

@@ -1,10 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { comboFieldProps, comboKey, optionId } from "../combobox";
 import type { PickOption } from "../db/material-search";
-import type { CatalogEntry } from "../lib/catalog/catalog";
+import { normalize, type CatalogEntry } from "../lib/catalog/catalog";
 import { indexesOf, materialResults, type MaterialResult } from "../lib/catalog/results";
 import { MaterialResultRow } from "./MaterialResultRow";
-import { isSurePick } from "../lib/spoken";
+import { isSurePick, namedChip } from "../lib/spoken";
 import "./MaterialPicker.css";
 
 /**
@@ -36,7 +36,7 @@ export function MaterialPicker(props: {
    * the field as if typed, and taken only when it is sure (lib/spoken.ts isSurePick); otherwise the list waits for a click.
    * `n` tells two dictations of the same word apart.
    */
-  heard?: { readonly text: string; readonly n: number } | null;
+  heard?: { readonly text: string; readonly n: number; readonly alone?: string } | null;
   /** What it starts with written (a line's material, to change it). */
   initialQuery?: string;
   autoFocus?: boolean;
@@ -65,16 +65,29 @@ export function MaterialPicker(props: {
   const active = Math.min(at, Math.max(shown.length - 1, 0));
   const pick = (r: MaterialResult) => props.onPick(r.material.key);
   // A dictated name: written, then taken once its results are drawn, if it is sure.
+  // A second word refines the first (2026-12-11: «que el contexto de la siguiente palabra que diga sea para una de las 3
+  // opciones y no resete el buscador desde cero»): «pachulí» then «Olfatorium». If together they find nothing, the second
+  // word was a new name, and it is searched alone.
   useEffect(() => {
     if (!props.heard) return;
-    setQuery(props.heard.text);
+    const { text, alone } = props.heard;
+    const heard = alone === undefined || materialResults(pool, text, { library: "all", limit: 1 }, indexes).length > 0 ? text : alone;
+    setQuery(heard);
     setAt(0);
     setChips({});
-    checkHeard.current = props.heard.text;
+    checkHeard.current = heard;
   }, [props.heard]);
   useEffect(() => {
     if (checkHeard.current === null || checkHeard.current !== query) return;
     checkHeard.current = null;
+    // A row with chips (your versions of one material, a plant's forms) waits until the words name one of them: «láudano»
+    // waits; «láudano Marruecos» or «láudano Maese» takes it (2026-12-11).
+    const chips = shown.length === 1 ? shown[0].plant?.options : undefined;
+    if (chips && chips.length > 1) {
+      const named = namedChip(chips.map((o) => byKey.get(o.material.key)?.search ?? ""), normalize(query));
+      if (named !== null) pick(chips[named]);
+      return;
+    }
     const entries = shown.map((r) => byKey.get(onChip(r).material.key)).filter((e): e is CatalogEntry => e !== undefined);
     if (isSurePick(entries, query)) pick(onChip(shown[0]));
   });
