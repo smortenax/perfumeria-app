@@ -21,6 +21,7 @@ interface Recognition {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  maxAlternatives: number;
   processLocally?: boolean;
   phrases?: unknown[];
   onresult: ((e: ResultEvent) => void) | null;
@@ -54,7 +55,8 @@ export interface Listening {
  * stops listening after a silence: it is started again until `stop()` is called.
  */
 export async function listen(handlers: {
-  readonly onPhrase: (text: string) => void;
+  /** A finished phrase: the recognizer's best guess, and every guess it offers, best first (lib/vocabulary.ts picks among them). */
+  readonly onPhrase: (text: string, alternatives: readonly string[]) => void;
   readonly onHearing?: (text: string) => void;
   readonly onError?: (error: string) => void;
   readonly onEnd?: () => void;
@@ -92,6 +94,8 @@ export async function listen(handlers: {
     r.lang = lang;
     r.continuous = true;
     r.interimResults = true;
+    // Its other guesses too: the one that says your words may not be its first (2026-12-11).
+    r.maxAlternatives = 5;
     if (local) r.processLocally = true;
     if (weigh && Phrase) {
       try {
@@ -106,7 +110,8 @@ export async function listen(handlers: {
         const result = e.results[i];
         const text = result[0]?.transcript.trim() ?? "";
         if (result.isFinal) {
-          if (text) handlers.onPhrase(text);
+          const alternatives = Array.from({ length: result.length }, (_, k) => result[k]?.transcript.trim() ?? "").filter((a) => a !== "");
+          if (text) handlers.onPhrase(text, alternatives);
         } else hearing += `${text} `;
       }
       handlers.onHearing?.(hearing.trim());

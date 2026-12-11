@@ -2349,3 +2349,24 @@ que en un natural solo casa por CAS?»): «Lo cuenta, como hoy».
 - Un candidato (natural por CAS, CAS en más de un material, CAS de la ficha distinto) cuenta en la vista como hoy; al
   exportar a SHRPA solo valdrán las asignaciones.
 - **Sigue abierto:** dónde viven en SHRPA los datos de olor y física elegidos (opciones A, B y C de la auditoría).
+
+## V3-127 · El plan, en pausa; su dictado pasa a la fórmula y espera tus palabras (decidida por el usuario el 2026-12-11; el cómo es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-11): «si voy a pesar los materiales uno a uno y seleccionar los botes igualmente y
+poniendo los miligramos, directamente tiene más sentido que esté en la parte de fórmula»; «de momento lo de prueba lo
+vamos a dejar como está»; «Lo que sí que quiero que se exporte de la prueba a la fórmula es, obviamente, la parte de
+dictado»; «el dictado donde se describe el material está más abajo que los primeros materiales y entonces todo el rato te
+manda hacia abajo»; «que el dictado de voz esté esperando que yo diga alguna de las palabras que hay en el glosario de
+las cosas que sí que voy a decir, que son básicamente los materiales, las categorías de los materiales, tags como
+español, o si digo, yo que sé, Madagascar … no voy a decir limpiador».
+
+- **El plan (V3-124, V3-125) queda como está, en pausa.** El concepto de prueba se rediseñará más adelante; no se borra
+  nada ni se cambia su pantalla.
+- **(Propuesta de la sesión)** El dictado entra en la barra de añadir del banco, arriba y siempre en el mismo sitio:
+  material → frasco → peso, y el peso dicho se añade. Las mismas órdenes que en el plan.
+- **(Propuesta de la sesión)** El reconocedor del navegador no se puede cerrar a una lista de palabras. Por eso lo que
+  oye se lleva después a tu vocabulario (`lib/vocabulary.ts`): de sus cinco intentos, el que dice más palabras tuyas;
+  cada palabra que no es tuya, a la más cercana por sonido, o fuera; los lugares dichos en español («España»,
+  «Marruecos»), a como los escribe tu biblioteca. Tus nombres siguen pesando en el reconocedor donde Chrome lo permite.
+- **Sigue abierto:** las familias («frutal», «woody») no se buscan todavía en el buscador; dictarlas pide antes que el
+  buscador las entienda.

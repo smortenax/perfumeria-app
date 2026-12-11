@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { dateTime } from "../format/numbers";
 import { texts } from "../i18n/bench";
-import { type BottleChoice, percentCell } from "./bottles";
+import { type BottleChoice, orderedBottles, percentCell } from "./bottles";
 
 const t = texts.addBar;
 /** Boxes in a line before the rest go under «+N». */
@@ -41,9 +41,8 @@ export function BottlePills(props: {
 }) {
   const [more, setMore] = useState(false);
   if (props.bottles === null) return <div className="bottle-pick"><span className="muted small bottle-none">{t.bottlesHere}</span></div>;
-  const factory = props.bottles.find((b) => b.factory);
-  const mine = props.bottles.filter((b) => b !== factory).sort((a, b) => b.fraction.cmp(a.fraction));
-  const ordered = factory ? [factory, ...mine] : mine;
+  const ordered = orderedBottles(props.bottles);
+  const factory = ordered.find((b) => b.factory);
   const atHand = ordered.slice(0, AT_HAND);
   const rest = ordered.slice(AT_HAND);
   const strength = (b: BottleChoice) => `${percentCell(b.fraction)} %`;
