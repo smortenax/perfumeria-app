@@ -1,0 +1,452 @@
+material,material_id,frasco,estado,etiqueta,hecho_de,producto,proveedor,fraccion_propia,disolventes,fracciones_disolvente,pct_real,supuesto,hecho_el,masa_mg
+1-Octen-3-ona,MAT-1-octen-3-ona,BTL-000389,pending,"de fábrica, al 1 %",PRD-1-octen-3-ona-harrison-joseph,PRD-1-octen-3-ona-harrison-joseph,SUP-harrison-joseph,0.01,,,1,,2026-10-16,
+1-Octen-3-ona,MAT-1-octen-3-ona,BTL-000390,active,"al 0,1 %",BTL-000389,PRD-1-octen-3-ona-harrison-joseph,SUP-harrison-joseph,0.1,DIL-dpg,0.9,0.1,,2026-10-16,
+1-Octen-3-ona,MAT-1-octen-3-ona,BTL-000391,active,"al 0,01 %",BTL-000389,PRD-1-octen-3-ona-harrison-joseph,SUP-harrison-joseph,0.01,DIL-dpg,0.99,0.01,,2026-10-16,
+2-Acetilpirazina,MAT-2-acetilpirazina,BTL-000001,active,factory bottle,PRD-2-acetilpirazina-maese-lab,PRD-2-acetilpirazina-maese-lab,SUP-maese-lab,1,,,100,,,
+2-Acetilpirazina,MAT-2-acetilpirazina,BTL-000203,pending,al 1 %,BTL-000001,PRD-2-acetilpirazina-maese-lab,SUP-maese-lab,0.01,DIL-dpg,0.99,1,,2026-10-06,7000
+2-Acetilpirazina,MAT-2-acetilpirazina,BTL-000528,active,at 0.1 %,BTL-000203,PRD-2-acetilpirazina-maese-lab,SUP-maese-lab,0.0966,DIL-dpg,0.9034,0.0966,,2026-12-02,
+2-Hidroxibenzaldehído,MAT-2-hidroxibenzaldehido,BTL-000002,active,de fábrica,PRD-2-hidroxibenzaldehido-perfumiarz,PRD-2-hidroxibenzaldehido-perfumiarz,SUP-perfumiarz,0.1,DIL-ipm,0.9,10,,,
+2-Hidroxibenzaldehído,MAT-2-hidroxibenzaldehido,BTL-000530,active,at 1 %,BTL-000002,PRD-2-hidroxibenzaldehido-perfumiarz,SUP-perfumiarz,0.099756,DIL-ethanol,0.900244,0.99756,,2026-12-03,
+2-metilpirazina,MAT-2-metilpirazina,BTL-000003,active,"de fábrica, al 5 %",PRD-2-metilpirazina-perfumiarz,PRD-2-metilpirazina-perfumiarz,SUP-perfumiarz,0.05,DIL-ipm,0.95,5,,2026-11-23,
+2-metilpirazina,MAT-2-metilpirazina,BTL-000378,active,al 0.5 %,BTL-000003,PRD-2-metilpirazina-perfumiarz,SUP-perfumiarz,0.099257,DIL-ethanol,0.900743,0.496285,,2026-11-26,8070
+"3,4-Xilenol",MAT-3-4-xilenol,BTL-000004,active,de fábrica,PRD-3-4-xilenol-perfumiarz,PRD-3-4-xilenol-perfumiarz,SUP-perfumiarz,0.1,DIL-ipm,0.9,10,,,
+"3,4-Xilenol",MAT-3-4-xilenol,BTL-000204,active,al 1 %,BTL-000004,PRD-3-4-xilenol-perfumiarz,SUP-perfumiarz,0.09968,DIL-ipm,0.90032,0.9968,,2026-10-10,3170
+4-Propilfenol,MAT-4-propilfenol,BTL-000005,active,"de fábrica, al 1 %",PRD-4-propilfenol-harrison-joseph,PRD-4-propilfenol-harrison-joseph,SUP-harrison-joseph,0.01,DIL-dpg,0.99,1,,2026-10-16,
+Absoluto de Tabaco,MAT-absoluto-de-tabaco,BTL-000006,active,"de fábrica, al 10 %",PRD-absoluto-de-tabaco-olfatorium,PRD-absoluto-de-tabaco-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,2026-10-31,
+Aceite de cade (enebro),MAT-aceite-de-cade-enebro,BTL-000007,pending,factory bottle,PRD-aceite-de-cade-enebro-maese-lab,PRD-aceite-de-cade-enebro-maese-lab,SUP-maese-lab,1,,,100,sí,,
+Aceite de cade (enebro),MAT-aceite-de-cade-enebro,BTL-000205,pending,al 1 %,BTL-000007,PRD-aceite-de-cade-enebro-maese-lab,SUP-maese-lab,0.0108,DIL-dpg,0.9892,1.08,sí,2026-09-22,
+Aceite de cade (enebro),MAT-aceite-de-cade-enebro,BTL-000206,pending,"al 7,81 %",BTL-000007,PRD-aceite-de-cade-enebro-maese-lab,SUP-maese-lab,0.078057,DIL-ethanol,0.921943,7.8057,sí,2026-10-11,1832
+Acetato de bencilo,MAT-acetato-de-bencilo,BTL-000008,active,factory bottle,PRD-acetato-de-bencilo-maese-lab,PRD-acetato-de-bencilo-maese-lab,SUP-maese-lab,1,,,100,,,
+Acetato de bencilo,MAT-acetato-de-bencilo,BTL-000207,active,al 10 %,BTL-000008,PRD-acetato-de-bencilo-maese-lab,SUP-maese-lab,0.09987,DIL-ethanol,0.90013,9.987,,2026-11-17,15220
+Acetato de bornilo,MAT-acetato-de-bornilo,BTL-000009,pending,factory bottle,PRD-acetato-de-bornilo-perfumiarz,PRD-acetato-de-bornilo-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Acetato de bornilo,MAT-acetato-de-bornilo,BTL-000327,active,al 20 %,BTL-000009,PRD-acetato-de-bornilo-perfumiarz,SUP-perfumiarz,0.197195,DIL-ethanol,0.802805,19.7195,sí,2026-11-26,8129
+Acetato de estiralilo,MAT-acetato-de-estiralilo,BTL-000010,pending,factory bottle,PRD-acetato-de-estiralilo-perfumiarz,PRD-acetato-de-estiralilo-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Acetato de estiralilo,MAT-acetato-de-estiralilo,BTL-000208,pending,al 10 %,BTL-000010,PRD-acetato-de-estiralilo-perfumiarz,SUP-perfumiarz,0.09942,DIL-dpg,0.90058,9.942,sí,2026-10-07,4999
+Acetato de estiralilo,MAT-acetato-de-estiralilo,BTL-000522,active,at 1 %,BTL-000208,PRD-acetato-de-estiralilo-perfumiarz,SUP-perfumiarz,0.098994,DIL-dpg,0.901006,0.984198,sí,2026-12-02,
+Acetato de feniletilo,MAT-acetato-de-feniletilo,BTL-000011,active,factory bottle,PRD-acetato-de-feniletilo-maese-lab,PRD-acetato-de-feniletilo-maese-lab,SUP-maese-lab,1,,,100,,,
+Acetato de feniletilo,MAT-acetato-de-feniletilo,BTL-000209,pending,al 10 %,BTL-000011,PRD-acetato-de-feniletilo-maese-lab,SUP-maese-lab,0.099952,DIL-ethanol,0.900048,9.9952,,2026-11-17,16648
+Acetato de geranilo,MAT-acetato-de-geranilo,BTL-000012,active,factory bottle,PRD-acetato-de-geranilo-perfumiarz,PRD-acetato-de-geranilo-perfumiarz,SUP-perfumiarz,1,,,100,,,
+Acetato de geranilo,MAT-acetato-de-geranilo,BTL-000210,pending,al 10 %,BTL-000012,PRD-acetato-de-geranilo-perfumiarz,SUP-perfumiarz,0.100066,DIL-dpg,0.899934,10.0066,,2026-10-08,3008
+Acetato de guayilo (palo santo acetilado),MAT-acetato-de-guayilo-palo-santo-acetilado,BTL-000407,active,factory bottle,PRD-acetato-de-guayilo-palo-santo-acetilado-olfatorium,PRD-acetato-de-guayilo-palo-santo-acetilado-olfatorium,SUP-olfatorium,1,,,100,,,
+Acetato de guayilo (palo santo acetilado),MAT-acetato-de-guayilo-palo-santo-acetilado,BTL-000408,active,al 10 %,BTL-000407,PRD-acetato-de-guayilo-palo-santo-acetilado-olfatorium,SUP-olfatorium,0.09869,DIL-dpg,0.90131,9.869,,2026-10-31,4641
+Acetato de isobutilo,MAT-acetato-de-isobutilo,BTL-000013,active,factory bottle,PRD-acetato-de-isobutilo-harrison-joseph,PRD-acetato-de-isobutilo-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+Acetato de isobutilo,MAT-acetato-de-isobutilo,BTL-000211,active,al 10 %,BTL-000013,PRD-acetato-de-isobutilo-harrison-joseph,SUP-harrison-joseph,0.1002,DIL-dpg,0.8998,10.02,,2026-10-16,2056
+Acetato de isobutilo,MAT-acetato-de-isobutilo,BTL-000212,active,al 1 %,BTL-000013,PRD-acetato-de-isobutilo-harrison-joseph,SUP-harrison-joseph,0.009991,DIL-dpg,0.990009,0.9991,,2026-10-16,4444
+Acetato de linalilo,MAT-acetato-de-linalilo,BTL-000014,pending,factory bottle,PRD-acetato-de-linalilo-perfumiarz,PRD-acetato-de-linalilo-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Acetato de linalilo,MAT-acetato-de-linalilo,BTL-000213,pending,al 10 %,BTL-000014,PRD-acetato-de-linalilo-perfumiarz,SUP-perfumiarz,0.099803,DIL-ethanol,0.900197,9.9803,sí,2026-11-17,15200
+Acetato de terpinilo,MAT-acetato-de-terpinilo,BTL-000015,pending,factory bottle,PRD-acetato-de-terpinilo-perfumiarz,PRD-acetato-de-terpinilo-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Acetato de terpinilo,MAT-acetato-de-terpinilo,BTL-000214,pending,al 10 %,BTL-000015,PRD-acetato-de-terpinilo-perfumiarz,SUP-perfumiarz,0.099662,DIL-ethanol,0.900338,9.9662,sí,2026-10-28,3552
+Alcohol Feniletílico,MAT-alcohol-feniletilico,BTL-000017,pending,factory bottle,PRD-alcohol-feniletilico-olfatorium,PRD-alcohol-feniletilico-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Alcohol Feniletílico,MAT-alcohol-feniletilico,BTL-000518,active,at 10 %,PRD-alcohol-feniletilico-olfatorium,PRD-alcohol-feniletilico-olfatorium,SUP-olfatorium,0.113309,DIL-ethanol,0.886691,11.3309,,2026-12-02,
+Aldambre,MAT-aldambre,BTL-000018,pending,factory bottle,PRD-aldambre-perfumiarz,PRD-aldambre-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Aldambre,MAT-aldambre,BTL-000216,pending,al 10 %,BTL-000018,PRD-aldambre-perfumiarz,SUP-perfumiarz,0.099221,DIL-dpg,0.900779,9.9221,sí,2026-10-07,5009
+Aldehído alfa-hexil cinámico,MAT-aldehido-alfa-hexil-cinamico,BTL-000019,active,factory bottle,PRD-aldehido-alfa-hexil-cinamico-maese-lab,PRD-aldehido-alfa-hexil-cinamico-maese-lab,SUP-maese-lab,1,,,100,,,
+Aldehído alfa-hexil cinámico,MAT-aldehido-alfa-hexil-cinamico,BTL-000510,active,al 10 %,PRD-aldehido-alfa-hexil-cinamico-maese-lab,PRD-aldehido-alfa-hexil-cinamico-maese-lab,SUP-maese-lab,0.09998,DIL-ethanol,0.90002,9.998,,2026-11-17,15073
+Aldehído benzoico (benzaldehído),MAT-aldehido-benzoico-benzaldehido,BTL-000020,active,factory bottle,PRD-aldehido-benzoico-benzaldehido-olfatorium,PRD-aldehido-benzoico-benzaldehido-olfatorium,SUP-olfatorium,1,,,100,,,
+Aldehído benzoico (benzaldehído),MAT-aldehido-benzoico-benzaldehido,BTL-000217,active,al 10 %,BTL-000020,PRD-aldehido-benzoico-benzaldehido-olfatorium,SUP-olfatorium,0.09513,DIL-dpg,0.90487,9.513,,2026-10-10,1787
+Aldehído C10 (decanal),MAT-aldehido-c10-decanal,BTL-000021,active,factory bottle,PRD-aldehido-c10-decanal-olfatorium,PRD-aldehido-c10-decanal-olfatorium,SUP-olfatorium,1,,,100,,,
+Aldehído C10 (decanal),MAT-aldehido-c10-decanal,BTL-000218,active,al 10 %,BTL-000021,PRD-aldehido-c10-decanal-olfatorium,SUP-olfatorium,0.09908,DIL-dpg,0.90092,9.908,,2026-10-10,2069
+Aldehído C11 MOA,MAT-aldehido-c11-moa,BTL-000022,pending,factory bottle,PRD-aldehido-c11-moa-perfumiarz,PRD-aldehido-c11-moa-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Aldehído C11 MOA,MAT-aldehido-c11-moa,BTL-000219,pending,al 1 %,BTL-000022,PRD-aldehido-c11-moa-perfumiarz,SUP-perfumiarz,0.010427,DIL-dpg,0.989573,1.0427,sí,2026-10-07,2014
+Aldehído C12 láurico,MAT-aldehido-c12-laurico,BTL-000023,active,factory bottle,PRD-aldehido-c12-laurico-maese-lab,PRD-aldehido-c12-laurico-maese-lab,SUP-maese-lab,1,,,100,,,
+Aldehído C12 láurico,MAT-aldehido-c12-laurico,BTL-000220,pending,"al 2,24 %",BTL-000023,PRD-aldehido-c12-laurico-maese-lab,SUP-maese-lab,0.022365,DIL-dpg,0.977635,2.2365,,2026-11-17,5455
+Aldehído C12 MNA,MAT-aldehido-c12-mna,BTL-000024,active,factory bottle,PRD-aldehido-c12-mna-olfatorium,PRD-aldehido-c12-mna-olfatorium,SUP-olfatorium,1,,,100,,,
+Aldehído C12 MNA,MAT-aldehido-c12-mna,BTL-000221,active,al 10 %,BTL-000024,PRD-aldehido-c12-mna-olfatorium,SUP-olfatorium,0.09925,DIL-dpg,0.90075,9.925,,2026-10-10,1723
+Aldehído C12 MNA,MAT-aldehido-c12-mna,BTL-000535,active,at 1 %,BTL-000221,PRD-aldehido-c12-mna-olfatorium,SUP-olfatorium,0.097203,DIL-dpg,0.902797,0.96474,,2026-12-03,
+Aldehído C14 (gamma-undecalactona),MAT-aldehido-c14-gamma-undecalactona,BTL-000025,active,factory bottle,PRD-aldehido-c14-gamma-undecalactona-maese-lab,PRD-aldehido-c14-gamma-undecalactona-maese-lab,SUP-maese-lab,1,,,100,,,
+Aldehído C14 (gamma-undecalactona),MAT-aldehido-c14-gamma-undecalactona,BTL-000222,active,al 10 %,BTL-000025,PRD-aldehido-c14-gamma-undecalactona-maese-lab,SUP-maese-lab,0.0994,DIL-dpg,0.9006,9.94,,2026-09-23,
+Aldehído C18 (gamma-nonalactona),MAT-aldehido-c18-gamma-nonalactona,BTL-000026,active,factory bottle,PRD-aldehido-c18-gamma-nonalactona-maese-lab,PRD-aldehido-c18-gamma-nonalactona-maese-lab,SUP-maese-lab,1,,,100,,,
+Aldehído C18 (gamma-nonalactona),MAT-aldehido-c18-gamma-nonalactona,BTL-000223,active,al 10 %,BTL-000026,PRD-aldehido-c18-gamma-nonalactona-maese-lab,SUP-maese-lab,0.0998,DIL-dpg,0.9002,9.98,,2026-09-23,
+Alfa-pineno,MAT-alfa-pineno,BTL-000027,active,factory bottle,PRD-alfa-pineno-maese-lab,PRD-alfa-pineno-maese-lab,SUP-maese-lab,1,,,95,,,
+Alfa-pineno,MAT-alfa-pineno,BTL-000224,pending,al 10 %,BTL-000027,PRD-alfa-pineno-maese-lab,SUP-maese-lab,0.09986,DIL-ethanol,0.90014,9.4867,,2026-11-17,3565
+Allyl Amyl Glycolate,MAT-allyl-amyl-glycolate,BTL-000028,active,factory bottle,PRD-allyl-amyl-glycolate-olfatorium,PRD-allyl-amyl-glycolate-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,,
+Allyl Amyl Glycolate,MAT-allyl-amyl-glycolate,BTL-000225,pending,al 10 %,BTL-000028,PRD-allyl-amyl-glycolate-olfatorium,SUP-olfatorium,,,,,,,
+Allyl Amyl Glycolate,MAT-allyl-amyl-glycolate,BTL-000226,active,al 1 %,BTL-000028,PRD-allyl-amyl-glycolate-olfatorium,SUP-olfatorium,0.0996,DIL-dpg,0.9004,0.996,,2026-09-23,
+Amber Xtreme,MAT-amber-xtreme,BTL-000030,pending,factory bottle,PRD-amber-xtreme-perfumiarz,PRD-amber-xtreme-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Amber Xtreme,MAT-amber-xtreme,BTL-000328,active,al 1 %,BTL-000030,PRD-amber-xtreme-perfumiarz,SUP-perfumiarz,0.0125,DIL-ethanol,0.9875,1.25,sí,2026-11-26,8080
+Ambermor,MAT-ambermor,BTL-000031,active,factory bottle,PRD-ambermor-maese-lab,PRD-ambermor-maese-lab,SUP-maese-lab,1,,,100,,,
+Ambermor,MAT-ambermor,BTL-000227,pending,al 5 %,BTL-000031,PRD-ambermor-maese-lab,SUP-maese-lab,0.05,DIL-ethanol,0.95,5,,2026-09-23,
+Ambermor,MAT-ambermor,BTL-000228,pending,al 5 %,BTL-000031,PRD-ambermor-maese-lab,SUP-maese-lab,0.05,DIL-ethanol,0.95,5,,2026-09-23,
+Ambermor,MAT-ambermor,BTL-000375,pending,as bought,PRD-ambroxan-perfumiarz,PRD-ambroxan-perfumiarz,SUP-perfumiarz,1,,,100,sí,2026-11-19,5000
+Ambermor,MAT-ambermor,BTL-000376,pending,as bought,PRD-ambrox-super-perfumiarz,PRD-ambrox-super-perfumiarz,SUP-perfumiarz,1,,,100,sí,2026-11-19,10000
+Ambermor,MAT-ambermor,BTL-000379,active,al 5 %,BTL-000376,PRD-ambrox-super-perfumiarz,SUP-perfumiarz,0.048528,DIL-ethanol,0.951472,4.8528,sí,2026-11-25,15558
+Ambermor,MAT-ambermor,BTL-000380,active,al 5 %,BTL-000375,PRD-ambroxan-perfumiarz,SUP-perfumiarz,0.049409,DIL-ethanol,0.950591,4.9409,sí,2026-11-25,15220
+Ambermor,MAT-ambermor,BTL-000507,active,at 5 %,PRD-ambermor-maese-lab,PRD-ambermor-maese-lab,SUP-maese-lab,0.049993,DIL-ethanol,0.950007,4.9993,,2026-11-11,
+Ambrarome,MAT-ambrarome,BTL-000032,pending,"de fábrica, al 50 %",PRD-ambrarome-perfumiarz,PRD-ambrarome-perfumiarz,SUP-perfumiarz,0.5,DIL-dpg,0.5,50,,,
+Ambrarome,MAT-ambrarome,BTL-000229,pending,al 10 %,BTL-000032,PRD-ambrarome-perfumiarz,SUP-perfumiarz,0.197102,DIL-dpg,0.802898,9.8551,,2026-10-26,4693
+Ambrarome,MAT-ambrarome,BTL-000374,depleted,al 1 %,BTL-000229,PRD-ambrarome-perfumiarz,SUP-perfumiarz,0.10146,DIL-dpg,0.89854,0.999898,,2026-11-11,
+Ambrarome,MAT-ambrarome,BTL-000508,active,at 1 %,BTL-000229,PRD-ambrarome-perfumiarz,SUP-perfumiarz,0.10146,DIL-dpg,0.89854,0.999898,,2026-11-11,
+"Ambreta, tintura comercial",MAT-ambreta-tintura-comercial,BTL-000033,active,factory bottle,PRD-ambreta-tintura-comercial-maese-lab,PRD-ambreta-tintura-comercial-maese-lab,SUP-maese-lab,1,,,100,,,
+Ambrettolide,MAT-ambrettolide,BTL-000034,pending,factory bottle,PRD-ambrettolide-perfumiarz,PRD-ambrettolide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ambrettolide,MAT-ambrettolide,BTL-000230,pending,al 10 %,BTL-000034,PRD-ambrettolide-perfumiarz,SUP-perfumiarz,0.10081,DIL-dpg,0.89919,10.081,sí,2026-10-07,9017
+Ambrinol S,MAT-ambrinol-s,BTL-000035,pending,factory bottle,PRD-ambrinol-s-perfumiarz,PRD-ambrinol-s-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ambrinol S,MAT-ambrinol-s,BTL-000231,pending,al 10 %,BTL-000035,PRD-ambrinol-s-perfumiarz,SUP-perfumiarz,0.100089,DIL-dpg,0.899911,10.0089,sí,2026-10-07,9002
+Ambrinol S,MAT-ambrinol-s,BTL-000232,pending,al 1 %,BTL-000231,PRD-ambrinol-s-perfumiarz,SUP-perfumiarz,0.099884,DIL-dpg,0.900116,0.999729,sí,2026-10-10,18111
+Ambrocenide,MAT-ambrocenide,BTL-000036,pending,factory bottle,PRD-ambrocenide-perfumiarz,PRD-ambrocenide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ambrocenide,MAT-ambrocenide,BTL-000329,active,al 2 %,BTL-000036,PRD-ambrocenide-perfumiarz,SUP-perfumiarz,0.019908,DIL-ethanol,0.980092,1.9908,sí,2026-11-25,15270
+Ambrostar,MAT-ambrostar,BTL-000037,pending,factory bottle,PRD-ambrostar-perfumiarz,PRD-ambrostar-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ambrostar,MAT-ambrostar,BTL-000330,pending,al 2 %,BTL-000516,PRD-ambrostar-perfumiarz,SUP-perfumiarz,,,,,,2026-11-25,
+Ambrostar,MAT-ambrostar,BTL-000516,active,at 40 %,PRD-ambrostar-perfumiarz,PRD-ambrostar-perfumiarz,SUP-perfumiarz,0.395349,DIL-ethanol,0.604651,39.5349,,2026-11-25,
+Ambrox DL,MAT-ambrox-dl,BTL-000038,pending,factory bottle,PRD-ambrox-dl-perfumiarz,PRD-ambrox-dl-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ambrox DL,MAT-ambrox-dl,BTL-000331,active,al 2 %,BTL-000038,PRD-ambrox-dl-perfumiarz,SUP-perfumiarz,0.019903,DIL-ethanol,0.980097,1.9903,sí,2026-11-25,15073
+Antranilato de metilo,MAT-antranilato-de-metilo,BTL-000039,active,factory bottle,PRD-antranilato-de-metilo-maese-lab,PRD-antranilato-de-metilo-maese-lab,SUP-maese-lab,1,,,100,,,
+Antranilato de metilo,MAT-antranilato-de-metilo,BTL-000233,active,al 10 %,BTL-000039,PRD-antranilato-de-metilo-maese-lab,SUP-maese-lab,0.09857,DIL-dpg,0.90143,9.857,,2026-10-10,4403
+Artemisa V (Artemisia vulgaris),MAT-artemisa-artemisia-vulgaris-aceite-esencial,BTL-000040,active,factory bottle,PRD-artemisa-artemisia-vulgaris-aceite-esencial-maese-lab,PRD-artemisa-artemisia-vulgaris-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,,,
+Artemisa V (Artemisia vulgaris),MAT-artemisa-artemisia-vulgaris-aceite-esencial,BTL-000234,active,al 10 %,BTL-000040,PRD-artemisa-artemisia-vulgaris-aceite-esencial-maese-lab,SUP-maese-lab,0.09997,DIL-dpg,0.90003,9.997,,2026-10-10,4001
+Auranone,MAT-auranone,BTL-000041,pending,factory bottle,PRD-auranone-perfumiarz,PRD-auranone-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Auranone,MAT-auranone,BTL-000235,pending,al 20 %,BTL-000041,PRD-auranone-perfumiarz,SUP-perfumiarz,0.201191,DIL-ethanol,0.798809,20.1191,sí,2026-10-07,1511
+Auranone,MAT-auranone,BTL-000236,pending,al 20 %,BTL-000041,PRD-auranone-perfumiarz,SUP-perfumiarz,0.199967,DIL-ethanol,0.800033,19.9967,sí,2026-10-26,18143
+Aurantiol,MAT-aurantiol,BTL-000042,active,factory bottle,PRD-aurantiol-maese-lab,PRD-aurantiol-maese-lab,SUP-maese-lab,1,,,100,,,
+Aurantiol,MAT-aurantiol,BTL-000237,pending,al 50 %,BTL-000042,PRD-aurantiol-maese-lab,SUP-maese-lab,0.498725,DIL-ethanol,0.501275,49.8725,,2026-11-17,8237
+Aurantiol,MAT-aurantiol,BTL-000514,active,al 10 %,BTL-000237,PRD-aurantiol-maese-lab,SUP-maese-lab,0.200223,DIL-ethanol,0.799777,9.98562,,2026-11-19,8076
+Bergamota sin bergaptenos,MAT-bergamota-sin-bergaptenos,BTL-000044,pending,factory bottle,PRD-bergamota-sin-bergaptenos-olfatorium,PRD-bergamota-sin-bergaptenos-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Bergamota sin bergaptenos,MAT-bergamota-sin-bergaptenos,BTL-000238,pending,al 25 %,BTL-000044,PRD-bergamota-sin-bergaptenos-olfatorium,SUP-olfatorium,0.249717,DIL-ethanol,0.750283,24.9717,sí,2026-10-28,15021
+Black Agar 296985,MAT-black-agar-296985,BTL-000045,pending,factory bottle,PRD-black-agar-296985-perfumiarz,PRD-black-agar-296985-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Black Agar 296985,MAT-black-agar-296985,BTL-000239,pending,al 25 %,BTL-000045,PRD-black-agar-296985-perfumiarz,SUP-perfumiarz,0.24728,DIL-dpg,0.75272,24.728,sí,2026-10-08,4044
+Boisambrene Forte,MAT-boisambrene-forte,BTL-000046,active,factory bottle,PRD-boisambrene-forte-maese-lab,PRD-boisambrene-forte-maese-lab,SUP-maese-lab,1,,,100,,,
+Boisambrene Forte,MAT-boisambrene-forte,BTL-000240,pending,al 10 %,BTL-000046,PRD-boisambrene-forte-maese-lab,SUP-maese-lab,0.099281,DIL-dpg,0.900719,9.9281,,2026-10-31,9317
+"Bálsamo de Tolú, resinoide",MAT-balsamo-de-tolu-resinoide,BTL-000043,pending,factory bottle,PRD-balsamo-de-tolu-resinoide-perfumiarz,PRD-balsamo-de-tolu-resinoide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Bálsamo de Tolú, resinoide",MAT-balsamo-de-tolu-resinoide,BTL-000396,active,al 40 %,BTL-000043,PRD-balsamo-de-tolu-resinoide-perfumiarz,SUP-perfumiarz,0.4,DIL-dpg;DIL-ethanol,0.4048;0.1952,40,sí,2026-10-07,12500
+"Cacao, absoluto",MAT-cacao-absoluto,BTL-000047,active,"de fábrica, al 10 %",PRD-cacao-absoluto-maese-lab,PRD-cacao-absoluto-maese-lab,SUP-maese-lab,0.1,DIL-ethanol,0.9,10,,2026-10-31,
+"Café, absoluto",MAT-cafe-absoluto,BTL-000048,pending,factory bottle,PRD-cafe-absoluto-perfumiarz,PRD-cafe-absoluto-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Café, absoluto",MAT-cafe-absoluto,BTL-000332,active,al 10 %,BTL-000048,PRD-cafe-absoluto-perfumiarz,SUP-perfumiarz,0.099231,DIL-ethanol,0.900769,9.9231,sí,2026-11-26,8193
+Calone,MAT-calone,BTL-000049,active,factory bottle,PRD-calone-perfumiarz,PRD-calone-perfumiarz,SUP-perfumiarz,1,,,100,,,
+Calone,MAT-calone,BTL-000241,pending,al 10 %,BTL-000049,PRD-calone-perfumiarz,SUP-perfumiarz,0.1,DIL-dpg,0.9,10,,2026-10-07,5000
+Calone,MAT-calone,BTL-000527,active,at 1 %,BTL-000241,PRD-calone-perfumiarz,SUP-perfumiarz,0.09966,DIL-dpg,0.90034,0.9966,,2026-12-02,
+"Canela de Ceilán, aceite esencial de corteza",MAT-canela-de-ceilan-aceite-esencial-de-corteza,BTL-000050,active,factory bottle,PRD-canela-de-ceilan-aceite-esencial-de-corteza-maese-lab,PRD-canela-de-ceilan-aceite-esencial-de-corteza-maese-lab,SUP-maese-lab,1,,,100,,,
+"Canela de Ceilán, aceite esencial de corteza",MAT-canela-de-ceilan-aceite-esencial-de-corteza,BTL-000242,active,al 10 %,BTL-000050,PRD-canela-de-ceilan-aceite-esencial-de-corteza-maese-lab,SUP-maese-lab,0.09822,DIL-dpg,0.90178,9.822,,2026-10-10,2189
+"Canela, tintura comercial",MAT-canela-tintura-comercial,BTL-000051,active,factory bottle,PRD-canela-tintura-comercial-maese-lab,PRD-canela-tintura-comercial-maese-lab,SUP-maese-lab,1,,,100,,,
+"Cardamomo verde, tintura comercial",MAT-cardamomo-verde-tintura-comercial,BTL-000052,active,factory bottle,PRD-cardamomo-verde-tintura-comercial-maese-lab,PRD-cardamomo-verde-tintura-comercial-maese-lab,SUP-maese-lab,1,,,100,,,
+"Cardamomo verde, tintura comercial",MAT-cardamomo-verde-tintura-comercial,BTL-000243,pending,al 20 %,BTL-000052,PRD-cardamomo-verde-tintura-comercial-maese-lab,SUP-maese-lab,0.195056,DIL-ethanol,0.804944,19.5056,,2026-10-26,4086
+"Cardamomo villoso, tintura comercial",MAT-cardamomo-villoso-tintura-comercial,BTL-000053,active,factory bottle,PRD-cardamomo-villoso-tintura-comercial-maese-lab,PRD-cardamomo-villoso-tintura-comercial-maese-lab,SUP-maese-lab,1,,,100,,,
+Cashmeran,MAT-cashmeran,BTL-000054,active,al 50 %,PRD-cashmeran-maese-lab,PRD-cashmeran-maese-lab,SUP-maese-lab,0.5,DIL-dpg,0.5,50,,,
+Cashmeran,MAT-cashmeran,BTL-000244,active,al 10 %,BTL-000054,PRD-cashmeran-maese-lab,SUP-maese-lab,0.2004,DIL-dpg,0.7996,10.02,,2026-09-23,
+Cassis Base 345 B,MAT-cassis-base-345-b,BTL-000055,pending,factory bottle,PRD-cassis-base-345-b-perfumiarz,PRD-cassis-base-345-b-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Cassis Base 345 B,MAT-cassis-base-345-b,BTL-000245,pending,al 10 %,BTL-000055,PRD-cassis-base-345-b-perfumiarz,SUP-perfumiarz,0.099841,DIL-dpg,0.900159,9.9841,sí,2026-10-07,5018
+Castoreum,MAT-castoreum,BTL-000057,active,de fábrica,PRD-castoreum-maese-lab,PRD-castoreum-maese-lab,SUP-maese-lab,0.2,DIL-ethanol,0.8,20,,,
+Castoreum,MAT-castoreum,BTL-000247,active,al 1 %,BTL-000057,PRD-castoreum-maese-lab,SUP-maese-lab,0.0488,DIL-ethanol,0.9512,0.976,,2026-09-23,
+Castóreo sintético,MAT-castoreo-sintetico,BTL-000056,pending,factory bottle,PRD-castoreo-sintetico-perfumiarz,PRD-castoreo-sintetico-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Castóreo sintético,MAT-castoreo-sintetico,BTL-000246,pending,al 10 %,BTL-000056,PRD-castoreo-sintetico-perfumiarz,SUP-perfumiarz,0.099983,DIL-dpg,0.900017,9.9983,sí,2026-10-07,18003
+Cedramber,MAT-cedramber,BTL-000058,pending,factory bottle,PRD-cedramber-perfumiarz,PRD-cedramber-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Cedramber,MAT-cedramber,BTL-000248,pending,al 10 %,BTL-000058,PRD-cedramber-perfumiarz,SUP-perfumiarz,0.100237,DIL-ethanol,0.899763,10.0237,sí,2026-10-31,8021
+Cedro Atlas,MAT-cedro-atlas,BTL-000059,pending,factory bottle,PRD-cedro-atlas-olfatorium,PRD-cedro-atlas-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Cedro Atlas,MAT-cedro-atlas,BTL-000249,pending,al 20 %,BTL-000059,PRD-cedro-atlas-olfatorium,SUP-olfatorium,0.19979,DIL-ethanol,0.80021,19.979,sí,2026-10-28,15221
+"Cedro chino, aceite esencial",MAT-cedro-chino-aceite-esencial,BTL-000060,active,factory bottle,PRD-cedro-chino-aceite-esencial-maese-lab,PRD-cedro-chino-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,,,
+"Cedro chino, aceite esencial",MAT-cedro-chino-aceite-esencial,BTL-000250,active,al 20 %,BTL-000060,PRD-cedro-chino-aceite-esencial-maese-lab,SUP-maese-lab,0.1999,DIL-ethanol,0.8001,19.99,,2026-10-28,15164
+Cetona de frambuesa,MAT-cetona-de-frambuesa,BTL-000061,active,factory bottle,PRD-cetona-de-frambuesa-maese-lab,PRD-cetona-de-frambuesa-maese-lab,SUP-maese-lab,1,,,100,,,
+Cetona de frambuesa,MAT-cetona-de-frambuesa,BTL-000251,pending,al 10 %,BTL-000061,PRD-cetona-de-frambuesa-maese-lab,SUP-maese-lab,0.099728,DIL-ethanol,0.900272,9.9728,,2026-11-17,8814
+Cilantro,MAT-cilantro,BTL-000062,pending,factory bottle,PRD-cilantro-olfatorium,PRD-cilantro-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Cilantro,MAT-cilantro,BTL-000252,pending,al 10 %,BTL-000062,PRD-cilantro-olfatorium,SUP-olfatorium,0.099753,DIL-ethanol,0.900247,9.9753,sí,2026-11-17,3649
+Cinamato de metilo,MAT-cinamato-de-metilo,BTL-000063,pending,factory bottle,PRD-cinamato-de-metilo-perfumiarz,PRD-cinamato-de-metilo-perfumiarz,SUP-perfumiarz,0.5,,,50,,,
+Cinnamalva,MAT-cinnamalva,BTL-000064,active,"de fábrica, al 50 %",PRD-cinnamalva-perfumiarz,PRD-cinnamalva-perfumiarz,SUP-perfumiarz,0.5,DIL-dpg,0.5,50,,2026-11-23,
+Cinnamalva,MAT-cinnamalva,BTL-000381,active,al 10 %,BTL-000064,PRD-cinnamalva-perfumiarz,SUP-perfumiarz,0.199282,DIL-ethanol,0.800718,9.9641,,2026-11-26,8074
+Cinnamalva,MAT-cinnamalva,BTL-000533,active,at 1 %,BTL-000381,PRD-cinnamalva-perfumiarz,SUP-perfumiarz,0.098905,DIL-ethanol,0.901095,0.985499,,2026-12-03,
+cis-3-Hexenol,MAT-cis-3-hexenol,BTL-000065,pending,factory bottle,PRD-cis-3-hexenol-perfumiarz,PRD-cis-3-hexenol-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+cis-3-Hexenol,MAT-cis-3-hexenol,BTL-000253,pending,al 10 %,BTL-000065,PRD-cis-3-hexenol-perfumiarz,SUP-perfumiarz,0.100464,DIL-dpg,0.899536,10.0464,sí,2026-10-07,3016
+Citronelol 96 %,MAT-citronelol-96,BTL-000066,active,factory bottle,PRD-citronelol-96-maese-lab,PRD-citronelol-96-maese-lab,SUP-maese-lab,1,,,96,,,
+Citronelol 96 %,MAT-citronelol-96,BTL-000254,pending,al 10 %,BTL-000066,PRD-citronelol-96-maese-lab,SUP-maese-lab,0.099684,DIL-ethanol,0.900316,9.56966,,2026-11-17,8216
+Clearwood,MAT-clearwood,BTL-000067,active,factory bottle,PRD-clearwood-maese-lab,PRD-clearwood-maese-lab,SUP-maese-lab,1,,,100,,,
+Clearwood,MAT-clearwood,BTL-000255,pending,al 10 %,BTL-000067,PRD-clearwood-maese-lab,SUP-maese-lab,0.098297,DIL-ethanol,0.901703,9.8297,,2026-10-26,3876
+Cocoa Thiazole,MAT-cocoa-thiazole,BTL-000068,active,"de fábrica, al 10 %",PRD-cocoa-thiazole-perfumiarz,PRD-cocoa-thiazole-perfumiarz,SUP-perfumiarz,0.1,DIL-ipm,0.9,10,,2026-11-23,
+Cocoa Thiazole,MAT-cocoa-thiazole,BTL-000382,active,al 0.5 %,BTL-000068,PRD-cocoa-thiazole-perfumiarz,SUP-perfumiarz,0.049662,DIL-ethanol,0.950338,0.49662,,2026-11-26,8135
+Cuir 17500,MAT-cuir-17500,BTL-000069,pending,factory bottle,PRD-cuir-17500-perfumiarz,PRD-cuir-17500-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Cuir 17500,MAT-cuir-17500,BTL-000333,active,al 10 %,BTL-000069,PRD-cuir-17500-perfumiarz,SUP-perfumiarz,0.099029,DIL-ethanol,0.900971,9.9029,sí,2026-11-25,15238
+Cumarina natural,MAT-cumarina-natural,BTL-000070,active,factory bottle,PRD-cumarina-natural-maese-lab,PRD-cumarina-natural-maese-lab,SUP-maese-lab,1,,,100,,,
+Cumarina natural,MAT-cumarina-natural,BTL-000256,pending,al 10 %,BTL-000070,PRD-cumarina-natural-maese-lab,SUP-maese-lab,,,,,,2026-09-23,
+Cumarina natural,MAT-cumarina-natural,BTL-000506,active,at 10 %,PRD-cumarina-natural-maese-lab,PRD-cumarina-natural-maese-lab,SUP-maese-lab,0.09964,DIL-ethanol,0.90036,9.964,,2026-11-11,
+Cumin Nitrile,MAT-cumin-nitrile,BTL-000392,pending,"de fábrica, al 10 %",PRD-cumin-nitrile-harrison-joseph,PRD-cumin-nitrile-harrison-joseph,SUP-harrison-joseph,0.1,,,10,,2026-10-16,
+Cumin Nitrile,MAT-cumin-nitrile,BTL-000393,active,al 1 %,BTL-000392,PRD-cumin-nitrile-harrison-joseph,SUP-harrison-joseph,0.1,DIL-dpg,0.9,1,,2026-10-16,
+"Cypriol (nagarmotha), aceite esencial",MAT-cypriol-nagarmotha-aceite-esencial,BTL-000071,active,factory bottle,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+"Cypriol (nagarmotha), aceite esencial",MAT-cypriol-nagarmotha-aceite-esencial,BTL-000257,active,al 50 %,BTL-000071,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,SUP-harrison-joseph,0.5,DIL-ipm,0.5,50,,2026-10-16,3300
+"Cypriol (nagarmotha), aceite esencial",MAT-cypriol-nagarmotha-aceite-esencial,BTL-000258,active,al 10 %,BTL-000071,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,SUP-harrison-joseph,0.1,DIL-ipm,0.9,10,,2026-10-16,3300
+"Cypriol (nagarmotha), aceite esencial",MAT-cypriol-nagarmotha-aceite-esencial,BTL-000505,active,at 50 %,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,PRD-cypriol-nagarmotha-aceite-esencial-harrison-joseph,SUP-harrison-joseph,0.5,DIL-ipm,0.5,50,,2026-10-23,
+Dartanol,MAT-dartanol,BTL-000072,active,factory bottle,PRD-dartanol-maese-lab,PRD-dartanol-maese-lab,SUP-maese-lab,1,,,100,,,
+Dartanol,MAT-dartanol,BTL-000259,active,al 50 %,BTL-000072,PRD-dartanol-maese-lab,SUP-maese-lab,0.4692,DIL-ethanol,0.5308,46.92,,2026-10-26,10679
+Datilat,MAT-datilat,BTL-000073,pending,factory bottle,PRD-datilat-perfumiarz,PRD-datilat-perfumiarz,SUP-perfumiarz,0.01,,,1,,,
+Decanoato de etilo,MAT-decanoato-de-etilo,BTL-000074,active,factory bottle,PRD-decanoato-de-etilo-harrison-joseph,PRD-decanoato-de-etilo-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+Decanoato de etilo,MAT-decanoato-de-etilo,BTL-000260,active,al 10 %,BTL-000074,PRD-decanoato-de-etilo-harrison-joseph,SUP-harrison-joseph,0.0996,DIL-ethanol,0.9004,9.96,,2026-11-17,8092
+Delta-decalactona,MAT-delta-decalactona,BTL-000075,pending,factory bottle,PRD-delta-decalactona-perfumiarz,PRD-delta-decalactona-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Delta-decalactona,MAT-delta-decalactona,BTL-000334,active,al 2 %,BTL-000075,PRD-delta-decalactona-perfumiarz,SUP-perfumiarz,0.020066,DIL-ethanol,0.979934,2.0066,sí,2026-11-25,15748
+Dewfruit TEC,MAT-dewfruit-tec,BTL-000076,pending,factory bottle,PRD-dewfruit-tec-perfumiarz,PRD-dewfruit-tec-perfumiarz,SUP-perfumiarz,0.1,,,10,,,
+Dihydromyrcenol,MAT-dihydromyrcenol,BTL-000077,active,de fábrica,PRD-dihydromyrcenol-olfatorium,PRD-dihydromyrcenol-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,,
+Diphenyl Oxide,MAT-diphenyl-oxide,BTL-000078,active,factory bottle,PRD-diphenyl-oxide-maese-lab,PRD-diphenyl-oxide-maese-lab,SUP-maese-lab,1,,,100,,,
+Diphenyl Oxide,MAT-diphenyl-oxide,BTL-000261,active,al 10 %,BTL-000078,PRD-diphenyl-oxide-maese-lab,SUP-maese-lab,0.1,DIL-dpg,0.9,10,,2026-09-23,
+Ebanol,MAT-ebanol,BTL-000079,active,factory bottle,PRD-ebanol-maese-lab,PRD-ebanol-maese-lab,SUP-maese-lab,1,,,100,,,
+Ebanol,MAT-ebanol,BTL-000262,active,al 10 %,BTL-000079,PRD-ebanol-maese-lab,SUP-maese-lab,0.1005,DIL-dpg,0.8995,10.05,,2026-09-22,
+Edenolide,MAT-edenolide,BTL-000080,pending,factory bottle,PRD-edenolide-perfumiarz,PRD-edenolide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Edenolide,MAT-edenolide,BTL-000335,active,al 20 %,BTL-000080,PRD-edenolide-perfumiarz,SUP-perfumiarz,0.195642,DIL-ethanol,0.804358,19.5642,sí,2026-11-26,8260
+"Enebro (bayas), aceite esencial",MAT-enebro-bayas-aceite-esencial,BTL-000081,pending,factory bottle,PRD-enebro-bayas-aceite-esencial-maese-lab,PRD-enebro-bayas-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,sí,,
+"Enebro (bayas), aceite esencial",MAT-enebro-bayas-aceite-esencial,BTL-000263,pending,al 10 %,BTL-000081,PRD-enebro-bayas-aceite-esencial-maese-lab,SUP-maese-lab,0.100039,DIL-ethanol,0.899961,10.0039,sí,2026-10-28,15304
+Esencia de trufa,MAT-esencia-de-trufa,BTL-000082,active,factory bottle,PRD-esencia-de-trufa-maese-lab,PRD-esencia-de-trufa-maese-lab,SUP-maese-lab,1,,,100,,,
+Esencia de trufa,MAT-esencia-de-trufa,BTL-000264,pending,al 10 %,BTL-000082,PRD-esencia-de-trufa-maese-lab,SUP-maese-lab,0.0995,DIL-dpg,0.9005,9.95,,2026-09-23,
+Ethyl Maltol,MAT-ethyl-maltol,BTL-000083,active,factory bottle,PRD-ethyl-maltol-olfatorium,PRD-ethyl-maltol-olfatorium,SUP-olfatorium,1,,,100,,,
+Ethyl Maltol,MAT-ethyl-maltol,BTL-000265,pending,al 5 %,BTL-000083,PRD-ethyl-maltol-olfatorium,SUP-olfatorium,0.0499,DIL-dpg,0.9501,4.99,,2026-09-23,
+Ethylene Brassylate,MAT-ethylene-brassylate,BTL-000084,active,al 50 %,PRD-ethylene-brassylate-olfatorium,PRD-ethylene-brassylate-olfatorium,SUP-olfatorium,0.5,DIL-dpg,0.5,50,,,
+Ethylene Brassylate,MAT-ethylene-brassylate,BTL-000266,active,al 10 %,BTL-000084,PRD-ethylene-brassylate-olfatorium,SUP-olfatorium,0.2,DIL-dpg,0.8,10,,2026-08-04,
+Etil linalol,MAT-etil-linalol,BTL-000086,pending,factory bottle,PRD-etil-linalol-perfumiarz,PRD-etil-linalol-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Etil linalol,MAT-etil-linalol,BTL-000336,active,al 20 %,BTL-000086,PRD-etil-linalol-perfumiarz,SUP-perfumiarz,0.199575,DIL-ethanol,0.800425,19.9575,sí,2026-11-25,15062
+Etil vainillina,MAT-etil-vainillina,BTL-000087,active,factory bottle,PRD-etil-vainillina-maese-lab,PRD-etil-vainillina-maese-lab,SUP-maese-lab,1,,,100,,,
+Etil vainillina,MAT-etil-vainillina,BTL-000267,pending,al 10 %,BTL-000087,PRD-etil-vainillina-maese-lab,SUP-maese-lab,0.099981,DIL-ethanol,0.900019,9.9981,,2026-10-26,15573
+Etil-4-fenol,MAT-etil-4-fenol,BTL-000085,active,factory bottle,PRD-etil-4-fenol-maese-lab,PRD-etil-4-fenol-maese-lab,SUP-maese-lab,1,,,100,,,
+Etil-4-fenol,MAT-etil-4-fenol,BTL-000268,active,al 1 %,BTL-000085,PRD-etil-4-fenol-maese-lab,SUP-maese-lab,0.0109,DIL-dpg,0.9891,1.09,,2026-09-22,
+Eucaliptol,MAT-eucaliptol,BTL-000088,pending,factory bottle,PRD-eucaliptol-perfumiarz,PRD-eucaliptol-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Eucaliptol,MAT-eucaliptol,BTL-000269,pending,al 10 %,BTL-000088,PRD-eucaliptol-perfumiarz,SUP-perfumiarz,0.099817,DIL-dpg,0.900183,9.9817,sí,2026-10-08,6001
+Eugenol 98%,MAT-eugenol-98,BTL-000089,active,factory bottle,PRD-eugenol-98-maese-lab,PRD-eugenol-98-maese-lab,SUP-maese-lab,1,,,98,,,
+Eugenol 98%,MAT-eugenol-98,BTL-000270,pending,al 10 %,BTL-000089,PRD-eugenol-98-maese-lab,SUP-maese-lab,0.1011,DIL-dpg,0.8989,9.9078,,2026-09-23,
+Exaltolide Total,MAT-exaltolide-total,BTL-000090,active,factory bottle,PRD-exaltolide-total-maese-lab,PRD-exaltolide-total-maese-lab,SUP-maese-lab,1,,,100,,,
+Exaltolide Total,MAT-exaltolide-total,BTL-000271,pending,al 20 %,BTL-000090,PRD-exaltolide-total-maese-lab,SUP-maese-lab,0.199498,DIL-ethanol,0.800502,19.9498,,2026-10-26,15143
+Feniletil mercaptano (2-feniletanotiol),MAT-feniletil-mercaptano-2-feniletanotiol,BTL-000091,active,"de fábrica, al 0,1 %",PRD-feniletil-mercaptano-2-feniletanotiol-harrison-joseph,PRD-feniletil-mercaptano-2-feniletanotiol-harrison-joseph,SUP-harrison-joseph,0.001,DIL-ipm,0.999,0.1,,2026-10-16,
+Feniletil mercaptano (2-feniletanotiol),MAT-feniletil-mercaptano-2-feniletanotiol,BTL-000272,active,"al 0,001 %",BTL-000091,PRD-feniletil-mercaptano-2-feniletanotiol-harrison-joseph,SUP-harrison-joseph,0.01,DIL-ipm,0.99,0.001,,2026-10-16,3761
+Feniletil mercaptano (2-feniletanotiol),MAT-feniletil-mercaptano-2-feniletanotiol,BTL-000273,active,"al 0,01 %",BTL-000091,PRD-feniletil-mercaptano-2-feniletanotiol-harrison-joseph,SUP-harrison-joseph,0.1,DIL-ipm,0.9,0.01,,2026-10-16,1634
+Fig Base,MAT-fig-base,BTL-000092,pending,factory bottle,PRD-fig-base-perfumiarz,PRD-fig-base-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Fig Base,MAT-fig-base,BTL-000337,active,al 10 %,BTL-000092,PRD-fig-base-perfumiarz,SUP-perfumiarz,0.098661,DIL-ethanol,0.901339,9.8661,sí,2026-11-26,8139
+Filbertone,MAT-filbertone,BTL-000093,pending,"de fábrica, al 1 %",PRD-filbertone-perfumiarz,PRD-filbertone-perfumiarz,SUP-perfumiarz,0.01,DIL-tec,0.99,1,,,
+Filbertone,MAT-filbertone,BTL-000397,active,"al 0,1 %",BTL-000093,PRD-filbertone-perfumiarz,SUP-perfumiarz,0.099787,DIL-ethanol,0.900213,0.099787,,2026-10-26,3748
+Florosa,MAT-florosa,BTL-000094,active,factory bottle,PRD-florosa-maese-lab,PRD-florosa-maese-lab,SUP-maese-lab,1,,,100,,,
+Florosa,MAT-florosa,BTL-000274,active,al 10 %,BTL-000094,PRD-florosa-maese-lab,SUP-maese-lab,0.09976,DIL-ethanol,0.90024,9.976,,2026-11-17,15107
+Frangipani Bold Base,MAT-frangipani-bold-base,BTL-000095,pending,factory bottle,PRD-frangipani-bold-base-perfumiarz,PRD-frangipani-bold-base-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Frangipani Bold Base,MAT-frangipani-bold-base,BTL-000338,active,al 10 %,BTL-000095,PRD-frangipani-bold-base-perfumiarz,SUP-perfumiarz,0.099054,DIL-ethanol,0.900946,9.9054,sí,2026-11-26,8248
+Fructalate,MAT-fructalate,BTL-000096,pending,factory bottle,PRD-fructalate-perfumiarz,PRD-fructalate-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Fructalate,MAT-fructalate,BTL-000339,active,al 20 %,BTL-000096,PRD-fructalate-perfumiarz,SUP-perfumiarz,0.198192,DIL-ethanol,0.801808,19.8192,sí,2026-11-26,8184
+Fructone,MAT-fructone,BTL-000097,active,factory bottle,PRD-fructone-maese-lab,PRD-fructone-maese-lab,SUP-maese-lab,1,,,99,,,
+Fructone,MAT-fructone,BTL-000275,pending,al 10 %,BTL-000097,PRD-fructone-maese-lab,SUP-maese-lab,0.099968,DIL-ethanol,0.900032,9.89683,,2026-11-17,15395
+Furfuril mercaptano,MAT-furfuril-mercaptano,BTL-000098,active,"de fábrica, al 1 %",PRD-furfuril-mercaptano-perfumiarz,PRD-furfuril-mercaptano-perfumiarz,SUP-perfumiarz,0.01,DIL-dpg,0.99,1,,2026-11-23,
+Furfuril mercaptano,MAT-furfuril-mercaptano,BTL-000383,active,al 0.1 %,BTL-000098,PRD-furfuril-mercaptano-perfumiarz,SUP-perfumiarz,0.094073,DIL-dpg,0.905927,0.094073,,2026-11-26,8504
+Galaxolide,MAT-galaxolide,BTL-000099,active,al 50 %,PRD-galaxolide-olfatorium,PRD-galaxolide-olfatorium,SUP-olfatorium,0.5,DIL-dpg,0.5,50,,,
+Galaxolide,MAT-galaxolide,BTL-000276,active,al 10 %,BTL-000099,PRD-galaxolide-olfatorium,SUP-olfatorium,0.2,DIL-dpg,0.8,10,,2026-08-04,
+Gamma-valerolactona,MAT-gamma-valerolactona,BTL-000101,pending,factory bottle,PRD-gamma-valerolactona-perfumiarz,PRD-gamma-valerolactona-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Gamma-valerolactona,MAT-gamma-valerolactona,BTL-000340,active,al 20 %,BTL-000101,PRD-gamma-valerolactona-perfumiarz,SUP-perfumiarz,0.197894,DIL-ethanol,0.802106,19.7894,sí,2026-11-26,8166
+Geosmina,MAT-geosmina,BTL-000102,active,de fábrica,PRD-geosmina-perfumiarz,PRD-geosmina-perfumiarz,SUP-perfumiarz,0.01,DIL-dpg,0.99,1,,,
+Geosmina,MAT-geosmina,BTL-000531,active,at 0.1 %,BTL-000102,PRD-geosmina-perfumiarz,SUP-perfumiarz,0.102954,DIL-ethanol,0.897046,0.102954,,2026-12-03,
+"Geranio búlgaro, absoluto",MAT-geranio-bulgaro-absoluto,BTL-000103,pending,factory bottle,PRD-geranio-bulgaro-absoluto-maese-lab,PRD-geranio-bulgaro-absoluto-maese-lab,SUP-maese-lab,,,,,,,
+Geraniol 98%,MAT-geraniol-98,BTL-000104,active,factory bottle,PRD-geraniol-98-maese-lab,PRD-geraniol-98-maese-lab,SUP-maese-lab,1,,,100,,,
+Geraniol 98%,MAT-geraniol-98,BTL-000278,pending,al 10 %,BTL-000104,PRD-geraniol-98-maese-lab,SUP-maese-lab,0.09917,DIL-ethanol,0.90083,9.917,,2026-11-17,7956
+Guaiacol,MAT-guaiacol,BTL-000105,active,factory bottle,PRD-guaiacol-olfatorium,PRD-guaiacol-olfatorium,SUP-olfatorium,1,,,100,,,
+Guaiacol,MAT-guaiacol,BTL-000279,active,al 10 %,BTL-000105,PRD-guaiacol-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,2026-10-10,4069
+Guaiacol,MAT-guaiacol,BTL-000532,active,at 1 %,BTL-000279,PRD-guaiacol-olfatorium,SUP-olfatorium,0.100635,DIL-dpg,0.899365,1.00635,,2026-12-03,
+"Gálbano, aceite esencial",MAT-galbano-aceite-esencial,BTL-000100,pending,factory bottle,PRD-galbano-aceite-esencial-maese-lab,PRD-galbano-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,sí,,
+"Gálbano, aceite esencial",MAT-galbano-aceite-esencial,BTL-000277,pending,al 3 %,BTL-000100,PRD-galbano-aceite-esencial-maese-lab,SUP-maese-lab,0.02791,DIL-ethanol,0.97209,2.791,sí,2026-10-26,3977
+"Haba tonka (semillas), tintura comercial",MAT-haba-tonka-tintura,BTL-000106,active,factory bottle,PRD-haba-tonka-tintura-maese-lab,PRD-haba-tonka-tintura-maese-lab,SUP-maese-lab,1,,,100,,,
+Habanolide,MAT-habanolide,BTL-000107,pending,factory bottle,PRD-habanolide-perfumiarz,PRD-habanolide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Habanolide,MAT-habanolide,BTL-000280,pending,al 10 %,BTL-000107,PRD-habanolide-perfumiarz,SUP-perfumiarz,0.099636,DIL-ethanol,0.900364,9.9636,sí,2026-10-31,15105
+Hedione HC,MAT-hedione-hc,BTL-000108,pending,factory bottle,PRD-hedione-hc-perfumiarz,PRD-hedione-hc-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Hedione HC,MAT-hedione-hc,BTL-000341,active,al 50 %,BTL-000108,PRD-hedione-hc-perfumiarz,SUP-perfumiarz,0.497877,DIL-ethanol,0.502123,49.7877,sí,2026-11-25,15070
+Helional,MAT-helional,BTL-000109,pending,factory bottle,PRD-helional-perfumiarz,PRD-helional-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Helional,MAT-helional,BTL-000281,pending,al 10 %,BTL-000109,PRD-helional-perfumiarz,SUP-perfumiarz,0.1,DIL-dpg,0.9,10,sí,2026-10-06,3000
+Heliotropina,MAT-heliotropina,BTL-000110,active,de fábrica,PRD-heliotropina-perfumiarz,PRD-heliotropina-perfumiarz,SUP-perfumiarz,0.25,DIL-dpg,0.75,25,,,
+Heliotropina,MAT-heliotropina,BTL-000537,active,at 10 %,BTL-000110,PRD-heliotropina-perfumiarz,SUP-perfumiarz,0.387172,DIL-dpg;DIL-ethanol,1e-06;0.612827,9.6793,,2026-12-03,
+Hercolyn DW,MAT-hercolyn-dw,BTL-000111,pending,factory bottle,PRD-hercolyn-dw-perfumiarz,PRD-hercolyn-dw-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Hercolyn DW,MAT-hercolyn-dw,BTL-000342,active,al 30 %,BTL-000111,PRD-hercolyn-dw-perfumiarz,SUP-perfumiarz,0.299446,DIL-ethanol,0.700554,29.9446,sí,2026-11-26,7948
+Hidroxicitronelal (Cyclosia),MAT-hidroxicitronelal-cyclosia,BTL-000112,pending,factory bottle,PRD-hidroxicitronelal-cyclosia-perfumiarz,PRD-hidroxicitronelal-cyclosia-perfumiarz,SUP-perfumiarz,1,,,95,sí,,
+Hidroxicitronelal (Cyclosia),MAT-hidroxicitronelal-cyclosia,BTL-000526,active,at 10 %,PRD-hidroxicitronelal-cyclosia-perfumiarz,PRD-hidroxicitronelal-cyclosia-perfumiarz,SUP-perfumiarz,0.099808,DIL-ethanol,0.900192,9.48176,,2026-12-02,
+Hot Milk Bold Base,MAT-hot-milk-bold-base,BTL-000113,pending,factory bottle,PRD-hot-milk-bold-base-perfumiarz,PRD-hot-milk-bold-base-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Hot Milk Bold Base,MAT-hot-milk-bold-base,BTL-000343,active,al 10 %,BTL-000113,PRD-hot-milk-bold-base-perfumiarz,SUP-perfumiarz,0.099796,DIL-ethanol,0.900204,9.9796,sí,2026-11-25,15181
+Hydroxyambran,MAT-hydroxyambran,BTL-000114,active,"de fábrica, al 50 %",PRD-hydroxyambran-perfumiarz,PRD-hydroxyambran-perfumiarz,SUP-perfumiarz,0.5,DIL-ipm,0.5,50,,2026-11-23,
+Hydroxyambran,MAT-hydroxyambran,BTL-000384,active,al 10 %,BTL-000114,PRD-hydroxyambran-perfumiarz,SUP-perfumiarz,0.198788,DIL-ethanol,0.801212,9.9394,,2026-11-25,15177
+"Hyraceum (piedra de África), absoluto",MAT-hyraceum-piedra-de-africa-absoluto,BTL-000115,pending,factory bottle,PRD-hyraceum-piedra-de-africa-absoluto-maese-lab,PRD-hyraceum-piedra-de-africa-absoluto-maese-lab,SUP-maese-lab,1,,,100,sí,,
+Indol,MAT-indol,BTL-000116,active,factory bottle,PRD-indol-maese-lab,PRD-indol-maese-lab,SUP-maese-lab,1,,,100,,,
+Indol,MAT-indol,BTL-000282,pending,al 1 %,BTL-000116,PRD-indol-maese-lab,SUP-maese-lab,0.009947,DIL-dpg,0.990053,0.9947,,2026-10-26,10355
+Indol,MAT-indol,BTL-000525,active,at 0.1 %,BTL-000282,PRD-indol-maese-lab,SUP-maese-lab,0.992661,DIL-dpg,0.007339,0.9874,,2026-12-02,
+Ionona Alpha,MAT-ionona-alpha,BTL-000117,active,de fábrica,PRD-ionona-alpha-olfatorium,PRD-ionona-alpha-olfatorium,SUP-olfatorium,0.1,DIL-ethanol,0.9,10,,,
+Ionona beta,MAT-ionona-beta,BTL-000118,pending,factory bottle,PRD-ionona-beta-perfumiarz,PRD-ionona-beta-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ionona beta,MAT-ionona-beta,BTL-000283,pending,al 10 %,BTL-000118,PRD-ionona-beta-perfumiarz,SUP-perfumiarz,0.099683,DIL-dpg,0.900317,9.9683,sí,2026-10-08,5999
+Iso E Super,MAT-iso-e-super,BTL-000119,pending,factory bottle,PRD-iso-e-super-olfatorium,PRD-iso-e-super-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Iso E Super,MAT-iso-e-super,BTL-000284,pending,al 20 %,BTL-000119,PRD-iso-e-super-olfatorium,SUP-olfatorium,0.2,DIL-ethanol,0.8,20,sí,2026-10-31,12575
+Iso E Super,MAT-iso-e-super,BTL-000377,active,as bought,PRD-timbersilk-maese-lab,PRD-timbersilk-maese-lab,SUP-maese-lab,1,,,100,,,
+Iso E Super,MAT-iso-e-super,BTL-000402,active,al 20 %,BTL-000377,PRD-timbersilk-maese-lab,SUP-maese-lab,0.197265,DIL-ethanol,0.802735,19.7265,,2026-10-31,15208
+Isobutavan,MAT-isobutavan,BTL-000120,pending,factory bottle,PRD-isobutavan-perfumiarz,PRD-isobutavan-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Isobutavan,MAT-isobutavan,BTL-000285,pending,al 10 %,BTL-000120,PRD-isobutavan-perfumiarz,SUP-perfumiarz,0.100006,DIL-ethanol,0.899994,10.0006,sí,2026-10-26,16119
+Isobutilquinoleína (IBQ),MAT-isobutil-quinoleina-ibq,BTL-000121,active,de fábrica,PRD-isobutil-quinoleina-ibq-maese-lab,PRD-isobutil-quinoleina-ibq-maese-lab,SUP-maese-lab,0.4,DIL-dpg,0.6,40,,,
+Isobutilquinoleína (IBQ),MAT-isobutil-quinoleina-ibq,BTL-000286,active,al 5 %,BTL-000121,PRD-isobutil-quinoleina-ibq-maese-lab,SUP-maese-lab,0.125,DIL-dpg,0.875,5,,2026-09-23,
+Isolongifoleno,MAT-isolongifoleno,BTL-000122,pending,factory bottle,PRD-isolongifoleno-perfumiarz,PRD-isolongifoleno-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Isolongifoleno,MAT-isolongifoleno,BTL-000344,active,al 10 %,BTL-000122,PRD-isolongifoleno-perfumiarz,SUP-perfumiarz,0.099054,DIL-ethanol,0.900946,9.9054,sí,2026-11-26,8248
+Jasmal,MAT-jasmal,BTL-000123,pending,factory bottle,PRD-jasmal-perfumiarz,PRD-jasmal-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Jasmal,MAT-jasmal,BTL-000345,active,al 10 %,BTL-000123,PRD-jasmal-perfumiarz,SUP-perfumiarz,0.098093,DIL-ethanol,0.901907,9.8093,sí,2026-11-25,15414
+Jasmin Floraline 99,MAT-jasmin-floraline-99,BTL-000124,pending,factory bottle,PRD-jasmin-floraline-99-perfumiarz,PRD-jasmin-floraline-99-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Jasmin Floraline 99,MAT-jasmin-floraline-99,BTL-000346,active,al 10 %,BTL-000124,PRD-jasmin-floraline-99-perfumiarz,SUP-perfumiarz,0.098529,DIL-ethanol,0.901471,9.8529,sí,2026-11-26,8292
+Javanol,MAT-javanol,BTL-000125,active,factory bottle,PRD-javanol-maese-lab,PRD-javanol-maese-lab,SUP-maese-lab,1,,,100,,,
+Javanol,MAT-javanol,BTL-000287,pending,al 10 %,BTL-000125,PRD-javanol-maese-lab,SUP-maese-lab,0.099638,DIL-ethanol,0.900362,9.9638,,2026-10-31,9404
+"Jengibre fresco, aceite",MAT-jengibre-fresco-aceite,BTL-000126,pending,factory bottle,PRD-jengibre-fresco-aceite-perfumiarz,PRD-jengibre-fresco-aceite-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Jengibre fresco, aceite",MAT-jengibre-fresco-aceite,BTL-000347,active,al 2 %,BTL-000126,PRD-jengibre-fresco-aceite-perfumiarz,SUP-perfumiarz,0.019834,DIL-ethanol,0.980166,1.9834,sí,2026-11-26,8067
+Kephalis,MAT-kephalis,BTL-000127,pending,factory bottle,PRD-kephalis-perfumiarz,PRD-kephalis-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Kephalis,MAT-kephalis,BTL-000288,pending,al 20 %,BTL-000127,PRD-kephalis-perfumiarz,SUP-perfumiarz,0.198844,DIL-ethanol,0.801156,19.8844,sí,2026-10-31,15223
+"Lana, absoluto",MAT-lana-absoluto,BTL-000128,pending,factory bottle,PRD-lana-absoluto-perfumiarz,PRD-lana-absoluto-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Lana, absoluto",MAT-lana-absoluto,BTL-000348,active,al 10 %,BTL-000128,PRD-lana-absoluto-perfumiarz,SUP-perfumiarz,0.099617,DIL-ethanol,0.900383,9.9617,sí,2026-11-25,15921
+Lavanda,MAT-lavanda,BTL-000130,pending,factory bottle,PRD-lavanda-olfatorium,PRD-lavanda-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Lavanda,MAT-lavanda,BTL-000291,pending,al 10 %,BTL-000130,PRD-lavanda-olfatorium,SUP-olfatorium,0.099433,DIL-ethanol,0.900567,9.9433,sí,2026-11-17,3701
+Levistamel,MAT-levistamel,BTL-000131,active,"de fábrica, al 25 %",PRD-levistamel-perfumiarz,PRD-levistamel-perfumiarz,SUP-perfumiarz,0.25,DIL-tec,0.75,25,,2026-11-23,
+Levistamel,MAT-levistamel,BTL-000385,active,al 1 %,BTL-000131,PRD-levistamel-perfumiarz,SUP-perfumiarz,0.039439,DIL-ethanol,0.960561,0.985975,,2026-11-26,7987
+Levistamel,MAT-levistamel,BTL-000536,active,at 0.1 %,BTL-000385,PRD-levistamel-perfumiarz,SUP-perfumiarz,0.101288,DIL-ethanol,0.898712,0.0998674,,2026-12-03,
+Limón,MAT-limon,BTL-000132,pending,factory bottle,PRD-limon-olfatorium,PRD-limon-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Linalol,MAT-linalol,BTL-000133,active,de fábrica,PRD-linalol-olfatorium,PRD-linalol-olfatorium,SUP-olfatorium,0.5,DIL-dpg,0.5,50,,,
+Linolenato de metilo,MAT-linolenato-de-metilo,BTL-000134,active,factory bottle,PRD-linolenato-de-metilo-harrison-joseph,PRD-linolenato-de-metilo-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+Linolenato de metilo,MAT-linolenato-de-metilo,BTL-000292,active,al 10 %,BTL-000134,PRD-linolenato-de-metilo-harrison-joseph,SUP-harrison-joseph,0.09889,DIL-ethanol,0.90111,9.889,,2026-11-17,3620
+Litsea Cubeba,MAT-litsea-cubeba,BTL-000135,pending,factory bottle,PRD-litsea-cubeba-olfatorium,PRD-litsea-cubeba-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Litsea Cubeba,MAT-litsea-cubeba,BTL-000293,pending,al 10 %,BTL-000135,PRD-litsea-cubeba-olfatorium,SUP-olfatorium,0.099872,DIL-ethanol,0.900128,9.9872,sí,2026-11-17,3895
+Luminide,MAT-luminide,BTL-000136,pending,"de fábrica, al 25 %",PRD-luminide-perfumiarz,PRD-luminide-perfumiarz,SUP-perfumiarz,0.25,DIL-dpg,0.75,25,,,
+Luminide,MAT-luminide,BTL-000294,pending,al 10 %,BTL-000136,PRD-luminide-perfumiarz,SUP-perfumiarz,0.399556,DIL-dpg,0.600444,9.9889,,2026-10-26,4505
+Láudano de jara,MAT-laudano-de-jara,BTL-000129,active,factory bottle,PRD-laudano-de-jara-maese-lab,PRD-laudano-de-jara-maese-lab,SUP-maese-lab,1,,,100,,,
+Láudano de jara,MAT-laudano-de-jara,BTL-000289,pending,al 20 %,BTL-000129,PRD-laudano-de-jara-maese-lab,SUP-maese-lab,0.196,DIL-ethanol,0.804,19.6,,2026-09-23,
+Láudano de jara,MAT-laudano-de-jara,BTL-000290,pending,al 20 %,BTL-000129,PRD-laudano-de-jara-maese-lab,SUP-maese-lab,0.199862,DIL-ethanol,0.800138,19.9862,,2026-10-28,14510
+Láudano de jara,MAT-laudano-de-jara,BTL-000398,active,al 20 %,BTL-000538,PRD-laudano-de-jara-harrison-joseph,SUP-harrison-joseph,0.395141,DIL-ethanol,0.604859,19.757,,2026-10-28,5474
+Láudano de jara,MAT-laudano-de-jara,BTL-000538,active,as bought,PRD-laudano-de-jara-harrison-joseph,PRD-laudano-de-jara-harrison-joseph,SUP-harrison-joseph,0.5,DIL-tec,0.5,50,,,
+Magnolan,MAT-magnolan,BTL-000137,active,factory bottle,PRD-magnolan-maese-lab,PRD-magnolan-maese-lab,SUP-maese-lab,1,,,100,,,
+Magnolan,MAT-magnolan,BTL-000295,pending,al 10 %,BTL-000137,PRD-magnolan-maese-lab,SUP-maese-lab,0.099974,DIL-ethanol,0.900026,9.9974,,2026-11-17,15234
+Mandarina,MAT-mandarina,BTL-000138,pending,factory bottle,PRD-mandarina-olfatorium,PRD-mandarina-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Manzanate,MAT-manzanate,BTL-000139,active,factory bottle,PRD-manzanate-maese-lab,PRD-manzanate-maese-lab,SUP-maese-lab,1,,,100,,,
+Manzanate,MAT-manzanate,BTL-000296,pending,"al 1,49 %",BTL-000139,PRD-manzanate-maese-lab,SUP-maese-lab,0.014891,DIL-ethanol,0.985109,1.4891,,2026-11-17,4298
+Maritima,MAT-maritima,BTL-000140,pending,factory bottle,PRD-maritima-perfumiarz,PRD-maritima-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Maritima,MAT-maritima,BTL-000297,pending,al 1 %,BTL-000140,PRD-maritima-perfumiarz,SUP-perfumiarz,0.010982,DIL-dpg,0.989018,1.0982,sí,2026-10-07,5008
+Matcha Ketone,MAT-matcha-ketone,BTL-000141,active,"de fábrica, al 5 %",PRD-matcha-ketone-perfumiarz,PRD-matcha-ketone-perfumiarz,SUP-perfumiarz,0.05,DIL-tec,0.95,5,,2026-11-23,
+Matcha Ketone,MAT-matcha-ketone,BTL-000386,active,al 1 %,BTL-000141,PRD-matcha-ketone-perfumiarz,SUP-perfumiarz,0.195014,DIL-ethanol,0.804986,0.97507,,2026-11-25,3610
+Mayol,MAT-mayol,BTL-000142,pending,factory bottle,PRD-mayol-olfatorium,PRD-mayol-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Melonal,MAT-melonal,BTL-000143,pending,factory bottle,PRD-melonal-perfumiarz,PRD-melonal-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Melonal,MAT-melonal,BTL-000349,active,al 2 %,BTL-000143,PRD-melonal-perfumiarz,SUP-perfumiarz,0.019248,DIL-ethanol,0.980752,1.9248,sí,2026-11-25,2182
+Meta-cresol,MAT-meta-cresol,BTL-000144,active,"de fábrica, al 10 %",PRD-meta-cresol-perfumiarz,PRD-meta-cresol-perfumiarz,SUP-perfumiarz,0.1,DIL-dpg,0.9,10,,2026-11-23,
+Meta-cresol,MAT-meta-cresol,BTL-000387,active,al 0.1 %,BTL-000144,PRD-meta-cresol-perfumiarz,SUP-perfumiarz,0.01,DIL-dpg,0.99,0.1,,2026-11-25,17500
+Meta-cresol,MAT-meta-cresol,BTL-000524,active,at 0.01 %,BTL-000387,PRD-meta-cresol-perfumiarz,SUP-perfumiarz,0.095901,DIL-ethanol,0.904099,0.0095901,,2026-12-02,
+Methyl Pamplemousse,MAT-methyl-pamplemousse,BTL-000145,active,de fábrica,PRD-methyl-pamplemousse-olfatorium,PRD-methyl-pamplemousse-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,,
+Metil ionona gamma,MAT-metil-ionona-gamma,BTL-000146,active,factory bottle,PRD-metil-ionona-gamma-maese-lab,PRD-metil-ionona-gamma-maese-lab,SUP-maese-lab,1,,,100,,,
+Metil ionona gamma,MAT-metil-ionona-gamma,BTL-000298,active,al 10 %,BTL-000146,PRD-metil-ionona-gamma-maese-lab,SUP-maese-lab,0.09996,DIL-ethanol,0.90004,9.996,,2026-11-17,8283
+"Miel, esencia aromática",MAT-miel-esencia-aromatica,BTL-000147,active,factory bottle,PRD-miel-esencia-aromatica-maese-lab,PRD-miel-esencia-aromatica-maese-lab,SUP-maese-lab,1,,,100,,,
+"Miel, esencia aromática",MAT-miel-esencia-aromatica,BTL-000299,pending,al 10 %,BTL-000147,PRD-miel-esencia-aromatica-maese-lab,SUP-maese-lab,0.099987,DIL-ethanol,0.900013,9.9987,,2026-11-17,15282
+"Mirra, aceite esencial",MAT-mirra-aceite-esencial,BTL-000148,pending,factory bottle,PRD-mirra-aceite-esencial-perfumiarz,PRD-mirra-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Mirra, aceite esencial",MAT-mirra-aceite-esencial,BTL-000300,pending,al 10 %,BTL-000148,PRD-mirra-aceite-esencial-perfumiarz,SUP-perfumiarz,0.099744,DIL-ethanol,0.900256,9.9744,sí,2026-10-26,3509
+Muscenone,MAT-muscenone,BTL-000149,pending,factory bottle,PRD-muscenone-perfumiarz,PRD-muscenone-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Muscenone,MAT-muscenone,BTL-000350,active,al 10 %,BTL-000149,PRD-muscenone-perfumiarz,SUP-perfumiarz,0.098677,DIL-ethanol,0.901323,9.8677,sí,2026-11-26,8391
+Muscone,MAT-muscone,BTL-000150,pending,factory bottle,PRD-muscone-perfumiarz,PRD-muscone-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Muscone,MAT-muscone,BTL-000351,active,al 10 %,BTL-000150,PRD-muscone-perfumiarz,SUP-perfumiarz,0.098602,DIL-ethanol,0.901398,9.8602,sí,2026-11-25,15304
+"Musgo de roble, absoluto",MAT-musgo-de-roble-absoluto,BTL-000151,active,de fábrica,PRD-musgo-de-roble-absoluto-perfumiarz,PRD-musgo-de-roble-absoluto-perfumiarz,SUP-perfumiarz,0.5,DIL-ipm,0.5,50,,,
+"Musgo de roble, absoluto",MAT-musgo-de-roble-absoluto,BTL-000301,active,al 10 %,BTL-000151,PRD-musgo-de-roble-absoluto-perfumiarz,SUP-perfumiarz,0.199,DIL-ipm,0.801,9.95,,2026-10-10,1206
+Naranja dulce,MAT-naranja-dulce,BTL-000152,pending,factory bottle,PRD-naranja-dulce-olfatorium,PRD-naranja-dulce-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Narcisse Oxyacetate,MAT-narcisse-oxyacetate,BTL-000415,active,factory bottle,PRD-narcisse-oxyacetate-harrison-joseph,PRD-narcisse-oxyacetate-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+Narcisse Oxyacetate,MAT-narcisse-oxyacetate,BTL-000416,active,al 10 %,BTL-000415,PRD-narcisse-oxyacetate-harrison-joseph,SUP-harrison-joseph,0.1,DIL-dpg,0.9,10,,2026-10-16,4000
+Norlimbanol,MAT-norlimbanol,BTL-000153,active,factory bottle,PRD-norlimbanol-maese-lab,PRD-norlimbanol-maese-lab,SUP-maese-lab,1,,,100,,,
+Norlimbanol,MAT-norlimbanol,BTL-000302,active,al 10 %,BTL-000153,PRD-norlimbanol-maese-lab,SUP-maese-lab,0.09988,DIL-dpg,0.90012,9.988,,2026-10-10,4085
+Norlimbanol,MAT-norlimbanol,BTL-000303,active,al 10 %,BTL-000153,PRD-norlimbanol-maese-lab,SUP-maese-lab,0.09931,DIL-ethanol,0.90069,9.931,,2026-11-17,15215
+"Olíbano (Boswellia sacra), aceite esencial",MAT-olibano-boswellia-sacra-aceite-esencial,BTL-000154,active,factory bottle,PRD-olibano-boswellia-sacra-aceite-esencial-maese-lab,PRD-olibano-boswellia-sacra-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,,,
+"Olíbano (Boswellia sacra), aceite esencial",MAT-olibano-boswellia-sacra-aceite-esencial,BTL-000304,active,al 20 %,BTL-000154,PRD-olibano-boswellia-sacra-aceite-esencial-maese-lab,SUP-maese-lab,0.1994,DIL-ethanol,0.8006,19.94,,2026-10-28,7040
+"Olíbano (Omán), aceite esencial",MAT-olibano-oman-aceite-esencial,BTL-000155,pending,factory bottle,PRD-olibano-oman-aceite-esencial-perfumiarz,PRD-olibano-oman-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Olíbano (Omán), aceite esencial",MAT-olibano-oman-aceite-esencial,BTL-000352,active,al 10 %,BTL-000155,PRD-olibano-oman-aceite-esencial-perfumiarz,SUP-perfumiarz,0.098093,DIL-ethanol,0.901907,9.8093,sí,2026-11-25,15363
+Operanide,MAT-operanide,BTL-000156,pending,factory bottle,PRD-operanide-perfumiarz,PRD-operanide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Operanide,MAT-operanide,BTL-000305,pending,al 10 %,BTL-000156,PRD-operanide-perfumiarz,SUP-perfumiarz,0.099792,DIL-ethanol,0.900208,9.9792,sí,2026-10-26,16314
+"Opopónax, aceite esencial",MAT-opoponax-aceite-esencial,BTL-000157,pending,factory bottle,PRD-opoponax-aceite-esencial-maese-lab,PRD-opoponax-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,sí,,
+"Opopónax, aceite esencial",MAT-opoponax-aceite-esencial,BTL-000306,pending,al 10 %,BTL-000157,PRD-opoponax-aceite-esencial-maese-lab,SUP-maese-lab,0.099602,DIL-ethanol,0.900398,9.9602,sí,2026-10-26,3514
+Orionide,MAT-orionide,BTL-000158,pending,factory bottle,PRD-orionide-perfumiarz,PRD-orionide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Orionide,MAT-orionide,BTL-000353,active,al 10 %,BTL-000158,PRD-orionide-perfumiarz,SUP-perfumiarz,0.099449,DIL-ethanol,0.900551,9.9449,sí,2026-11-26,8356
+Orris Givco,MAT-orris-givco,BTL-000159,pending,factory bottle,PRD-orris-givco-perfumiarz,PRD-orris-givco-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Orris Givco,MAT-orris-givco,BTL-000307,pending,al 10 %,BTL-000159,PRD-orris-givco-perfumiarz,SUP-perfumiarz,0.099803,DIL-dpg,0.900197,9.9803,sí,2026-10-26,4569
+"Osmanto, absoluto",MAT-osmanto-absoluto,BTL-000160,depleted,factory bottle,PRD-osmanto-absoluto-maese-lab,PRD-osmanto-absoluto-maese-lab,SUP-maese-lab,1,,,100,,,
+"Osmanto, absoluto",MAT-osmanto-absoluto,BTL-000325,active,madre al 21 %,BTL-000160,PRD-osmanto-absoluto-maese-lab,SUP-maese-lab,0.2097,DIL-ethanol,0.7903,20.97,,2026-11-19,3312
+"Osmanto, absoluto",MAT-osmanto-absoluto,BTL-000326,depleted,"al 1,44 % (uso)",BTL-000512,PRD-osmanto-absoluto-maese-lab,SUP-maese-lab,0.068683,DIL-ethanol,0.931317,1.44,,2026-11-19,3931
+"Osmanto, absoluto",MAT-osmanto-absoluto,BTL-000512,active,"al 20,97 % (madre)",PRD-osmanto-absoluto-maese-lab,PRD-osmanto-absoluto-maese-lab,SUP-maese-lab,0.209659,DIL-ethanol,0.790341,20.9659,,2026-11-19,3582
+"Osmanto, absoluto",MAT-osmanto-absoluto,BTL-000513,active,"al 1,44 %",BTL-000512,PRD-osmanto-absoluto-maese-lab,SUP-maese-lab,0.068683,DIL-ethanol,0.931317,1.44,,2026-11-19,3931
+Oxyoctaline Formate,MAT-oxyoctaline-formate,BTL-000162,pending,factory bottle,PRD-oxyoctaline-formate-perfumiarz,PRD-oxyoctaline-formate-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Oxyoctaline Formate,MAT-oxyoctaline-formate,BTL-000354,active,al 10 %,BTL-000162,PRD-oxyoctaline-formate-perfumiarz,SUP-perfumiarz,0.098823,DIL-ethanol,0.901177,9.8823,sí,2026-11-26,8328
+Para-cresol,MAT-para-cresol,BTL-000164,pending,"de fábrica, al 10 %",PRD-para-cresol-perfumiarz,PRD-para-cresol-perfumiarz,SUP-perfumiarz,0.1,DIL-ipm,0.9,10,,,
+Para-cresol,MAT-para-cresol,BTL-000399,active,"al 0,1 %",BTL-000164,PRD-para-cresol-perfumiarz,SUP-perfumiarz,0.011008,DIL-ethanol,0.988992,0.11008,,2026-10-26,3997
+Para-cresol,MAT-para-cresol,BTL-000523,active,at 0.01 %,BTL-000399,PRD-para-cresol-perfumiarz,SUP-perfumiarz,0.087615,DIL-ethanol,0.912385,0.00964466,,2026-12-02,
+Paradisamide,MAT-paradisamide,BTL-000165,active,factory bottle,PRD-paradisamide-perfumiarz,PRD-paradisamide-perfumiarz,SUP-perfumiarz,1,,,100,,,
+Paradisamide,MAT-paradisamide,BTL-000356,active,al 10 %,BTL-000165,PRD-paradisamide-perfumiarz,SUP-perfumiarz,0.097099,DIL-ethanol,0.902901,9.7099,,2026-11-26,8239
+Patchouli,MAT-patchouli,BTL-000163,pending,factory bottle,PRD-pachuli-crudo-ecologico-aceite-esencial-perfumiarz,PRD-pachuli-crudo-ecologico-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Patchouli,MAT-patchouli,BTL-000166,active,"de fábrica, al 10 %",PRD-patchouli-olfatorium,PRD-patchouli-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,2026-10-31,
+Patchouli,MAT-patchouli,BTL-000355,active,al 10 %,BTL-000163,PRD-pachuli-crudo-ecologico-aceite-esencial-perfumiarz,SUP-perfumiarz,0.09897,DIL-ethanol,0.90103,9.897,sí,2026-11-25,15338
+Pear Bold Base,MAT-pear-bold-base,BTL-000167,pending,factory bottle,PRD-pear-bold-base-perfumiarz,PRD-pear-bold-base-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Pear Bold Base,MAT-pear-bold-base,BTL-000357,active,al 10 %,BTL-000167,PRD-pear-bold-base-perfumiarz,SUP-perfumiarz,0.099407,DIL-ethanol,0.900593,9.9407,sí,2026-11-26,8269
+Pelargonato de etilo,MAT-pelargonato-de-etilo,BTL-000168,pending,factory bottle,PRD-pelargonato-de-etilo-perfumiarz,PRD-pelargonato-de-etilo-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Pelargonato de etilo,MAT-pelargonato-de-etilo,BTL-000358,active,al 20 %,BTL-000168,PRD-pelargonato-de-etilo-perfumiarz,SUP-perfumiarz,0.199952,DIL-ethanol,0.800048,19.9952,sí,2026-11-26,8412
+Peomosa,MAT-peomosa,BTL-000169,active,factory bottle,PRD-peomosa-maese-lab,PRD-peomosa-maese-lab,SUP-maese-lab,1,,,100,,,
+Peomosa,MAT-peomosa,BTL-000359,active,al 20 %,BTL-000169,PRD-peomosa-maese-lab,SUP-maese-lab,0.196153,DIL-ethanol,0.803847,19.6153,,2026-12-02,8162
+"Petitgrain bigarade, aceite esencial",MAT-petitgrain-bigarade-aceite-esencial,BTL-000170,pending,factory bottle,PRD-petitgrain-bigarade-aceite-esencial-perfumiarz,PRD-petitgrain-bigarade-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Petitgrain bigarade, aceite esencial",MAT-petitgrain-bigarade-aceite-esencial,BTL-000360,active,al 10 %,BTL-000170,PRD-petitgrain-bigarade-aceite-esencial-perfumiarz,SUP-perfumiarz,0.099265,DIL-ethanol,0.900735,9.9265,sí,2026-11-26,8160
+"Pimienta negra, absoluto",MAT-pimienta-negra-absoluto,BTL-000171,pending,factory bottle,PRD-pimienta-negra-absoluto-perfumiarz,PRD-pimienta-negra-absoluto-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Pimienta negra, absoluto",MAT-pimienta-negra-absoluto,BTL-000310,pending,al 10 %,BTL-000171,PRD-pimienta-negra-absoluto-perfumiarz,SUP-perfumiarz,0.099662,DIL-dpg,0.900338,9.9662,sí,2026-10-06,9161
+"Pimienta negra, absoluto",MAT-pimienta-negra-absoluto,BTL-000311,pending,al 25 %,BTL-000171,PRD-pimienta-negra-absoluto-perfumiarz,SUP-perfumiarz,0.251151,DIL-ethanol,0.748849,25.1151,sí,2026-11-17,8035
+"Pimienta rosa (Schinus molle), aceite esencial",MAT-pimienta-rosa-schinus-molle-aceite-esencial,BTL-000172,pending,factory bottle,PRD-pimienta-rosa-schinus-molle-aceite-esencial-maese-lab,PRD-pimienta-rosa-schinus-molle-aceite-esencial-maese-lab,SUP-maese-lab,1,,,100,sí,,
+"Pimienta rosa (Schinus molle), aceite esencial",MAT-pimienta-rosa-schinus-molle-aceite-esencial,BTL-000312,pending,al 10 %,BTL-000172,PRD-pimienta-rosa-schinus-molle-aceite-esencial-maese-lab,SUP-maese-lab,0.099903,DIL-ethanol,0.900097,9.9903,sí,2026-10-28,15515
+Polysantol,MAT-polysantol,BTL-000173,active,factory bottle,PRD-polysantol-olfatorium,PRD-polysantol-olfatorium,SUP-olfatorium,1,,,100,,,
+Polysantol,MAT-polysantol,BTL-000313,active,al 10 %,BTL-000173,PRD-polysantol-olfatorium,SUP-olfatorium,0.09994,DIL-ethanol,0.90006,9.994,,2026-10-26,17081
+Prismantol,MAT-prismantol,BTL-000174,active,de fábrica,PRD-prismantol-perfumiarz,PRD-prismantol-perfumiarz,SUP-perfumiarz,0.5,DIL-dpg,0.5,50,,,
+Prismantol,MAT-prismantol,BTL-000529,active,at 10 %,BTL-000174,PRD-prismantol-perfumiarz,SUP-perfumiarz,0.197412,DIL-ethanol,0.802588,9.8706,,2026-12-03,
+Prunella,MAT-prunella,BTL-000175,pending,factory bottle,PRD-prunella-perfumiarz,PRD-prunella-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Prunella,MAT-prunella,BTL-000314,pending,al 10 %,BTL-000175,PRD-prunella-perfumiarz,SUP-perfumiarz,0.09961,DIL-dpg,0.90039,9.961,sí,2026-10-26,4618
+Resinoide de benjuí,MAT-resinoide-benjui,BTL-000409,active,al 50 %,PRD-resinoide-benjui-olfatorium,PRD-resinoide-benjui-olfatorium,SUP-olfatorium,0.5,DIL-dpg,0.5,50,,,
+Resinoide de benjuí,MAT-resinoide-benjui,BTL-000410,active,al 10 %,BTL-000409,PRD-resinoide-benjui-olfatorium,SUP-olfatorium,0.2,DIL-dpg,0.8,10,,2026-08-04,
+Resinoide de benjuí,MAT-resinoide-benjui,BTL-000411,active,factory bottle,PRD-resinoide-benjui-perfumiarz,PRD-resinoide-benjui-perfumiarz,SUP-perfumiarz,1,,,100,,,
+Resinoide de benjuí,MAT-resinoide-benjui,BTL-000412,active,al 40 %,BTL-000411,PRD-resinoide-benjui-perfumiarz,SUP-perfumiarz,0.399371,DIL-dpg;DIL-ethanol,0.399056;0.201573,39.9371,,2026-10-06,6355
+Resinoide de estírax (estoraque),MAT-resinoide-estyrax-estoraque,BTL-000176,active,de fábrica,PRD-resinoide-estyrax-estoraque-olfatorium,PRD-resinoide-estyrax-estoraque-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,,
+"Roble, extracto CO2",MAT-roble-extracto-co2,BTL-000177,pending,factory bottle,PRD-roble-extracto-co2-perfumiarz,PRD-roble-extracto-co2-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Roble, extracto CO2",MAT-roble-extracto-co2,BTL-000361,active,al 3 %,BTL-000177,PRD-roble-extracto-co2-perfumiarz,SUP-perfumiarz,0.029816,DIL-ethanol,0.970184,2.9816,sí,2026-11-26,8150
+Rose Crystals,MAT-rose-crystals,BTL-000178,active,factory bottle,PRD-rose-crystals-harrison-joseph,PRD-rose-crystals-harrison-joseph,SUP-harrison-joseph,1,,,100,,,
+Rose Crystals,MAT-rose-crystals,BTL-000315,pending,al 20 %,BTL-000178,PRD-rose-crystals-harrison-joseph,SUP-harrison-joseph,0.197603,DIL-dpg,0.802397,19.7603,,2026-10-28,18360
+Rose Crystals,MAT-rose-crystals,BTL-000511,active,al 10 %,PRD-rose-crystals-harrison-joseph,PRD-rose-crystals-harrison-joseph,SUP-harrison-joseph,0.099092,DIL-dpg,0.900908,9.9092,,2026-11-18,20698
+Rose Crystals,MAT-rose-crystals,BTL-000520,active,at 2.5 %,PRD-rose-crystals-harrison-joseph,PRD-rose-crystals-harrison-joseph,SUP-harrison-joseph,0.013874,DIL-ethanol,0.986126,1.3874,,2026-12-02,
+Safraleine,MAT-safraleine,BTL-000179,active,factory bottle,PRD-safraleine-maese-lab,PRD-safraleine-maese-lab,SUP-maese-lab,1,,,100,,,
+Safraleine,MAT-safraleine,BTL-000316,active,al 10 %,BTL-000179,PRD-safraleine-maese-lab,SUP-maese-lab,0.1013,DIL-dpg,0.8987,10.13,,2026-09-22,
+Safraleine,MAT-safraleine,BTL-000372,depleted,al 1 %,BTL-000316,PRD-safraleine-maese-lab,SUP-maese-lab,0.098381,DIL-dpg,0.901619,0.9966,,2026-12-02,
+Safraleine,MAT-safraleine,BTL-000521,active,at 1 %,BTL-000316,PRD-safraleine-maese-lab,SUP-maese-lab,0.098381,DIL-dpg,0.901619,0.9966,,2026-12-02,
+Salicilato de amilo,MAT-salicilato-de-amilo,BTL-000180,active,factory bottle,PRD-salicilato-de-amilo-maese-lab,PRD-salicilato-de-amilo-maese-lab,SUP-maese-lab,1,,,98,,,
+Salicilato de amilo,MAT-salicilato-de-amilo,BTL-000317,pending,al 10 %,BTL-000180,PRD-salicilato-de-amilo-maese-lab,SUP-maese-lab,0.099836,DIL-ethanol,0.900164,9.78393,,2026-11-17,15215
+Salicilato de bencilo,MAT-salicilato-de-bencilo,BTL-000540,active,as bought,PRD-salicilato-de-bencilo-maese-lab,PRD-salicilato-de-bencilo-maese-lab,SUP-maese-lab,1,,,100,,,
+Salvia Officinalis,MAT-salvia-officinalis,BTL-000181,pending,factory bottle,PRD-salvia-officinalis-olfatorium,PRD-salvia-officinalis-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Salvia Officinalis,MAT-salvia-officinalis,BTL-000318,pending,al 10 %,BTL-000181,PRD-salvia-officinalis-olfatorium,SUP-olfatorium,0.0996,DIL-dpg,0.9004,9.96,sí,2026-09-23,
+Sandalmysore Core,MAT-sandalmysore-core,BTL-000403,active,al 50 %,BTL-000413,PRD-sandalmysore-core-olfatorium,SUP-olfatorium,0.5,DIL-dpg,0.5,50,,,
+Sandalmysore Core,MAT-sandalmysore-core,BTL-000404,active,al 10 %,BTL-000403,PRD-sandalmysore-core-olfatorium,SUP-olfatorium,0.2,DIL-dpg,0.8,10,,2026-08-04,
+Sandalmysore Core,MAT-sandalmysore-core,BTL-000413,active,"as bought, pure",PRD-sandalmysore-core-olfatorium,PRD-sandalmysore-core-olfatorium,SUP-olfatorium,1,,,100,,,
+Sandalmysore Core,MAT-sandalmysore-core,BTL-000414,active,al 50 %,BTL-000413,PRD-sandalmysore-core-olfatorium,SUP-olfatorium,0.497771,DIL-ethanol,0.502229,49.7771,,2026-10-26,14131
+Sandaltouch,MAT-sandaltouch,BTL-000182,active,factory bottle,PRD-sandaltouch-maese-lab,PRD-sandaltouch-maese-lab,SUP-maese-lab,1,,,100,,,
+Sandaltouch,MAT-sandaltouch,BTL-000319,pending,al 10 %,BTL-000182,PRD-sandaltouch-maese-lab,SUP-maese-lab,0.096831,DIL-ethanol,0.903169,9.6831,,2026-11-17,8458
+Scentolide,MAT-scentolide,BTL-000183,pending,factory bottle,PRD-scentolide-perfumiarz,PRD-scentolide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Scentolide,MAT-scentolide,BTL-000362,active,al 5 %,BTL-000183,PRD-scentolide-perfumiarz,SUP-perfumiarz,0.049881,DIL-ethanol,0.950119,4.9881,sí,2026-11-26,8380
+Shangralide,MAT-shangralide,BTL-000184,pending,factory bottle,PRD-shangralide-perfumiarz,PRD-shangralide-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Shangralide,MAT-shangralide,BTL-000320,pending,al 10 %,BTL-000184,PRD-shangralide-perfumiarz,SUP-perfumiarz,0.09987,DIL-dpg,0.90013,9.987,sí,2026-10-26,4616
+Stemone,MAT-stemone,BTL-000185,active,de fábrica,PRD-stemone-olfatorium,PRD-stemone-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,,
+Suederal,MAT-suederal,BTL-000405,active,factory bottle,PRD-suederal-olfatorium,PRD-suederal-olfatorium,SUP-olfatorium,1,,,100,,,
+Suederal,MAT-suederal,BTL-000406,active,al 10 %,BTL-000405,PRD-suederal-olfatorium,SUP-olfatorium,0.09998,DIL-ipm,0.90002,9.998,,2026-10-10,4311
+Thialdine,MAT-thialdine,BTL-000186,active,"de fábrica, al 0,1 %",PRD-thialdine-harrison-joseph,PRD-thialdine-harrison-joseph,SUP-harrison-joseph,0.001,DIL-tec,0.999,0.1,,2026-10-16,
+Thialdine,MAT-thialdine,BTL-000400,active,"al 0,01 %",BTL-000186,PRD-thialdine-harrison-joseph,SUP-harrison-joseph,0.1,DIL-dpg,0.9,0.01,,2026-10-16,2065
+Thialdine,MAT-thialdine,BTL-000401,active,"al 0,001 %",BTL-000186,PRD-thialdine-harrison-joseph,SUP-harrison-joseph,0.009991,DIL-dpg,0.990009,0.0009991,,2026-10-16,4554
+Tocoferol,MAT-tocoferol,BTL-000187,active,factory bottle,PRD-tocoferol-maese-lab,PRD-tocoferol-maese-lab,SUP-maese-lab,1,,,100,,,
+Tocoferol,MAT-tocoferol,BTL-000509,active,at 10 %,PRD-tocoferol-maese-lab,PRD-tocoferol-maese-lab,SUP-maese-lab,0.099907,DIL-ethanol,0.900093,9.9907,,2026-11-11,
+Trisamber,MAT-trisamber,BTL-000188,pending,factory bottle,PRD-trisamber-perfumiarz,PRD-trisamber-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Trisamber,MAT-trisamber,BTL-000363,active,al 15 %,BTL-000188,PRD-trisamber-perfumiarz,SUP-perfumiarz,0.149502,DIL-ethanol,0.850498,14.9502,sí,2026-11-25,15050
+Tropicalia,MAT-tropicalia,BTL-000189,pending,factory bottle,PRD-tropicalia-perfumiarz,PRD-tropicalia-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Tropicalia,MAT-tropicalia,BTL-000364,active,al 1 %,BTL-000189,PRD-tropicalia-perfumiarz,SUP-perfumiarz,0.009871,DIL-ethanol,0.990129,0.9871,sí,2026-11-26,7801
+Tropicalia,MAT-tropicalia,BTL-000534,active,at 0.1 %,BTL-000364,PRD-tropicalia-perfumiarz,SUP-perfumiarz,0.096647,DIL-ethanol,0.903353,0.0954003,sí,2026-12-03,
+Tujopseno natural,MAT-tujopseno-natural,BTL-000190,pending,factory bottle,PRD-tujopseno-natural-perfumiarz,PRD-tujopseno-natural-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Tujopseno natural,MAT-tujopseno-natural,BTL-000365,depleted,al 5 %,PRD-tujopseno-natural-perfumiarz,PRD-tujopseno-natural-perfumiarz,SUP-perfumiarz,0.049952,DIL-ethanol,0.950048,4.9952,,2026-11-26,8308
+Tujopseno natural,MAT-tujopseno-natural,BTL-000517,active,at 5 %,PRD-tujopseno-natural-perfumiarz,PRD-tujopseno-natural-perfumiarz,SUP-perfumiarz,0.049952,DIL-ethanol,0.950048,4.9952,,2026-11-26,8308
+Ultravanil,MAT-ultravanil,BTL-000191,active,"de fábrica, al 80 %",PRD-ultravanil-perfumiarz,PRD-ultravanil-perfumiarz,SUP-perfumiarz,0.8,DIL-dpg,0.2,80,,2026-11-23,
+Ultravanil,MAT-ultravanil,BTL-000388,active,al 1 %,BTL-000191,PRD-ultravanil-perfumiarz,SUP-perfumiarz,0.012174,DIL-ethanol,0.987826,0.97392,,2026-11-26,7639
+Vainillina,MAT-vainillina,BTL-000192,active,factory bottle,PRD-vainillina-maese-lab,PRD-vainillina-maese-lab,SUP-maese-lab,1,,,99,,,
+Vainillina,MAT-vainillina,BTL-000321,pending,al 20 %,BTL-000192,PRD-vainillina-maese-lab,SUP-maese-lab,0.2,DIL-ethanol,0.8,19.8,,2026-09-23,
+Velvione,MAT-velvione,BTL-000193,pending,factory bottle,PRD-velvione-perfumiarz,PRD-velvione-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Velvione,MAT-velvione,BTL-000366,active,al 10 %,BTL-000193,PRD-velvione-perfumiarz,SUP-perfumiarz,0.099619,DIL-ethanol,0.900381,9.9619,sí,2026-11-26,8141
+Veramoss,MAT-veramoss,BTL-000194,active,factory bottle,PRD-veramoss-maese-lab,PRD-veramoss-maese-lab,SUP-maese-lab,1,,,100,,,
+Veramoss,MAT-veramoss,BTL-000322,pending,al 10 %,BTL-000194,PRD-veramoss-maese-lab,SUP-maese-lab,0.099934,DIL-ethanol,0.900066,9.9934,,2026-10-26,15110
+Veraspice,MAT-veraspice,BTL-000195,pending,factory bottle,PRD-veraspice-perfumiarz,PRD-veraspice-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Veraspice,MAT-veraspice,BTL-000367,active,al 5 %,BTL-000195,PRD-veraspice-perfumiarz,SUP-perfumiarz,0.049443,DIL-ethanol,0.950557,4.9443,sí,2026-11-26,8434
+Vertenex (PTBCHA),MAT-vertenex-ptbcha,BTL-000196,pending,factory bottle,PRD-vertenex-ptbcha-olfatorium,PRD-vertenex-ptbcha-olfatorium,SUP-olfatorium,1,,,100,sí,,
+Vertenex (PTBCHA),MAT-vertenex-ptbcha,BTL-000323,pending,al 20 %,BTL-000196,PRD-vertenex-ptbcha-olfatorium,SUP-olfatorium,0.199604,DIL-ethanol,0.800396,19.9604,sí,2026-10-31,15135
+Vetiver,MAT-vetiver,BTL-000197,active,"de fábrica, al 10 %",PRD-vetiver-olfatorium,PRD-vetiver-olfatorium,SUP-olfatorium,0.1,DIL-dpg,0.9,10,,2026-10-31,
+Vinyl Sulfurol,MAT-vinyl-sulfurol,BTL-000394,pending,"de fábrica, al 1 %",PRD-vinyl-sulfurol-harrison-joseph,PRD-vinyl-sulfurol-harrison-joseph,SUP-harrison-joseph,0.01,,,1,,2026-10-16,
+Vinyl Sulfurol,MAT-vinyl-sulfurol,BTL-000395,active,"al 0,1 %",BTL-000394,PRD-vinyl-sulfurol-harrison-joseph,SUP-harrison-joseph,0.1,DIL-dpg,0.9,0.1,,2026-10-16,
+Vinyl Sulfurol,MAT-vinyl-sulfurol,BTL-000515,active,"al 0,31 %",BTL-000394,PRD-vinyl-sulfurol-harrison-joseph,SUP-harrison-joseph,0.3062,DIL-ethanol,0.6938,0.3062,,2026-11-19,8294
+Whisky lactona,MAT-whisky-lactona,BTL-000198,active,factory bottle,PRD-whisky-lactona-maese-lab,PRD-whisky-lactona-maese-lab,SUP-maese-lab,1,,,100,,,
+Whisky lactona,MAT-whisky-lactona,BTL-000324,active,al 10 %,BTL-000198,PRD-whisky-lactona-maese-lab,SUP-maese-lab,0.09871,DIL-dpg,0.90129,9.871,,2026-10-10,4417
+Wormwood Oil (Artemisia absinthium),MAT-ajenjo-aceite-esencial,BTL-000016,pending,factory bottle,PRD-ajenjo-aceite-esencial-perfumiarz,PRD-ajenjo-aceite-esencial-perfumiarz,SUP-perfumiarz,0.05,,,5,,,
+Wormwood Oil (Artemisia absinthium),MAT-ajenjo-aceite-esencial,BTL-000215,pending,al 10 %,BTL-000016,PRD-ajenjo-aceite-esencial-perfumiarz,SUP-perfumiarz,0.099981,DIL-ethanol,0.900019,0.499905,,2026-10-26,15983
+Wormwood Oil (Artemisia absinthium),MAT-ajenjo-aceite-esencial,BTL-000373,active,al 1 %,BTL-000215,PRD-ajenjo-aceite-esencial-perfumiarz,SUP-perfumiarz,0.093032,DIL-ethanol,0.906968,0.0465072,,2026-12-03,2569
+"Ylang-ylang extra, aceite esencial",MAT-ylang-ylang-extra-aceite-esencial,BTL-000199,pending,factory bottle,PRD-ylang-ylang-extra-aceite-esencial-perfumiarz,PRD-ylang-ylang-extra-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Ylang-ylang extra, aceite esencial",MAT-ylang-ylang-extra-aceite-esencial,BTL-000368,active,al 5 %,BTL-000199,PRD-ylang-ylang-extra-aceite-esencial-perfumiarz,SUP-perfumiarz,0.049862,DIL-ethanol,0.950138,4.9862,sí,2026-11-26,8343
+"Ylang-ylang extra, aceite esencial",MAT-ylang-ylang-extra-aceite-esencial,BTL-000519,active,at 20 %,PRD-ylang-ylang-extra-aceite-esencial-perfumiarz,PRD-ylang-ylang-extra-aceite-esencial-perfumiarz,SUP-perfumiarz,0.193246,DIL-ethanol,0.806754,19.3246,,2026-12-02,
+Ylanganate,MAT-ylanganate,BTL-000200,pending,factory bottle,PRD-ylanganate-perfumiarz,PRD-ylanganate-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ylanganate,MAT-ylanganate,BTL-000369,active,al 5 %,BTL-000200,PRD-ylanganate-perfumiarz,SUP-perfumiarz,0.049692,DIL-ethanol,0.950308,4.9692,sí,2026-11-26,7949
+Ysamber K,MAT-ysamber-k,BTL-000201,pending,factory bottle,PRD-ysamber-k-perfumiarz,PRD-ysamber-k-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+Ysamber K,MAT-ysamber-k,BTL-000370,active,al 10 %,BTL-000201,PRD-ysamber-k-perfumiarz,SUP-perfumiarz,0.099842,DIL-ethanol,0.900158,9.9842,sí,2026-11-25,15214
+"Yuzu destilado, aceite esencial",MAT-yuzu-destilado-aceite-esencial,BTL-000202,pending,factory bottle,PRD-yuzu-destilado-aceite-esencial-perfumiarz,PRD-yuzu-destilado-aceite-esencial-perfumiarz,SUP-perfumiarz,1,,,100,sí,,
+"Yuzu destilado, aceite esencial",MAT-yuzu-destilado-aceite-esencial,BTL-000371,active,al 15 %,BTL-000202,PRD-yuzu-destilado-aceite-esencial-perfumiarz,SUP-perfumiarz,0.148408,DIL-ethanol,0.851592,14.8408,sí,2026-11-26,8133
+"Ámbar gris, tintura comercial (purificado)",MAT-ambar-gris-tintura,BTL-000029,active,"de fábrica, al 10 %",PRD-ambar-gris-tintura-maese-lab,PRD-ambar-gris-tintura-maese-lab,SUP-maese-lab,0.1,DIL-ethanol,0.9,10,,2026-10-31,
+Óxido de rosa,MAT-oxido-de-rosa,BTL-000161,active,factory bottle,PRD-oxido-de-rosa-olfatorium,PRD-oxido-de-rosa-olfatorium,SUP-olfatorium,1,,,100,,,
+Óxido de rosa,MAT-oxido-de-rosa,BTL-000308,active,al 1 %,BTL-000161,PRD-oxido-de-rosa-olfatorium,SUP-olfatorium,0.009964,DIL-dpg,0.990036,0.9964,,2026-10-10,2146
+Óxido de rosa,MAT-oxido-de-rosa,BTL-000309,active,al 10 %,BTL-000161,PRD-oxido-de-rosa-olfatorium,SUP-olfatorium,0.09946,DIL-dpg,0.90054,9.946,,2026-10-10,4052

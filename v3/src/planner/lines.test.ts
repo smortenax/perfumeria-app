@@ -83,7 +83,7 @@ describe("a plan weighed on the scale (2026-12-10: «los miligramos en la báscu
 
   it("goes to the bench as a queue, scaled to the batch, in the plan's order", () => {
     const rows = [weighed("Benzoin resinoid", 40_000n, "b10"), weighed("My benzoin", 60_000n), weighed("Bare", null)];
-    const q = planQueue(withBottles, rows, 1_000_000n, new Set(["My benzoin"]));
+    const q = planQueue(withBottles, rows, 1_000_000n, new Map([["My benzoin", Ratio.of(600_000)]]));
     expect(q.map((i) => i.materialId)).toEqual(["Benzoin resinoid", "My benzoin", "Bare"]);
     expect(q[0].targetUg!.eq(Ratio.of(400_000))).toBe(true); // 40 of 100 mg → 400 of 1 g
     expect(q[0].pureUg!.eq(Ratio.of(40_000))).toBe(true);
@@ -91,10 +91,22 @@ describe("a plan weighed on the scale (2026-12-10: «los miligramos en la báscu
     expect(q[2]).toMatchObject({ targetUg: null, done: false });
     // From the pure bottle instead, the same benzoin: 40 mg.
     expect(targetFor(q[0].pureUg!, Ratio.ONE).eq(Ratio.of(40_000))).toBe(true);
-    expect(planQueue(withBottles, rows, null, new Set())[0].targetUg!.eq(Ratio.of(40_000))).toBe(true);
+    expect(planQueue(withBottles, rows, null, new Map())[0].targetUg!.eq(Ratio.of(40_000))).toBe(true);
+  });
+
+  it("in the plan's own bottle, the steps ask only for the rest (2026-12-11)", () => {
+    // The plan weighed 40 mg of the 10 % benzoin (4 mg pure) and 60 mg of yours; made at 1 g, the bottle has them already.
+    const rows = [weighed("Benzoin resinoid", 40_000n, "b10"), weighed("My benzoin", 60_000n)];
+    const q = planQueue(withBottles, rows, 1_000_000n, new Map([["Benzoin resinoid", Ratio.of(4_000)], ["My benzoin", Ratio.of(60_000)]]));
+    expect(q[0].pureUg!.eq(Ratio.of(36_000))).toBe(true); // 40 mg pure asked, 4 in
+    expect(q[0].targetUg!.eq(Ratio.of(360_000))).toBe(true); // 360 mg of the 10 %
+    expect(q[0].done).toBe(false);
+    // Made at the plan's own size, it is all in already.
+    const same = planQueue(withBottles, rows, null, new Map([["Benzoin resinoid", Ratio.of(4_000)], ["My benzoin", Ratio.of(60_000)]]));
+    expect(same.every((i) => i.done && i.pureUg!.isZero())).toBe(true);
   });
 
   it("a plan in drops goes as a queue without amounts", () => {
-    expect(planQueue(catalog, [row("Bare", 3)], 1_000_000n, new Set())[0]).toMatchObject({ targetUg: null, pureUg: null });
+    expect(planQueue(catalog, [row("Bare", 3)], 1_000_000n, new Map())[0]).toMatchObject({ targetUg: null, pureUg: null });
   });
 });

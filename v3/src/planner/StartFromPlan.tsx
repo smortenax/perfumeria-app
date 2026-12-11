@@ -32,10 +32,13 @@ export function StartFromPlan(props: {
   workbenches: readonly Workbench[];
   /** The formulas already started from it, for the next name. */
   started: readonly FormulaRecord[];
-  onStart: (input: { readonly name: string; readonly workbenchId: string; readonly batchUg: bigint | null }) => Promise<void>;
+  onStart: (input: { readonly name: string; readonly workbenchId: string; readonly batchUg: bigint | null; readonly sameBottle: boolean }) => Promise<void>;
 }) {
   const { catalog, plan, rows } = props;
-  const ids = { size: useId(), min: useId(), bench: useId(), name: useId() };
+  const ids = { size: useId(), min: useId(), bench: useId(), name: useId(), where: useId() };
+  // In the plan's own bottle or an empty one (2026-12-11: «que haya una opción para seleccionar si quiero que esto sea parte
+  // de la formulación o simplemente hacerlo con un bote vacío»). Empty, as before, unless you say so.
+  const [sameBottle, setSameBottle] = useState(false);
   const [size, setSize] = useState("1.000");
   const [minimum, setMinimumText] = useState(() => readStored("scaleMinimum") ?? "");
   const setMinimum = (v: string) => {
@@ -62,7 +65,7 @@ export function StartFromPlan(props: {
   const ready = bench !== "" && nextName.trim() !== "" && !busy && (sizeUg === null || sizeUg > 0n || !own.scalable);
   const start = () => {
     setBusy(true);
-    void props.onStart({ name: nextName.trim(), workbenchId: bench, batchUg: own.scalable ? sizeUg : null }).finally(() => setBusy(false));
+    void props.onStart({ name: nextName.trim(), workbenchId: bench, batchUg: own.scalable ? sizeUg : null, sameBottle: own.scalable && sameBottle }).finally(() => setBusy(false));
   };
 
   return (
@@ -155,6 +158,25 @@ export function StartFromPlan(props: {
             </select>
           )}
         </label>
+        {own.scalable && (
+          <fieldset className="field start-plan-where" aria-labelledby={ids.where}>
+            <legend id={ids.where}>{t.where}</legend>
+            <label>
+              <input type="radio" name={ids.where} checked={!sameBottle} onChange={() => setSameBottle(false)} />
+              <span>
+                {t.emptyBottle}
+                <small className="muted">{t.emptyBottleHelp}</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name={ids.where} checked={sameBottle} onChange={() => setSameBottle(true)} />
+              <span>
+                {t.sameBottle}
+                <small className="muted">{t.sameBottleHelp}</small>
+              </span>
+            </label>
+          </fieldset>
+        )}
         <label className="field" htmlFor={ids.name}>
           {t.name}
           <input id={ids.name} value={nextName} onChange={(e) => setName(e.target.value)} />

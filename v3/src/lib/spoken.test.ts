@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
-import { spokenBottleChoice, spokenForm, spokenIndex, isSurePick, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
+import { spokenBottleChoice, spokenForm, spokenIndex, isSurePick, namedChip, spokenBottle, spokenCommand, spokenMass, spokenNumber, spokenWords } from "./spoken";
 
 describe("a mass said aloud (2026-12-10: «sí que simplemente digo los miligramos»)", () => {
   it("reads digits, as the recognizer writes them", () => {
@@ -102,4 +102,14 @@ describe("how a name sounds in Spanish, for the recognizer", () => {
     expect(spokenForm("DPG (dipropylene glycol)")).toBe("dpg");
     expect(spokenForm("Iso E Super")).toBe("iso e super");
   });
+});
+
+describe("a second word picks among the chips (2026-12-11: «si digo laudo, que tiene que esperar a que diga … de Marruecos»)", () => {
+  const labdanum = ["rockrose labdanum laudano de jara maese lab", "rockrose labdanum laudano de jara harrison joseph marruecos"];
+  it("waits while the words fit both", () => expect(namedChip(labdanum, "laudano")).toBeNull());
+  it("takes the one the second word names", () => {
+    expect(namedChip(labdanum, "laudano marruecos")).toBe(1);
+    expect(namedChip(labdanum, "laudano maese")).toBe(0);
+  });
+  it("nothing said, nothing taken", () => expect(namedChip(labdanum, " ")).toBeNull());
 });

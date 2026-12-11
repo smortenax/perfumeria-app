@@ -2278,6 +2278,12 @@ mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»
   hay que poner, escalado al lote que se diga. Un clic lo pone en la barra con la cifra en gris; lo vertido se tacha.
 - La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
 
+**Ajuste (2026-12-11):** el usuario: «cuando hay varias instancias del material … que el contexto de la siguiente palabra
+que diga sea para una de las 3 opciones y no resete el buscador desde cero». Propuesta de la sesión: un nombre con varias
+versiones tuyas (o formas de una planta) ya no se coge solo; espera a la palabra siguiente, que se suma a la anterior
+(«láudano» → «láudano Maese»). La búsqueda encuentra también por proveedor, casa y origen. Si las dos palabras juntas no
+encuentran nada, la segunda se busca sola.
+
 
 ## V3-125 · El plan va antes que la fórmula, y el banco se limpia (pedida por el usuario el 2026-12-10; el cómo es propuesta de la sesión, aprobada por bocetos)
 
@@ -2313,6 +2319,13 @@ derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, si
 parte de dictado y de selección, cuando lo que importa al principio es el dictado y selección… que vivan en sitios
 separados». El plan se abre en el dictado y la selección; una flecha vertical a la derecha lleva a «Start a formula», con
 «Make it at» y las fórmulas del plan, y una flecha atrás vuelve al plan.
+
+**Ajuste (2026-12-11):** el usuario: «si lo utilizo en el mismo bote, habrá que tener en cuenta la mezcla que ya hay …
+o si selecciono que no voy a utilizarlo, pues que no me tenga en cuenta lo que ya he pesado … que haya una opción para
+seleccionar si quiero que esto sea parte de la formulación o simplemente hacerlo con un bote vacío». Al empezar la
+fórmula se elige: «In an empty bottle» (lo de antes, por defecto) o «In the plan's bottle». Con el segundo, lo que el
+plan pesó entra en la fórmula como vertido, cada uno desde su frasco, y la cola pide solo el resto (por materia pura).
+Propuesta de la sesión: un paso está hecho a partir de nueve décimas de lo pedido.
 
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
