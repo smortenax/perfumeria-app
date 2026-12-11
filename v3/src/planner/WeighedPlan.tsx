@@ -340,7 +340,6 @@ function WeighedRow(props: {
               onClick={() => props.onEdit({ dilutionId: b.id })}
             >
               {b.pill}
-              {b.factory && <small>{t.factoryTag}</small>}
               {b.last && <small aria-label={t.lastUsed}>★</small>}
             </button>
           ))}

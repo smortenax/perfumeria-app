@@ -14,7 +14,9 @@ export function startingText(
   words: { readonly asHad: (what: string) => string; readonly neat: string; readonly pure100: string },
 ): string {
   if (p.kind === "pure100") return words.pure100;
-  if (p.bottle) return p.kind === "asHad" ? words.asHad(bottleChoice(p.bottle, diluent)) : bottleChoice(p.bottle, diluent);
+  // A bottle says what it is, its % and diluent, and nothing about where it came from (the user, 2026-12-11: «con que ponga
+  // 25% DPG y 50% IPM, ya está. No hace falta que me salga como viene de fábrica»).
+  if (p.bottle) return bottleChoice(p.bottle, diluent);
   const purity = catalog.materials.get(materialId)?.purity;
   return words.asHad(purity ? `${words.neat} · ${percent(purity, 2)}` : words.neat);
 }

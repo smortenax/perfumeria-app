@@ -53,14 +53,13 @@ export function BottlePills(props: {
       type="button"
       className={b === props.twin ? "bottle-pill twin" : "bottle-pill"}
       aria-pressed={props.mode === "bottle" && props.chosen?.id === b.id}
-      title={[t.inDiluents(b.diluents.map((d) => props.nameOf(d.id)).join(" + ")), b.factory ? t.asItCame : day(b.madeOn) && t.madeOn(day(b.madeOn)!)].filter(Boolean).join(" · ")}
+      title={[t.inDiluents(b.diluents.map((d) => props.nameOf(d.id)).join(" + ")), day(b.madeOn) && t.madeOn(day(b.madeOn)!)].filter(Boolean).join(" · ")}
       onClick={() => {
         setMore(false);
         props.onBottle(b);
       }}
     >
       {strength(b)}
-      {b.factory && <small>{t.factoryTag}</small>}
       {b.id === props.lastId && <small aria-label={t.lastTag}>★</small>}
     </button>
   );
@@ -76,7 +75,7 @@ export function BottlePills(props: {
         ? t.pure100Detail
         : t.neatDetail
       : props.mode === "bottle" && b
-        ? [t.inDiluents(b.diluents.map((d) => props.nameOf(d.id)).join(" + ")), b.factory ? t.asItCame : day(b.madeOn) && t.madeOn(day(b.madeOn)!), b.id === props.lastId ? t.lastTag : null]
+        ? [t.inDiluents(b.diluents.map((d) => props.nameOf(d.id)).join(" + ")), day(b.madeOn) && t.madeOn(day(b.madeOn)!), b.id === props.lastId ? t.lastTag : null]
             .filter(Boolean)
             .join(" · ")
         : null;

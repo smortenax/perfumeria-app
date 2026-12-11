@@ -44,6 +44,7 @@ const PENDING = [
   "85-tu-salicilato-de-bencilo",
   "86-tus-frascos-exactos",
   "87-tus-dos-laudanos",
+  "88-sin-neat",
 ];
 
 const email = process.argv[2];

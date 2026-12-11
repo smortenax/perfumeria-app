@@ -2331,6 +2331,11 @@ Propuesta de la sesión: un paso está hecho a partir de nueve décimas de lo pe
 Un material que vino diluido ya no ofrece «100 % neat» en el plan, en Diluciones ni en el banco: lo que no tienes no es un
 frasco. Cambia la regla de 2026-12-03 que lo dejaba al final de la lista.
 
+**Ajuste (2026-12-11, de madrugada):** el usuario: «con que ponga, yo qué sé, 25% DPG y 50% IPM, ya está. No hace falta que
+me salga como viene de fábrica, porque eso es más dudoso que simplemente poner lo que hay y lo que tiene». El frasco de
+fábrica se muestra como los demás, con su % y su disolvente: sin «As I have it», «as it came» ni la marca «factory». Sigue
+siendo el primero de la lista y el de partida por defecto.
+
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
 **Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada
