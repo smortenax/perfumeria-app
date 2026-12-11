@@ -138,10 +138,13 @@ const pctText = (fraction: string, digits = 4) =>
 /** «at 0.1 %», «al 0.5 %», «factory bottle»: one way of writing it, «al 0,1 %» and «de fábrica». */
 function labelOf(r: Row): string | null {
   const number = /(\d+(?:[.,]\d+)?)\s*%/.exec(r.etiqueta)?.[1]?.replace(".", ",");
-  const factory = r.hecho_de.startsWith("PRD-");
+  // A factory bottle says so; a bottle you made straight from the product («at 10 %») is yours.
+  const factory = r.hecho_de.startsWith("PRD-") && /factory|fábrica|as bought/i.test(r.etiqueta || "factory");
   if (number) return factory ? `de fábrica, al ${number} %` : `al ${number} %`;
   return factory ? "de fábrica" : r.etiqueta || null;
 }
+/** The figure a name says («at 10 %», «al 10 %» → 10); NaN without one, which equals nothing. */
+const numberIn = (label: string) => Number(/(\d+(?:[.,]\d+)?)\s*%/.exec(label)?.[1]?.replace(",", ".") ?? NaN);
 /** The % its name says, to catch a name and a weight that do not agree (Indol «at 0.1 %» at 0.9874 %). */
 const nominalOf = (r: Row) => Number(/(\d+(?:[.,]\d+)?)\s*%/.exec(r.etiqueta)?.[1]?.replace(",", ".") ?? NaN);
 
@@ -150,7 +153,8 @@ const norm = (s: string) =>
   s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[™®]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const aliasesOf = (m: Row): string[] => {
   try {
-    return m.aliases ? (JSON.parse(m.aliases) as string[]) : [];
+    const list: unknown = m.aliases ? JSON.parse(m.aliases) : [];
+    return Array.isArray(list) ? list.map(String) : [];
   } catch {
     return m.aliases.replace(/^\{|\}$/g, "").split(",").map((a) => a.replace(/^"|"$/g, ""));
   }
@@ -330,8 +334,19 @@ for (const r of bottles) {
   const twin = accountBottles.find(
     (b) =>
       family.has(b.material_id) && b.made_on && b.made_on === r.hecho_el &&
-      (norm(b.label ?? "") === norm(labelOf(r) ?? "") || Math.abs(ratio(b.fraction) - ratio(fraction)) / ratio(fraction) <= TOLERANCE),
+      (numberIn(b.label ?? "") === numberIn(r.etiqueta) || Math.abs(ratio(b.fraction) - ratio(fraction)) / ratio(fraction) <= TOLERANCE),
   );
+  // The user, 2026-12-11: «si hay algo que está mal, lo más probable es que esté mal en la app y no que esté mal en el
+  // formato». The same bottle, the list's % fits its name and the app's is far from it (thujopsene «at 5 %» at 98 %): the
+  // list's goes in.
+  const off = (pct: number) => Math.max(pct / numberIn(r.etiqueta), numberIn(r.etiqueta) / pct) > 1.2;
+  if (twin && !claimed.has(twin.id) && !off(Number(r.pct_real)) && off(ratio(twin.fraction) * 100)) {
+    claimed.add(twin.id);
+    appIdOf.set(r.frasco, twin.id);
+    changes.push({ table: "lab_dilutions", id: twin.id, column: "fraction", before: twin.fraction, after: fraction });
+    report.fixed.push(`| ${r.material} | ${twin.label || "—"} | ${pctText(twin.fraction)} % | **${pctText(fraction, 6)} %** (la app no cuadraba con su nombre) | ${r.hecho_el || "—"} |`);
+    continue;
+  }
   if (twin || conflicted.has(r.hecho_de)) {
     conflicted.add(r.frasco);
     const twice = twin && claimed.has(twin.id);
