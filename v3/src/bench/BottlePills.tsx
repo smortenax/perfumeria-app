@@ -97,7 +97,7 @@ export function BottlePills(props: {
             )}
           </span>
         )}
-        {factory && neat}
+        {/* A material that came diluted has no neat pill (2026-12-11: «no lo tengo neat, lo tengo al 10% en DPG»). */}
         {props.mode === "other" ? (
           props.percent
         ) : (

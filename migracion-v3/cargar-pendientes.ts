@@ -43,6 +43,7 @@ const PENDING = [
   "84-archivar-repetidos",
   "85-tu-salicilato-de-bencilo",
   "86-tus-frascos-exactos",
+  "87-tus-dos-laudanos",
 ];
 
 const email = process.argv[2];

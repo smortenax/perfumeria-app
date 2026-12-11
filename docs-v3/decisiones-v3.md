@@ -2327,6 +2327,10 @@ fórmula se elige: «In an empty bottle» (lo de antes, por defecto) o «In the 
 plan pesó entra en la fórmula como vertido, cada uno desde su frasco, y la cola pide solo el resto (por materia pura).
 Propuesta de la sesión: un paso está hecho a partir de nueve décimas de lo pedido.
 
+**Ajuste (2026-12-11, más tarde):** el usuario: «otro me sale como neat, pero no lo tengo neat, lo tengo al 10% en DPG».
+Un material que vino diluido ya no ofrece «100 % neat» en el plan, en Diluciones ni en el banco: lo que no tienes no es un
+frasco. Cambia la regla de 2026-12-03 que lo dejaba al final de la lista.
+
 ## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
 
 **Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada

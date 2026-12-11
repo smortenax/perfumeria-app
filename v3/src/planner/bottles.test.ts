@@ -35,10 +35,11 @@ describe("the bottles of a plan line", () => {
     expect(startOf(catalog, "tolu", "b1")).toBe("b1");
     expect(startOf(catalog, "tolu", "gone")).toBeNull();
     expect(startOf(catalog, "musc")).toBe("f5");
-    expect(bottleOptions(catalog, "musc", "m1").map((o) => [o.pill, o.factory, o.last])).toEqual([["5 %", true, false], ["1 %", false, true], ["100 % neat", false, false]]);
+    expect(bottleOptions(catalog, "musc", "m1").map((o) => [o.pill, o.factory, o.last])).toEqual([["5 %", true, false], ["1 %", false, true]]);
   });
   it("takes «de fábrica» as the bottle it came in, at its strength", () => {
-    expect(bottleOptions(catalog, "musc").map((o) => o.id)).toEqual(["f5", "m1", null]);
+    expect(bottleOptions(catalog, "musc").map((o) => o.id)).toEqual(["f5", "m1"]);
+    // It came at 5 %: no «100 % neat» box (2026-12-11: «no lo tengo neat, lo tengo al 10% en DPG»).
     expect(bottleSaid(catalog, "musc", { kind: "factory" })).toBe("f5");
     expect(bottleSaid(catalog, "musc", { kind: "asHad" })).toBe("f5");
     expect(bottleSaid(catalog, "musc", { kind: "percent", fraction: Ratio.of(5, 100) })).toBe("f5");
