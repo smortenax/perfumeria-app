@@ -53,7 +53,7 @@ export function bottleOptions(catalog: Catalog, materialId: string, lastUsed?: s
         pill: nominalPercent(p.bottle.fraction, p.bottle.label),
         factory: p.kind === "asHad",
         last: p.id === lastUsed,
-        detail: [what, p.kind === "asHad" ? t.fromFactory : day ? t.madeOn(day) : null].filter((x) => x).join(" · "),
+        detail: [what, day ? t.madeOn(day) : null].filter((x) => x).join(" · "),
         fraction: p.bottle.fraction,
       };
     }

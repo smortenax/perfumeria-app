@@ -5,8 +5,9 @@ import { factoryBottleOf } from "./factory";
  * Where a dilution of a material starts from, in the order every picker offers it (the user, 2026-12-03: «la opcion de puro
  * no es hardcodeado el material puro sino el default de como tengo el material»; «un material puede tener purity y comes
  * diluted al mismo tiempo»). First, as you have it: its factory bottle («Comes diluted», V3-112) or, if it came neat, the
- * material itself (with its purity, when it says one). Then the other live bottles of it, the ones you made. Last, only for a
- * material that came diluted, the material at 100 %: what «pure» used to mean, kept for when you also have it neat.
+ * material itself (with its purity, when it says one). Then the other live bottles of it, the ones you made. A material that
+ * came diluted is not offered at 100 % any more (2026-12-11: «otro me sale como neat, pero no lo tengo neat, lo tengo al 10%
+ * en DPG»): what you do not have is not a bottle. `pure100` stays in the type for the pickers that still name it.
  */
 export interface StartingPoint {
   /** The bottle, or null for the material itself. */
@@ -26,7 +27,7 @@ export function startingPoints(catalog: Catalog, materialId: string): StartingPo
     .filter((d) => d.id !== factory?.id)
     .map((d): StartingPoint => ({ id: d.id, kind: "bottle", bottle: d }));
   return factory
-    ? [{ id: factory.id, kind: "asHad", bottle: factory }, ...others, { id: null, kind: "pure100" }]
+    ? [{ id: factory.id, kind: "asHad", bottle: factory }, ...others]
     : [{ id: null, kind: "asHad" }, ...others];
 }
 
