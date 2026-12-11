@@ -9,6 +9,7 @@
  *
  *   node migracion-v3/leer-frascos.ts <the email of your account> --nube   (the cloud: DATABASE_URL_CLOUD of v3/.env.local)
  *   node migracion-v3/leer-frascos.ts <email>                              (the local Supabase)
+ *   --salida=<carpeta>  writes there instead (batch 88 reads the account again, with the diluents)
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -16,7 +17,7 @@ import { join } from "node:path";
 import { writeTable } from "./lib/csv.ts";
 
 const postgres = createRequire(join(process.cwd(), "v3/package.json"))("postgres");
-const OUT = "migracion-v3/tandas/86-tus-frascos-exactos/cuenta";
+const OUT = process.argv.find((a) => a.startsWith("--salida="))?.slice("--salida=".length) ?? "migracion-v3/tandas/86-tus-frascos-exactos/cuenta";
 const email = process.argv[2];
 if (!email) {
   console.error("Uso: node migracion-v3/leer-frascos.ts <el correo de tu cuenta> --nube");
@@ -37,7 +38,7 @@ try {
   const users = await sql`select id from auth.users where lower(email) = lower(${email})`;
   if (users.length !== 1) throw new Error(`No hay ninguna cuenta con el correo ${email} en esa base.`);
   const owner: string = users[0].id;
-  const [materials, bottles] = await sql.begin("read only", async (db: typeof sql) => [
+  const [materials, bottles, diluents] = await sql.begin("read only", async (db: typeof sql) => [
     await db`
       select id, name, based_on_id, supplier, product, status, aliases::text as aliases, owner_id is null as common
       from materials
@@ -46,6 +47,10 @@ try {
       select id, material_id, fraction::text as fraction, solvent, made_on, label, description,
         material_mass_ug::text as material_mass_ug, source_dilution_id, archived_at::text as archived_at
       from lab_dilutions where user_id = ${owner}`,
+    await db`
+      select dd.dilution_id, dd.diluent_id, m.name as diluent, dd.fraction::text as fraction, dd.mass_ug::text as mass_ug, dd.position
+      from lab_dilution_diluents dd join lab_dilutions d on d.id = dd.dilution_id left join materials m on m.id = dd.diluent_id
+      where d.user_id = ${owner} order by dd.dilution_id, dd.position`,
   ]);
   writeTable(`${OUT}/materiales.csv`, ["id", "name", "based_on_id", "supplier", "product", "status", "aliases", "common"], materials);
   writeTable(
@@ -53,7 +58,8 @@ try {
     ["id", "material_id", "fraction", "solvent", "made_on", "label", "description", "material_mass_ug", "source_dilution_id", "archived_at"],
     bottles,
   );
-  console.log(`Leído de la cuenta de ${email}: ${materials.length} materiales (tuyos, y los comunes de los que cuelga algún frasco) y ${bottles.length} frascos, en ${OUT}/. No se ha cambiado nada.`);
+  writeTable(`${OUT}/disolventes.csv`, ["dilution_id", "diluent_id", "diluent", "fraction", "mass_ug", "position"], diluents);
+  console.log(`Leído de la cuenta de ${email}: ${materials.length} materiales (tuyos, y los comunes de los que cuelga algún frasco) y ${bottles.length} frascos (con ${diluents.length} disolventes), en ${OUT}/. No se ha cambiado nada.`);
 } finally {
   await sql.end();
 }
