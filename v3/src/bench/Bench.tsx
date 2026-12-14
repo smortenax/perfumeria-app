@@ -98,7 +98,7 @@ interface View {
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /** How long a formula may be missing from the copy before it is said: a sync brings it well within. */
 const MISSING_FOR_MS = 8000;
-const newId = (): string => crypto.randomUUID();
+import { uuidv7 as newId } from "../db/uuid7"; // Ids in time order: the history sorts its events by id (a random one landed anywhere).
 /** Where this formula is used as a material (plan 8.1b). */
 type Uses = Awaited<ReturnType<typeof usesOfFormula>>;
 
