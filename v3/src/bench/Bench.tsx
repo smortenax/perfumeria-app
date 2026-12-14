@@ -51,7 +51,7 @@ import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
-import { undoOf } from "./undo";
+import { poursAsTheyStand, undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
@@ -674,7 +674,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const fill = workBatch ? drawn(total.div(Ratio.of(workBatch)), 4) : null;
   const status = error ?? (pending > 0 ? texts.bench.saving : Object.keys(typed).length > 0 ? texts.bench.unsaved : (notice ?? texts.bench.savedLive));
   const tare = formula.header.container?.tareUg ?? null;
-  const adds = formula.history.slice(0, frame ?? formula.history.length).filter((c): c is Add => c.kind === "add");
+  const adds = poursAsTheyStand(formula.history, frame ?? formula.history.length);
   const empty = !view.composition || view.composition.parts.length === 0;
   // What the bottle holds, as % of it, for under the bottle (P49).
   const bottleTotal = view.composition && !view.composition.totalUg.isZero() ? view.composition.totalUg : null;

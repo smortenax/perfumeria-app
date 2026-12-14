@@ -206,3 +206,46 @@ describe("compose: a pour in a mixture of two diluents (2026-10-08)", () => {
     expect(() => compose(formula({ ...pour(A, G, "10", DPG), secondDiluent: { material: ALCOHOL, fraction: Ratio.ZERO } }))).toThrow(/above 0/);
   });
 });
+
+describe("a correction amends its pour, where it was poured (the user, 2026-12-14)", () => {
+  // Angels Symphony: a pour dictated as 3048 g instead of 3.048 mg, a reweighing of what was
+  // really in the bottle, and then the wrong pour taken away. Before, the reweighing had scaled
+  // everything against the 3048 g, and taking it away at the end left the rest at 0.02 %.
+  it("a pour taken away after a reweighing was never weighed by it", () => {
+    const wrong = add(B, 3048n * G);
+    const f = formula(add(A, 300n * MG), add(C, 300n * MG), wrong, { kind: "reweigh", id: "r", grossUg: 540n * MG, tareUg: 0n }, add(D, 18n * MG), { kind: "remove", id: "x", target: wrong.id });
+    const c = compose(f);
+    expect(c.totalUg.eq(Ratio.of(558n * MG))).toBe(true);
+    expect(massOf(f, A).eq(Ratio.of(270n * MG))).toBe(true);
+    expect(massOf(f, B).isZero()).toBe(true);
+    expect(massOf(f, D).eq(Ratio.of(18n * MG))).toBe(true);
+    // The pour stays in the history: the correction is one more frame.
+    expect(f.history).toHaveLength(6);
+  });
+
+  it("a new mass after a reweighing is the mass it was poured with, and the reweighing scales it", () => {
+    const wrong = add(B, 39n * G);
+    const f = formula(add(A, 61n * MG), wrong, { kind: "reweigh", id: "r", grossUg: 90n * MG, tareUg: 0n }, { kind: "set-mass", id: "s", target: wrong.id, massUg: 39n * MG });
+    // 61 + 39 = 100 mg poured; 90 mg left: everything at 90 %.
+    expect(massOf(f, A).eq(Ratio.of(549n * 100n))).toBe(true);
+    expect(massOf(f, B).eq(Ratio.of(351n * 100n))).toBe(true);
+  });
+
+  it("a frame before the correction shows the pour as it was then; the corrections of the frame, from the start", () => {
+    const wrong = add(B, 3048n * G);
+    const f = formula(add(A, 300n * MG), wrong, { kind: "reweigh", id: "r", grossUg: 300n * MG, tareUg: 0n }, { kind: "remove", id: "x", target: wrong.id });
+    expect(compose(f, 3).totalUg.eq(Ratio.of(300n * MG))).toBe(true);
+    expect(massOf(formula(...f.history.slice(0, 3)), B).isZero()).toBe(false);
+    expect(massOf(f, A).eq(Ratio.of(300n * MG))).toBe(true);
+  });
+
+  it("a reweighing with every pour before it taken away weighs nothing, and does not break the formula", () => {
+    const only = add(A, 300n * MG);
+    const f = formula(only, { kind: "reweigh", id: "r", grossUg: 200n * MG, tareUg: 0n }, add(B, 10n * MG), { kind: "remove", id: "x", target: only.id });
+    expect(compose(f).totalUg.eq(Ratio.of(10n * MG))).toBe(true);
+  });
+
+  it("a correction that points at no pour is refused", () => {
+    expect(() => compose(formula(add(A, G), { kind: "remove", id: "x", target: "nope" }))).toThrow(/does not exist/);
+  });
+});
