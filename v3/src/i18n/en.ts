@@ -5,6 +5,9 @@ export const texts = {
     name: "Perfumery",
     version: "v3",
     loading: "Opening…",
+    /** A screen that failed to draw (2026-12-14: a blank page said nothing). */
+    crashed: (error: string) => `This screen failed to draw: ${error}`,
+    crashedHome: "Go to Home",
     signOut: "Sign out",
     signedInAs: (email: string) => `Signed in as ${email}`,
     dismiss: "Close",

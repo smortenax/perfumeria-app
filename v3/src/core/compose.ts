@@ -53,15 +53,18 @@ export interface Correction {
   readonly removed: boolean;
 }
 
-export function correctionsOf(changes: readonly Change[], upTo = changes.length): Map<string, Correction> {
+export function correctionsOf(changes: readonly Change[], upTo = changes.length, strict = false): Map<string, Correction> {
   const history = changes.slice(0, upTo);
   const poured = new Set(history.filter((c) => c.kind === "add").map((c) => c.id));
   const out = new Map<string, Correction>();
   for (const change of history) {
     if (change.kind !== "set-mass" && change.kind !== "remove") continue;
     if (!poured.has(change.target)) {
+      // The bench and the history draw what they can; only replaying (strict) says the history is broken.
+      if (!strict) continue;
       throw new Error(`Change ${change.id} points at a line that does not exist: ${change.target}`);
     }
+    if (change.kind === "set-mass" && change.massUg <= 0n && !strict) continue;
     const before = out.get(change.target) ?? { removed: false };
     if (change.kind === "set-mass") {
       if (change.massUg <= 0n) throw new RangeError(`Change ${change.id}: a mass must be greater than zero`);
@@ -82,7 +85,7 @@ export function correctionsOf(changes: readonly Change[], upTo = changes.length)
  * what was really there. The corrections stay in the history as frames that change nothing more.
  */
 export function replay(formula: Formula, upTo = formula.history.length): Line[] {
-  const corrections = correctionsOf(formula.history, upTo);
+  const corrections = correctionsOf(formula.history, upTo, true);
   const lines = new Map<string, Line>();
   for (const change of formula.history.slice(0, upTo)) {
     switch (change.kind) {
