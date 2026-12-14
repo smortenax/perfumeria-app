@@ -2370,3 +2370,25 @@ español, o si digo, yo que sé, Madagascar … no voy a decir limpiador».
   «Marruecos»), a como los escribe tu biblioteca. Tus nombres siguen pesando en el reconocedor donde Chrome lo permite.
 - **Sigue abierto:** las familias («frutal», «woody») no se buscan todavía en el buscador; dictarlas pide antes que el
   buscador las entienda.
+
+## V3-128 · Cambiar la masa o quitar un material corrige la entrada donde se puso (2026-12-14)
+
+El usuario, 2026-12-14, tras ver Angels Symphony mal (un Boisambrene dictado como 3.048 g en vez de 3,048 mg, un
+repesado de 593 mg y después el Boisambrene quitado): «lo que debería hacer sería que se borre el material en la misma
+instancia, puede que dejando rastro de lo que ha pasado»; «lo que debería hacer es como permanecerse a la entrada pero no
+computarla … yo veo que está un material y que está tachado, pero el cómputo que te suma todos los materiales no»; «lo que
+se debería hacer sería editar la entrada en la que se puso el material»; «que no haya lugar a estos errores».
+
+**Qué pasaba:** un cambio de masa o un «quitar» se aplicaba al final del historial, después de los repesados. El repesado
+de 593 mg había escalado todo contra los 3.048 g (un 0,02 % de lo que era), y quitar el Boisambrene después no lo deshacía.
+
+- **(Propuesta de la sesión, sobre la frase del usuario)** Una corrección (`set-mass`, `remove`) enmienda su adición donde
+  se hizo: el motor la vuelve a pasar con la masa corregida, o sin ella si se quitó, y los repesados de después escalan lo
+  que había de verdad (`core/compose.ts`, `correctionsOf`). La corrección sigue en el historial como un fotograma más.
+- Al ver un fotograma anterior, cuentan las correcciones hechas hasta ese fotograma; así un material congelado en un punto
+  no cambia por lo que se corrigió después.
+- En el historial, la adición quitada se queda en su sitio, tachada, y no cuenta; la corregida enseña su masa nueva y la
+  que se escribió primero. «Cambiar masa» pide la masa pesada, no lo que dejó un repesado.
+- **Deshacer:** un cambio de masa vuelve a la masa anterior; un «quitar» se deshace volviendo a añadir el material al
+  final, salvo si hubo un repesado entre medias (ese repesado se calculó sin él): entonces se avisa.
+- No cambia nada guardado: las fórmulas con correcciones después de un repesado se recalculan solas, bien.

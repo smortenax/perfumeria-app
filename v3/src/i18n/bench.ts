@@ -47,9 +47,9 @@ export const texts = {
       empty: "Nothing to undo.",
       reweigh: "A reweighing cannot be undone: what evaporated does not come back. Correct it with a note or a mass.",
       note: "A note cannot be undone: it stays in the history.",
-      inexact: "That mass was left in fractions of a microgram after a reweighing and cannot be returned to exactly.",
       missing: "The line to go back to cannot be found.",
-    } as Record<"empty" | "reweigh" | "note" | "inexact" | "missing", string>,
+      reweighed: "A reweighing came after that line, and weighed the bottle without it: pour it again with the add bar if it is still there.",
+    } as Record<"empty" | "reweigh" | "note" | "missing" | "reweighed", string>,
   },
 
   /** The bench's four big figures (audit F-15 L2, V3-93). */
@@ -615,7 +615,14 @@ export const texts = {
     seeHere: "See up to here",
     editMass: "Change mass…",
     remove: "Remove",
-    removed: "Removed later",
+    /** A pour taken away: it stays where it was poured, and counts for nothing (2026-12-14). */
+    removed: "Taken away: it stays here, struck through, and is not counted. The reweighings after it are worked out without it.",
+    /** The pour of a chip taken away, as its tooltip says it. */
+    struck: (poured: string) => `Taken away · ${poured}`,
+    /** A pour whose mass was changed: as it stands now, and what was first typed. */
+    corrected: (poured: string, first: string) => `${poured} (corrected; first typed ${first})`,
+    /** What a reweighing left of a pour, beside what was poured. */
+    nowInBottle: (mass: string) => `${mass} in the bottle now`,
     note: "Note",
     reweigh: (grams: string) => `Reweighed: ${grams} gross`,
     setMass: (name: string, mass: string) => `${name}: mass changed to ${mass}`,

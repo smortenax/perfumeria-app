@@ -199,6 +199,7 @@ export function HistoryTrack({ params }: { params: TrackParams }) {
               iconLength(icon.text, icon.mark) > 3 ? "long" : "",
               orb ? "orb" : "",
               tinted ? "fam" : "",
+              item.struck ? "struck" : "",
             ];
             const style = { transform: `translateX(${shift}px) scale(${s})`, ...(tinted ? { "--fam": item.family!.colour } : {}) } as CSSProperties;
             return (
@@ -236,7 +237,7 @@ export function HistoryTrack({ params }: { params: TrackParams }) {
                   <i />
                 </span>
                 {params.amounts && item.amount && (
-                  <span className="pfh-amount" aria-hidden="true" style={{ transform: `translateX(${shift}px)` }}>
+                  <span className={item.struck ? "pfh-amount struck" : "pfh-amount"} aria-hidden="true" style={{ transform: `translateX(${shift}px)` }}>
                     {item.amount}
                   </span>
                 )}
