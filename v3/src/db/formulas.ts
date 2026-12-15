@@ -366,7 +366,7 @@ export async function loadFormulas(db: LocalDb, ownerId: string): Promise<Formul
 /** A material of the catalog as the engine sees it: its id is its key, two lines of it are one substance. */
 export function engineMaterial(m: CatalogMaterial, catalog: Catalog): Material {
   const kind = m.kind === "provisional" ? "provisional" : m.kind === "frozen" ? "formula" : m.ownerId === null ? "base" : "own";
-  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}), ...aromaticShareField(catalog, m) };
+  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}), ...aromaticShareField(catalog, m, (d) => engineMaterial(d, catalog)) };
 }
 
 /**

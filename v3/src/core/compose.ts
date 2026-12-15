@@ -109,10 +109,7 @@ export function replay(formula: Formula, upTo = formula.history.length): Line[] 
           id: change.id,
           material: change.material,
           massUg: Ratio.of(correction?.massUg ?? change.massUg),
-          fraction: change.fraction,
-          diluent: change.diluent,
-          ...(change.secondDiluent ? { secondDiluent: change.secondDiluent } : {}),
-          ...(change.moreDiluents?.length ? { moreDiluents: change.moreDiluents } : {}),
+          ...pouredAsHad(change),
         });
         break;
       }
@@ -143,6 +140,31 @@ export function replay(formula: Formula, upTo = formula.history.length): Line[] 
     }
   }
   return [...lines.values()];
+}
+
+/**
+ * What a pour carried (V3-129): as it was recorded or, when it was recorded neat (100 %, no diluent) and
+ * the material only exists diluted (its factory bottle), as poured from that bottle. The user, 2026-12-15:
+ * «Las que tenga en mi stock se tienen que ponderar todas … la del cacao es porque es una dilución en realidad».
+ */
+function pouredAsHad(change: Extract<Change, { kind: "add" }>): Pick<Line, "fraction" | "diluent" | "secondDiluent" | "moreDiluents"> {
+  const asHad = change.material.asHad;
+  const others = asHad ? Ratio.sum([asHad.fraction, ...asHad.diluents.slice(1).map((d) => d.fraction)]) : Ratio.ONE;
+  if (asHad && change.fraction.eq(Ratio.ONE) && !change.diluent && asHad.diluents.length > 0 && asHad.fraction.sign() > 0 && others.lt(Ratio.ONE)) {
+    const [first, second, ...more] = asHad.diluents;
+    return {
+      fraction: asHad.fraction,
+      diluent: first.material,
+      ...(second ? { secondDiluent: second } : {}),
+      ...(more.length ? { moreDiluents: more } : {}),
+    };
+  }
+  return {
+    fraction: change.fraction,
+    diluent: change.diluent,
+    ...(change.secondDiluent ? { secondDiluent: change.secondDiluent } : {}),
+    ...(change.moreDiluents?.length ? { moreDiluents: change.moreDiluents } : {}),
+  };
 }
 
 /** Splits one line into the substances it brings: pure matter and diluent (or the two of a mixture). */

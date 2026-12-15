@@ -36,6 +36,12 @@ export interface Material {
    * material as it is, with its own composition.
    */
   readonly aromaticShare?: AromaticShare;
+  /**
+   * How it came, when it came diluted (its factory bottle, V3-112): the fraction of it in that bottle and
+   * the diluents that carry the rest, each with its share of the bottle. A pour of it at 100 % with no
+   * diluent cannot have been neat: it was poured from that bottle, and is read so (V3-129).
+   */
+  readonly asHad?: { readonly fraction: Ratio; readonly diluents: ReadonlyArray<{ readonly material: Material; readonly fraction: Ratio }> };
 }
 
 /** An aromatic share with its base (§1.1): an estimate carries its range, never one number alone. */
