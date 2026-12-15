@@ -25,7 +25,6 @@
 **Diluciones (2026-12-03, PR #125, #129 y #130, en `main`):** primero el material y luego el frasco, con el más cercano propuesto. «Puro» es el material como lo tienes: la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
 
 **La paleta es lo que tienes, y se comparte (V3-123, tandas 84 y 85, PR #135, 2026-12-05):** fuera provisionales, disolventes y lo archivado; un HTML con buscador para compartir, que se lee también en el iPhone (PR #136: las filas van escritas en el HTML).
-
 **Tus frascos (2026-12-11):** tanda 86 (tu lista de 451 frascos, % exactos) cargada. PR #148: sin «100 % neat» en lo que vino diluido y el frasco de fábrica se ve como los demás (% y disolvente); tanda 87 (láudano Spain / Morocco) y 88 (Allyl Amyl Glycolate, su 10 % es el de fábrica), sin aprobar. Faltan los disolventes de 6 frascos de fábrica (`tandas/88-sin-neat/informe.md`).
 **Tú, desde el PC (2026-12-03, PR #131):** `node migracion-v3/cargar-pendientes.ts <correo> --nube` carga de una vez las tandas de tu cuenta que faltan (53 a 81, con las nuevas 80 y 81: frascos del 18-19 nov y Narcisse Oxyacetate puro); la 78 ya está en su lista. Probar en la P15 la etiqueta de prueba y la de cada frasco. **Próxima tanda libre: la 90.**
 **Arranque local, publicar y otros repos:** ver `estado-historico.md` («Arranque local», «A tener en cuenta») y `guia-git-desde-otro-repo.md`. Fusionar en `main` publica (V3-99); las tandas de cuenta y el `sync-config.yaml` de PowerSync, no.
