@@ -249,3 +249,36 @@ describe("a correction amends its pour, where it was poured (the user, 2026-12-1
     expect(() => compose(formula(add(A, G), { kind: "remove", id: "x", target: "nope" }))).toThrow(/does not exist/);
   });
 });
+
+describe("compose: a tincture is mostly its alcohol (V3-129)", () => {
+  // The user, 2026-12-15: «aunque haya 100 miligramos de tintura de ambreta, de esos 100 miligramos a lo
+  // mejor la materia aromática son 30 miligramos o 20 miligramos». Before, a tincture poured as it came
+  // counted whole as aromatic matter: 100 mg of it led the formula and raised its % of aromatic matter.
+  const share = (typical: string, low: string, high: string) => ({
+    typical: Ratio.fromDecimal(typical),
+    low: Ratio.fromDecimal(low),
+    high: Ratio.fromDecimal(high),
+    basis: "test",
+  });
+  const TINCTURE: Material = { key: "own:tincture", kind: "own", name: "Ambrette, tincture", aromaticShare: share("0.1", "0.03", "0.2") };
+
+  it("counts only its share, with the range of the estimate", () => {
+    // 100 mg of tincture, 50 mg of A, 850 mg of alcohol.
+    const f = formula(add(TINCTURE, 100n * MG), add(A, 50n * MG), add(ALCOHOL, 850n * MG));
+    const c = compose(f);
+    expect(c.totalUg.eq(Ratio.of(1000n * MG))).toBe(true);
+    // 10 mg of the tincture and 50 mg of A: 6 %, not 15 %.
+    expect(c.aromaticUg.eq(Ratio.of(60n * MG))).toBe(true);
+    expect(c.aromaticRangeUg.low.eq(Ratio.of(53n * MG))).toBe(true);
+    expect(c.aromaticRangeUg.high.eq(Ratio.of(70n * MG))).toBe(true);
+    // A leads the smell; the tincture, as poured, still weighs its 100 mg in the bottle.
+    expect(c.aromaticParts.map((p) => p.material.key)).toEqual([A.key, TINCTURE.key]);
+    expect(massOf(f, TINCTURE).eq(Ratio.of(100n * MG))).toBe(true);
+  });
+
+  it("a material without a share counts whole, and its range is the figure itself", () => {
+    const c = compose(formula(add(A, 50n * MG), add(ALCOHOL, 50n * MG)));
+    expect(c.aromaticUg.eq(Ratio.of(50n * MG))).toBe(true);
+    expect(c.aromaticRangeUg.low.eq(c.aromaticUg) && c.aromaticRangeUg.high.eq(c.aromaticUg)).toBe(true);
+  });
+});

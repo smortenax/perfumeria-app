@@ -60,6 +60,8 @@ export const texts = {
     materials: "aromatic materials",
     maxIfra: "max. use (IFRA)",
     none: "—",
+    /** With a tincture whose share is an estimate (V3-129): the figure and where it can fall. */
+    aromaticRange: (share: string, low: string, high: string) => `${share} (${low} – ${high})`,
   },
   grams: {
     frameWeight: "Bottle weight",
@@ -538,9 +540,11 @@ export const texts = {
     toWeigh: "to weigh",
     pendingTitle: "In the plan, not weighed yet: what to put of its bottle",
     /** The base of the column, said with the switch (§1.1, P57): every number goes with its base. */
-    baseAromatic: "mg neat · % of the aromatic matter",
+    baseAromatic: "mg of aromatic matter (a tincture, its share) · % of the aromatic matter",
     baseBottle: "mg neat · % of the bottle",
-    baseParts: "mg neat · parts per 1000 of the aromatic matter",
+    baseParts: "mg of aromatic matter · parts per 1000 of the aromatic matter",
+    /** In the bottle's frame: what the tinctures bring that is not aromatic matter (V3-129). */
+    tinctureCarrier: "Alcohol of the tinctures",
     viewLabel: "Basis of the percentages",
     viewAromatic: "aromatic matter",
     viewBottle: "bottle",
@@ -560,6 +564,10 @@ export const texts = {
     poured: "Poured",
     pure: "Neat material",
     pureValue: (mass: string, share: string) => `${mass} · ${share} of the aromatic matter`,
+    aromaticShare: "Aromatic matter in it",
+    /** A tincture (V3-129): the part of it that counts, its share, the range of an estimate and where it comes from. */
+    aromaticShareValue: (mass: string, share: string, range: string | null, basis: string) =>
+      `${mass}: ${share} of what was poured${range ? ` (an estimate, between ${range})` : ""}; the rest is its alcohol. ${basis}`,
     pureValueBottle: (mass: string, share: string) => `${mass} · ${share} of the bottle`,
     insideFormula: "inside a formula used as a material",
     ifra: "IFRA",

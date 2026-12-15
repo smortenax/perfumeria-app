@@ -36,6 +36,7 @@ import { HeadFigures } from "./HeadFigures";
 import { BenchSwitcher } from "./BenchSwitcher";
 import { Dropdown } from "./Dropdown";
 import { familyShares } from "../families/bar";
+import { bottleSolvents } from "./figures";
 import { coloursOf, familyOf as paletteFamilyOf } from "../families/palette";
 import { formulaSummary } from "./summary";
 import { SummaryCard } from "./SummaryCard";
@@ -371,7 +372,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const summary = useMemo(
     () =>
       formulaSummary(
-        view.composition?.parts ?? [],
+        view.composition?.aromaticParts ?? [],
         (key) => {
           const m = props.data.catalog.materials.get(key);
           return m ? paletteFamilyOf(props.data.catalog, m) : null;
@@ -393,7 +394,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     return null;
   };
   const evaporationAt = (hours: Ratio) =>
-    evaporation(view.composition?.parts ?? [], hours, hoursOf, (key) => {
+    evaporation(view.composition?.aromaticParts ?? [], hours, hoursOf, (key) => {
       const m = props.data.catalog.materials.get(key);
       return m ? paletteFamilyOf(props.data.catalog, m) : null;
     });
@@ -689,7 +690,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         aromatic={bottleTotal ? { name: texts.composition.aromatic, share: formatPercent(view.composition!.aromaticUg.div(bottleTotal), 2) } : null}
         solvents={
           bottleTotal
-            ? view.composition!.parts.filter((p) => p.material.solvent).map((p) => ({ name: p.material.name, share: formatPercent(p.massUg.div(bottleTotal), 2) }))
+            ? bottleSolvents(view.composition!, texts.composition.tinctureCarrier).map((p) => ({ name: p.name, share: formatPercent(p.massUg.div(bottleTotal), 2) }))
             : []
         }
       />
@@ -800,7 +801,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         <IntentionCard header={shownHeader} onChange={typeHeader} onDone={doneTyping} />
         <NotesCard notes={props.record.notes} onSave={(notes) => write(() => updateFormula(local.db, owner, formulaId, { notes }))} />
       </header>
-      <FamilyBar className="bench-families" shares={familyShares(view.composition?.parts ?? [], props.data.catalog)} />
+      <FamilyBar className="bench-families" shares={familyShares(view.composition?.aromaticParts ?? [], props.data.catalog)} />
       {maceration && notingCheck !== null && (
         <MacerationNote
           check={notingCheck}

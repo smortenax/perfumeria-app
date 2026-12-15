@@ -2392,3 +2392,28 @@ de 593 mg había escalado todo contra los 3.048 g (un 0,02 % de lo que era), y q
 - **Deshacer:** un cambio de masa vuelve a la masa anterior; un «quitar» se deshace volviendo a añadir el material al
   final, salvo si hubo un repesado entre medias (ese repesado se calculó sin él): entonces se avisa.
 - No cambia nada guardado: las fórmulas con correcciones después de un repesado se recalculan solas, bien.
+
+## V3-129 · Una tintura cuenta como materia aromática solo su parte (pedida por el usuario el 2026-12-15; el cómo es propuesta de la sesión; desarrolla V3-102)
+
+**Literal** (orko kill, 2026-12-15): «la tintura de otras cosas que están al 100%, por ejemplo la de ambreta, la de
+cardamomo … cuando están en la parte de materia aromática no deberían ser ponderados como si fueran 100% materia
+aromática … aunque haya 100 miligramos de tintura de ambreta, de esos 100 miligramos a lo mejor la materia aromática son
+30 miligramos o 20 miligramos … descuajaringa todo el esquema de materia aromática y lo que es más importante, descuajaringa
+el porcentaje final del perfume»; «hay que buscar o bien cada uno una escala o hacer una escala más o menos genérica».
+
+**Qué pasaba:** V3-102 ya daba a cada tintura su parte de materia, pero solo se usaba para IFRA. En la composición, una
+tintura pesada tal cual contaba entera como materia aromática.
+
+- **(Propuesta de la sesión)** La parte es la de V3-102: la que diga el producto; si no la dice, la estimación genérica,
+  10 % (entre 3 y 20 %; Scentspiracy, citando a Arctander, 1960, y a Sell, 2006). Las reducciones de tintura de Maese Lab,
+  su ficha: «Pureza 50% - Bioetanol 96º 50%». Las fichas de las tinturas de Maese dan las «cargas» y la graduación, no la
+  parte: por eso, de momento, la genérica para todas.
+- **Qué cambia:** la tintura sigue pesando entera en el frasco (vista «bottle», etiquetas, IFRA), y como materia aromática
+  cuenta su parte; el resto es su alcohol. Cambian el % de materia aromática del frasco (con su horquilla, porque es una
+  estimación: «11,2 % (10,4 – 12,9 %)»), el desglose y su orden, familias, notas, evaporación, la barra de uso y los
+  exportes. En el marco del frasco, ese alcohol sale aparte («Alcohol of the tinctures»).
+- **IFRA no cambia:** su composición ya es la de la tintura tal como se tiene (V3-102, V3-121).
+- **Lo que vino con su frasco de fábrica** (V3-112, como el ámbar gris al 10 %) no la cuenta: el frasco ya lleva su alcohol.
+- Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
+- **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
+

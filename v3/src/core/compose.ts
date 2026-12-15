@@ -1,6 +1,6 @@
 import { Ratio } from "./arith/ratio";
 import type { Change, Formula, SecondDiluent } from "./model/formula";
-import type { Material } from "./model/material";
+import { aromaticPerUnit, type Material } from "./model/material";
 import { makeVector, type Vector } from "./model/vector";
 
 /** A line of the formula as it stands after replaying the history. */
@@ -32,8 +32,20 @@ export interface Composition {
   readonly parts: readonly Part[];
   /** Everything in the bottle. */
   readonly totalUg: Ratio;
-  /** Pure matter that is not a solvent. */
+  /**
+   * The aromatic matter: pure matter that is not a solvent, and of a material that is not all aromatic
+   * matter (a tincture, V3-129), its share of it.
+   */
   readonly aromaticUg: Ratio;
+  /** Where the aromatic matter can fall, when a share in it is an estimate; both equal `aromaticUg` otherwise. */
+  readonly aromaticRangeUg: { readonly low: Ratio; readonly high: Ratio };
+  /** The aromatic matter one entry per substance, largest first: the view of the smell. No solvents. */
+  readonly aromaticParts: readonly Part[];
+}
+
+/** The aromatic matter a part brings (V3-129): the whole of it, a share of a tincture, nothing of a diluent. */
+export function aromaticOf(part: Part, at: "typical" | "low" | "high" = "typical"): Ratio {
+  return part.massUg.mul(aromaticPerUnit(part.material, at));
 }
 
 /**
@@ -170,8 +182,13 @@ export function compose(formula: Formula, upTo?: number): Composition {
   }
   const parts = [...byKey.values()].sort((a, b) => b.massUg.cmp(a.massUg));
   const totalUg = Ratio.sum(lines.map((line) => line.massUg));
-  const aromaticUg = Ratio.sum(parts.filter((p) => !p.material.solvent).map((p) => p.massUg));
-  return { lines, parts, totalUg, aromaticUg };
+  const aromaticParts = parts
+    .filter((p) => !p.material.solvent)
+    .map((p) => ({ material: p.material, massUg: aromaticOf(p) }))
+    .sort((a, b) => b.massUg.cmp(a.massUg));
+  const aromaticUg = Ratio.sum(aromaticParts.map((p) => p.massUg));
+  const at = (end: "low" | "high") => Ratio.sum(parts.map((p) => aromaticOf(p, end)));
+  return { lines, parts, totalUg, aromaticUg, aromaticRangeUg: { low: at("low"), high: at("high") }, aromaticParts };
 }
 
 /** Freezes the current composition as a material (§2.4, §3.6): exact, flat, diluents included. */
