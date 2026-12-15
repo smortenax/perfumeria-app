@@ -5,6 +5,7 @@ import type { Material } from "../core/model/material";
 import { makeVector } from "../core/model/vector";
 import { compose } from "../core/compose";
 import type { Catalog, CatalogMaterial } from "./catalog";
+import { aromaticShareField } from "./aromatic-share";
 import { bigintFromText, numericFromRatio, ratioFromNumeric } from "./exact";
 import * as local from "./local/schema";
 import type { LocalDb } from "./materials";
@@ -363,9 +364,9 @@ export async function loadFormulas(db: LocalDb, ownerId: string): Promise<Formul
 }
 
 /** A material of the catalog as the engine sees it: its id is its key, two lines of it are one substance. */
-export function engineMaterial(m: CatalogMaterial): Material {
+export function engineMaterial(m: CatalogMaterial, catalog: Catalog): Material {
   const kind = m.kind === "provisional" ? "provisional" : m.kind === "frozen" ? "formula" : m.ownerId === null ? "base" : "own";
-  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}) };
+  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}), ...aromaticShareField(catalog, m) };
 }
 
 /**
@@ -409,7 +410,7 @@ async function loaderOf(db: LocalDb, catalog: Catalog, ownerId: string) {
   async function material(materialId: string | null, inside: readonly string[]): Promise<Material> {
     const m = materialId ? catalog.materials.get(materialId) : undefined;
     if (!m) throw new NotInCopy("material", `a formula's material is not in the copy: ${materialId}`);
-    if (m.kind !== "frozen") return engineMaterial(m);
+    if (m.kind !== "frozen") return engineMaterial(m, catalog);
     const known = frozen.get(m.id);
     if (known) return known;
     if (!m.source) throw new Error(`«${m.name}» is a frozen formula without its formula (V3-49)`);
@@ -418,7 +419,7 @@ async function loaderOf(db: LocalDb, catalog: Catalog, ownerId: string) {
     const upTo = source.history.findIndex((c) => c.id === m.source!.eventId) + 1;
     if (upTo === 0) throw new Error(`«${m.name}»: its event is not in its formula`);
     const composition = compose(source, upTo);
-    const made: Material = { ...engineMaterial(m), vector: makeVector(composition.parts.map((p) => ({ material: p.material, amount: p.massUg }))) };
+    const made: Material = { ...engineMaterial(m, catalog), vector: makeVector(composition.parts.map((p) => ({ material: p.material, amount: p.massUg }))) };
     frozen.set(m.id, made);
     return made;
   }

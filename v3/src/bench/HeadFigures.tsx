@@ -16,7 +16,14 @@ const t = texts.figures;
 export function HeadFigures(props: { composition: Composition | null; totalUg: Ratio; report: IfraReport | null; empty: boolean }) {
   const f = headFigures(props.composition);
   const figures: Array<[string, string]> = [
-    [f.aromaticShare ? formatPercent(f.aromaticShare, 1) : t.none, t.aromatic],
+    [
+      f.aromaticShare
+        ? f.aromaticRange
+          ? t.aromaticRange(formatPercent(f.aromaticShare, 1), formatPercent(f.aromaticRange.low, 1), formatPercent(f.aromaticRange.high, 1))
+          : formatPercent(f.aromaticShare, 1)
+        : t.none,
+      t.aromatic,
+    ],
     [formatGrams(props.totalUg, 3), t.inBottle],
     [String(f.materials), t.materials],
     [props.report && !props.empty ? maxUseText(props.report) : t.none, t.maxIfra],

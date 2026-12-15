@@ -14,6 +14,6 @@ describe("the bench's four figures (audit F-15 L2)", () => {
 
   it("with nothing in the bottle there is no share to say, never 0 %", () => {
     expect(headFigures(null)).toEqual({ aromaticShare: null, materials: 0 });
-    expect(headFigures({ lines: [], parts: [], totalUg: Ratio.ZERO, aromaticUg: Ratio.ZERO })).toEqual({ aromaticShare: null, materials: 0 });
+    expect(headFigures({ lines: [], parts: [], totalUg: Ratio.ZERO, aromaticUg: Ratio.ZERO, aromaticRangeUg: { low: Ratio.ZERO, high: Ratio.ZERO }, aromaticParts: [] })).toEqual({ aromaticShare: null, materials: 0 });
   });
 });

@@ -2,7 +2,7 @@ import { Ratio } from "../core/arith/ratio";
 import { compose, type Composition } from "../core/compose";
 import { checkIfra, marginOf, type IfraBase, type IfraData, type IfraReport, type IfraSubstance } from "../core/ifra";
 import type { Change, Formula, SecondDiluent } from "../core/model/formula";
-import type { Material } from "../core/model/material";
+import { aromaticPerUnit, type Material } from "../core/model/material";
 import type { UsageData } from "../lib/catalog/catalog";
 import { carriedOf, type Carried } from "./material-card";
 import { readingIn } from "./ifra-panel";
@@ -91,9 +91,8 @@ export function unitOf(material: Material, data: IfraData): Unit {
   let aromatic = Ratio.ZERO;
   let pending = false;
   for (const { material: part, weight } of made) {
-    if (!part.solvent) {
-      aromatic = aromatic.add(weight);
-    }
+    // A tincture brings only its share of aromatic matter (V3-129).
+    aromatic = aromatic.add(weight.mul(aromaticPerUnit(part)));
     if (part.solvent && part.kind === "base" && !data.materials.has(part.key)) {
       continue; // a diluent with nothing to check
     }

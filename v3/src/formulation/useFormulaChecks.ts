@@ -41,7 +41,7 @@ export function useFormulaChecks(local: LocalDatabase, data: GlossaryData, ids: 
             (formula) => {
               const composition = compose(formula);
               const check: FormulaCheck = {
-                families: familyShares(composition.parts, data.catalog),
+                families: familyShares(composition.aromaticParts, data.catalog),
                 ifra: ifraLabel(checkIfra(formula, data.ifra), !composition.aromaticUg.isZero()),
               };
               return [[id, check] as const];

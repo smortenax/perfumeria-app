@@ -1,5 +1,5 @@
 import { Ratio } from "../core/arith/ratio";
-import type { Composition, Line } from "../core/compose";
+import { aromaticOf, breakdown, type Composition, type Line } from "../core/compose";
 import { decimalOf } from "./tables";
 import { UG_PER_G } from "../core/arith/units";
 
@@ -38,12 +38,15 @@ export function formulaCsv(composition: Composition): string {
       percent(line.fraction),
       diluentsOf(line),
       grams(pure),
-      line.material.solvent || aromatic.isZero() ? null : percent(pure.div(aromatic)),
+      line.material.solvent || aromatic.isZero() ? null : percent(aromaticOfLine(line).div(aromatic)),
     ];
   });
   const totals = ["", "total", grams(composition.totalUg), null, null, grams(aromatic), aromatic.isZero() ? null : "100"];
   return [FORMULA_COLUMNS.join(","), ...[...rows, totals].map((r) => r.map(cell).join(","))].join("\n") + "\n";
 }
+
+/** The aromatic matter a line brings: its pure matter, of a tincture its share (V3-129), of a formula its non-solvent part. */
+export const aromaticOfLine = (line: Line): Ratio => Ratio.sum(breakdown(line).map((part) => aromaticOf(part)));
 
 /** «Lejía v2» on 2026-10-27 → «Lejia-v2-2026-10-27.csv». */
 export function formulaFileName(name: string, day: string, extension: string): string {

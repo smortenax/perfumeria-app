@@ -54,7 +54,7 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     const scent = family ? scentOf.get(family) : undefined;
     const colours = scent ? coloursOf(data.catalog, m) : null;
     entries.push({
-      material: engineMaterial(m),
+      material: engineMaterial(m, data.catalog),
       group: m.ownerId !== null ? "own" : m.solvent ? "diluent" : "base",
       code: abbreviation ?? "",
       icon: abbreviation ?? "",
