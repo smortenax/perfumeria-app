@@ -1,7 +1,8 @@
 # Estado de la v3
 
-**El traductor de lecturas de SHRPA (V3-130, T-9100, 2026-12-16, PR desde `claude/project-thread-xtjyip`, borrador):** la app pasará lo que dice cada fuente en SHRPA a sus tramos y descriptores, guardando la palabra de la fuente al lado. Diseño y cuatro decisiones abiertas: `docs-v3/tareas/2026-12-16-traductor-lecturas.md`. **Sigue:** cerrarlo cuando T-9099 deje `sources/readings/` en SHRPA.
 *Actualizado el 2026-12-16. Como máximo 30 líneas: qué está hecho y qué sigue. Lo anterior, en `estado-historico.md`.*
+
+**El traductor de lecturas de SHRPA (V3-130, T-9100, 2026-12-16, PR desde `claude/project-thread-xtjyip`, borrador):** la app pasará lo que dice cada fuente en SHRPA a sus tramos y descriptores, guardando la palabra de la fuente al lado. Diseño y cuatro decisiones abiertas: `docs-v3/tareas/2026-12-16-traductor-lecturas.md`. **Sigue:** cerrarlo cuando T-9099 deje `sources/readings/` en SHRPA.
 
 **Tu absoluto de geranio búlgaro (tanda 89, 2026-12-15, de tu cuenta, aprobada en el hilo):** el común (tanda 49) ya existía; faltaba tu versión con «lo tengo» (Maese Lab, «ABS. Geranio Búlgaro»). IFRA, heredado: el anexo de IFRA 51 da el CAS en «Zdravetz oil» (alfa-bisabolol 2 %), prestado como literatura, acotado. **Sigue:** cargarla desde el PC con `cargar-pendientes.ts`.
 **Corregir una adición la corrige donde se hizo (V3-128, 2026-12-14, PR desde `claude/project-thread-wfycj7`):** Angels Symphony salió mal porque un repesado escaló todo contra un Boisambrene dictado como 3.048 g, quitado después «al final». Ahora cambiar masa o quitar enmienda la adición: los repesados de después cuentan lo que había de verdad; lo quitado queda tachado en el historial y no cuenta. Tu fórmula se recalcula sola (611 mg). **Aparte:** el JSON exportado de una fórmula con un acorde congelado no se vuelve a importar («does not match its vector ID»).
