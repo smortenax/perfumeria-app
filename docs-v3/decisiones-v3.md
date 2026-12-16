@@ -2417,3 +2417,10 @@ tintura pesada tal cual contaba entera como materia aromática.
 - Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
 - **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
 
+
+## V3-130 · La app traduce las lecturas de SHRPA a lo suyo y guarda las dos formas (pedida por el usuario el 2026-12-16; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-16, en el hilo de SHRPA sobre perfil y composiciones; S-39 en S-RPA): «los datos de la repo son como se van escribiendo y se van quedando quietos, y luego lo que habrá que hacer es unos métodos, ¿no?, para que la app traduzca los datos de la repo a datos suyos. […] aunque luego los descriptores aromáticos los transformemos en los descriptores de la app, yo creo que aún así me parece razonable que sigan estando los descriptores aromáticos concretos como la manera precisa de escribirlo versus la manera adaptada de escribir, que la adaptada sería la de la app. […] puedes empezar a diseñarlo ya».
+
+- **Decidido por el usuario:** SHRPA guarda lo que dice cada fuente en bruto; la app lo traduce con un método propio y guarda la forma precisa y la adaptada.
+- **Propuesta de la sesión, sin confirmar:** el diseño de `docs-v3/tareas/2026-12-16-traductor-lecturas.md` (T-9100): un momento de la fuente cae en un tramo de V3-42, marcado `stated` o `extrapolated` con su regla; cada palabra, con su descriptor del FIG (V3-117) al lado; tablas nuevas `reading_sources`, `material_readings` y `material_reading_terms`; las cifras siguen llegando elegidas desde la ficha de SHRPA; LinkML, no.
