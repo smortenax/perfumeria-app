@@ -171,7 +171,7 @@ como en `tasting_strips`.
 
 | | Qué es | A favor | En contra |
 |---|---|---|---|
-| **A. Tablas nuevas (recomendada)** | `reading_sources`, `material_readings`, `material_reading_terms` | cada cosa en su sitio; las dos formas, lado a lado; se sincroniza con PowerSync como las demás | una migración, tres tablas en `sync-config.yaml` (lo despliega el usuario) |
+| **A. Tablas nuevas (elegida por el usuario, 2026-12-17)** | `reading_sources`, `material_readings`, `material_reading_terms` | cada cosa en su sitio; las dos formas, lado a lado; se sincroniza con PowerSync como las demás | una migración, tres tablas en `sync-config.yaml` (lo despliega el usuario) |
 | B. Ampliar `material_descriptors` | columnas de momento, tramo y palabra traducida | menos tablas | mezcla textos libres de hoy con palabras sueltas; la tabla deja de decir una cosa |
 | C. Traducir en el cliente | se cargan las afirmaciones y la tabla de términos; la app traduce al leer | un cambio de tabla se ve al instante | la traducción no queda escrita ni se puede revisar en una tanda; más trabajo en el móvil |
 
@@ -211,6 +211,6 @@ material_reading_terms id, reading_id, owner_id, position, term_original, term, 
 | Pregunta | Recomendada | Coste de dejarla abierta |
 |---|---|---|
 | Momento → tramo (§4) | **Decidida:** A, un tramo por momento (el usuario, 2026-12-17, en la tarjeta) | — |
-| Dónde vive lo traducido (§8) | A, tablas nuevas | sin ella no hay migración |
+| Dónde vive lo traducido (§8) | **Decidida:** A, tablas nuevas (el usuario, 2026-12-17, en la tarjeta) | — |
 | Varios análisis de un informe (§6) | rango mínimo–máximo | solo frena las composiciones |
 | Columna `basis` en `material_components` (§6) | sí, en la misma migración | la base queda en una nota |
