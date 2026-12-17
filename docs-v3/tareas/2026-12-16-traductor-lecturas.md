@@ -148,7 +148,7 @@ Cada palabra de una afirmación queda en una fila con las dos formas:
 - Cada constituyente de un informe pasa a una fila de `material_components` con `source` = `CMP-<slug>` y
   la autoridad de la ficha (`lot`, `product`, `literature`, `consensus`).
 - **Varios análisis en un informe** (el aceite de incienso de Omán de Premiere Peau trae 8, según su ficha
-  técnica leída el 2026-12-16 en el diseño de SHRPA): **recomendado**, una fila `range` con el mínimo y el
+  técnica leída el 2026-12-16 en el diseño de SHRPA): **elegido por el usuario (2026-12-17)**, una fila `range` con el mínimo y el
   máximo de los análisis, y la nota «n análisis». Así IFRA usa el máximo de su fuente, como pide la regla de la
   v2 que sigue valiendo. *Otra opción:* una fila por análisis; choca con la restricción única
   `(material, componente, autoridad, fuente)` y obliga a meter el análisis en `source`.
@@ -212,5 +212,5 @@ material_reading_terms id, reading_id, owner_id, position, term_original, term, 
 |---|---|---|
 | Momento → tramo (§4) | **Decidida:** A, un tramo por momento (el usuario, 2026-12-17, en la tarjeta) | — |
 | Dónde vive lo traducido (§8) | **Decidida:** A, tablas nuevas (el usuario, 2026-12-17, en la tarjeta) | — |
-| Varios análisis de un informe (§6) | rango mínimo–máximo | solo frena las composiciones |
+| Varios análisis de un informe (§6) | **Decidida:** rango mínimo–máximo (el usuario, 2026-12-17, en la tarjeta) | — |
 | Columna `basis` en `material_components` (§6) | sí, en la misma migración | la base queda en una nota |
