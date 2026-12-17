@@ -152,8 +152,8 @@ Cada palabra de una afirmación queda en una fila con las dos formas:
   máximo de los análisis, y la nota «n análisis». Así IFRA usa el máximo de su fuente, como pide la regla de la
   v2 que sigue valiendo. *Otra opción:* una fila por análisis; choca con la restricción única
   `(material, componente, autoridad, fuente)` y obliga a meter el análisis en `source`.
-- **La base** (área del cromatograma, fracción en masa, declarado) no tiene columna en la app. *Propuesta:*
-  añadir `basis` a `material_components` en la misma migración; hasta entonces, en la nota.
+- **La base** (área del cromatograma, fracción en masa, declarado) no tiene columna en la app. **Decidido por el usuario (2026-12-17):**
+  se añade `basis` a `material_components` en la misma migración que las tablas nuevas.
 - Un informe de un **producto** (`PRD-`) va a la versión del usuario basada en ese producto, no al común
   (V3-70: solo tu frasco sobrescribe constituyentes).
 
@@ -206,11 +206,11 @@ material_reading_terms id, reading_id, owner_id, position, term_original, term, 
 5. La ficha del material: por fuente, sus palabras por tramo, con un conmutador «como lo dice la fuente /
    como lo dice la app». Diseño visual aparte (Designboard).
 
-## 10. Decisiones abiertas
+## 10. Decisiones (todas tomadas el 2026-12-17)
 
 | Pregunta | Recomendada | Coste de dejarla abierta |
 |---|---|---|
 | Momento → tramo (§4) | **Decidida:** A, un tramo por momento (el usuario, 2026-12-17, en la tarjeta) | — |
 | Dónde vive lo traducido (§8) | **Decidida:** A, tablas nuevas (el usuario, 2026-12-17, en la tarjeta) | — |
 | Varios análisis de un informe (§6) | **Decidida:** rango mínimo–máximo (el usuario, 2026-12-17, en la tarjeta) | — |
-| Columna `basis` en `material_components` (§6) | sí, en la misma migración | la base queda en una nota |
+| Columna `basis` en `material_components` (§6) | **Decidida:** sí, en la misma migración (el usuario, 2026-12-17, en la tarjeta) | — |
