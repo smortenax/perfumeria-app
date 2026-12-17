@@ -109,7 +109,7 @@ Con ella, cada afirmación con momento recibe:
 
 | | Qué hace | A favor | En contra |
 |---|---|---|---|
-| **A. Un tramo por momento (recomendada)** | la hora dicha, o el punto medio del intervalo, cae en un tramo | simple; un momento de la fuente sigue siendo uno en la app; fácil de revisar | un intervalo ancho («unos días») se reduce a un tramo |
+| **A. Un tramo por momento (elegida por el usuario, 2026-12-17)** | la hora dicha, o el punto medio del intervalo, cae en un tramo | simple; un momento de la fuente sigue siendo uno en la app; fácil de revisar | un intervalo ancho («unos días») se reduce a un tramo |
 | B. Repartir por solape | el momento entra en todos los tramos que su intervalo toca | no pierde anchura | una palabra aparece en dos o tres tramos: parece que la fuente dijo más de lo que dijo |
 | C. No pasar a tramos | se enseñan los momentos de la fuente tal cual | nada inventado | la app no puede comparar ni dibujar la evolución por tramos |
 
@@ -210,7 +210,7 @@ material_reading_terms id, reading_id, owner_id, position, term_original, term, 
 
 | Pregunta | Recomendada | Coste de dejarla abierta |
 |---|---|---|
-| Momento → tramo (§4) | A, un tramo por momento | sin ella no se escribe la tabla de momentos |
+| Momento → tramo (§4) | **Decidida:** A, un tramo por momento (el usuario, 2026-12-17, en la tarjeta) | — |
 | Dónde vive lo traducido (§8) | A, tablas nuevas | sin ella no hay migración |
 | Varios análisis de un informe (§6) | rango mínimo–máximo | solo frena las composiciones |
 | Columna `basis` en `material_components` (§6) | sí, en la misma migración | la base queda en una nota |
