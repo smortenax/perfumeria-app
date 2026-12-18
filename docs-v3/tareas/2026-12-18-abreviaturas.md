@@ -112,6 +112,24 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
 - [x] **D6. Solo se respetan las siglas asentadas del sector** (IBQ, DPG, DEP, IPM, TEC, MNA…); tus códigos de la v1
       pasan por la regla como los demás. El usuario: «Solo siglas asentadas (Recomendado)».
 
+### Segunda vuelta (el usuario, 2026-12-18, al revisar las moléculas)
+
+- [x] **D7. Familias químicas con raíz propia, con punto:** mercaptanos **MTN** (Furfuryl mercaptan `F·MTN`, Phenylethyl
+      mercaptan `P·MTN`; el de buchu, cuando llegue, `B·MTN`), nitrilos **NTR** (`C·NTR` comino, `CIN·NTR` Cinnamalva),
+      lactonas **LCT** (`J·LCT`, `W·LCT`), pirazinas **PYZ** (`A·PYZ`, `M·PYZ`). El usuario: «MTN, NTR, LCT con punto
+      (Recomendado)». Las lactonas con nombre propio (C14, C18, δDEC, γVAL) se quedan.
+- [x] **D8. La terminación, en dos minúsculas**, en las moléculas que van por su raíz: **ol** (Javanol `JAVol`, Linalool
+      `LINol`, Benzyl alcohol `BENol`), **on** (Calone `CALon`, Muscone `MUSon`, Muscenone `MSNon`), **id** (-ide y
+      -olide: Habanolide `HABid`, Tonalide `TONid`) y **ox** para los óxidos (Rose oxide `ROSox`; en el glosario, linalool
+      oxide sería `LINox`). Ni derivados ni ésteres ni siglas. El usuario propuso una letra (JAVl, CAL1); se queda en dos
+      minúsculas porque l, 1 e I se confunden en pantalla. Al proponérselo: «Sí, y ojo también a los óxidos».
+- [x] **D9. Lo sintético que imita un natural: la raíz del natural + ·SY.** Castoreum `CST·A` y Synthetic castoreum
+      `CST·SY`; Civet `CIV·A` y Civette Synthetic `CIV·SY`. El usuario: «CST me gusta para Castorio».
+- [x] **Raíces vetadas** porque se leen raro: CAS, CTM, CUM. El usuario: «Cash suena raro de narices». Cashmeran pasa a
+      **CSH** («es como Kashmir»).
+- [x] **Los sándalos por nombre, SD + letra:** Sandalore `SDR`, Sandela `SDE`, Sandalmysore Core `SDM`; el sándalo
+      natural, `SAN·O` y `SAN·T`.
+
 ## 7. Después de decidir
 
 1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada

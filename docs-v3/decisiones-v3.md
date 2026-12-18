@@ -2459,6 +2459,11 @@ detrás». Planteamiento, auditoría y reglas: `docs-v3/tareas/2026-12-18-abrevi
   parte (Recomendado)».
 - **Solo se respetan las siglas asentadas del sector** (IBQ, DPG, DEP, IPM, TEC, MNA…); los códigos de la v1 pasan por la regla.
   El usuario: «Solo siglas asentadas (Recomendado)».
+- **Segunda vuelta, al revisar las moléculas (2026-12-18):** familias químicas con raíz propia y punto (`F·MTN`, `C·NTR`,
+  `J·LCT`, `A·PYZ`; el usuario: «MTN, NTR, LCT con punto»); la terminación en dos minúsculas en las moléculas por su raíz
+  (`JAVol`, `CALon`, `HABid`, y `ROSox` para los óxidos; el usuario: «ojo también a los óxidos»); lo sintético que imita un
+  natural, su raíz + `·SY` (`CST·SY`; el usuario: «CST me gusta para Castorio»); raíces vetadas CAS, CTM y CUM (el usuario:
+  «Cash suena raro de narices»), y Cashmeran `CSH` («es como Kashmir»).
 - **(Propuesta de la sesión, en el planteamiento)** únicas sin distinguir mayúsculas; dos nombres parecidos conservan la letra
   que los distingue (Muscone `MSK`, Muscenone `MSN`); largo máximo 6 caracteres con modificadores; una vez dada, no cambia
   salvo por tanda.

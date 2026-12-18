@@ -44,9 +44,24 @@ MANUAL = {
     'Sandalore': ('SDR', f'SD de sándalo + R ({U})'),
     'Sandela': ('SDE', f'SD de sándalo + E ({U})'),
     'Sandalmysore Core': ('SDM', f'SD de sándalo + M de Mysore ({U})'),
+    'Cashmeran': ('CSH', f'el sonido de Kashmir; CAS no ({U})'),
+    'Rose Crystals': ('RCR', 'ROS es de la rosa natural (R7)'),
+    # Familias químicas con raíz propia (D7, el usuario: «MTN, NTR, LCT con punto»)
+    'Furfuryl mercaptan': ('F·MTN', 'furfuril + mercaptano (D7)'),
+    'Phenylethyl Mercaptan': ('P·MTN', 'feniletil + mercaptano (D7)'),
+    'Cumin Nitrile': ('C·NTR', 'comino + nitrilo (D7)'),
+    'Cinnamalva (cinnamyl nitrile)': ('CIN·NTR', 'cinamil + nitrilo (D7)'),
+    '2-cyclohexylidene-2-phenylacetonitrile': ('P·NTR', 'fenilacetonitrilo (D7)'),
+    'Jasmin lactone': ('J·LCT', 'jazmín + lactona (D7)'),
+    'Whisky lactone': ('W·LCT', 'whisky + lactona (D7)'),
+    # Lo sintético que imita un natural: la raíz del natural + ·SY (D9)
+    'Synthetic castoreum': ('CST·SY', 'castóreo sintético (D9)'),
+    'Civette Synthetic': ('CIV·SY', 'civeta sintética (D9)'),
 }
 # Raices reservadas para el material clasico frente a uno raro con el mismo comienzo (R7)
-RAIZ_FIJA = {'ambergris': 'AMB', 'thyme': 'THY'}
+RAIZ_FIJA = {'ambergris': 'AMB', 'thyme': 'THY', 'castoreum': 'CST', 'castor': 'CST', 'civet': 'CIV', 'rose': 'ROS', 'rosa': 'ROS'}
+# Raices que no se dan nunca porque se leen raro (el usuario, 2026-12-18: «Cash suena raro de narices»)
+VETADAS = {'CAS', 'CTM', 'CUM'}
 LINAJE = {'6790-58-5': ('AXM', 'ambróxido (D4): Ambermor; si llegan, Ambroxan AXN, Ambrox Super AXS, Cetalox AXC')}
 ESTERS = {'acetate': 'Ac', 'propionate': 'Pr', 'butyrate': 'Bu', 'isobutyrate': 'iBu', 'salicylate': 'Sa',
           'benzoate': 'Bz', 'formate': 'Fo', 'hexanoate': 'Hx', 'lactate': 'La', 'decanoate': 'Dc', 'myristate': 'My',
@@ -99,7 +114,7 @@ def root_candidates(name):
     for c in w[3:]: out.append(w[:2] + c)
     for i in range(1, len(w)):
         for j in range(i + 1, len(w)): out.append(w[0] + w[i] + w[j])
-    return [o for i, o in enumerate(out) if len(o) == 3 and o not in out[:i]]
+    return [o for i, o in enumerate(out) if len(o) == 3 and o not in out[:i] and o not in VETADAS]
 
 def norm(code): return code.replace('·', '').lower()
 
@@ -296,6 +311,25 @@ for m in sorted(bases, key=lambda m: len(clean(m['name']))):
     if r is None: put(m, 'XXX', 'base', 'sin raíz libre', 'revisar: sin raíz libre'); continue
     taken.pop(norm(r), None)
     put(m, r, 'base', f'raíz de «{n}»', '' if root_candidates(n)[0] == r else 'revisar: la raíz habitual estaba cogida')
+
+# D8 · La terminación como marca, en las moléculas que van por su raíz: -ol ol, -one on, -ide/-olide id, -oxide ox
+# (el usuario, 2026-12-18: dos minúsculas, y «ojo también a los óxidos»). Ni derivados ni ésteres ni siglas.
+ENDINGS = [('oxide', 'ox'), ('ide', 'id'), ('one', 'on'), ('ol', 'ol')]
+for m in mats:
+    if m['kind'] != 'molecule' or m['id'] not in res: continue
+    code, rule, why, check = res[m['id']]
+    if rule not in ('raíz', 'a mano') or not code or '·' in code or not code[0].isupper() or not code.isalpha(): continue
+    ws = [w for w in words(clean(m['name'])) if w.lower() not in GENERIC and len(w) > 1]
+    last = ws[-1].lower() if ws else ''
+    for e, mark in ENDINGS:
+        if last.endswith(e):
+            new = code
+            if e == 'oxide' and len(ws) >= 2:
+                k = ' '.join(ws[:-1]); new = roots.get(k.lower()) or next(c for c in root_candidates(k) if norm(c + mark) not in taken)
+            new += mark
+            if norm(new) in taken: break
+            taken.pop(norm(code), None); taken[norm(new)] = m['name']
+            res[m['id']] = (new, rule, why + f' + «-{e}» ({mark}, D8)', check); break
 
 # Salida
 rows = []
