@@ -9,7 +9,7 @@ id,line,name,material_id,mass_ug,pure,nominal,exact,made_on,made_from,made_to,di
 01a23ec7-c040-7731-be13-f634372ab6d4,8,Bálsamo de tolú,0cd8da4b-f8ec-57a1-9c08-92c0bbe0ea9b,12800,false,0.4,,2026-10-07,,,,1,40 % DPG+etanol (7-oct)
 01a23ec7-c428-7d19-8467-ed4e6ad90d4a,9,Hydroxyambran,1ca31a8b-14cd-53e8-88eb-356bdbbcf9b1,12800,false,0.1,,,2026-11-25,2026-12-03,,1,10 % (desde el 50 % IPM; frasco por localizar)
 01a23ec7-c810-79a5-ba20-f05d0a1679ab,10,Salicilato de bencilo,1579f2dc-c839-58c9-bbcb-b368e9878d31,34100,true,,,,,,,2,puro (provisional en la app)
-01a23ec7-cbf8-7d5d-90f1-d3eeff9ef1ea,11,Amber Xtreme,e48a50cb-bc83-5ec9-8d71-ba6277ec7aaa,25600,false,0.01,,,2026-11-25,2026-12-03,,2,1 % (frasco por localizar)
+01a23ec7-cbf8-7d5d-90f1-d3eeff9ef1ea,11,Amber Xtreme,e48a50cb-bc83-5ec9-8d71-ba6277ec7aaa,25600,false,0.01,,,2026-11-25,2026-12-03,357fbb92-d208-4986-b69b-70d5ff5253b1,2,1 % (frasco por localizar)
 01a23ec7-cfe0-74b6-900b-bc4270af7a6c,12,Ambrocenide,95e94db4-83d6-5d35-b163-1ff66c69a832,25600,false,0.02,,,2026-11-25,2026-12-03,,2,2 % (frasco por localizar)
 01a23ec7-d3c8-7530-ae29-c40b38c17f4a,13,Ultravanil,1e450725-3557-5a7d-8948-d12e0ba43646,25600,false,0.01,,,2026-11-25,2026-12-03,,2,1 % (desde el 80 % DPG; por localizar)
 01a23ec7-d7b0-7654-9f80-bf898edc5efd,14,Gamma-valerolactona,0461137a-fd9a-53f0-b72f-31aff555da4b,25600,false,0.2,,,2026-11-25,2026-12-03,,2,20 % (por localizar)
@@ -28,6 +28,6 @@ id,line,name,material_id,mass_ug,pure,nominal,exact,made_on,made_from,made_to,di
 01a23ec8-0a78-7438-9aa5-e7a52cec6d1a,27,Ambrettolide,7d454a34-e4e1-5889-bd97-02bbd75738b2,51100,false,0.1,0.10081,2026-10-07,,,,4,"10 % DPG (7-oct, 0,10081)"
 01a23ec8-0e60-7e7a-a6f5-9d7d5dded2b3,28,Scentolide,e7e28071-773f-5e71-9f72-3b69ebddaed4,51100,false,0.05,,,2026-11-25,2026-12-03,,4,5 % (por localizar)
 01a23ec8-1248-71c3-ba9b-8e9e8366c719,29,Ambrox Super,3968433f-4ae9-5e08-a0ee-db3a4f9eae08,63900,false,0.05,,,2026-11-25,2026-12-03,,5,5 % (por localizar)
-01a23ec8-1630-73a0-b21d-20cacb5ea87a,30,Ambermor,00985efe-b947-5a20-8f85-990c8f672a3c,63900,false,0.05,0.05,2026-09-23,,,17d958d5-9f59-531f-81a7-3fcb6ebf4974,5,"5 % etanol (23-sep, 0,05)"
+01a23ec8-1630-73a0-b21d-20cacb5ea87a,30,Ambermor,00985efe-b947-5a20-8f85-990c8f672a3c,63900,false,0.05,0.05,2026-09-23,,,059aeda8-8882-5d17-bf97-2fd3dba71297,5,"5 % etanol (23-sep, 0,05)"
 01a23ec8-1a18-7c3d-8c4e-578432c37aa4,31,Auranone,a924f079-2a85-5628-b005-810d4822442a,85200,true,,,,,,,5,puro
 01a23ec8-1e00-791e-a69f-29917eeb9931,32,Isobutavan,3ce03b4b-84ff-5323-8bba-c4d9c5c56f71,63900,false,0.1,0.100006,2026-10-26,,,,5,"10 % etanol (26-oct, 0,100006)"
