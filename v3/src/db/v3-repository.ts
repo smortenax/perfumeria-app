@@ -1,3 +1,4 @@
+import { supplierShop } from "./maese";
 import { engineMaterial } from "./formulas";
 import type { IfraCardState } from "./to-ifra";
 import { coloursOf, familyOf, PALETTE } from "../families/palette";
@@ -57,6 +58,7 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     const colours = scent ? coloursOf(data.catalog, m) : null;
     entries.push({
       material: engineMaterial(m, data.catalog),
+      supplierShop: supplierShop(m),
       group: m.ownerId !== null ? "own" : m.solvent ? "diluent" : "base",
       code: abbreviation ?? "",
       icon: abbreviation ?? "",

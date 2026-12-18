@@ -11,7 +11,6 @@ import { addEvent, copyFormula, deleteFormula, freezeFormula, FormulaInUse, type
 import type { LocalDatabase } from "../db/local/database";
 import { createMaterial } from "../db/materials";
 import type { GlossaryData } from "../db/useGlossary";
-import { casForm } from "../lib/catalog/catalog";
 import { Toast } from "../Toast";
 import { LoadError, Loading } from "../ScreenState";
 import { texts } from "../i18n/bench";
@@ -79,7 +78,6 @@ type Dialog =
   | { kind: "removeWeight" } | { kind: "continue" }
   | { kind: "useFormula" }
   | { kind: "note" }
-  | { kind: "quick" }
   | { kind: "formulaAsMaterial" }
   | { kind: "saveAs" }
   | { kind: "freeze" }
@@ -848,7 +846,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         onSelect={setCardMaterial}
         onDraft={setDraft}
         warning={warning}
-        onQuickMaterial={() => setDialog({ kind: "quick" })}
         onFormulaAsMaterial={() => setDialog({ kind: "formulaAsMaterial" })}
         pendingFormulas={pourable.filter((f) => !f.material).map((f) => ({ id: f.id, name: f.name, place: f.place }))}
         onUseFormula={useFormulaAsMaterial}
@@ -1023,28 +1020,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
               return texts.dialogs.emptyNote;
             }
             change({ kind: "note", id: newId(), text: value.trim() });
-            return null;
-          }}
-          onClose={() => setDialog(null)}
-        />
-      )}
-      {dialog?.kind === "quick" && (
-        <PromptDialog
-          title={texts.dialogs.quickTitle}
-          label={texts.dialogs.quickLabel}
-          submit={(value) => {
-            if (value.trim() === "") {
-              return texts.dialogs.quickLabel;
-            }
-            // A CAS is not a name (P56): the search finds it if the glossary has it.
-            if (/^\s*\d{2,7}-\d{2}-\d{1,2}\s*$/.test(value)) {
-              const cas = casForm(value);
-              if (!cas) {
-                return texts.addBar.casInvalid(value.trim());
-              }
-              return repository.entries.some((e) => e.cas === cas) ? texts.addBar.casKnown(cas) : texts.addBar.casMissing(cas);
-            }
-            addBar.current?.select(createProvisional(value.trim()));
             return null;
           }}
           onClose={() => setDialog(null)}

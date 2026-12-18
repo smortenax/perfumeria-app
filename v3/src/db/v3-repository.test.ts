@@ -1,3 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MaterialResultRow } from "../ui/MaterialResultRow";
+import { maeseKeys } from "./maese";
 import { describe, expect, it } from "vitest";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "./catalog";
 import type { GlossaryData } from "./useGlossary";
@@ -40,6 +44,18 @@ const ethanol = material("eth-id", "Etanol", { solvent: true });
 const accord = material("acc", "Corazón", { ownerId: ME, kind: "frozen", source: { formulaId: "f1", eventId: "e1" } });
 
 describe("the v3's catalog in the bar (8.2)", () => {
+  it("shows Ambroxan with Perfumiarz and no Maese mark from its common", () => {
+    const materials = [
+      material("amb", "Ambroxan", { sources: "Maese Lab" }),
+      material("mine", "Ambroxan", { ownerId: ME, basedOnId: "amb", supplier: "Perfumiarz (PL)" }),
+    ];
+    const [result] = materialResults(searchEntriesOf(dataOf(materials)), "Ambroxan", { library: "mine", maese: maeseKeys(materials) });
+    const row = renderToStaticMarkup(createElement(MaterialResultRow, { result, active: false, onMark: () => {}, onChoose: () => {} }));
+    expect(row).toContain("Ambroxan");
+    expect(row).toContain(">Perfumiarz<");
+    expect(row).not.toContain("Maese");
+  });
+
   it("your version of a common is one row with it, yours as a maker's product, by its supplier or as «your version» (P62)", () => {
     const repository = repositoryOfV3(dataOf([hedione, myHedione, linalool, myLinalool]));
     const makers = makerIndex(repository.entries);

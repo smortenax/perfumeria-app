@@ -63,8 +63,8 @@ type Result =
 
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
- * quantity, dilution, add, star. The «+» sits by the label of the material, and
- * the switches of what it takes in show under it while searching (P49). Everything by keyboard: Intro or Tab
+ * quantity, dilution, add, star. Library and formula controls stay beside the field
+ * before typing or dictating and share the same results. Enter or Tab
  * pick the material; Intro moves on; Ctrl+Intro adds with the dilution already
  * set; the arrows choose among the options of % (two cells and «Puro», P53) and
  * of diluent (P26). With the switch of two diluents on, the two cells are written in: the
@@ -85,8 +85,7 @@ export function AddBar(props: {
   onAdd: (change: Change, dilutionId?: string | null) => void;
   /** Your bottles of a material (V3-67): a tab each above the dilution; none, no tabs. */
   bottles?: (materialKey: string) => readonly BottleChoice[];
-  onQuickMaterial: () => void;
-  /** «Fórmula como material…» in the «+» menu (2026-10-19): a list of the formulas that can be poured here. */
+  /** Browse formulas across all workbenches, including those outside the search scope. */
   onFormulaAsMaterial?: () => void;
   /** Formulas that can be poured here but are not kept as a material yet: found with «Fórmulas» on (2026-10-19). */
   pendingFormulas?: readonly { readonly id: string; readonly name: string; readonly place: string }[];
@@ -146,7 +145,6 @@ export function AddBar(props: {
   const setLibrary = (next: Library) => setLibraryState((remembered.library = next));
   const [formulas, setFormulasState] = useState(remembered.formulas);
   const setFormulas = (next: boolean) => setFormulasState((remembered.formulas = next));
-  const [menu, setMenu] = useState(false);
   /** The slot whose diluent menu is open (0 the top one, 1 the bottom one, 2 + i the extra i), or null. */
   const [otherOpen, setOtherOpen] = useState<number | null>(null);
   /** The last % written, for when «Neat» is let go. */
@@ -158,8 +156,6 @@ export function AddBar(props: {
   const quantityRef = useRef<HTMLInputElement>(null);
   const percentRef = useRef<HTMLInputElement>(null);
   const otherRef = useRef<HTMLDivElement>(null);
-  // Focus goes back to «+» as its menu closes, so a dialog opened from it returns there (audit F-13).
-  const plusRef = useRef<HTMLButtonElement>(null);
 
   const byKey = useMemo(() => new Map(props.entries.map((e) => [e.material.key, e])), [props.entries]);
   // The forms of every plant, in chip order (P54).
@@ -662,67 +658,25 @@ export function AddBar(props: {
             </button>
           )}
         </div>
-            <span className="more">
-              <button ref={plusRef} type="button" className="tool plus" title={t.more} aria-label={t.more} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M8 3v10M3 8h10" />
-                </svg>
-              </button>
-              {menu && (
-                <span
-                  className="menu-pop"
-                  onMouseLeave={() => setMenu(false)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      e.preventDefault();
-                      setMenu(false);
-                    }
-                  }}
-                >
-                  <button
-                    type="button"
-                    className="menuitem"
-                    onClick={() => {
-                      setMenu(false);
-                      plusRef.current?.focus();
-                      props.onQuickMaterial();
-                    }}
-                  >
-                    {t.quickMaterial}
-                  </button>
-                  {props.onFormulaAsMaterial && (
-                    <button
-                      type="button"
-                      className="menuitem"
-                      onClick={() => {
-                        setMenu(false);
-                        plusRef.current?.focus();
-                        props.onFormulaAsMaterial?.();
-                      }}
-                    >
-                      {t.formulaAsMaterial}
-                    </button>
-                  )}
-                </span>
-              )}
+          <div className="search-scope" onMouseDown={(e) => e.preventDefault()}>
+            <span className="pills library-pills" role="group" aria-label={t.library} title={t.libraryHelp}>
+              {LIBRARIES.map((l) => (
+                <Pill key={l} pressed={library === l} onPress={() => setLibrary(l)}>
+                  {t.libraries[l]}
+                </Pill>
+              ))}
             </span>
+            <Switch checked={formulas} label={t.formulas} onChange={setFormulas} />
+            {formulas && props.onFormulaAsMaterial && (
+              <button type="button" className="link" onClick={() => { setOpen(false); props.onFormulaAsMaterial?.(); }}>
+                {t.formulaAsMaterial}
+              </button>
+            )}
+          </div>
         </div>
         {open && results.length > 0 && (
           <div className="results">
-            {/* What the search takes in, while searching (P49). Pressing a switch keeps the focus in the bar. Outside the
-                listbox, which holds only the results (F-01). */}
-            <div className="results-switches" onMouseDown={(e) => e.preventDefault()}>
-              <span className="hint">{t.pickHint}</span>
-              <span className="muted">{t.library}</span>
-              <span className="pills library-pills" role="group" aria-label={t.library} title={t.libraryHelp}>
-                {LIBRARIES.map((l) => (
-                  <Pill key={l} pressed={library === l} onPress={() => setLibrary(l)}>
-                    {t.libraries[l]}
-                  </Pill>
-                ))}
-              </span>
-              <Switch checked={formulas} label={t.formulas} onChange={setFormulas} />
-            </div>
+            <div className="hint">{t.pickHint}</div>
             <ul className="results-list" role="listbox" id={resultsId} aria-label={t.material}>
             {results.map((row, i) => {
               const r = onChip(row);
