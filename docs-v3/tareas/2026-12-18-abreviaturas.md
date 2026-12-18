@@ -140,9 +140,11 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
       letra de tipo si la ficha no dice qué es (Acacia dealbata `ACC`). El usuario: «lo que hay que nombrar es la identidad
       … podrías comprar esa materia sin ser diluida … y estaría bien que tuvieran el mismo nombre». Si un diluido es el mismo
       material que otro común, se marca: debería ser un frasco de ese (V3-112), no un material aparte.
-- [ ] **N2. Las variantes** (resinas de pino envejecida/petrificada, algarrobo fresco/seco/tostado, pimienta verde/blanca,
-      lima y bergamota sin furocumarinas): propuesta, la variante en minúscula tras el tipo (`PHA·Te`, `CER·Tt`, `PNI·Ov`,
-      `LIM·Ofcf`); hoy salen con número. Sin decidir.
+- [x] **N2. Las variantes, en minúscula tras el tipo, con su inicial en español:** resina de pino envejecida `PNSh·Te`,
+      petrificada `PNSh·Tp`, preambarada `PNSh·Ta`, prefosilizada `PNSh·Tf`; algarrobo fresco `CER·Tf`, seco `CER·Ts`,
+      tostado `CER·Tt`; pimienta verde `PIPn·Ov`, blanca `PIPn·Ob`; sin furocumarinas `BER·Ofcf`, `LMM·Ofcf`. Lo normal va
+      sin variante (la bergamota de cáscara `BER·O`); los ylang siguen con su número de destilación. El usuario: «Sí, en
+      minúscula».
 
 ## 7. Después de decidir
 

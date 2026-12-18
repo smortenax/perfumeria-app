@@ -76,6 +76,9 @@ PART = {'leaf': 'h', 'leaves': 'h', 'flower': 'fl', 'flowers': 'fl', 'petals': '
         'resin': 'rs', 'wood': 'm', 'wood chips': 'm', 'root': 'r', 'rhizome': 'rz', 'seed': 's', 'seeds': 's',
         'peel': 'c', 'skin': 'c', 'bark': 'co', 'aerial parts': 'pa', 'plant': 'pl', 'herb': 'pl', 'pods': 'v',
         'needles': 'ag', 'cones': 'pi', 'bud': 'y', 'bulb': 'b', 'grain': 'g', 'aril': 'ar'}
+VARIANT = [(r'furocoumarin.free|bergapten.free|\bfcf\b', 'fcf'), (r'pre.fossili[sz]ed', 'f'), (r'pre.ambered', 'a'),
+           (r'petrified', 'p'), (r'\baged\b', 'e'), (r'\broasted\b', 't'), (r'\bdried\b', 's'), (r'\bfresh\b', 'f'),
+           (r'\(fruit, green\)|\bgreen\)', 'v'), (r'\bwhite\)', 'b'), (r'\bblack\)', 'n')]
 GENERIC = {'natural', 'organic', 'synthetic', 'stabilised', 'forte', 'total', 'crystals', 'bold', 'base', 'extra',
            'commercial', 'purified', 'aromatic', 'essence', 'the', 'and', 'of', 'dl', 'cis', 'trans', 'l', 'd', 'para', 'meta', 'ortho'}
 ADJ = {'black', 'sweet', 'wild', 'white', 'red', 'green', 'scotch', 'spike', 'bitter', 'pink', 'blue', 'true', 'ceylon',
@@ -290,9 +293,11 @@ for m in nat:
 for base, ms in sorted(groups.items(), key=lambda kv: (min(len(x['name']) for x in kv[1]), kv[0])):
     lr, lname = line_root(ms[0]['_base'])
     r = lr or roots.get(base) or root_of(base, ms[0]['_base'].capitalize())
-    ms = sorted((x for x in ms if x['id'] not in res), key=lambda x: (x['name'] in GRUPO_FIJO, len(x['name'])))
+    isvar = lambda x: any(re.search(k, x['name'].lower()) for k, _ in VARIANT)
+    ms = sorted((x for x in ms if x['id'] not in res), key=lambda x: (x['name'] in GRUPO_FIJO, isvar(x), len(x['name'])))
     if not ms: continue
-    main_sp = next((x['species'].strip().lower() for x in ms if x['species'].strip()), '')
+    binom = lambda x: ' '.join(words(x['species'])[:2]).lower()
+    main_sp = next((binom(x) for x in ms if x['species'].strip()), '')
     for m in ms:
         form = m['form'].strip().lower(); t = TYPE.get(form, '')
         if form == 'cypriol / nagarmotha eo' or (not form and re.search(r'\bEO\b', m['name'])): t = 'O'
@@ -303,14 +308,20 @@ for base, ms in sorted(groups.items(), key=lambda kv: (min(len(x['name']) for x 
         else:
             check = '' if t or not form and not m['species'] else ('' if t else f'revisar: forma «{form or "—"}» sin letra')
         rr = r
-        sp = m['species'].strip().lower()
+        sp = binom(m)
         if sp and main_sp and sp != main_sp:
-            gsp = {x['species'].strip().lower() for x in ms}
-            rr = species_root(r, m['species'], gsp); why += f'; otra especie ({m["species"]})'
+            gsp = {binom(x) for x in ms}
+            rr = species_root(r, sp, gsp); why += f'; otra especie ({m["species"]})'
         code = f'{rr}·{t}' if t else rr
         roman = next((w for w in re.split(r'[^A-Za-z]+', m['name']) if w in ('I', 'II', 'III', 'IV')), '')
         if roman and t:
             code += str(('I', 'II', 'III', 'IV').index(roman) + 1); why += f' + {roman} ({code[-1]})'
+        # N2 · La variante en minúscula tras el tipo, con su inicial en español (el usuario, 2026-12-18: «Sí, en minúscula»)
+        low = m['name'].lower()
+        var = next((v for k, v in VARIANT if re.search(k, low)), '') if t else ''
+        if var == 'n' and low.startswith('black') or var == 'b' and low.startswith('white'): var = ''
+        if var and not roman:
+            code += var; why += f' + variante ({var}, N2)'
         if code == rr and taken.get(norm(code), '').startswith('raíz de'): taken.pop(norm(code))
         if norm(code) in taken and t:
             part = m['part'].split(' (')[0].split(',')[0].strip().lower()
