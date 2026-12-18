@@ -2470,7 +2470,7 @@ miligramos de un acorde que de repente me van a mover unos límites, pues estar�
   del fabricante o grupo que se suma. «Cumarina ▬ 97.4 % of the IFRA max»: ámbar cerca, rojo pasado; «at worst» si una carga
   sin dato cuenta entera; una prohibida que la adición sube sale siempre. Las que la adición no mueve, o quedan lejos, no salen.
   **(Lectura de la sesión)** «más o menos 5 %» se lee como «desde el 95 % del techo».
-- **(Propuesta de la sesión, sin confirmar: la pregunta quedó sin respuesta)** El uso habitual dado en % del producto final
+- **El uso del producto final, al concentrado** (el usuario, 2026-12-18: «Pasar y avisar»). El uso habitual dado en % del producto final
   se pasa al concentrado con los lotes de la fórmula (× producto / materia aromática, en la base de la lectura IFRA); sin
   materia aromática en el frasco no se puede, y se dice. El que no declara su base se dibuja como del concentrado, y se dice.
   De `material_doses.csv`: 371 + 54 filas del concentrado, 34 del producto final, 147 sin declarar.
