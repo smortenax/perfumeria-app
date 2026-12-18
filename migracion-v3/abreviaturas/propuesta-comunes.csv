@@ -234,8 +234,8 @@ b7542bba-2644-5db2-b866-237c139fed3d,Hot Milk Bold Base (Moellhausen),compositio
 c6123c69-30e9-56db-b0ae-abe74150427f,Shangralide,composition,,SHA,nueva,base,raíz de «Shangralide»,
 06e5196c-ccf7-5807-abb3-b336912764ff,Synthetic castoreum,composition,CaS,CST·SY,sí,a mano,castóreo sintético (D9),
 41a1db79-71d5-5a84-8732-4334c81fb21e,Truffle essence,composition,,TRU,nueva,base,raíz de «Truffle essence»,
-b5c715f5-16e1-5076-b67a-94b3652b35d5,"Acacia dealbata (flower), dilution",natural,,ACC,nueva,natural,planta «Acacia»,revisar: forma «dilution» sin letra
-e731014c-7001-59ac-a9ae-c2f1c46c8a00,"Acacia decurrens (flowers), essential oil",natural,,ADE·O,nueva,natural,planta «Acacia» + essential oil (O); otra especie (Acacia decurrens),revisar: otra especie con el mismo nombre
+b5c715f5-16e1-5076-b67a-94b3652b35d5,"Acacia dealbata (flower), dilution",natural,,ACC,nueva,natural,planta «Acacia» (diluido: sin marca),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
+e731014c-7001-59ac-a9ae-c2f1c46c8a00,"Acacia decurrens (flowers), essential oil",natural,,ACCd·O,nueva,natural,planta «Acacia» + essential oil (O); otra especie (Acacia decurrens),
 cbfea3e7-46a4-55ff-9243-c1b58788ab60,"Achillea millefolium (flowering tops), essential oil",natural,,ACH·O,nueva,natural,planta «Achillea» + essential oil (O),
 5f228401-f68b-5eb4-9a60-7b2906dbbe07,"Acorus calamus (root), tincture",natural,,ACO·T,nueva,natural,planta «Acorus» + tincture (T),
 cf1fc852-9571-535a-919a-ef6525e808cc,"Agarwood, essential oil",natural,,AGA·O,nueva,natural,planta «Agarwood» + essential oil (O),
@@ -243,18 +243,18 @@ cf1fc852-9571-535a-919a-ef6525e808cc,"Agarwood, essential oil",natural,,AGA·O,n
 1eed2203-5d7a-52f3-9b77-6e73db0e383b,"Ajowan seed, tincture",natural,,AJO·T,nueva,natural,planta «Ajowan» + tincture (T),
 c4c85fdf-39d3-5d0c-bfc2-6bdfe6251348,"Allium sativum (bulb), essential oil",natural,,ALL·O,nueva,natural,planta «Allium» + essential oil (O),
 d827166a-16fe-55c2-9e4e-63df299196ff,"Aloe succotrina (resin), tincture",natural,,ALO·T,nueva,natural,planta «Aloe» + tincture (T),
-2f8e0e32-7f3b-587b-9f8e-7ae45cb48781,"Alpinia galanga (rhizome), tincture",natural,,AGL·T,nueva,natural,planta «Alpinia» + tincture (T); otra especie (Alpinia galanga),revisar: otra especie con el mismo nombre
+2f8e0e32-7f3b-587b-9f8e-7ae45cb48781,"Alpinia galanga (rhizome), tincture",natural,,ALPg·T,nueva,natural,planta «Alpinia» + tincture (T); otra especie (Alpinia galanga),
 192ff666-a72f-5cc7-88fa-cfd83a117f43,"Alpinia katsumadai (seed), tincture",natural,,ALP·T,nueva,natural,planta «Alpinia» + tincture (T),
-dac2bf29-ce00-5658-beaf-189bac8b0a1f,"Amber, dilution",natural,,ABR,nueva,natural,planta «Amber»,revisar: forma «dilution» sin letra
+dac2bf29-ce00-5658-beaf-189bac8b0a1f,"Amber, dilution",natural,,ABR,nueva,natural,planta «Amber» (diluido: sin marca),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
 37629fb1-f6da-5654-a221-a6381ddb9cd8,Ambergris,natural,,AMB,nueva,natural,planta «Ambergris»,revisar: forma «—» sin letra
 f651a9e1-1f05-579f-8a87-5c9b717fe203,"Ambergris, commercial tincture (purified)",natural,AmT,AMB·T,sí,natural,planta «Ambergris» + tincture (T),
 7345c296-c9d6-552a-938e-9a4cd7295776,"Ambrette, tincture",natural,,ABT·T,nueva,natural,planta «Ambrette» + tincture (T),
-41cd3de7-2f1d-5e54-ab0f-ededc9680364,"Amomum subulatum (fruit), tincture",natural,,ASU·T,nueva,natural,planta «Amomum» + tincture (T); otra especie (Amomum subulatum),revisar: otra especie con el mismo nombre
+41cd3de7-2f1d-5e54-ab0f-ededc9680364,"Amomum subulatum (fruit), tincture",natural,,AMOs·T,nueva,natural,planta «Amomum» + tincture (T); otra especie (Amomum subulatum),
 1c52c7eb-5deb-5295-8ba4-2479fd03e449,"Amomum verum (seed), tincture",natural,,AMO·T,nueva,natural,planta «Amomum» + tincture (T),
 d0a4ed29-8118-5ae3-854f-3f32d1dab8fe,"Amyris balsamifera (bark), essential oil",natural,,AMS·O,nueva,natural,planta «Amyris» + essential oil (O),
 6f28c2b4-a739-502a-9330-b9f0cb0240f5,"Anethum graveolens (leaf), essential oil",natural,,ANE·O,nueva,natural,planta «Anethum» + essential oil (O),
-ad6cd3eb-97f2-5b5c-b687-942e47841162,"Angelica archangelica (root), essential oil",natural,,AAR·O,nueva,natural,planta «Angelica» + essential oil (O); otra especie (Angelica archangelica),revisar: otra especie con el mismo nombre
-9c2bc145-3976-5342-8aa3-1610852b6ac1,"Angelica archangelica (root), tincture",natural,,AAR·T,nueva,natural,planta «Angelica» + tincture (T); otra especie (Angelica archangelica),revisar: otra especie con el mismo nombre
+ad6cd3eb-97f2-5b5c-b687-942e47841162,"Angelica archangelica (root), essential oil",natural,,ANGa·O,nueva,natural,planta «Angelica» + essential oil (O); otra especie (Angelica archangelica),
+9c2bc145-3976-5342-8aa3-1610852b6ac1,"Angelica archangelica (root), tincture",natural,,ANGa·T,nueva,natural,planta «Angelica» + tincture (T); otra especie (Angelica archangelica),
 a3f0a9ff-f958-5b76-b693-cc350fdfcccf,"Angelica polymorpha (root), tincture",natural,,ANG·T,nueva,natural,planta «Angelica» + tincture (T),
 774ed58e-6d0a-5fb5-b95f-272ded798bc2,"Aniba rosaeodora (wood), tincture",natural,,ANI·T,nueva,natural,planta «Aniba» + tincture (T),
 acb39471-8a8e-5c5a-9689-cce2ea98fac7,"Anthemis nobilis (flower), essential oil",natural,,ANT·O,nueva,natural,planta «Anthemis» + essential oil (O),
@@ -262,15 +262,15 @@ acb39471-8a8e-5c5a-9689-cce2ea98fac7,"Anthemis nobilis (flower), essential oil",
 1b8ca2d8-663f-5a19-b870-6733f4e3661a,"Arctium lappa (leaf), tincture",natural,,ARC·T,nueva,natural,planta «Arctium» + tincture (T),
 1969f88d-3a76-5e58-8f1e-e6cffd0c145b,"Arnica montana (flowers), tincture",natural,,ARN·T,nueva,natural,planta «Arnica» + tincture (T),
 c1eac313-5721-5a3d-9f93-79ccbb7c293c,"Artemisia annua (leaf), essential oil",natural,,ART·O,nueva,natural,planta «Artemisia» + essential oil (O),
-262021a5-ccf4-55b6-9ff4-0d0783a8c9fa,"Artemisia dracunculus (plant), essential oil",natural,,ADR·O,nueva,natural,planta «Artemisia» + essential oil (O); otra especie (Artemisia dracunculus),revisar: otra especie con el mismo nombre
-bc740028-0b66-5111-9902-e41b8341aa3f,"Artemisia maritima (aerial parts), tincture",natural,,AMA·T,nueva,natural,planta «Artemisia» + tincture (T); otra especie (Artemisia maritima),revisar: otra especie con el mismo nombre
+262021a5-ccf4-55b6-9ff4-0d0783a8c9fa,"Artemisia dracunculus (plant), essential oil",natural,,ARTd·O,nueva,natural,planta «Artemisia» + essential oil (O); otra especie (Artemisia dracunculus),
+bc740028-0b66-5111-9902-e41b8341aa3f,"Artemisia maritima (aerial parts), tincture",natural,,ARTm·T,nueva,natural,planta «Artemisia» + tincture (T); otra especie (Artemisia maritima),
 c46ca31c-992a-5149-8fb8-d2c8893e16b5,Atlas cedarwood,natural,CATO,CDD·O,sí,natural,planta «cedarwood» + essential oil (O),
 a40b37d5-ed1e-5b9d-b63e-9294b9841c03,"Backhousia citriodora (leaf), essential oil",natural,,BAC·O,nueva,natural,planta «Backhousia» + essential oil (O),
 d140c85a-9cfe-5b75-8418-21b6ab96df34,"Barosma betulina (leaf), essential oil",natural,,BAR·O,nueva,natural,planta «Barosma» + essential oil (O),
 190f168c-43b8-50c5-8f42-512d65eebb99,"Beeswax, tincture",natural,,BEE·T,nueva,natural,planta «Beeswax» + tincture (T),
 09b9cadf-1311-5002-b027-5f0a0b77bfdb,Benzoin resinoid,natural,BSR,BNN·R,sí,natural,planta «Benzoin» + resinoid (R),
-d780e672-9a75-53d9-83da-071499415afd,"Bergamot mint herb, essential oil",natural,,BCI·O,nueva,natural,planta «Bergamot» + essential oil (O); otra especie (Mentha citrata),revisar: otra especie con el mismo nombre
-09d4506c-71cf-5427-888e-39bdf6ccde55,"Bergamot peel, essential oil",natural,,BBE·O,nueva,natural,planta «Bergamot» + essential oil (O); otra especie (Citrus bergamia),revisar: otra especie con el mismo nombre
+d780e672-9a75-53d9-83da-071499415afd,"Bergamot mint herb, essential oil",natural,,MENc·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha citrata)",
+09d4506c-71cf-5427-888e-39bdf6ccde55,"Bergamot peel, essential oil",natural,,BERb·O,nueva,natural,planta «Bergamot» + essential oil (O); otra especie (Citrus bergamia),
 798f4933-21c6-5840-a52b-8f4d4bf10c64,"Bergamot, bergapten-free",natural,BFO,BER·O,sí,natural,planta «Bergamot» + essential oil (O),
 1ba6797d-bf3f-5755-b8d8-917a4063e7c2,"Betula lenta (bark), essential oil",natural,,BET·O,nueva,natural,planta «Betula» + essential oil (O),
 36aeb0f5-4d58-55ea-bcb1-3a334eaf6c8c,"Birch tar, essential oil",natural,,BIR·O,nueva,natural,planta «Birch» + essential oil (O),
@@ -282,104 +282,104 @@ d780e672-9a75-53d9-83da-071499415afd,"Bergamot mint herb, essential oil",natural
 6d46e3e0-4a43-5171-a05d-29bea8075a8b,"Boletus edulis (fruiting bodies (mushroom)), absolute",natural,,BOL·A,nueva,natural,planta «Boletus» + absolute (A),
 ffd8da5b-64e9-56e7-b7bd-9cbda8e26b62,"Boswellia sacra (resin), resinoid",natural,,BOS·R,nueva,natural,planta «Boswellia» + resinoid (R),
 f5b87b9f-0dbb-5630-aafe-2879968288cd,"Boswellia sacra (resin), tincture",natural,,BOS·T,nueva,natural,planta «Boswellia» + tincture (T),
-76d81bc9-bdfc-5cfd-9645-643f7fbf0ed9,"Boswellia serrata (resin), essential oil",natural,,BSE·O,nueva,natural,planta «Boswellia» + essential oil (O); otra especie (Boswellia serrata),revisar: otra especie con el mismo nombre
-bc2ccdc5-285f-540f-99ea-f5c645215cb3,"Brassica nigra (leaf), tincture",natural,,BNI·T,nueva,natural,planta «Brassica» + tincture (T); otra especie (Brassica nigra),revisar: otra especie con el mismo nombre
+76d81bc9-bdfc-5cfd-9645-643f7fbf0ed9,"Boswellia serrata (resin), essential oil",natural,,BOSs·O,nueva,natural,planta «Boswellia» + essential oil (O); otra especie (Boswellia serrata),
+bc2ccdc5-285f-540f-99ea-f5c645215cb3,"Brassica nigra (leaf), tincture",natural,,BRAn·T,nueva,natural,planta «Brassica» + tincture (T); otra especie (Brassica nigra),
 d65e1c74-9ba5-5477-be57-503920006edb,"Brassica rapa (root), tincture",natural,,BRA·T,nueva,natural,planta «Brassica» + tincture (T),
-75e0b9f1-a89c-5f76-93a1-ea725993e3a6,"Bursera bipinnata (resin), tincture",natural,,BBI·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera bipinnata),revisar: otra especie con el mismo nombre
+75e0b9f1-a89c-5f76-93a1-ea725993e3a6,"Bursera bipinnata (resin), tincture",natural,,BURb·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera bipinnata),
 23833dc1-6457-5070-a51d-1bb85a5630b0,"Bursera excelsa (resin), tincture",natural,,BUR·T,nueva,natural,planta «Bursera» + tincture (T),
-d70b3c94-1e53-5dd0-9f05-ecb849244352,"Bursera graveolens (wood), tincture",natural,,BGR·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera graveolens),revisar: otra especie con el mismo nombre
-30883895-998d-5c26-9a19-735da5497cac,"Bursera jorullense (resin), tincture",natural,,BJO·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera jorullense),revisar: otra especie con el mismo nombre
-63f7e0e8-c6a0-5dda-bc78-1f632cfeabf5,"Bursera microphylla (resin), tincture",natural,,BMI·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera microphylla),revisar: otra especie con el mismo nombre
+d70b3c94-1e53-5dd0-9f05-ecb849244352,"Bursera graveolens (wood), tincture",natural,,BURg·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera graveolens),
+30883895-998d-5c26-9a19-735da5497cac,"Bursera jorullense (resin), tincture",natural,,BURj·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera jorullense),
+63f7e0e8-c6a0-5dda-bc78-1f632cfeabf5,"Bursera microphylla (resin), tincture",natural,,BURm·T,nueva,natural,planta «Bursera» + tincture (T); otra especie (Bursera microphylla),
 5c303661-3ee7-55b8-8d7d-4fa61150df1f,"Butter, CO2 extract",natural,,BTR·E,nueva,natural,planta «Butter» + co2 extract (E),
 9fde8bef-4745-58dd-815b-94213e4bc224,"Cabreuva wood, essential oil",natural,,CAB·O,nueva,natural,planta «Cabreuva» + essential oil (O),
 9936992a-d945-506e-8f79-20d54b56384d,Cade oil (juniper),natural,CdO,CAD·O,sí,natural,planta «Cade» + essential oil (O),
 aaae9e97-394b-569e-adb4-10440b03b1d1,"Calamus, essential oil",natural,,CLS·O,nueva,natural,planta «Calamus» + essential oil (O),
 6afaa93b-725e-5ac2-b3bf-da1a650af21a,"Calendula officinalis (petals), absolute",natural,,CLL·A,nueva,natural,planta «Calendula» + absolute (A),
-de73722d-e24e-5daf-8336-fff6c4fa4c31,"Callitris quadrivalvis (cones), tincture",natural,,CLR·T,nueva,natural,planta «Callitris» + tincture (T),
-e21e83cc-4bd6-504f-b25f-ead53c640971,"Callitris quadrivalvis (resin), tincture",natural,,CLR·Trs,nueva,natural,planta «Callitris» + tincture (T) + parte «resin» (rs),
+de73722d-e24e-5daf-8336-fff6c4fa4c31,"Callitris quadrivalvis (cones), tincture",natural,,CLT·T,nueva,natural,planta «Callitris» + tincture (T),
+e21e83cc-4bd6-504f-b25f-ead53c640971,"Callitris quadrivalvis (resin), tincture",natural,,CLT·Trs,nueva,natural,planta «Callitris» + tincture (T) + parte «resin» (rs),
 1c7dda42-9644-5e58-a81c-4c5807f94eb8,"Calocedrus decurrens (fruit), tincture",natural,,CLC·T,nueva,natural,planta «Calocedrus» + tincture (T),
 cc349215-298d-5fcf-abf1-ffcdf4e2f482,"Calocedrus decurrens (resin), tincture",natural,,CLC·Trs,nueva,natural,planta «Calocedrus» + tincture (T) + parte «resin» (rs),
 a616038b-9b7f-5558-a2f3-c83c1bf3ef54,"Camellia sinensis (leaves), absolute",natural,,CAM·A,nueva,natural,planta «Camellia» + absolute (A),
 e7022c37-0828-54b5-95ec-e6d483b980a8,"Camellia sinensis (leaves), CO2 extract",natural,,CAM·E,nueva,natural,planta «Camellia» + co2 extract (E),
 f27a6a35-de9b-588b-b384-7379bdfc21ca,"Cananga odorata (flower, extra), essential oil",natural,,CNG·O,nueva,natural,planta «Cananga» + essential oil (O),
-ddeab04b-41c5-5627-8f23-edbad92faa4d,"Canarium lozonicum (resin), tincture",natural,,CNM·T,nueva,natural,planta «Canarium» + tincture (T),
-02963a0f-b65d-5319-b9b4-38686a2a16d2,"Canarium luzonicum (resin), essential oil",natural,,CLU·O,nueva,natural,planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum),revisar: otra especie con el mismo nombre
+ddeab04b-41c5-5627-8f23-edbad92faa4d,"Canarium lozonicum (resin), tincture",natural,,CAN·T,nueva,natural,planta «Canarium» + tincture (T),
+02963a0f-b65d-5319-b9b4-38686a2a16d2,"Canarium luzonicum (resin), essential oil",natural,,CANl·O,nueva,natural,planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum),
 1eab5aba-17fe-579a-b1fc-a8ea5fa6f14f,"Carnation, absolute",natural,,CRN·A,nueva,natural,planta «Carnation» + absolute (A),
 7afd60b5-96ac-5a54-8abb-23b841ea1460,"Carrot seed, essential oil",natural,,CRT·O,nueva,natural,planta «Carrot» + essential oil (O),
 1a849ab2-d1ea-5593-9484-f947946be115,"Carum carvi (seed), essential oil",natural,,CAU·O,nueva,natural,planta «Carum» + essential oil (O),
 2218ca9d-8b96-5fd0-96f5-3e49463947e5,"Carum carvi (seeds), tincture",natural,,CAU·T,nueva,natural,planta «Carum» + tincture (T),
-99b9f7a2-0819-5b4c-9701-5bf9f254d3c8,"Cassia bark, essential oil",natural,,CCA·O,nueva,natural,planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia),revisar: otra especie con el mismo nombre
+99b9f7a2-0819-5b4c-9701-5bf9f254d3c8,"Cassia bark, essential oil",natural,,CAIc·O,nueva,natural,planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia),
 13bfd7b1-4459-5085-8f9e-959f231d7657,"Cassia bark, tincture",natural,,CAI·T,nueva,natural,planta «Cassia» + tincture (T),
 22455475-06e9-5006-b3ad-f036dc58b45e,"Cassie, absolute",natural,,CSS·A,nueva,natural,planta «Cassie» + absolute (A),
 dd7f46b0-6edc-5ef6-bfe2-3167b66f1308,Castoreum,natural,CtA,CST·A,sí,natural,planta «Castor» + absolute (A),
 ae53fd95-fd4c-5039-a51b-35d797a83c82,"Cedarleaf, essential oil",natural,,CDF·O,nueva,natural,planta «Cedarleaf» + essential oil (O),
-1fdb66d2-cea5-5477-83fe-fbfbd8dd5a38,"Cedarwood, essential oil",natural,,CME·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Juniperus mexicana),revisar: otra especie con el mismo nombre
-2ac4454b-e1cb-550a-ac3c-5a40e85e01d3,"Cedarwood, essential oil",natural,,CDE·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Cedrus deodara),revisar: otra especie con el mismo nombre
-325c5b31-8c77-54ed-8c1f-a9a0dbe145d3,"Cedarwood, essential oil",natural,,CVI·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Juniperus virginiana),revisar: otra especie con el mismo nombre
-f3b02635-923a-506c-89d2-692fb3ce1d85,"Cedarwood, tincture",natural,,CVI·T,nueva,natural,planta «Cedarwood» + tincture (T); otra especie (Juniperus virginiana),revisar: otra especie con el mismo nombre
+1fdb66d2-cea5-5477-83fe-fbfbd8dd5a38,"Cedarwood, essential oil",natural,,CDDm·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Juniperus mexicana),
+2ac4454b-e1cb-550a-ac3c-5a40e85e01d3,"Cedarwood, essential oil",natural,,CDDd·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Cedrus deodara),
+325c5b31-8c77-54ed-8c1f-a9a0dbe145d3,"Cedarwood, essential oil",natural,,CDDv·O,nueva,natural,planta «Cedarwood» + essential oil (O); otra especie (Juniperus virginiana),
+f3b02635-923a-506c-89d2-692fb3ce1d85,"Cedarwood, tincture",natural,,CDDv·T,nueva,natural,planta «Cedarwood» + tincture (T); otra especie (Juniperus virginiana),
 88f5432d-94ca-59b5-9bdb-d752aa4ec582,"Cedrelopsis grevei (bark), essential oil",natural,,CDL·O,nueva,natural,planta «Cedrelopsis» + essential oil (O),
 01976a50-9c56-5e02-bcca-43a8683c1ede,"Cedrus deodara (wood), tincture",natural,,CDS·T,nueva,natural,planta «Cedrus» + tincture (T),
-5cb0a08f-e83a-5c68-9079-24975e482a75,"Cedrus libani (bark), essential oil",natural,,CLI·O,nueva,natural,planta «Cedrus» + essential oil (O); otra especie (Cedrus libani),revisar: otra especie con el mismo nombre
+5cb0a08f-e83a-5c68-9079-24975e482a75,"Cedrus libani (bark), essential oil",natural,,CDSl·O,nueva,natural,planta «Cedrus» + essential oil (O); otra especie (Cedrus libani),
 99035d30-d64c-5b30-b96f-de66c6175720,"Celery seed, essential oil",natural,,CEL·O,nueva,natural,planta «Celery» + essential oil (O),
 9503aa5b-18a3-56ee-b0ef-0c12cc02d5db,"Ceratonia siliqua (pods, dried), tincture",natural,,CER·Tv,nueva,natural,planta «Ceratonia» + tincture (T) + parte «pods» (v),
 0f009309-07db-5c3e-bc3a-b8b5cc4656cd,"Ceratonia siliqua (pods, fresh), tincture",natural,,CER·T,nueva,natural,planta «Ceratonia» + tincture (T),
 5bb7cc3b-6a65-5354-80ee-70cb8e50606c,"Ceratonia siliqua (pods, roasted), tincture",natural,,CER·T2,nueva,natural,planta «Ceratonia» + tincture (T),"choque con Ceratonia siliqua (pods, fresh), tincture"
 91c2ddbc-c1e1-5fb0-ac87-515fcb0398da,"Cetraria islandica (aerial parts), tincture",natural,,CET·T,nueva,natural,planta «Cetraria» + tincture (T),
 ad69af61-3863-58ac-9bfc-661e7e4b2cb6,"Ceylon cinnamon (bark), tincture",natural,,CNN·T,nueva,natural,planta «cinnamon» + tincture (T),
-8d028700-a88e-571a-acff-86dd5993a896,"Ceylon cinnamon, bark essential oil",natural,CIBO,CZE·O,sí,natural,planta «cinnamon» + essential oil (O); otra especie (Cinnamomum zeylanicum Blume / Cinnamomum verum J.Presl (Lauraceae)),revisar: otra especie con el mismo nombre
+8d028700-a88e-571a-acff-86dd5993a896,"Ceylon cinnamon, bark essential oil",natural,CIBO,CNNz·O,sí,natural,planta «cinnamon» + essential oil (O); otra especie (Cinnamomum zeylanicum Blume / Cinnamomum verum J.Presl (Lauraceae)),
 924d227f-c444-58f1-9d4a-229a950e2476,"Chinese cedarwood, essential oil",natural,CECO,CHI·O,sí,natural,planta «Chinese» + essential oil (O),
 d8e3c147-0e14-5acc-9b5d-00530d0aae5b,Cilantro,natural,COSO,CIL·O,sí,natural,planta «Cilantro» + essential oil (O),
-93ff3b62-5d7f-5c98-9bf7-00e77ddf0961,"Cinnamomum camphora (bark), essential oil",natural,,CIA·O,nueva,natural,planta «Cinnamomum» + essential oil (O),
+93ff3b62-5d7f-5c98-9bf7-00e77ddf0961,"Cinnamomum camphora (bark), essential oil",natural,,CNM·O,nueva,natural,planta «Cinnamomum» + essential oil (O),
 b96474c1-a9db-56e4-bdbf-f99f64446354,"Cinnamosma fragrans (leaf), essential oil",natural,,CNS·O,nueva,natural,planta «Cinnamosma» + essential oil (O),
 7dfbe8f0-2e71-5bdd-83de-4cbf1698be30,"Cistus incanus (leaf), tincture",natural,,CIS·T,nueva,natural,planta «Cistus» + tincture (T),
-3877d6ca-9d40-51ec-8656-655af72288c1,"Citrus aurantium (peel), essential oil",natural,,CAN·O,nueva,natural,planta «Citrus» + essential oil (O); otra especie (Citrus aurantium),revisar: otra especie con el mismo nombre
-c5cfaabc-12ea-58d2-999a-0d39dd2b57f5,"Citrus aurantium (petals), tincture",natural,,CAN·T,nueva,natural,planta «Citrus» + tincture (T); otra especie (Citrus aurantium),revisar: otra especie con el mismo nombre
-f7bad047-318b-5fe4-8d0f-670596149c8a,"Citrus hystrix (peel), essential oil",natural,,CHY·O,nueva,natural,planta «Citrus» + essential oil (O); otra especie (Citrus hystrix),revisar: otra especie con el mismo nombre
+3877d6ca-9d40-51ec-8656-655af72288c1,"Citrus aurantium (peel), essential oil",natural,,CTSa·O,nueva,natural,planta «Citrus» + essential oil (O); otra especie (Citrus aurantium),
+c5cfaabc-12ea-58d2-999a-0d39dd2b57f5,"Citrus aurantium (petals), tincture",natural,,CTSa·T,nueva,natural,planta «Citrus» + tincture (T); otra especie (Citrus aurantium),
+f7bad047-318b-5fe4-8d0f-670596149c8a,"Citrus hystrix (peel), essential oil",natural,,CTSh·O,nueva,natural,planta «Citrus» + essential oil (O); otra especie (Citrus hystrix),
 04e5d181-6eca-53dc-836c-a9c180f705fa,"Citrus trifoliata (fruit), tincture",natural,,CTS·T,nueva,natural,planta «Citrus» + tincture (T),
 961f202e-f525-5d55-8bc3-a4b021181bc2,"Civet, absolute",natural,,CIV·A,nueva,natural,planta «Civet» + absolute (A),
 500d96bd-1f42-5590-a79c-e858f2c748ca,"Clary sage, essential oil",natural,,CLA·O,nueva,natural,planta «Clary» + essential oil (O),
-738ad555-c148-5d92-af13-cd0970c30c2f,"Clementine mandarin peel, essential oil",natural,,MCL·O,nueva,natural,planta «mandarin» + essential oil (O); otra especie (Citrus clementina),revisar: otra especie con el mismo nombre
+738ad555-c148-5d92-af13-cd0970c30c2f,"Clementine mandarin peel, essential oil",natural,,MNNc·O,nueva,natural,planta «mandarin» + essential oil (O); otra especie (Citrus clementina),
 e58dea4b-4eb9-5016-9170-b24862f8aaab,"Cocoa, absolute",natural,,COC·A,nueva,natural,planta «Cocoa» + absolute (A),
 8a3ac1df-0e34-50b1-870c-54a21ad9a313,"Cocos nucifera (fruit), tincture",natural,,CCS·T,nueva,natural,planta «Cocos» + tincture (T),
 9ca0c388-dda2-5f38-b9cb-6c997575bdfd,"Codium tomentosum (seaweed), tincture",natural,,COD·T,nueva,natural,planta «Codium» + tincture (T),
 ab17b4c1-1997-5231-a6f1-498db99c2780,"Coffee, absolute",natural,,COF·A,nueva,natural,planta «Coffee» + absolute (A),
 57aaf427-3fbc-5b84-a8c0-3f9af303c05b,"Coffee, CO2 extract",natural,,COF·E,nueva,natural,planta «Coffee» + co2 extract (E),
 27e84101-53c3-57a0-80e2-3a59efaa0c85,"Commiphora guidotti (resin), tincture",natural,,COM·T,nueva,natural,planta «Commiphora» + tincture (T),
-a5232176-f04f-59eb-a1c0-d2463708ad70,"Commiphora mukul (resin), essential oil",natural,,CMU·O,nueva,natural,planta «Commiphora» + essential oil (O); otra especie (Commiphora mukul),revisar: otra especie con el mismo nombre
+a5232176-f04f-59eb-a1c0-d2463708ad70,"Commiphora mukul (resin), essential oil",natural,,COMm·O,nueva,natural,planta «Commiphora» + essential oil (O); otra especie (Commiphora mukul),
 a1f9f421-7755-517e-9209-c627ad618f14,"Copaiba balsam, essential oil",natural,,COP·O,nueva,natural,planta «Copaiba» + essential oil (O),
 4fe9416c-469b-537e-8797-d872a504c499,"Cordyceps militaris (fruit), tincture",natural,,COR·T,nueva,natural,planta «Cordyceps» + tincture (T),
 94d39266-bd9a-5467-b81e-e7ed52428f65,"Cucumis sativus (fruits), CO2 extract",natural,,CUC·E,nueva,natural,planta «Cucumis» + co2 extract (E),
 bf9b1fd3-43c9-5238-beb2-8919f377ec7f,"Cuminum cyminum (seed), essential oil",natural,,CMM·O,nueva,natural,planta «Cuminum» + essential oil (O),
 e5c2a570-04b0-5d8e-b0ff-64376c3d454c,"Cupressus arizonica (fruit), tincture",natural,,CUP·Tfr,nueva,natural,planta «Cupressus» + tincture (T) + parte «fruit» (fr),
 7cb72c8d-54f7-5814-b157-96a3d78ce81f,"Cupressus arizonica (resin), tincture",natural,,CUP·T,nueva,natural,planta «Cupressus» + tincture (T),
-bccd3189-70d5-5738-999b-85b24625915f,"Cupressus lusitanica (resin), tincture",natural,,CLT·T,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus lusitanica),revisar: otra especie con el mismo nombre
-ccf85fd7-4fa8-5a5e-8d04-afdf3c45b723,"Cupressus sempervirens (resin), tincture",natural,,CSE·Trs,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) + parte «resin» (rs),revisar: otra especie con el mismo nombre
-b47020b9-a2f8-5ee1-b706-1b463f33d930,"Cupressus sempervirens (wood), tincture",natural,,CSE·T,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens),revisar: otra especie con el mismo nombre
+bccd3189-70d5-5738-999b-85b24625915f,"Cupressus lusitanica (resin), tincture",natural,,CUPl·T,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus lusitanica),
+ccf85fd7-4fa8-5a5e-8d04-afdf3c45b723,"Cupressus sempervirens (resin), tincture",natural,,CPSs·Trs,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) + parte «resin» (rs),
+b47020b9-a2f8-5ee1-b706-1b463f33d930,"Cupressus sempervirens (wood), tincture",natural,,CPSs·T,nueva,natural,planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens),
 1c9a0abe-e526-57c1-8e8b-da1f8ae21862,"Curcuma longa (root), essential oil",natural,,CRC·O,nueva,natural,planta «Curcuma» + essential oil (O),
-ae0787fa-e025-5706-9375-68358000a1e8,"Cymbopogon flexuosus (plant), essential oil",natural,,CFL·O,nueva,natural,planta «Cymbopogon» + essential oil (O); otra especie (Cymbopogon flexuosus),revisar: otra especie con el mismo nombre
+ae0787fa-e025-5706-9375-68358000a1e8,"Cymbopogon flexuosus (plant), essential oil",natural,,CYMf·O,nueva,natural,planta «Cymbopogon» + essential oil (O); otra especie (Cymbopogon flexuosus),
 2bf07cf7-a5bf-512c-a483-eb598b5807a6,"Cymbopogon nardus (herb), essential oil",natural,,CYM·O,nueva,natural,planta «Cymbopogon» + essential oil (O),
-bd4d2153-16d0-5eb7-af6c-8af633cec1b3,"Cynara scolymus (flowers and leaves), dilution",natural,,CYN,nueva,natural,planta «Cynara»,revisar: forma «dilution» sin letra
+bd4d2153-16d0-5eb7-af6c-8af633cec1b3,"Cynara scolymus (flowers and leaves), dilution",natural,,CYN,nueva,natural,planta «Cynara» (diluido: sin marca),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
 4f55d6e3-6d70-5e27-9169-faa428e629e7,"Cynara scolymus (leaves), absolute",natural,,CYN·A,nueva,natural,planta «Cynara» + absolute (A),
 ebb3fecd-ad75-5680-a0c7-6aea7540ae69,"Cyperus papyrus (root), absolute",natural,,CPR·A,nueva,natural,planta «Cyperus» + absolute (A),
-25e1db24-97cf-56fc-a0a3-671099889b6a,"Cyperus scariosus (root), essential oil",natural,,CSC·O,nueva,natural,planta «Cyperus» + essential oil (O); otra especie (Cyperus scariosus),revisar: otra especie con el mismo nombre
-a71f837b-fc28-597b-8ce6-61cc56e52496,"Cypress leaf, essential oil",natural,,CSE·O,nueva,natural,planta «Cypress» + essential oil (O); otra especie (Cupressus sempervirens),revisar: otra especie con el mismo nombre
-f5d717d2-a948-5705-8b66-1a9b62450fe7,Cypriol / Nagarmotha EO,natural,,CYP,nueva,natural,planta «Cypriol»,revisar: forma «—» sin letra
+25e1db24-97cf-56fc-a0a3-671099889b6a,"Cyperus scariosus (root), essential oil",natural,,CPRs·O,nueva,natural,planta «Cyperus» + essential oil (O); otra especie (Cyperus scariosus),
+a71f837b-fc28-597b-8ce6-61cc56e52496,"Cypress leaf, essential oil",natural,,CPSs·O,nueva,natural,planta «Cypress» + essential oil (O); otra especie (Cupressus sempervirens),
+f5d717d2-a948-5705-8b66-1a9b62450fe7,Cypriol / Nagarmotha EO,natural,,CYP·O,nueva,natural,planta «Cypriol» +  (O),
 7d565131-2552-5298-8719-2c418ff08ff8,"Dictyophora indusiata (fruit), tincture",natural,,DIC·T,nueva,natural,planta «Dictyophora» + tincture (T),
 131d001d-2188-59ce-a668-e6d75423a1b7,"Dill seed, essential oil",natural,,DIL·O,nueva,natural,planta «Dill» + essential oil (O),
 1ac841f8-64d7-5275-8ce8-0bbdfc3a6b5f,"Dipterocarpus turbinatus (resin), essential oil",natural,,DIP·O,nueva,natural,planta «Dipterocarpus» + essential oil (O),
-dd3f002c-8f23-5d7c-9656-d9ef34d044eb,"Eucalyptus citriodora (leaf), essential oil",natural,,ECI·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus citriodora)",revisar: otra especie con el mismo nombre
-4c3ac991-7f07-5a62-867a-4e3be7999abe,"Eucalyptus dives (leaf), essential oil",natural,,EDI·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus dives)",revisar: otra especie con el mismo nombre
+dd3f002c-8f23-5d7c-9656-d9ef34d044eb,"Eucalyptus citriodora (leaf), essential oil",natural,,EUCc·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus citriodora)",
+4c3ac991-7f07-5a62-867a-4e3be7999abe,"Eucalyptus dives (leaf), essential oil",natural,,EUCd·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus dives)",
 c24556e3-b896-5501-9dcc-eb957615d7e0,"Eucalyptus globulus (fruit), tincture",natural,,EUC·T,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + tincture (T)",
 868cfd70-ab73-5dd0-aba6-946340262c79,"Eucalyptus globulus (leaf), essential oil",natural,,EUC·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O)",
-37973ce3-f73e-51aa-aedd-9c4766cfe775,"Eucalyptus radiata (leaf), essential oil",natural,,ERA·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus radiata)",revisar: otra especie con el mismo nombre
-aa8f4d4e-fb07-5325-912c-b0c313f58187,"Eucalyptus smithii (leaf), essential oil",natural,,ESM·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus smithii)",revisar: otra especie con el mismo nombre
-90b4d548-4ecc-5402-8a43-aa2dc31c23be,"Eucalyptus staigeriana (leaf), essential oil",natural,,EST·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus staigeriana)",revisar: otra especie con el mismo nombre
+37973ce3-f73e-51aa-aedd-9c4766cfe775,"Eucalyptus radiata (leaf), essential oil",natural,,EUCr·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus radiata)",
+aa8f4d4e-fb07-5325-912c-b0c313f58187,"Eucalyptus smithii (leaf), essential oil",natural,,EUCs·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus smithii)",
+90b4d548-4ecc-5402-8a43-aa2dc31c23be,"Eucalyptus staigeriana (leaf), essential oil",natural,,EUCst·O,nueva,natural,"planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus staigeriana)",
 e83d2989-95cd-5149-875e-5686501db454,"Eugenia caroyphyllus (fruit), tincture",natural,,EUG·T,nueva,natural,"planta «Eugenia», línea de Eugenol 98% + tincture (T)",
 7591ecca-3b8c-55ad-aaa2-fdbbae9af701,"Foeniculum vulgare (seed), tincture",natural,,FOE·T,nueva,natural,planta «Foeniculum» + tincture (T),
 d79c5400-a97e-5ad9-b4ae-cfea5614cb88,"Foeniculum vulgare (whole plant), essential oil",natural,,FOE·O,nueva,natural,planta «Foeniculum» + essential oil (O),
 8a0cc26f-c23c-5fd9-b987-2b1dad8893ec,"Frangipani, absolute",natural,,FRA·A,nueva,natural,planta «Frangipani» + absolute (A),
-4a38ef36-dcd6-5472-8868-a621348e926b,"Frangipani, essential oil",natural,,FAL·O,nueva,natural,planta «Frangipani» + essential oil (O); otra especie (Plumeria alba),revisar: otra especie con el mismo nombre
-5d8aa4ac-ec07-5d7f-8a42-8ce7e9b17ec9,"Frankincense (Boswellia carterii), essential oil",natural,,FCA·O,nueva,natural,planta «Frankincense» + essential oil (O); otra especie (Boswellia carterii),revisar: otra especie con el mismo nombre
+4a38ef36-dcd6-5472-8868-a621348e926b,"Frangipani, essential oil",natural,,FRAal·O,nueva,natural,planta «Frangipani» + essential oil (O); otra especie (Plumeria alba),
+5d8aa4ac-ec07-5d7f-8a42-8ce7e9b17ec9,"Frankincense (Boswellia carterii), essential oil",natural,,FRSc·O,nueva,natural,planta «Frankincense» + essential oil (O); otra especie (Boswellia carterii),
 14edcb90-06fd-51e0-9194-56778ab5abc7,"Frankincense (Boswellia sacra), essential oil",natural,OlO,FRS·O,sí,natural,planta «Frankincense» + essential oil (O),
 56e1bfd2-4c17-5d96-b7f6-98cf2e3a39ec,"Fucus vesiculosus (plant), tincture",natural,,FUC·T,nueva,natural,planta «Fucus» + tincture (T),
 fad2e266-92d9-5b6c-8543-6c879feb8d3f,"Galbanum, essential oil",natural,,GLM·O,nueva,natural,planta «Galbanum» + essential oil (O),
@@ -387,7 +387,7 @@ e75ceeff-995b-55ce-92c1-4e0f562205f8,"Gardenia florida (flowers), absolute",natu
 5e38230c-5cc5-59a7-8646-0f622a29c265,"Gaultheria fragrantissima (leaf), essential oil",natural,,GAU·O,nueva,natural,planta «Gaultheria» + essential oil (O),
 7fd0d3e2-c0ef-5335-91a4-5aad2cd1d118,"Genista tinctoria (flower), absolute",natural,,GEN·A,nueva,natural,planta «Genista» + absolute (A),
 472fafa2-a369-54b6-ba8a-723f1db5a1d8,"Geranium (var. China), essential oil",natural,,GER·Opa,nueva,natural,"planta «Geranium», línea de Geraniol 98% + essential oil (O) + parte «aerial parts» (pa)",
-5b244ae7-5ee4-504b-ad39-2515aa1167a4,"Geranium macrorrhizum (leaf), absolute",natural,,GMA·A,nueva,natural,"planta «Geranium», línea de Geraniol 98% + absolute (A); otra especie (Geranium macrorrhizum)",revisar: otra especie con el mismo nombre
+5b244ae7-5ee4-504b-ad39-2515aa1167a4,"Geranium macrorrhizum (leaf), absolute",natural,,GERm·A,nueva,natural,"planta «Geranium», línea de Geraniol 98% + absolute (A); otra especie (Geranium macrorrhizum)",
 f21e4c27-d9ed-5a70-8919-555bb2e15963,"Geranium, essential oil",natural,,GER·O,nueva,natural,"planta «Geranium», línea de Geraniol 98% + essential oil (O)",
 0cdb7271-5a6c-593b-8073-836ad051cbae,"Ginger root, essential oil",natural,,GIN·O,nueva,natural,planta «Ginger» + essential oil (O),
 bb62c028-fa97-57a7-aee6-41365df85889,"Ginkgo biloba (fruit), tincture",natural,,GNG·T,nueva,natural,planta «Ginkgo» + tincture (T),
@@ -397,10 +397,10 @@ acadbeab-cb05-56fa-95e3-8e6899bd7873,"Grapefruit (white), essential oil",natural
 f1eae19a-1d43-57ee-9310-1207fe0ee9cb,"Grifola frondosa (fruit), tincture",natural,,GRI·T,nueva,natural,planta «Grifola» + tincture (T),
 e5116f98-1170-5d62-9dc7-0a8f8fa07191,"Grosso lavandin (lavandin grosso), essential oil",natural,,LVN·Ofl,nueva,natural,planta «lavandin» + essential oil (O) + parte «flower» (fl),
 b54ed4c0-fc70-50f2-b90e-c3a6ad9c6ce0,"Guaiacwood, essential oil",natural,,GUA·O,nueva,natural,"planta «Guaiacwood», línea de Guaiacol + essential oil (O)",
-88219b7d-2adb-58a6-b6ae-59879ec1edcb,Guaiyl acetate (acetylated palo santo),natural,BUS,GLL,sí,natural,planta «Guaiyl»,revisar: forma «semi-synthetic» sin letra
+88219b7d-2adb-58a6-b6ae-59879ec1edcb,Guaiyl acetate (acetylated palo santo),natural,BUS,GUA·Ac,sí,a mano,"éster: acetato de guayilo, línea del guayaco (D3)",
 e3db1a49-0f05-5f4c-81f7-a32696649e19,"Hamamelis virginiana (leaf), essential oil",natural,,HAM·O,nueva,natural,planta «Hamamelis» + essential oil (O),
 c0aa8062-f707-5c82-844f-850b270f10ab,"Hedychium spicatum (flower), essential oil",natural,,HDM·O,nueva,natural,planta «Hedychium» + essential oil (O),
-0d62a36b-d8fa-57f4-94de-ebcbd4dda095,"Helichrysum gymnocephalum (flower), essential oil",natural,,HGY·O,nueva,natural,planta «Helichrysum» + essential oil (O); otra especie (Helichrysum gymnocephalum),revisar: otra especie con el mismo nombre
+0d62a36b-d8fa-57f4-94de-ebcbd4dda095,"Helichrysum gymnocephalum (flower), essential oil",natural,,HLMg·O,nueva,natural,planta «Helichrysum» + essential oil (O); otra especie (Helichrysum gymnocephalum),
 6c732161-2a50-5d4d-a3d1-f3895343c03b,"Helichrysum italicum (flower), essential oil",natural,,HLM·O,nueva,natural,planta «Helichrysum» + essential oil (O),
 afb93fdf-4be8-5636-8705-b8440cad5951,"Helichrysum italicum (flower, var. picardii, Spain), essential oil",natural,,HLM·Ofl,nueva,natural,planta «Helichrysum» + essential oil (O) + parte «flower» (fl),
 2be27fb4-292b-5725-a595-c39b406c0bf2,"Himanthalia elongata (plant), tincture",natural,,HIM·T,nueva,natural,planta «Himanthalia» + tincture (T),
@@ -414,16 +414,16 @@ fb745bbd-7234-57c7-8870-3bf5d46543a6,"Hyssop, essential oil",natural,,HYS·O,nue
 5444bb6a-2f52-557b-b76e-bdaaca516da5,"Ilex paraguariensis (leaf), tincture",natural,,ILE·T,nueva,natural,planta «Ilex» + tincture (T),
 66c06dc1-febb-5fcd-9f18-746305c50c42,"Illicium verum (fruit), essential oil",natural,,ILL·O,nueva,natural,planta «Illicium» + essential oil (O),
 abc2a6c1-bb21-59f5-ba21-8c679c4ded23,"Inula viscosa (leaves), reduction",natural,,INU·Rd,nueva,natural,planta «Inula» + reduction (Rd),
-653832fe-4d49-512a-bc82-870779d3d2b2,"Iris florentina (root), absolute",natural,,IFL·A,nueva,natural,planta «Iris» + absolute (A); otra especie (Iris florentina),revisar: otra especie con el mismo nombre
+653832fe-4d49-512a-bc82-870779d3d2b2,"Iris florentina (root), absolute",natural,,IRIf·A,nueva,natural,planta «Iris» + absolute (A); otra especie (Iris florentina),
 cde60823-aa18-5fed-979f-261d7f8e49cd,"Iris germanica (root), tincture",natural,,IRI·T,nueva,natural,planta «Iris» + tincture (T),
 7d3f44eb-cad6-5266-a5f2-e214ee3a8d69,"Iris germanica (root, var. florentina, in propanediol), tincture",natural,,IRI·Tr,nueva,natural,planta «Iris» + tincture (T) + parte «root» (r),
-64b03b1e-aa17-5ec4-bc2b-a0b761ea9af2,"Jasmine grandiflorum, absolute",natural,,JGR·A,nueva,natural,planta «Jasmine» + absolute (A); otra especie (Jasminum grandiflorum),revisar: otra especie con el mismo nombre
+64b03b1e-aa17-5ec4-bc2b-a0b761ea9af2,"Jasmine grandiflorum, absolute",natural,,JSNg·A,nueva,natural,planta «Jasmine» + absolute (A); otra especie (Jasminum grandiflorum),
 c2a04630-96fb-57e0-9d9d-fa9ba4742c81,"Jasmine sambac, absolute",natural,,JSN·A,nueva,natural,planta «Jasmine» + absolute (A),
 0b75dc7c-f4ac-5295-9e0a-545c87dffb53,"Jasminum officinale (flower), absolute",natural,,JSM·A,nueva,natural,planta «Jasminum» + absolute (A),
 3a4efae9-c9e4-501f-a7d2-6a39fa2b801e,"Juniper (berries), essential oil",natural,,JUN·O,nueva,natural,planta «Juniper» + essential oil (O),
-8d613909-c1b1-58f2-8d6c-f3175f48fe56,"Juniperus horizontalis (fruit), tincture",natural,,JHO·T,nueva,natural,planta «Juniperus» + tincture (T); otra especie (Juniperus horizontalis),revisar: otra especie con el mismo nombre
+8d613909-c1b1-58f2-8d6c-f3175f48fe56,"Juniperus horizontalis (fruit), tincture",natural,,JNSh·T,nueva,natural,planta «Juniperus» + tincture (T); otra especie (Juniperus horizontalis),
 e46c65cc-f17d-5498-a9f7-b0f286bfa6bf,"Juniperus phoenica (fruit), tincture",natural,,JNS·T,nueva,natural,planta «Juniperus» + tincture (T),
-9a45621e-44d2-53f8-97b3-6f3845ba7bc4,"Juniperus thurifera (fruit), tincture",natural,,JTH·T,nueva,natural,planta «Juniperus» + tincture (T); otra especie (Juniperus thurifera),revisar: otra especie con el mismo nombre
+9a45621e-44d2-53f8-97b3-6f3845ba7bc4,"Juniperus thurifera (fruit), tincture",natural,,JNSth·T,nueva,natural,planta «Juniperus» + tincture (T); otra especie (Juniperus thurifera),
 ee5aaf11-9115-524b-af8a-b6ec56340895,"Laminaria ochroleuca (plant), tincture",natural,,LAM·T,nueva,natural,planta «Laminaria» + tincture (T),
 29b4769b-b283-5865-bd88-a48ad780531c,"Laurus nobilis (leaf), essential oil",natural,,LAU·O,nueva,natural,planta «Laurus» + essential oil (O),
 8e42792b-4932-5238-812c-8a8007e788be,"Lavandin abrialis, essential oil",natural,,LVN·O,nueva,natural,planta «Lavandin» + essential oil (O),
@@ -440,8 +440,8 @@ b19e0779-c35e-5327-afa1-957b49cf4fdc,"Leptospermum scoparium (leaf), essential o
 76d2be07-0147-5c77-949b-15fe6622815f,"Lime, essential oil",natural,,LMM·Oc,nueva,natural,planta «Lime» + essential oil (O) + parte «peel» (c),
 4a25d1b0-47e8-5dee-afc5-40cf241c8b14,"Liquidambar orientalis (resin), tincture",natural,,LIQ·T,nueva,natural,planta «Liquidambar» + tincture (T),
 531e5ee3-62cb-57ac-852d-c0309f6d4516,Litsea Cubeba,natural,LICO,LIT·O,sí,natural,planta «Litsea» + essential oil (O),
-996a8ba4-331c-5734-abe4-a999d24d34ed,"Lonicera caprifolium (flower), dilution",natural,,LNR,nueva,natural,planta «Lonicera»,revisar: forma «dilution» sin letra
-f6a74461-be76-53a8-a042-4895de59ee3f,"Lonicera periclymenum (flower), absolute",natural,,LPE·A,nueva,natural,planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum),revisar: otra especie con el mismo nombre
+996a8ba4-331c-5734-abe4-a999d24d34ed,"Lonicera caprifolium (flower), dilution",natural,,LNR,nueva,natural,planta «Lonicera» (diluido: sin marca),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
+f6a74461-be76-53a8-a042-4895de59ee3f,"Lonicera periclymenum (flower), absolute",natural,,LNRp·A,nueva,natural,planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum),
 d2b65939-0ec6-5fd5-a319-7709d17a53bf,"Lotus (white), absolute",natural,,LOT·A,nueva,natural,planta «Lotus» + absolute (A),
 2d4e16ce-92ef-5533-b84e-e436600e8596,"Mace, tincture",natural,,MAC·T,nueva,natural,planta «Mace» + tincture (T),
 10ec0a1f-5efc-5571-9bd4-cb0f4c962800,"Magnolia grandiflora (flower), essential oil",natural,,MGL·O,nueva,natural,planta «Magnolia» + essential oil (O),
@@ -453,9 +453,9 @@ b9cab55c-e955-5fda-8c7f-be293ab8e84a,"Magnolia grandiflora (fruits), tincture",n
 72de017f-71b8-5fc7-87c4-034c2f3cb2f1,"Matricaria recutita (flower), essential oil",natural,,MTR·O,nueva,natural,planta «Matricaria» + essential oil (O),
 bee79987-bc40-5845-8369-cf516fc17cbb,"Melaleuca leucadendron (leaf), essential oil",natural,,MEL·O,nueva,natural,planta «Melaleuca» + essential oil (O),
 1d9073a2-fcaa-5a64-a4d4-ad2650250d82,"Melissa officinalis (aerial parts), essential oil",natural,,MLS·O,nueva,natural,planta «Melissa» + essential oil (O),
-ca83f05b-2b7d-5cb9-b101-ec6df02991a0,"Mentha arvensis (leaf), essential oil",natural,,MAV·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha arvensis)",revisar: otra especie con el mismo nombre
-c75cde43-44c0-5d83-b4bb-60d4376c425d,"Mentha piperita (leaf), essential oil",natural,,MPI·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha piperita)",revisar: otra especie con el mismo nombre
-b7e00f93-e3d0-5245-8130-5f0f96cfdbb4,"Mentha polegium (leaf), essential oil",natural,,MPO·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha polegium)",revisar: otra especie con el mismo nombre
+ca83f05b-2b7d-5cb9-b101-ec6df02991a0,"Mentha arvensis (leaf), essential oil",natural,,MENa·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha arvensis)",
+c75cde43-44c0-5d83-b4bb-60d4376c425d,"Mentha piperita (leaf), essential oil",natural,,PPM·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha piperita)",
+b7e00f93-e3d0-5245-8130-5f0f96cfdbb4,"Mentha polegium (leaf), essential oil",natural,,MENp·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha polegium)",
 ab0a582f-c9ff-5355-a9fe-b9bf9c8bb45d,"Mentha spicata (leaf), essential oil",natural,,MEN·O,nueva,natural,"planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O)",
 bba79489-ceda-5484-995a-4d3b714ea6de,"Michelia alba dc. leaf, essential oil",natural,,MIC·O,nueva,natural,planta «Michelia» + essential oil (O),
 e2bf979c-4a3c-52d7-a0ac-20d6b2924b04,"Mimosa tenuiflora (bark), tincture",natural,,MIM·T,nueva,natural,planta «Mimosa» + tincture (T),
@@ -471,7 +471,7 @@ b715a1d0-3b13-538a-9ce9-731aed49885e,"Myrtle (red), essential oil",natural,,MRL�
 08a65249-0172-5fe5-bb21-4fb2046ff675,"Narcissus, absolute",natural,,NAR·A,nueva,natural,planta «Narcissus» + absolute (A),
 ad891de6-4a1f-5dab-aad4-0b006a397e55,"Nardostachys jatamansi (root), essential oil",natural,,NRS·O,nueva,natural,planta «Nardostachys» + essential oil (O),
 ceaa4580-fb02-57d9-a1d7-c28ba5e3a2eb,"Natural camphor, tincture",natural,,NAT·T,nueva,natural,planta «Natural» + tincture (T),
-fec35f92-8a62-562b-b168-4c2594b3f4d8,"Natural menthol, tincture",natural,,NME·T,nueva,natural,planta «Natural» + tincture (T); otra especie (Natural menthol),revisar: otra especie con el mismo nombre
+fec35f92-8a62-562b-b168-4c2594b3f4d8,"Natural menthol, tincture",natural,,NATm·T,nueva,natural,planta «Natural» + tincture (T); otra especie (Natural menthol),
 059a86e7-9654-5cd2-a7c7-09a192c6384f,"Nelumbo nucifera (flower, pink), absolute",natural,,NEL·A,nueva,natural,planta «Nelumbo» + absolute (A),
 1cefd69d-81d4-5a8b-8182-5a7e8e1db2f2,"Neroli, reduction",natural,,NEO·Rd,nueva,natural,planta «Neroli» + reduction (Rd),
 6fdc8bd5-9e9c-5f07-b8de-5b890788dbe2,"Niaouli - Melaleuca quinquenervia viridiflora ct cineole, essential oil",natural,,NIA·O,nueva,natural,planta «Niaouli» + essential oil (O),
@@ -490,7 +490,7 @@ b64919c9-aa03-518d-b434-693bc1be9aea,"Palmarosa, essential oil",natural,,PAL·O,
 0d2f19d8-d3c2-56b1-a14f-6b7993fa1a5b,"Palo Santo Fruit, essential oil",natural,,PLL·O,nueva,natural,planta «Palo» + essential oil (O),
 ad12f677-be7b-5716-bb76-c9e25cc5aecc,Patchouli,natural,PtO,PAT·O,sí,natural,planta «Patchouli» + essential oil (O),
 7f72185c-231f-530a-8a7a-ccfd21d5fe58,"Pelargonium capitatum (leaf), essential oil",natural,,PEL·O,nueva,natural,planta «Pelargonium» + essential oil (O),
-ccf80c20-a2a1-5a99-99be-80716949afb6,"Pelargonium graveolens (aerial parts, var. Egypt), essential oil",natural,,PGR·O,nueva,natural,planta «Pelargonium» + essential oil (O); otra especie (Pelargonium graveolens),revisar: otra especie con el mismo nombre
+ccf80c20-a2a1-5a99-99be-80716949afb6,"Pelargonium graveolens (aerial parts, var. Egypt), essential oil",natural,,PELg·O,nueva,natural,planta «Pelargonium» + essential oil (O); otra especie (Pelargonium graveolens),
 6e302f4c-430b-54c4-bae6-d197d807d5b7,"Petitgrain bigarade, essential oil",natural,,PET·O,nueva,natural,planta «Petitgrain» + essential oil (O),
 bbae9f15-d26a-5dd8-a086-fd6bf66d2341,"Petroselinum crispum (seed), essential oil",natural,,PTM·O,nueva,natural,planta «Petroselinum» + essential oil (O),
 01d5447a-5f0c-5eab-836d-09fdf3fa8b70,"Pholiota nameko (fruit), tincture",natural,,PHO·T,nueva,natural,planta «Pholiota» + tincture (T),
@@ -499,21 +499,21 @@ bbae9f15-d26a-5dd8-a086-fd6bf66d2341,"Petroselinum crispum (seed), essential oil
 3c1d3d12-7564-56d1-9ffd-689fd659524b,"Pimenta officinalis (leaf), essential oil",natural,,PMT·O,nueva,natural,planta «Pimenta» + essential oil (O),
 8fa79e0e-23ed-52ab-90aa-2b81e85260b4,"Pimpinella anisum (seed), essential oil",natural,,PIM·O,nueva,natural,planta «Pimpinella» + essential oil (O),
 91446d1b-418c-5228-8b1f-4bf463d16b2d,"Pimpinella anisum (seed), tincture",natural,,PIM·T,nueva,natural,planta «Pimpinella» + tincture (T),
-7cdb990c-f772-5f51-a6d3-c2acbd9b7c03,"Pink pepper (Schinus molle), essential oil",natural,,PMO·O,nueva,natural,planta «pepper» + essential oil (O); otra especie (Schinus molle),revisar: otra especie con el mismo nombre
-285e3994-1a6a-5ca3-8a0f-b7153478dd7d,"Pinus halepensis (bark and resin), tincture",natural,,PHA·T,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),revisar: otra especie con el mismo nombre
-3f56f60d-187b-5137-bf69-78f997128afe,"Pinus halepensis (resin, aged resin), tincture",natural,,PHA·Trs,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis) + parte «resin» (rs),revisar: otra especie con el mismo nombre
-b3e06d45-a91a-5cc3-9df8-a94c9e0747fb,"Pinus halepensis (resin, petrified resin), tincture",natural,,PHA·T2,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
-2bd54be7-e595-5bfd-bc94-3af308c9ae55,"Pinus halepensis (resin, pre-ambered resin), tincture",natural,,PHA·T3,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
-2ff1f55b-ac52-57b9-a72b-40c8d26267ac,"Pinus halepensis (resin, pre-fossilised resin), tincture",natural,,PHA·T4,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
+7cdb990c-f772-5f51-a6d3-c2acbd9b7c03,"Pink pepper (Schinus molle), essential oil",natural,,PEPm·O,nueva,natural,planta «pepper» + essential oil (O); otra especie (Schinus molle),
+285e3994-1a6a-5ca3-8a0f-b7153478dd7d,"Pinus halepensis (bark and resin), tincture",natural,,PNSh·T,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),
+3f56f60d-187b-5137-bf69-78f997128afe,"Pinus halepensis (resin, aged resin), tincture",natural,,PNSh·Trs,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis) + parte «resin» (rs),
+b3e06d45-a91a-5cc3-9df8-a94c9e0747fb,"Pinus halepensis (resin, petrified resin), tincture",natural,,PNSh·T2,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
+2bd54be7-e595-5bfd-bc94-3af308c9ae55,"Pinus halepensis (resin, pre-ambered resin), tincture",natural,,PNSh·T3,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
+2ff1f55b-ac52-57b9-a72b-40c8d26267ac,"Pinus halepensis (resin, pre-fossilised resin), tincture",natural,,PNSh·T4,nueva,natural,planta «Pinus» + tincture (T); otra especie (Pinus halepensis),"choque con Pinus halepensis (bark and resin), tincture"
 1c941ae5-43ef-53af-9026-244f6be93ab8,"Pinus pinea (resin), tincture",natural,,PNS·Trs,nueva,natural,planta «Pinus» + tincture (T) + parte «resin» (rs),
 bf270093-fe89-5299-b3b1-918740bf169a,"Pinus pinea (resin, aged resin), tincture",natural,,PNS·T2,nueva,natural,planta «Pinus» + tincture (T),"choque con Pinus pinea (wood), tincture"
 3cea365f-0501-5c30-9778-c85a5deeab14,"Pinus pinea (resin, pre-ambered resin), tincture",natural,,PNS·T3,nueva,natural,planta «Pinus» + tincture (T),"choque con Pinus pinea (wood), tincture"
 5be560f4-3baa-574c-8585-5d195a9e5cd7,"Pinus pinea (wood), tincture",natural,,PNS·T,nueva,natural,planta «Pinus» + tincture (T),
-e2981bd7-13e3-594f-82fb-ff5fc8f6b169,"Pinus sibirica (needles), essential oil",natural,,PSI·O,nueva,natural,planta «Pinus» + essential oil (O); otra especie (Pinus sibirica),revisar: otra especie con el mismo nombre
-a6d57961-5bee-5921-817e-3d8cc970dc78,"Piper cubeba (fruit), essential oil",natural,,PCU·O,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper cubeba),revisar: otra especie con el mismo nombre
+e2981bd7-13e3-594f-82fb-ff5fc8f6b169,"Pinus sibirica (needles), essential oil",natural,,PNSs·O,nueva,natural,planta «Pinus» + essential oil (O); otra especie (Pinus sibirica),
+a6d57961-5bee-5921-817e-3d8cc970dc78,"Piper cubeba (fruit), essential oil",natural,,PIPc·O,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper cubeba),
 f69fe71e-04b7-5695-8234-80f910da61d7,"Piper longum (fruit), tincture",natural,,PIP·T,nueva,natural,planta «Piper» + tincture (T),
-110107f7-3f15-5890-a548-43207f78b8d9,"Piper nigrum (fruit, green), essential oil",natural,,PNI·O,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper nigrum),revisar: otra especie con el mismo nombre
-c94476ba-254b-5145-b156-067801299e50,"Piper nigrum (fruit, white), essential oil",natural,,PNI·Ofr,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper nigrum) + parte «fruit» (fr),revisar: otra especie con el mismo nombre
+110107f7-3f15-5890-a548-43207f78b8d9,"Piper nigrum (fruit, green), essential oil",natural,,PIPn·O,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper nigrum),
+c94476ba-254b-5145-b156-067801299e50,"Piper nigrum (fruit, white), essential oil",natural,,PIPn·Ofr,nueva,natural,planta «Piper» + essential oil (O); otra especie (Piper nigrum) + parte «fruit» (fr),
 c52e8e5f-6c0c-5507-a102-e7e8d6726c33,"Pistacia lentiscus (fruit), tincture",natural,,PIS·Tfr,nueva,natural,planta «Pistacia» + tincture (T) + parte «fruit» (fr),
 358d6123-e8d1-56de-b36a-29e70244ffce,"Pistacia lentiscus (leaf), tincture",natural,,PIS·T,nueva,natural,planta «Pistacia» + tincture (T),
 08ec99ec-ef75-5e64-9e87-54df3fb18c70,"Pistacia lentiscus (resin), essential oil",natural,,PIS·O,nueva,natural,planta «Pistacia» + essential oil (O),
@@ -524,35 +524,35 @@ bd908d65-8d2f-56be-8722-b6c98b20f57d,"Porphyra tenera (plant), tincture",natural
 974f5691-152f-5cd9-9c7a-28f842c8beb8,"Ravensara aromatica (leaf), essential oil",natural,,RVR·O,nueva,natural,planta «Ravensara» + essential oil (O),
 65737871-cfa0-533d-b3bb-e23925be4378,"Ravintsara, essential oil",natural,,RAV·O,nueva,natural,planta «Ravintsara» + essential oil (O),
 c85986ef-8363-5082-adea-533b5b70747a,"Red champaca, absolute",natural,,CHA·A,nueva,natural,planta «champaca» + absolute (A),
-225b1710-434b-50c0-9f1c-42b6eaf7c1ae,"Red thyme, essential oil",natural,,TZY·O,nueva,natural,planta «thyme» + essential oil (O); otra especie (Thymus zygis),revisar: otra especie con el mismo nombre
+225b1710-434b-50c0-9f1c-42b6eaf7c1ae,"Red thyme, essential oil",natural,,THYz·O,nueva,natural,planta «thyme» + essential oil (O); otra especie (Thymus zygis),
 6ffbd0c9-833b-5c66-8afe-4dc062a27776,"Rheum rhabarbarum (root), tincture",natural,,RHE·T,nueva,natural,planta «Rheum» + tincture (T),
 5b667d33-88cc-57ef-b266-9c2f68238683,Rockrose labdanum,natural,LaA,ROC·A,sí,natural,planta «Rockrose» + absolute (A),
-a165642d-e334-5620-b4d5-352f637f2000,"Rosa centifolia (flower), absolute",natural,,RCE·A,nueva,natural,planta «Rosa» + absolute (A); otra especie (Rosa centifolia),revisar: otra especie con el mismo nombre
+a165642d-e334-5620-b4d5-352f637f2000,"Rosa centifolia (flower), absolute",natural,,ROSc·A,nueva,natural,planta «Rosa» + absolute (A); otra especie (Rosa centifolia),
 aa9d8f40-b486-5b29-bedd-91ee2a6a46d1,"Rosa damascena (flower), absolute",natural,,ROS·Afl,nueva,natural,planta «Rosa» + absolute (A) + parte «flower» (fl),
 df6ff67d-b84e-5c41-8f96-316aa57b4fed,"Rosa damascena (flower), essential oil",natural,,ROS·O,nueva,natural,planta «Rosa» + essential oil (O),
 61cec93a-f33a-5323-ada9-836676ecafb1,"Rose concrete, absolute",natural,,ROS·A,nueva,natural,planta «Rose» + absolute (A),
 e062c3de-007a-5046-ab71-48b04dd711d9,"Rosemary (ct. camphor), essential oil",natural,,RSR·Oh,nueva,natural,planta «Rosemary» + essential oil (O) + parte «leaf» (h),
 3a0725cb-8ee6-5c69-94b0-fd1075ee1d5c,"Rosemary (ct. cineole), essential oil",natural,,RSR·O,nueva,natural,planta «Rosemary» + essential oil (O),
 8f4751a2-719f-5f05-838e-988315000196,"Rue, essential oil",natural,,RUE·O,nueva,natural,planta «Rue» + essential oil (O),
-02a5ec6b-2419-50b8-b837-faabab6b3b5e,"Salvia apiana (leaf), tincture",natural,,SAP·T,nueva,natural,planta «Salvia» + tincture (T); otra especie (Salvia apiana),revisar: otra especie con el mismo nombre
+02a5ec6b-2419-50b8-b837-faabab6b3b5e,"Salvia apiana (leaf), tincture",natural,,SALa·T,nueva,natural,planta «Salvia» + tincture (T); otra especie (Salvia apiana),
 68c3cb33-18a7-5acf-8c22-99170def7d0f,Salvia Officinalis,natural,SDO,SAL·O,sí,natural,planta «Salvia» + essential oil (O),
 7cffc17c-700c-5108-946d-ab4567485aa1,"Sandalwood, essential oil",natural,,SAN·O,nueva,natural,planta «Sandalwood» + essential oil (O),
 2550c0e7-3627-5881-8ed8-9e651cca4baa,"Sandalwood, tincture",natural,,SAN·T,nueva,natural,planta «Sandalwood» + tincture (T),
 d4a638e4-0659-5281-8d07-1cc214eee667,"Santolina chamaecyparissus (leaf), tincture",natural,,SNN·T,nueva,natural,planta «Santolina» + tincture (T),
-e5c38e4b-97dc-5546-8828-9b4f44343adc,"Sapindus saponaria (fruit), tincture",natural,,SPS·T,nueva,natural,planta «Sapindus» + tincture (T),
+e5c38e4b-97dc-5546-8828-9b4f44343adc,"Sapindus saponaria (fruit), tincture",natural,,SAP·T,nueva,natural,planta «Sapindus» + tincture (T),
 3e1179db-ece2-5cff-946e-d6182883117d,"Schinus terebinthifolia (fruit), tincture",natural,,SCH·T,nueva,natural,planta «Schinus» + tincture (T),
 cd4d6b75-c961-576c-915e-ff20e2a8b054,"Scotch pine needle, essential oil",natural,,PNN·O,nueva,natural,planta «pine» + essential oil (O),
 9e2287ee-a5c3-5887-a61f-e93187008760,"Seaweed fucus, absolute",natural,,SEA·A,nueva,natural,planta «Seaweed» + absolute (A),
 b835ed37-3c05-5a00-9628-7ca6f9d765e9,"Siam wood, essential oil",natural,,SIA·O,nueva,natural,planta «Siam» + essential oil (O),
 1dcaf5fc-7b26-5beb-8e2a-8d3df370e52f,"Siberian fir, essential oil",natural,,FIR·O,nueva,natural,planta «fir» + essential oil (O),
-0c2e1cd6-029b-5711-b995-de840ab7a261,"Sideritis scardica (flower), dilution",natural,,SID,nueva,natural,planta «Sideritis»,revisar: forma «dilution» sin letra
+0c2e1cd6-029b-5711-b995-de840ab7a261,"Sideritis scardica (flower), dilution",natural,,SID,nueva,natural,planta «Sideritis» (diluido: sin marca),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
 f8f407e2-1484-59b4-a84d-35aeea8dc5dd,"Sideritis scardica (leaf), absolute",natural,,SID·A,nueva,natural,planta «Sideritis» + absolute (A),
-ae56b150-04cc-5a24-a150-e1d3c04d49e6,"Spike lavender, essential oil",natural,,LLA·O,nueva,natural,planta «lavender» + essential oil (O); otra especie (Lavandula latifolia),revisar: otra especie con el mismo nombre
+ae56b150-04cc-5a24-a150-e1d3c04d49e6,"Spike lavender, essential oil",natural,,LAVl·O,nueva,natural,planta «lavender» + essential oil (O); otra especie (Lavandula latifolia),
 d5fd2779-7d3a-53aa-819a-21580d3dfd40,"Spruce, essential oil",natural,,SPR·O,nueva,natural,planta «Spruce» + essential oil (O),
 346f09e1-ae2b-5586-b12e-c7bf12c45818,"Star anise seed, tincture",natural,,STA·T,nueva,natural,planta «Star» + tincture (T),
 1ce731a3-ee6a-55c4-8954-b4a2e39e3fd7,"Stevia rebaudiana (leaf), tincture",natural,,STV·T,nueva,natural,planta «Stevia» + tincture (T),
-17035487-5a95-5cd9-916f-94548c7c054e,"Styrax benzoin (resin), dilution",natural,,SBE,nueva,natural,planta «Styrax»; otra especie (Styrax benzoin),revisar: forma «dilution» sin letra
-66064d84-1012-510e-b61b-74c171dd2505,"Styrax benzoin (resin), tincture",natural,,SBE·T,nueva,natural,planta «Styrax» + tincture (T); otra especie (Styrax benzoin),revisar: otra especie con el mismo nombre
+17035487-5a95-5cd9-916f-94548c7c054e,"Styrax benzoin (resin), dilution",natural,,STXb,nueva,natural,planta «Styrax» (diluido: sin marca); otra especie (Styrax benzoin),"revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese"
+66064d84-1012-510e-b61b-74c171dd2505,"Styrax benzoin (resin), tincture",natural,,STXb·T,nueva,natural,planta «Styrax» + tincture (T); otra especie (Styrax benzoin),
 40467aee-1425-530e-96b7-644290b0ebc2,Styrax resinoid (storax),natural,StR,STX·R,sí,natural,planta «Styrax» + resinoid (R),
 7b46db90-485c-5a1f-ac65-a944fb216beb,Suederal,natural,,SUE,nueva,natural,planta «Suederal»,revisar: forma «semi-synthetic» sin letra
 32c4f933-efd4-5866-8777-dc8b53c84cf8,"Sweet fennel seed, essential oil",natural,,FEN·O,nueva,natural,planta «fennel» + essential oil (O),
@@ -573,7 +573,7 @@ c0ed03a1-8c14-5996-85b7-42ab673472a3,"Thymus hyemalis (aerial parts), essential 
 b694151f-5132-5cd5-95fa-e99ce66fcb1a,"Tilia americana (flower), absolute",natural,,TIL·A,nueva,natural,planta «Tilia» + absolute (A),
 81768544-f612-5a82-b792-f1becdf3d2d5,Tobacco absolute,natural,TOLA,TOB·A,sí,natural,planta «Tobacco» + absolute (A),
 a21c3f03-679b-56bd-ac45-b4cc95d088cf,"Tolu balsam, resinoid",natural,,TOL·R,nueva,natural,planta «Tolu» + resinoid (R),
-bd30c4f7-e2fd-5091-9fad-bd8e9fd565b6,"Tonka bean (seeds), commercial tincture",natural,TBT,TOD·T,sí,natural,planta «Tonka» + tincture (T); otra especie (Dipteryx odorata (according to the Maese Lab description)),revisar: otra especie con el mismo nombre
+bd30c4f7-e2fd-5091-9fad-bd8e9fd565b6,"Tonka bean (seeds), commercial tincture",natural,TBT,TNKo·T,sí,natural,planta «Tonka» + tincture (T); otra especie (Dipteryx odorata (according to the Maese Lab description)),
 38d82be1-af8c-5789-8413-3e1f98451dde,"Tonka bean, absolute",natural,,TNK·A,nueva,natural,planta «Tonka» + absolute (A),
 5583d02f-04b7-53d9-b302-e5739c48bb58,"Trachyspermum ammi fruit, essential oil",natural,,TRA·O,nueva,natural,planta «Trachyspermum» + essential oil (O),
 9f736057-b03f-576b-93af-b777107feae0,"Trigonella foenum (seed), absolute",natural,,TRL·A,nueva,natural,planta «Trigonella» + absolute (A),
@@ -606,5 +606,5 @@ eff4f4bf-a089-5484-801d-b27170eac4f2,"Ylang-Ylang Complete (complete), essential
 a63be7f1-b001-561e-a3c6-eecb0c2d56f6,"Yuzu peel, distilled essential oil",natural,,YUZ·Oc,nueva,natural,planta «Yuzu» + essential oil (O) + parte «peel» (c),
 22f3b5da-f289-554a-9817-66c6e4d2d666,"Yuzu peel, essential oil",natural,,YUZ·O,nueva,natural,planta «Yuzu» + essential oil (O),
 9761dde5-b5b0-5b9b-a17a-295d080327e5,"Zanthoxylum piperitum (fruit), tincture",natural,,ZAN·T,nueva,natural,planta «Zanthoxylum» + tincture (T),
-0836cec4-286b-52f4-bb58-aa006bce7fe3,"Zingiber cassumunar (root), essential oil",natural,,ZCA·O,nueva,natural,planta «Zingiber» + essential oil (O); otra especie (Zingiber cassumunar),revisar: otra especie con el mismo nombre
+0836cec4-286b-52f4-bb58-aa006bce7fe3,"Zingiber cassumunar (root), essential oil",natural,,ZINc·O,nueva,natural,planta «Zingiber» + essential oil (O); otra especie (Zingiber cassumunar),
 a140932c-b8d5-52ca-ba56-10d79a672170,"Zingiber officinale (rhizome), tincture",natural,,ZIN·T,nueva,natural,planta «Zingiber» + tincture (T),

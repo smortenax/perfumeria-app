@@ -130,6 +130,20 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
 - [x] **Los sándalos por nombre, SD + letra:** Sandalore `SDR`, Sandela `SDE`, Sandalmysore Core `SDM`; el sándalo
       natural, `SAN·O` y `SAN·T`.
 
+### Los naturales (el usuario, 2026-12-18)
+
+- [x] **N1. Otra especie con el mismo nombre de planta: la raíz + la especie en minúscula.** Mentha spicata `MEN·O`,
+      arvensis `MENa·O`, pulegium `MENp·O`, la menta bergamota `MENc·O`; eucaliptos `EUC·O` (globulus), `EUCc·O`, `EUCd·O`,
+      `EUCr·O`, `EUCs·O`, `EUCst·O`. El usuario: «Raíz + letra de especie (Recomendado)». **Las de nombre común asentado, a
+      mano:** menta piperita `PPM·O` (el usuario: «ppm para peppermint me gusta también»).
+- [x] **N3. Venir diluido no es identidad:** lo diluido lleva la abreviatura de lo que es, sin marca de dilución, y sin
+      letra de tipo si la ficha no dice qué es (Acacia dealbata `ACC`). El usuario: «lo que hay que nombrar es la identidad
+      … podrías comprar esa materia sin ser diluida … y estaría bien que tuvieran el mismo nombre». Si un diluido es el mismo
+      material que otro común, se marca: debería ser un frasco de ese (V3-112), no un material aparte.
+- [ ] **N2. Las variantes** (resinas de pino envejecida/petrificada, algarrobo fresco/seco/tostado, pimienta verde/blanca,
+      lima y bergamota sin furocumarinas): propuesta, la variante en minúscula tras el tipo (`PHA·Te`, `CER·Tt`, `PNI·Ov`,
+      `LIM·Ofcf`); hoy salen con número. Sin decidir.
+
 ## 7. Después de decidir
 
 1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada

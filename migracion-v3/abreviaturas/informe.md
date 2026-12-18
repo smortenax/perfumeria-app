@@ -2,8 +2,8 @@
 
 *Generada por `migracion-v3/abreviaturas/abreviaturas.py` desde `v3/datos/materials.csv`. No cambia datos: es para revisar. La tabla entera, en `propuesta-comunes.csv`. Reglas: `docs-v3/tareas/2026-12-18-abreviaturas.md`.*
 
-**609 comunes:** natural 374; raíz 116; éster 31; a mano 28; base 19; derivado 15; isómero 11; sigla 10; aldehído Cn 4; línea 1.
-**Frente a hoy:** 379 nuevas, 227 cambian, 3 se quedan. **A revisar:** 118. Ninguna repetida.
+**609 comunes:** natural 373; raíz 116; éster 31; a mano 29; base 19; derivado 15; isómero 11; sigla 10; aldehído Cn 4; línea 1.
+**Frente a hoy:** 379 nuevas, 227 cambian, 3 se quedan. **A revisar:** 49. Ninguna repetida.
 
 ## Líneas que ya se ven
 
@@ -11,7 +11,7 @@
 |---|---|
 | BEN | BEN·Ac Benzyl acetate · BEN·Bz Benzyl benzoate · BEN·Sa Benzyl salicylate |
 | CER | CER·Tv Ceratonia siliqua · CER·T Ceratonia siliqua · CER·T2 Ceratonia siliqua |
-| CSE | CSE·Trs Cupressus sempervirens · CSE·T Cupressus sempervirens · CSE·O Cypress leaf |
+| CPSs | CPSs·Trs Cupressus sempervirens · CPSs·T Cupressus sempervirens · CPSs·O Cypress leaf |
 | ETH | ETH·Ac Ethyl acetate · ETH·Dc Ethyl decanoate · ETH·La Ethyl lactate · ETH·My Ethyl myristate · ETH·Pg Ethyl pelargonate · ETH·PhA Ethyl phenyl acetate |
 | GER | GER·Ac Geranyl acetate · GER·Opa Geranium · GER·O Geranium |
 | ION | αION Alpha ionone · βION Beta ionone · D·βION Dihydro-beta-ionone · M·γION Gamma methyl ionone |
@@ -20,9 +20,9 @@
 | MET | MET·An Methyl anthranilate · MET·Ci Methyl cinnamate · MET·Ln Methyl linolenate |
 | MGL | MGL·O Magnolia grandiflora · MGL·Tfl Magnolia grandiflora · MGL·T Magnolia grandiflora |
 | PEA | M·PEA 2-(2-methylphenyl)ethanol · PEA·Ac Phenethyl acetate · PEA Phenylethyl alcohol |
-| PHA | PHA·T Pinus halepensis · PHA·Trs Pinus halepensis · PHA·T2 Pinus halepensis · PHA·T3 Pinus halepensis · PHA·T4 Pinus halepensis |
 | PIS | PIS·Tfr Pistacia lentiscus · PIS·T Pistacia lentiscus · PIS·O Pistacia lentiscus |
 | PNS | PNS·Trs Pinus pinea · PNS·T2 Pinus pinea · PNS·T3 Pinus pinea · PNS·T Pinus pinea |
+| PNSh | PNSh·T Pinus halepensis · PNSh·Trs Pinus halepensis · PNSh·T2 Pinus halepensis · PNSh·T3 Pinus halepensis · PNSh·T4 Pinus halepensis |
 | ROS | ROS·Afl Rosa damascena · ROS·O Rosa damascena · ROS·A Rose concrete |
 | THU | THU Thujopsene · THU·O Thujopsis dolabrata · THU·T Thujopsis dolabrata |
 | VAN | E·VAN Ethyl vanillin · VAN·iBu Isobutavan · U·VAN Ultravanil · VAN Vanillin · VAN·Rd Vanilla planifolia · VAN·R Vanilla planifolia · VAN·T Vanilla planifolia |
@@ -277,8 +277,8 @@
 
 | Material | Hoy | Propuesta | Por qué | Revisar |
 |---|---|---|---|---|
-| Acacia dealbata (flower), dilution | — | **ACC** | planta «Acacia» | revisar: forma «dilution» sin letra |
-| Acacia decurrens (flowers), essential oil | — | **ADE·O** | planta «Acacia» + essential oil (O); otra especie (Acacia decurrens) | revisar: otra especie con el mismo nombre |
+| Acacia dealbata (flower), dilution | — | **ACC** | planta «Acacia» (diluido: sin marca) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
+| Acacia decurrens (flowers), essential oil | — | **ACCd·O** | planta «Acacia» + essential oil (O); otra especie (Acacia decurrens) |  |
 | Achillea millefolium (flowering tops), essential oil | — | **ACH·O** | planta «Achillea» + essential oil (O) |  |
 | Acorus calamus (root), tincture | — | **ACO·T** | planta «Acorus» + tincture (T) |  |
 | Agarwood, essential oil | — | **AGA·O** | planta «Agarwood» + essential oil (O) |  |
@@ -286,18 +286,18 @@
 | Ajowan seed, tincture | — | **AJO·T** | planta «Ajowan» + tincture (T) |  |
 | Allium sativum (bulb), essential oil | — | **ALL·O** | planta «Allium» + essential oil (O) |  |
 | Aloe succotrina (resin), tincture | — | **ALO·T** | planta «Aloe» + tincture (T) |  |
-| Alpinia galanga (rhizome), tincture | — | **AGL·T** | planta «Alpinia» + tincture (T); otra especie (Alpinia galanga) | revisar: otra especie con el mismo nombre |
+| Alpinia galanga (rhizome), tincture | — | **ALPg·T** | planta «Alpinia» + tincture (T); otra especie (Alpinia galanga) |  |
 | Alpinia katsumadai (seed), tincture | — | **ALP·T** | planta «Alpinia» + tincture (T) |  |
-| Amber, dilution | — | **ABR** | planta «Amber» | revisar: forma «dilution» sin letra |
+| Amber, dilution | — | **ABR** | planta «Amber» (diluido: sin marca) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
 | Ambergris | — | **AMB** | planta «Ambergris» | revisar: forma «—» sin letra |
 | Ambergris, commercial tincture (purified) | AmT | **AMB·T** | planta «Ambergris» + tincture (T) |  |
 | Ambrette, tincture | — | **ABT·T** | planta «Ambrette» + tincture (T) |  |
-| Amomum subulatum (fruit), tincture | — | **ASU·T** | planta «Amomum» + tincture (T); otra especie (Amomum subulatum) | revisar: otra especie con el mismo nombre |
+| Amomum subulatum (fruit), tincture | — | **AMOs·T** | planta «Amomum» + tincture (T); otra especie (Amomum subulatum) |  |
 | Amomum verum (seed), tincture | — | **AMO·T** | planta «Amomum» + tincture (T) |  |
 | Amyris balsamifera (bark), essential oil | — | **AMS·O** | planta «Amyris» + essential oil (O) |  |
 | Anethum graveolens (leaf), essential oil | — | **ANE·O** | planta «Anethum» + essential oil (O) |  |
-| Angelica archangelica (root), essential oil | — | **AAR·O** | planta «Angelica» + essential oil (O); otra especie (Angelica archangelica) | revisar: otra especie con el mismo nombre |
-| Angelica archangelica (root), tincture | — | **AAR·T** | planta «Angelica» + tincture (T); otra especie (Angelica archangelica) | revisar: otra especie con el mismo nombre |
+| Angelica archangelica (root), essential oil | — | **ANGa·O** | planta «Angelica» + essential oil (O); otra especie (Angelica archangelica) |  |
+| Angelica archangelica (root), tincture | — | **ANGa·T** | planta «Angelica» + tincture (T); otra especie (Angelica archangelica) |  |
 | Angelica polymorpha (root), tincture | — | **ANG·T** | planta «Angelica» + tincture (T) |  |
 | Aniba rosaeodora (wood), tincture | — | **ANI·T** | planta «Aniba» + tincture (T) |  |
 | Anthemis nobilis (flower), essential oil | — | **ANT·O** | planta «Anthemis» + essential oil (O) |  |
@@ -305,15 +305,15 @@
 | Arctium lappa (leaf), tincture | — | **ARC·T** | planta «Arctium» + tincture (T) |  |
 | Arnica montana (flowers), tincture | — | **ARN·T** | planta «Arnica» + tincture (T) |  |
 | Artemisia annua (leaf), essential oil | — | **ART·O** | planta «Artemisia» + essential oil (O) |  |
-| Artemisia dracunculus (plant), essential oil | — | **ADR·O** | planta «Artemisia» + essential oil (O); otra especie (Artemisia dracunculus) | revisar: otra especie con el mismo nombre |
-| Artemisia maritima (aerial parts), tincture | — | **AMA·T** | planta «Artemisia» + tincture (T); otra especie (Artemisia maritima) | revisar: otra especie con el mismo nombre |
+| Artemisia dracunculus (plant), essential oil | — | **ARTd·O** | planta «Artemisia» + essential oil (O); otra especie (Artemisia dracunculus) |  |
+| Artemisia maritima (aerial parts), tincture | — | **ARTm·T** | planta «Artemisia» + tincture (T); otra especie (Artemisia maritima) |  |
 | Atlas cedarwood | CATO | **CDD·O** | planta «cedarwood» + essential oil (O) |  |
 | Backhousia citriodora (leaf), essential oil | — | **BAC·O** | planta «Backhousia» + essential oil (O) |  |
 | Barosma betulina (leaf), essential oil | — | **BAR·O** | planta «Barosma» + essential oil (O) |  |
 | Beeswax, tincture | — | **BEE·T** | planta «Beeswax» + tincture (T) |  |
 | Benzoin resinoid | BSR | **BNN·R** | planta «Benzoin» + resinoid (R) |  |
-| Bergamot mint herb, essential oil | — | **BCI·O** | planta «Bergamot» + essential oil (O); otra especie (Mentha citrata) | revisar: otra especie con el mismo nombre |
-| Bergamot peel, essential oil | — | **BBE·O** | planta «Bergamot» + essential oil (O); otra especie (Citrus bergamia) | revisar: otra especie con el mismo nombre |
+| Bergamot mint herb, essential oil | — | **MENc·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha citrata) |  |
+| Bergamot peel, essential oil | — | **BERb·O** | planta «Bergamot» + essential oil (O); otra especie (Citrus bergamia) |  |
 | Bergamot, bergapten-free | BFO | **BER·O** | planta «Bergamot» + essential oil (O) |  |
 | Betula lenta (bark), essential oil | — | **BET·O** | planta «Betula» + essential oil (O) |  |
 | Birch tar, essential oil | — | **BIR·O** | planta «Birch» + essential oil (O) |  |
@@ -325,104 +325,104 @@
 | Boletus edulis (fruiting bodies (mushroom)), absolute | — | **BOL·A** | planta «Boletus» + absolute (A) |  |
 | Boswellia sacra (resin), resinoid | — | **BOS·R** | planta «Boswellia» + resinoid (R) |  |
 | Boswellia sacra (resin), tincture | — | **BOS·T** | planta «Boswellia» + tincture (T) |  |
-| Boswellia serrata (resin), essential oil | — | **BSE·O** | planta «Boswellia» + essential oil (O); otra especie (Boswellia serrata) | revisar: otra especie con el mismo nombre |
-| Brassica nigra (leaf), tincture | — | **BNI·T** | planta «Brassica» + tincture (T); otra especie (Brassica nigra) | revisar: otra especie con el mismo nombre |
+| Boswellia serrata (resin), essential oil | — | **BOSs·O** | planta «Boswellia» + essential oil (O); otra especie (Boswellia serrata) |  |
+| Brassica nigra (leaf), tincture | — | **BRAn·T** | planta «Brassica» + tincture (T); otra especie (Brassica nigra) |  |
 | Brassica rapa (root), tincture | — | **BRA·T** | planta «Brassica» + tincture (T) |  |
-| Bursera bipinnata (resin), tincture | — | **BBI·T** | planta «Bursera» + tincture (T); otra especie (Bursera bipinnata) | revisar: otra especie con el mismo nombre |
+| Bursera bipinnata (resin), tincture | — | **BURb·T** | planta «Bursera» + tincture (T); otra especie (Bursera bipinnata) |  |
 | Bursera excelsa (resin), tincture | — | **BUR·T** | planta «Bursera» + tincture (T) |  |
-| Bursera graveolens (wood), tincture | — | **BGR·T** | planta «Bursera» + tincture (T); otra especie (Bursera graveolens) | revisar: otra especie con el mismo nombre |
-| Bursera jorullense (resin), tincture | — | **BJO·T** | planta «Bursera» + tincture (T); otra especie (Bursera jorullense) | revisar: otra especie con el mismo nombre |
-| Bursera microphylla (resin), tincture | — | **BMI·T** | planta «Bursera» + tincture (T); otra especie (Bursera microphylla) | revisar: otra especie con el mismo nombre |
+| Bursera graveolens (wood), tincture | — | **BURg·T** | planta «Bursera» + tincture (T); otra especie (Bursera graveolens) |  |
+| Bursera jorullense (resin), tincture | — | **BURj·T** | planta «Bursera» + tincture (T); otra especie (Bursera jorullense) |  |
+| Bursera microphylla (resin), tincture | — | **BURm·T** | planta «Bursera» + tincture (T); otra especie (Bursera microphylla) |  |
 | Butter, CO2 extract | — | **BTR·E** | planta «Butter» + co2 extract (E) |  |
 | Cabreuva wood, essential oil | — | **CAB·O** | planta «Cabreuva» + essential oil (O) |  |
 | Cade oil (juniper) | CdO | **CAD·O** | planta «Cade» + essential oil (O) |  |
 | Calamus, essential oil | — | **CLS·O** | planta «Calamus» + essential oil (O) |  |
 | Calendula officinalis (petals), absolute | — | **CLL·A** | planta «Calendula» + absolute (A) |  |
-| Callitris quadrivalvis (cones), tincture | — | **CLR·T** | planta «Callitris» + tincture (T) |  |
-| Callitris quadrivalvis (resin), tincture | — | **CLR·Trs** | planta «Callitris» + tincture (T) + parte «resin» (rs) |  |
+| Callitris quadrivalvis (cones), tincture | — | **CLT·T** | planta «Callitris» + tincture (T) |  |
+| Callitris quadrivalvis (resin), tincture | — | **CLT·Trs** | planta «Callitris» + tincture (T) + parte «resin» (rs) |  |
 | Calocedrus decurrens (fruit), tincture | — | **CLC·T** | planta «Calocedrus» + tincture (T) |  |
 | Calocedrus decurrens (resin), tincture | — | **CLC·Trs** | planta «Calocedrus» + tincture (T) + parte «resin» (rs) |  |
 | Camellia sinensis (leaves), absolute | — | **CAM·A** | planta «Camellia» + absolute (A) |  |
 | Camellia sinensis (leaves), CO2 extract | — | **CAM·E** | planta «Camellia» + co2 extract (E) |  |
 | Cananga odorata (flower, extra), essential oil | — | **CNG·O** | planta «Cananga» + essential oil (O) |  |
-| Canarium lozonicum (resin), tincture | — | **CNM·T** | planta «Canarium» + tincture (T) |  |
-| Canarium luzonicum (resin), essential oil | — | **CLU·O** | planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum) | revisar: otra especie con el mismo nombre |
+| Canarium lozonicum (resin), tincture | — | **CAN·T** | planta «Canarium» + tincture (T) |  |
+| Canarium luzonicum (resin), essential oil | — | **CANl·O** | planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum) |  |
 | Carnation, absolute | — | **CRN·A** | planta «Carnation» + absolute (A) |  |
 | Carrot seed, essential oil | — | **CRT·O** | planta «Carrot» + essential oil (O) |  |
 | Carum carvi (seed), essential oil | — | **CAU·O** | planta «Carum» + essential oil (O) |  |
 | Carum carvi (seeds), tincture | — | **CAU·T** | planta «Carum» + tincture (T) |  |
-| Cassia bark, essential oil | — | **CCA·O** | planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia) | revisar: otra especie con el mismo nombre |
+| Cassia bark, essential oil | — | **CAIc·O** | planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia) |  |
 | Cassia bark, tincture | — | **CAI·T** | planta «Cassia» + tincture (T) |  |
 | Cassie, absolute | — | **CSS·A** | planta «Cassie» + absolute (A) |  |
 | Castoreum | CtA | **CST·A** | planta «Castor» + absolute (A) |  |
 | Cedarleaf, essential oil | — | **CDF·O** | planta «Cedarleaf» + essential oil (O) |  |
-| Cedarwood, essential oil | — | **CME·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus mexicana) | revisar: otra especie con el mismo nombre |
-| Cedarwood, essential oil | — | **CDE·O** | planta «Cedarwood» + essential oil (O); otra especie (Cedrus deodara) | revisar: otra especie con el mismo nombre |
-| Cedarwood, essential oil | — | **CVI·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus virginiana) | revisar: otra especie con el mismo nombre |
-| Cedarwood, tincture | — | **CVI·T** | planta «Cedarwood» + tincture (T); otra especie (Juniperus virginiana) | revisar: otra especie con el mismo nombre |
+| Cedarwood, essential oil | — | **CDDm·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus mexicana) |  |
+| Cedarwood, essential oil | — | **CDDd·O** | planta «Cedarwood» + essential oil (O); otra especie (Cedrus deodara) |  |
+| Cedarwood, essential oil | — | **CDDv·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus virginiana) |  |
+| Cedarwood, tincture | — | **CDDv·T** | planta «Cedarwood» + tincture (T); otra especie (Juniperus virginiana) |  |
 | Cedrelopsis grevei (bark), essential oil | — | **CDL·O** | planta «Cedrelopsis» + essential oil (O) |  |
 | Cedrus deodara (wood), tincture | — | **CDS·T** | planta «Cedrus» + tincture (T) |  |
-| Cedrus libani (bark), essential oil | — | **CLI·O** | planta «Cedrus» + essential oil (O); otra especie (Cedrus libani) | revisar: otra especie con el mismo nombre |
+| Cedrus libani (bark), essential oil | — | **CDSl·O** | planta «Cedrus» + essential oil (O); otra especie (Cedrus libani) |  |
 | Celery seed, essential oil | — | **CEL·O** | planta «Celery» + essential oil (O) |  |
 | Ceratonia siliqua (pods, dried), tincture | — | **CER·Tv** | planta «Ceratonia» + tincture (T) + parte «pods» (v) |  |
 | Ceratonia siliqua (pods, fresh), tincture | — | **CER·T** | planta «Ceratonia» + tincture (T) |  |
 | Ceratonia siliqua (pods, roasted), tincture | — | **CER·T2** | planta «Ceratonia» + tincture (T) | choque con Ceratonia siliqua (pods, fresh), tincture |
 | Cetraria islandica (aerial parts), tincture | — | **CET·T** | planta «Cetraria» + tincture (T) |  |
 | Ceylon cinnamon (bark), tincture | — | **CNN·T** | planta «cinnamon» + tincture (T) |  |
-| Ceylon cinnamon, bark essential oil | CIBO | **CZE·O** | planta «cinnamon» + essential oil (O); otra especie (Cinnamomum zeylanicum Blume / Cinnamomum verum J.Presl (Lauraceae)) | revisar: otra especie con el mismo nombre |
+| Ceylon cinnamon, bark essential oil | CIBO | **CNNz·O** | planta «cinnamon» + essential oil (O); otra especie (Cinnamomum zeylanicum Blume / Cinnamomum verum J.Presl (Lauraceae)) |  |
 | Chinese cedarwood, essential oil | CECO | **CHI·O** | planta «Chinese» + essential oil (O) |  |
 | Cilantro | COSO | **CIL·O** | planta «Cilantro» + essential oil (O) |  |
-| Cinnamomum camphora (bark), essential oil | — | **CIA·O** | planta «Cinnamomum» + essential oil (O) |  |
+| Cinnamomum camphora (bark), essential oil | — | **CNM·O** | planta «Cinnamomum» + essential oil (O) |  |
 | Cinnamosma fragrans (leaf), essential oil | — | **CNS·O** | planta «Cinnamosma» + essential oil (O) |  |
 | Cistus incanus (leaf), tincture | — | **CIS·T** | planta «Cistus» + tincture (T) |  |
-| Citrus aurantium (peel), essential oil | — | **CAN·O** | planta «Citrus» + essential oil (O); otra especie (Citrus aurantium) | revisar: otra especie con el mismo nombre |
-| Citrus aurantium (petals), tincture | — | **CAN·T** | planta «Citrus» + tincture (T); otra especie (Citrus aurantium) | revisar: otra especie con el mismo nombre |
-| Citrus hystrix (peel), essential oil | — | **CHY·O** | planta «Citrus» + essential oil (O); otra especie (Citrus hystrix) | revisar: otra especie con el mismo nombre |
+| Citrus aurantium (peel), essential oil | — | **CTSa·O** | planta «Citrus» + essential oil (O); otra especie (Citrus aurantium) |  |
+| Citrus aurantium (petals), tincture | — | **CTSa·T** | planta «Citrus» + tincture (T); otra especie (Citrus aurantium) |  |
+| Citrus hystrix (peel), essential oil | — | **CTSh·O** | planta «Citrus» + essential oil (O); otra especie (Citrus hystrix) |  |
 | Citrus trifoliata (fruit), tincture | — | **CTS·T** | planta «Citrus» + tincture (T) |  |
 | Civet, absolute | — | **CIV·A** | planta «Civet» + absolute (A) |  |
 | Clary sage, essential oil | — | **CLA·O** | planta «Clary» + essential oil (O) |  |
-| Clementine mandarin peel, essential oil | — | **MCL·O** | planta «mandarin» + essential oil (O); otra especie (Citrus clementina) | revisar: otra especie con el mismo nombre |
+| Clementine mandarin peel, essential oil | — | **MNNc·O** | planta «mandarin» + essential oil (O); otra especie (Citrus clementina) |  |
 | Cocoa, absolute | — | **COC·A** | planta «Cocoa» + absolute (A) |  |
 | Cocos nucifera (fruit), tincture | — | **CCS·T** | planta «Cocos» + tincture (T) |  |
 | Codium tomentosum (seaweed), tincture | — | **COD·T** | planta «Codium» + tincture (T) |  |
 | Coffee, absolute | — | **COF·A** | planta «Coffee» + absolute (A) |  |
 | Coffee, CO2 extract | — | **COF·E** | planta «Coffee» + co2 extract (E) |  |
 | Commiphora guidotti (resin), tincture | — | **COM·T** | planta «Commiphora» + tincture (T) |  |
-| Commiphora mukul (resin), essential oil | — | **CMU·O** | planta «Commiphora» + essential oil (O); otra especie (Commiphora mukul) | revisar: otra especie con el mismo nombre |
+| Commiphora mukul (resin), essential oil | — | **COMm·O** | planta «Commiphora» + essential oil (O); otra especie (Commiphora mukul) |  |
 | Copaiba balsam, essential oil | — | **COP·O** | planta «Copaiba» + essential oil (O) |  |
 | Cordyceps militaris (fruit), tincture | — | **COR·T** | planta «Cordyceps» + tincture (T) |  |
 | Cucumis sativus (fruits), CO2 extract | — | **CUC·E** | planta «Cucumis» + co2 extract (E) |  |
 | Cuminum cyminum (seed), essential oil | — | **CMM·O** | planta «Cuminum» + essential oil (O) |  |
 | Cupressus arizonica (fruit), tincture | — | **CUP·Tfr** | planta «Cupressus» + tincture (T) + parte «fruit» (fr) |  |
 | Cupressus arizonica (resin), tincture | — | **CUP·T** | planta «Cupressus» + tincture (T) |  |
-| Cupressus lusitanica (resin), tincture | — | **CLT·T** | planta «Cupressus» + tincture (T); otra especie (Cupressus lusitanica) | revisar: otra especie con el mismo nombre |
-| Cupressus sempervirens (resin), tincture | — | **CSE·Trs** | planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) + parte «resin» (rs) | revisar: otra especie con el mismo nombre |
-| Cupressus sempervirens (wood), tincture | — | **CSE·T** | planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) | revisar: otra especie con el mismo nombre |
+| Cupressus lusitanica (resin), tincture | — | **CUPl·T** | planta «Cupressus» + tincture (T); otra especie (Cupressus lusitanica) |  |
+| Cupressus sempervirens (resin), tincture | — | **CPSs·Trs** | planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) + parte «resin» (rs) |  |
+| Cupressus sempervirens (wood), tincture | — | **CPSs·T** | planta «Cupressus» + tincture (T); otra especie (Cupressus sempervirens) |  |
 | Curcuma longa (root), essential oil | — | **CRC·O** | planta «Curcuma» + essential oil (O) |  |
-| Cymbopogon flexuosus (plant), essential oil | — | **CFL·O** | planta «Cymbopogon» + essential oil (O); otra especie (Cymbopogon flexuosus) | revisar: otra especie con el mismo nombre |
+| Cymbopogon flexuosus (plant), essential oil | — | **CYMf·O** | planta «Cymbopogon» + essential oil (O); otra especie (Cymbopogon flexuosus) |  |
 | Cymbopogon nardus (herb), essential oil | — | **CYM·O** | planta «Cymbopogon» + essential oil (O) |  |
-| Cynara scolymus (flowers and leaves), dilution | — | **CYN** | planta «Cynara» | revisar: forma «dilution» sin letra |
+| Cynara scolymus (flowers and leaves), dilution | — | **CYN** | planta «Cynara» (diluido: sin marca) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
 | Cynara scolymus (leaves), absolute | — | **CYN·A** | planta «Cynara» + absolute (A) |  |
 | Cyperus papyrus (root), absolute | — | **CPR·A** | planta «Cyperus» + absolute (A) |  |
-| Cyperus scariosus (root), essential oil | — | **CSC·O** | planta «Cyperus» + essential oil (O); otra especie (Cyperus scariosus) | revisar: otra especie con el mismo nombre |
-| Cypress leaf, essential oil | — | **CSE·O** | planta «Cypress» + essential oil (O); otra especie (Cupressus sempervirens) | revisar: otra especie con el mismo nombre |
-| Cypriol / Nagarmotha EO | — | **CYP** | planta «Cypriol» | revisar: forma «—» sin letra |
+| Cyperus scariosus (root), essential oil | — | **CPRs·O** | planta «Cyperus» + essential oil (O); otra especie (Cyperus scariosus) |  |
+| Cypress leaf, essential oil | — | **CPSs·O** | planta «Cypress» + essential oil (O); otra especie (Cupressus sempervirens) |  |
+| Cypriol / Nagarmotha EO | — | **CYP·O** | planta «Cypriol» +  (O) |  |
 | Dictyophora indusiata (fruit), tincture | — | **DIC·T** | planta «Dictyophora» + tincture (T) |  |
 | Dill seed, essential oil | — | **DIL·O** | planta «Dill» + essential oil (O) |  |
 | Dipterocarpus turbinatus (resin), essential oil | — | **DIP·O** | planta «Dipterocarpus» + essential oil (O) |  |
-| Eucalyptus citriodora (leaf), essential oil | — | **ECI·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus citriodora) | revisar: otra especie con el mismo nombre |
-| Eucalyptus dives (leaf), essential oil | — | **EDI·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus dives) | revisar: otra especie con el mismo nombre |
+| Eucalyptus citriodora (leaf), essential oil | — | **EUCc·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus citriodora) |  |
+| Eucalyptus dives (leaf), essential oil | — | **EUCd·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus dives) |  |
 | Eucalyptus globulus (fruit), tincture | — | **EUC·T** | planta «Eucalyptus», línea de Eucalyptol + tincture (T) |  |
 | Eucalyptus globulus (leaf), essential oil | — | **EUC·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O) |  |
-| Eucalyptus radiata (leaf), essential oil | — | **ERA·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus radiata) | revisar: otra especie con el mismo nombre |
-| Eucalyptus smithii (leaf), essential oil | — | **ESM·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus smithii) | revisar: otra especie con el mismo nombre |
-| Eucalyptus staigeriana (leaf), essential oil | — | **EST·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus staigeriana) | revisar: otra especie con el mismo nombre |
+| Eucalyptus radiata (leaf), essential oil | — | **EUCr·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus radiata) |  |
+| Eucalyptus smithii (leaf), essential oil | — | **EUCs·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus smithii) |  |
+| Eucalyptus staigeriana (leaf), essential oil | — | **EUCst·O** | planta «Eucalyptus», línea de Eucalyptol + essential oil (O); otra especie (Eucalyptus staigeriana) |  |
 | Eugenia caroyphyllus (fruit), tincture | — | **EUG·T** | planta «Eugenia», línea de Eugenol 98% + tincture (T) |  |
 | Foeniculum vulgare (seed), tincture | — | **FOE·T** | planta «Foeniculum» + tincture (T) |  |
 | Foeniculum vulgare (whole plant), essential oil | — | **FOE·O** | planta «Foeniculum» + essential oil (O) |  |
 | Frangipani, absolute | — | **FRA·A** | planta «Frangipani» + absolute (A) |  |
-| Frangipani, essential oil | — | **FAL·O** | planta «Frangipani» + essential oil (O); otra especie (Plumeria alba) | revisar: otra especie con el mismo nombre |
-| Frankincense (Boswellia carterii), essential oil | — | **FCA·O** | planta «Frankincense» + essential oil (O); otra especie (Boswellia carterii) | revisar: otra especie con el mismo nombre |
+| Frangipani, essential oil | — | **FRAal·O** | planta «Frangipani» + essential oil (O); otra especie (Plumeria alba) |  |
+| Frankincense (Boswellia carterii), essential oil | — | **FRSc·O** | planta «Frankincense» + essential oil (O); otra especie (Boswellia carterii) |  |
 | Frankincense (Boswellia sacra), essential oil | OlO | **FRS·O** | planta «Frankincense» + essential oil (O) |  |
 | Fucus vesiculosus (plant), tincture | — | **FUC·T** | planta «Fucus» + tincture (T) |  |
 | Galbanum, essential oil | — | **GLM·O** | planta «Galbanum» + essential oil (O) |  |
@@ -430,7 +430,7 @@
 | Gaultheria fragrantissima (leaf), essential oil | — | **GAU·O** | planta «Gaultheria» + essential oil (O) |  |
 | Genista tinctoria (flower), absolute | — | **GEN·A** | planta «Genista» + absolute (A) |  |
 | Geranium (var. China), essential oil | — | **GER·Opa** | planta «Geranium», línea de Geraniol 98% + essential oil (O) + parte «aerial parts» (pa) |  |
-| Geranium macrorrhizum (leaf), absolute | — | **GMA·A** | planta «Geranium», línea de Geraniol 98% + absolute (A); otra especie (Geranium macrorrhizum) | revisar: otra especie con el mismo nombre |
+| Geranium macrorrhizum (leaf), absolute | — | **GERm·A** | planta «Geranium», línea de Geraniol 98% + absolute (A); otra especie (Geranium macrorrhizum) |  |
 | Geranium, essential oil | — | **GER·O** | planta «Geranium», línea de Geraniol 98% + essential oil (O) |  |
 | Ginger root, essential oil | — | **GIN·O** | planta «Ginger» + essential oil (O) |  |
 | Ginkgo biloba (fruit), tincture | — | **GNG·T** | planta «Ginkgo» + tincture (T) |  |
@@ -440,10 +440,10 @@
 | Grifola frondosa (fruit), tincture | — | **GRI·T** | planta «Grifola» + tincture (T) |  |
 | Grosso lavandin (lavandin grosso), essential oil | — | **LVN·Ofl** | planta «lavandin» + essential oil (O) + parte «flower» (fl) |  |
 | Guaiacwood, essential oil | — | **GUA·O** | planta «Guaiacwood», línea de Guaiacol + essential oil (O) |  |
-| Guaiyl acetate (acetylated palo santo) | BUS | **GLL** | planta «Guaiyl» | revisar: forma «semi-synthetic» sin letra |
+| Guaiyl acetate (acetylated palo santo) | BUS | **GUA·Ac** | éster: acetato de guayilo, línea del guayaco (D3) |  |
 | Hamamelis virginiana (leaf), essential oil | — | **HAM·O** | planta «Hamamelis» + essential oil (O) |  |
 | Hedychium spicatum (flower), essential oil | — | **HDM·O** | planta «Hedychium» + essential oil (O) |  |
-| Helichrysum gymnocephalum (flower), essential oil | — | **HGY·O** | planta «Helichrysum» + essential oil (O); otra especie (Helichrysum gymnocephalum) | revisar: otra especie con el mismo nombre |
+| Helichrysum gymnocephalum (flower), essential oil | — | **HLMg·O** | planta «Helichrysum» + essential oil (O); otra especie (Helichrysum gymnocephalum) |  |
 | Helichrysum italicum (flower), essential oil | — | **HLM·O** | planta «Helichrysum» + essential oil (O) |  |
 | Helichrysum italicum (flower, var. picardii, Spain), essential oil | — | **HLM·Ofl** | planta «Helichrysum» + essential oil (O) + parte «flower» (fl) |  |
 | Himanthalia elongata (plant), tincture | — | **HIM·T** | planta «Himanthalia» + tincture (T) |  |
@@ -457,16 +457,16 @@
 | Ilex paraguariensis (leaf), tincture | — | **ILE·T** | planta «Ilex» + tincture (T) |  |
 | Illicium verum (fruit), essential oil | — | **ILL·O** | planta «Illicium» + essential oil (O) |  |
 | Inula viscosa (leaves), reduction | — | **INU·Rd** | planta «Inula» + reduction (Rd) |  |
-| Iris florentina (root), absolute | — | **IFL·A** | planta «Iris» + absolute (A); otra especie (Iris florentina) | revisar: otra especie con el mismo nombre |
+| Iris florentina (root), absolute | — | **IRIf·A** | planta «Iris» + absolute (A); otra especie (Iris florentina) |  |
 | Iris germanica (root), tincture | — | **IRI·T** | planta «Iris» + tincture (T) |  |
 | Iris germanica (root, var. florentina, in propanediol), tincture | — | **IRI·Tr** | planta «Iris» + tincture (T) + parte «root» (r) |  |
-| Jasmine grandiflorum, absolute | — | **JGR·A** | planta «Jasmine» + absolute (A); otra especie (Jasminum grandiflorum) | revisar: otra especie con el mismo nombre |
+| Jasmine grandiflorum, absolute | — | **JSNg·A** | planta «Jasmine» + absolute (A); otra especie (Jasminum grandiflorum) |  |
 | Jasmine sambac, absolute | — | **JSN·A** | planta «Jasmine» + absolute (A) |  |
 | Jasminum officinale (flower), absolute | — | **JSM·A** | planta «Jasminum» + absolute (A) |  |
 | Juniper (berries), essential oil | — | **JUN·O** | planta «Juniper» + essential oil (O) |  |
-| Juniperus horizontalis (fruit), tincture | — | **JHO·T** | planta «Juniperus» + tincture (T); otra especie (Juniperus horizontalis) | revisar: otra especie con el mismo nombre |
+| Juniperus horizontalis (fruit), tincture | — | **JNSh·T** | planta «Juniperus» + tincture (T); otra especie (Juniperus horizontalis) |  |
 | Juniperus phoenica (fruit), tincture | — | **JNS·T** | planta «Juniperus» + tincture (T) |  |
-| Juniperus thurifera (fruit), tincture | — | **JTH·T** | planta «Juniperus» + tincture (T); otra especie (Juniperus thurifera) | revisar: otra especie con el mismo nombre |
+| Juniperus thurifera (fruit), tincture | — | **JNSth·T** | planta «Juniperus» + tincture (T); otra especie (Juniperus thurifera) |  |
 | Laminaria ochroleuca (plant), tincture | — | **LAM·T** | planta «Laminaria» + tincture (T) |  |
 | Laurus nobilis (leaf), essential oil | — | **LAU·O** | planta «Laurus» + essential oil (O) |  |
 | Lavandin abrialis, essential oil | — | **LVN·O** | planta «Lavandin» + essential oil (O) |  |
@@ -483,8 +483,8 @@
 | Lime, essential oil | — | **LMM·Oc** | planta «Lime» + essential oil (O) + parte «peel» (c) |  |
 | Liquidambar orientalis (resin), tincture | — | **LIQ·T** | planta «Liquidambar» + tincture (T) |  |
 | Litsea Cubeba | LICO | **LIT·O** | planta «Litsea» + essential oil (O) |  |
-| Lonicera caprifolium (flower), dilution | — | **LNR** | planta «Lonicera» | revisar: forma «dilution» sin letra |
-| Lonicera periclymenum (flower), absolute | — | **LPE·A** | planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum) | revisar: otra especie con el mismo nombre |
+| Lonicera caprifolium (flower), dilution | — | **LNR** | planta «Lonicera» (diluido: sin marca) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
+| Lonicera periclymenum (flower), absolute | — | **LNRp·A** | planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum) |  |
 | Lotus (white), absolute | — | **LOT·A** | planta «Lotus» + absolute (A) |  |
 | Mace, tincture | — | **MAC·T** | planta «Mace» + tincture (T) |  |
 | Magnolia grandiflora (flower), essential oil | — | **MGL·O** | planta «Magnolia» + essential oil (O) |  |
@@ -496,9 +496,9 @@
 | Matricaria recutita (flower), essential oil | — | **MTR·O** | planta «Matricaria» + essential oil (O) |  |
 | Melaleuca leucadendron (leaf), essential oil | — | **MEL·O** | planta «Melaleuca» + essential oil (O) |  |
 | Melissa officinalis (aerial parts), essential oil | — | **MLS·O** | planta «Melissa» + essential oil (O) |  |
-| Mentha arvensis (leaf), essential oil | — | **MAV·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha arvensis) | revisar: otra especie con el mismo nombre |
-| Mentha piperita (leaf), essential oil | — | **MPI·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha piperita) | revisar: otra especie con el mismo nombre |
-| Mentha polegium (leaf), essential oil | — | **MPO·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha polegium) | revisar: otra especie con el mismo nombre |
+| Mentha arvensis (leaf), essential oil | — | **MENa·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha arvensis) |  |
+| Mentha piperita (leaf), essential oil | — | **PPM·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha piperita) |  |
+| Mentha polegium (leaf), essential oil | — | **MENp·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha polegium) |  |
 | Mentha spicata (leaf), essential oil | — | **MEN·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O) |  |
 | Michelia alba dc. leaf, essential oil | — | **MIC·O** | planta «Michelia» + essential oil (O) |  |
 | Mimosa tenuiflora (bark), tincture | — | **MIM·T** | planta «Mimosa» + tincture (T) |  |
@@ -514,7 +514,7 @@
 | Narcissus, absolute | — | **NAR·A** | planta «Narcissus» + absolute (A) |  |
 | Nardostachys jatamansi (root), essential oil | — | **NRS·O** | planta «Nardostachys» + essential oil (O) |  |
 | Natural camphor, tincture | — | **NAT·T** | planta «Natural» + tincture (T) |  |
-| Natural menthol, tincture | — | **NME·T** | planta «Natural» + tincture (T); otra especie (Natural menthol) | revisar: otra especie con el mismo nombre |
+| Natural menthol, tincture | — | **NATm·T** | planta «Natural» + tincture (T); otra especie (Natural menthol) |  |
 | Nelumbo nucifera (flower, pink), absolute | — | **NEL·A** | planta «Nelumbo» + absolute (A) |  |
 | Neroli, reduction | — | **NEO·Rd** | planta «Neroli» + reduction (Rd) |  |
 | Niaouli - Melaleuca quinquenervia viridiflora ct cineole, essential oil | — | **NIA·O** | planta «Niaouli» + essential oil (O) |  |
@@ -533,7 +533,7 @@
 | Palo Santo Fruit, essential oil | — | **PLL·O** | planta «Palo» + essential oil (O) |  |
 | Patchouli | PtO | **PAT·O** | planta «Patchouli» + essential oil (O) |  |
 | Pelargonium capitatum (leaf), essential oil | — | **PEL·O** | planta «Pelargonium» + essential oil (O) |  |
-| Pelargonium graveolens (aerial parts, var. Egypt), essential oil | — | **PGR·O** | planta «Pelargonium» + essential oil (O); otra especie (Pelargonium graveolens) | revisar: otra especie con el mismo nombre |
+| Pelargonium graveolens (aerial parts, var. Egypt), essential oil | — | **PELg·O** | planta «Pelargonium» + essential oil (O); otra especie (Pelargonium graveolens) |  |
 | Petitgrain bigarade, essential oil | — | **PET·O** | planta «Petitgrain» + essential oil (O) |  |
 | Petroselinum crispum (seed), essential oil | — | **PTM·O** | planta «Petroselinum» + essential oil (O) |  |
 | Pholiota nameko (fruit), tincture | — | **PHO·T** | planta «Pholiota» + tincture (T) |  |
@@ -542,21 +542,21 @@
 | Pimenta officinalis (leaf), essential oil | — | **PMT·O** | planta «Pimenta» + essential oil (O) |  |
 | Pimpinella anisum (seed), essential oil | — | **PIM·O** | planta «Pimpinella» + essential oil (O) |  |
 | Pimpinella anisum (seed), tincture | — | **PIM·T** | planta «Pimpinella» + tincture (T) |  |
-| Pink pepper (Schinus molle), essential oil | — | **PMO·O** | planta «pepper» + essential oil (O); otra especie (Schinus molle) | revisar: otra especie con el mismo nombre |
-| Pinus halepensis (bark and resin), tincture | — | **PHA·T** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | revisar: otra especie con el mismo nombre |
-| Pinus halepensis (resin, aged resin), tincture | — | **PHA·Trs** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) + parte «resin» (rs) | revisar: otra especie con el mismo nombre |
-| Pinus halepensis (resin, petrified resin), tincture | — | **PHA·T2** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
-| Pinus halepensis (resin, pre-ambered resin), tincture | — | **PHA·T3** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
-| Pinus halepensis (resin, pre-fossilised resin), tincture | — | **PHA·T4** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
+| Pink pepper (Schinus molle), essential oil | — | **PEPm·O** | planta «pepper» + essential oil (O); otra especie (Schinus molle) |  |
+| Pinus halepensis (bark and resin), tincture | — | **PNSh·T** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) |  |
+| Pinus halepensis (resin, aged resin), tincture | — | **PNSh·Trs** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) + parte «resin» (rs) |  |
+| Pinus halepensis (resin, petrified resin), tincture | — | **PNSh·T2** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
+| Pinus halepensis (resin, pre-ambered resin), tincture | — | **PNSh·T3** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
+| Pinus halepensis (resin, pre-fossilised resin), tincture | — | **PNSh·T4** | planta «Pinus» + tincture (T); otra especie (Pinus halepensis) | choque con Pinus halepensis (bark and resin), tincture |
 | Pinus pinea (resin), tincture | — | **PNS·Trs** | planta «Pinus» + tincture (T) + parte «resin» (rs) |  |
 | Pinus pinea (resin, aged resin), tincture | — | **PNS·T2** | planta «Pinus» + tincture (T) | choque con Pinus pinea (wood), tincture |
 | Pinus pinea (resin, pre-ambered resin), tincture | — | **PNS·T3** | planta «Pinus» + tincture (T) | choque con Pinus pinea (wood), tincture |
 | Pinus pinea (wood), tincture | — | **PNS·T** | planta «Pinus» + tincture (T) |  |
-| Pinus sibirica (needles), essential oil | — | **PSI·O** | planta «Pinus» + essential oil (O); otra especie (Pinus sibirica) | revisar: otra especie con el mismo nombre |
-| Piper cubeba (fruit), essential oil | — | **PCU·O** | planta «Piper» + essential oil (O); otra especie (Piper cubeba) | revisar: otra especie con el mismo nombre |
+| Pinus sibirica (needles), essential oil | — | **PNSs·O** | planta «Pinus» + essential oil (O); otra especie (Pinus sibirica) |  |
+| Piper cubeba (fruit), essential oil | — | **PIPc·O** | planta «Piper» + essential oil (O); otra especie (Piper cubeba) |  |
 | Piper longum (fruit), tincture | — | **PIP·T** | planta «Piper» + tincture (T) |  |
-| Piper nigrum (fruit, green), essential oil | — | **PNI·O** | planta «Piper» + essential oil (O); otra especie (Piper nigrum) | revisar: otra especie con el mismo nombre |
-| Piper nigrum (fruit, white), essential oil | — | **PNI·Ofr** | planta «Piper» + essential oil (O); otra especie (Piper nigrum) + parte «fruit» (fr) | revisar: otra especie con el mismo nombre |
+| Piper nigrum (fruit, green), essential oil | — | **PIPn·O** | planta «Piper» + essential oil (O); otra especie (Piper nigrum) |  |
+| Piper nigrum (fruit, white), essential oil | — | **PIPn·Ofr** | planta «Piper» + essential oil (O); otra especie (Piper nigrum) + parte «fruit» (fr) |  |
 | Pistacia lentiscus (fruit), tincture | — | **PIS·Tfr** | planta «Pistacia» + tincture (T) + parte «fruit» (fr) |  |
 | Pistacia lentiscus (leaf), tincture | — | **PIS·T** | planta «Pistacia» + tincture (T) |  |
 | Pistacia lentiscus (resin), essential oil | — | **PIS·O** | planta «Pistacia» + essential oil (O) |  |
@@ -567,35 +567,35 @@
 | Ravensara aromatica (leaf), essential oil | — | **RVR·O** | planta «Ravensara» + essential oil (O) |  |
 | Ravintsara, essential oil | — | **RAV·O** | planta «Ravintsara» + essential oil (O) |  |
 | Red champaca, absolute | — | **CHA·A** | planta «champaca» + absolute (A) |  |
-| Red thyme, essential oil | — | **TZY·O** | planta «thyme» + essential oil (O); otra especie (Thymus zygis) | revisar: otra especie con el mismo nombre |
+| Red thyme, essential oil | — | **THYz·O** | planta «thyme» + essential oil (O); otra especie (Thymus zygis) |  |
 | Rheum rhabarbarum (root), tincture | — | **RHE·T** | planta «Rheum» + tincture (T) |  |
 | Rockrose labdanum | LaA | **ROC·A** | planta «Rockrose» + absolute (A) |  |
-| Rosa centifolia (flower), absolute | — | **RCE·A** | planta «Rosa» + absolute (A); otra especie (Rosa centifolia) | revisar: otra especie con el mismo nombre |
+| Rosa centifolia (flower), absolute | — | **ROSc·A** | planta «Rosa» + absolute (A); otra especie (Rosa centifolia) |  |
 | Rosa damascena (flower), absolute | — | **ROS·Afl** | planta «Rosa» + absolute (A) + parte «flower» (fl) |  |
 | Rosa damascena (flower), essential oil | — | **ROS·O** | planta «Rosa» + essential oil (O) |  |
 | Rose concrete, absolute | — | **ROS·A** | planta «Rose» + absolute (A) |  |
 | Rosemary (ct. camphor), essential oil | — | **RSR·Oh** | planta «Rosemary» + essential oil (O) + parte «leaf» (h) |  |
 | Rosemary (ct. cineole), essential oil | — | **RSR·O** | planta «Rosemary» + essential oil (O) |  |
 | Rue, essential oil | — | **RUE·O** | planta «Rue» + essential oil (O) |  |
-| Salvia apiana (leaf), tincture | — | **SAP·T** | planta «Salvia» + tincture (T); otra especie (Salvia apiana) | revisar: otra especie con el mismo nombre |
+| Salvia apiana (leaf), tincture | — | **SALa·T** | planta «Salvia» + tincture (T); otra especie (Salvia apiana) |  |
 | Salvia Officinalis | SDO | **SAL·O** | planta «Salvia» + essential oil (O) |  |
 | Sandalwood, essential oil | — | **SAN·O** | planta «Sandalwood» + essential oil (O) |  |
 | Sandalwood, tincture | — | **SAN·T** | planta «Sandalwood» + tincture (T) |  |
 | Santolina chamaecyparissus (leaf), tincture | — | **SNN·T** | planta «Santolina» + tincture (T) |  |
-| Sapindus saponaria (fruit), tincture | — | **SPS·T** | planta «Sapindus» + tincture (T) |  |
+| Sapindus saponaria (fruit), tincture | — | **SAP·T** | planta «Sapindus» + tincture (T) |  |
 | Schinus terebinthifolia (fruit), tincture | — | **SCH·T** | planta «Schinus» + tincture (T) |  |
 | Scotch pine needle, essential oil | — | **PNN·O** | planta «pine» + essential oil (O) |  |
 | Seaweed fucus, absolute | — | **SEA·A** | planta «Seaweed» + absolute (A) |  |
 | Siam wood, essential oil | — | **SIA·O** | planta «Siam» + essential oil (O) |  |
 | Siberian fir, essential oil | — | **FIR·O** | planta «fir» + essential oil (O) |  |
-| Sideritis scardica (flower), dilution | — | **SID** | planta «Sideritis» | revisar: forma «dilution» sin letra |
+| Sideritis scardica (flower), dilution | — | **SID** | planta «Sideritis» (diluido: sin marca) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
 | Sideritis scardica (leaf), absolute | — | **SID·A** | planta «Sideritis» + absolute (A) |  |
-| Spike lavender, essential oil | — | **LLA·O** | planta «lavender» + essential oil (O); otra especie (Lavandula latifolia) | revisar: otra especie con el mismo nombre |
+| Spike lavender, essential oil | — | **LAVl·O** | planta «lavender» + essential oil (O); otra especie (Lavandula latifolia) |  |
 | Spruce, essential oil | — | **SPR·O** | planta «Spruce» + essential oil (O) |  |
 | Star anise seed, tincture | — | **STA·T** | planta «Star» + tincture (T) |  |
 | Stevia rebaudiana (leaf), tincture | — | **STV·T** | planta «Stevia» + tincture (T) |  |
-| Styrax benzoin (resin), dilution | — | **SBE** | planta «Styrax»; otra especie (Styrax benzoin) | revisar: forma «dilution» sin letra |
-| Styrax benzoin (resin), tincture | — | **SBE·T** | planta «Styrax» + tincture (T); otra especie (Styrax benzoin) | revisar: otra especie con el mismo nombre |
+| Styrax benzoin (resin), dilution | — | **STXb** | planta «Styrax» (diluido: sin marca); otra especie (Styrax benzoin) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
+| Styrax benzoin (resin), tincture | — | **STXb·T** | planta «Styrax» + tincture (T); otra especie (Styrax benzoin) |  |
 | Styrax resinoid (storax) | StR | **STX·R** | planta «Styrax» + resinoid (R) |  |
 | Suederal | — | **SUE** | planta «Suederal» | revisar: forma «semi-synthetic» sin letra |
 | Sweet fennel seed, essential oil | — | **FEN·O** | planta «fennel» + essential oil (O) |  |
@@ -616,7 +616,7 @@
 | Tilia americana (flower), absolute | — | **TIL·A** | planta «Tilia» + absolute (A) |  |
 | Tobacco absolute | TOLA | **TOB·A** | planta «Tobacco» + absolute (A) |  |
 | Tolu balsam, resinoid | — | **TOL·R** | planta «Tolu» + resinoid (R) |  |
-| Tonka bean (seeds), commercial tincture | TBT | **TOD·T** | planta «Tonka» + tincture (T); otra especie (Dipteryx odorata (according to the Maese Lab description)) | revisar: otra especie con el mismo nombre |
+| Tonka bean (seeds), commercial tincture | TBT | **TNKo·T** | planta «Tonka» + tincture (T); otra especie (Dipteryx odorata (according to the Maese Lab description)) |  |
 | Tonka bean, absolute | — | **TNK·A** | planta «Tonka» + absolute (A) |  |
 | Trachyspermum ammi fruit, essential oil | — | **TRA·O** | planta «Trachyspermum» + essential oil (O) |  |
 | Trigonella foenum (seed), absolute | — | **TRL·A** | planta «Trigonella» + absolute (A) |  |
@@ -649,5 +649,5 @@
 | Yuzu peel, distilled essential oil | — | **YUZ·Oc** | planta «Yuzu» + essential oil (O) + parte «peel» (c) |  |
 | Yuzu peel, essential oil | — | **YUZ·O** | planta «Yuzu» + essential oil (O) |  |
 | Zanthoxylum piperitum (fruit), tincture | — | **ZAN·T** | planta «Zanthoxylum» + tincture (T) |  |
-| Zingiber cassumunar (root), essential oil | — | **ZCA·O** | planta «Zingiber» + essential oil (O); otra especie (Zingiber cassumunar) | revisar: otra especie con el mismo nombre |
+| Zingiber cassumunar (root), essential oil | — | **ZINc·O** | planta «Zingiber» + essential oil (O); otra especie (Zingiber cassumunar) |  |
 | Zingiber officinale (rhizome), tincture | — | **ZIN·T** | planta «Zingiber» + tincture (T) |  |

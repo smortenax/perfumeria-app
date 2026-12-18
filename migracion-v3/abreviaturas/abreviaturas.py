@@ -46,6 +46,7 @@ MANUAL = {
     'Sandalmysore Core': ('SDM', f'SD de sándalo + M de Mysore ({U})'),
     'Cashmeran': ('CSH', f'el sonido de Kashmir; CAS no ({U})'),
     'Rose Crystals': ('RCR', 'ROS es de la rosa natural (R7)'),
+    'Guaiyl acetate (acetylated palo santo)': ('GUA·Ac', 'éster: acetato de guayilo, línea del guayaco (D3)'),
     # Familias químicas con raíz propia (D7, el usuario: «MTN, NTR, LCT con punto»)
     'Furfuryl mercaptan': ('F·MTN', 'furfuril + mercaptano (D7)'),
     'Phenylethyl Mercaptan': ('P·MTN', 'feniletil + mercaptano (D7)'),
@@ -265,33 +266,47 @@ def line_root(base):
             return res[m['id']][0], m['name']
     return None, None
 sp_roots = {}         # especie -> raiz propia cuando comparte genero o nombre con otra (R7)
-def species_root(r, species):
+# N1 · Otra especie con el mismo nombre de planta: la raíz de la planta + la especie en minúscula (el usuario, 2026-12-18:
+# «Raíz + letra de especie»). Las que tienen un nombre común asentado, a mano (el usuario: «ppm para peppermint me gusta»).
+SPECIES_FIJA = {'mentha piperita': 'PPM'}
+def species_root(r, species, group):
     k = species.lower()
+    if k in SPECIES_FIJA: return SPECIES_FIJA[k]
     if k in sp_roots: return sp_roots[k]
-    ep = ((words(species)[1:] or ['X'])[0]).upper()
-    cands = [r[0] + ep[:2]] + [r[0] + ep[0] + c for c in ep[2:] if c not in VOW] + [r[0] + ep[i:i + 2] for i in range(1, len(ep) - 1)]
-    for c in cands:
-        if len(c) == 3 and norm(c) not in taken:
-            taken[norm(c)] = f'raíz de {species}'; sp_roots[k] = c; return c
-    return r
+    ep = ((words(species)[1:] or ['x'])[0]).lower()
+    used = {v for kk, v in sp_roots.items() if kk in group}
+    for n in (1, 2, 3):
+        c = r + ep[:n]
+        if c not in used and norm(c) not in taken:
+            sp_roots[k] = c; return c
+    return r + ep
+# Lo que el nombre común agrupa mal, a su género (Bergamot mint es una menta, no una bergamota)
+GRUPO_FIJO = {'Bergamot mint herb, essential oil': 'mentha'}
 groups = collections.defaultdict(list)
 for m in nat:
-    base = m['species'].split()[0] if latin(m) else common_word(m)
-    m['_base'] = base
+    base = GRUPO_FIJO.get(m['name']) or (m['species'].split()[0] if latin(m) else common_word(m))
+    m['_base'] = base.capitalize() if m['name'] in GRUPO_FIJO else base
     groups[base.lower()].append(m)
 for base, ms in sorted(groups.items(), key=lambda kv: (min(len(x['name']) for x in kv[1]), kv[0])):
     lr, lname = line_root(ms[0]['_base'])
     r = lr or roots.get(base) or root_of(base, ms[0]['_base'].capitalize())
-    ms = sorted(ms, key=lambda x: len(x['name']))
+    ms = sorted((x for x in ms if x['id'] not in res), key=lambda x: (x['name'] in GRUPO_FIJO, len(x['name'])))
+    if not ms: continue
     main_sp = next((x['species'].strip().lower() for x in ms if x['species'].strip()), '')
     for m in ms:
         form = m['form'].strip().lower(); t = TYPE.get(form, '')
+        if form == 'cypriol / nagarmotha eo' or (not form and re.search(r'\bEO\b', m['name'])): t = 'O'
         why = f'planta «{m["_base"]}»' + (f', línea de {lname}' if lr else '') + (f' + {form} ({t})' if t else '')
-        check = '' if t else f'revisar: forma «{form or "—"}» sin letra'
+        # N3 · Venir diluido no es identidad (el usuario: «lo que hay que nombrar es la identidad»): sin letra de tipo
+        if form == 'dilution':
+            check, why = 'revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese', why + ' (diluido: sin marca)'
+        else:
+            check = '' if t or not form and not m['species'] else ('' if t else f'revisar: forma «{form or "—"}» sin letra')
         rr = r
         sp = m['species'].strip().lower()
         if sp and main_sp and sp != main_sp:
-            rr = species_root(r, m['species']); why += f'; otra especie ({m["species"]})'; check = check or 'revisar: otra especie con el mismo nombre'
+            gsp = {x['species'].strip().lower() for x in ms}
+            rr = species_root(r, m['species'], gsp); why += f'; otra especie ({m["species"]})'
         code = f'{rr}·{t}' if t else rr
         roman = next((w for w in re.split(r'[^A-Za-z]+', m['name']) if w in ('I', 'II', 'III', 'IV')), '')
         if roman and t:
