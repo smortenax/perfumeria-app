@@ -2555,3 +2555,22 @@ operanide … el edione es normal que se use hasta el 30 % y está el 8 % utiliz
   habitual (mínimo a máximo) y el derecho va del máximo a diez veces el máximo; más allá, la aguja se queda en el tope. Sin mínimo,
   el uso habitual empieza en el extremo izquierdo. El `title` dice cuántas veces se pasa del máximo («17× the usual maximum»).
 - La barra de la ficha no cambia. Sin uso habitual, el arco sigue gris punteado, con la aguja en la escala de la ficha.
+
+## V3-136 · Una botonera de añadir a la izquierda y la composición más grande y centrada (pedida por el usuario el 2026-12-18; plan, sin implementar)
+
+**Literal** (2026-12-18): «hay que hacer como un listado que sean los criterios, y luego ya se irán editando»; «lo de
+composición … 25% más grande»; un «launchpad de añadir cosas a la izquierda»; «lo de ifra en detalle de momento lo vamos a
+dejar así». Sobre las cuatro preguntas: «Vale, sí, me parece bien así». Sobre los botones: «que sean cuadrados … con el mismo
+estilo» que los del historial, «la imagen del material como de fondo con poca opacidad … 30-40% máximo», las abreviaturas
+nuevas arriba y el nombre real abajo, «los tamaños, los ratios … perfecto». Y: «cuando se implemente el app, que se haga así
+y ahora no hace falta gastar recursos en hacer».
+
+- **Disposición:** botonera ~25 % a la izquierda; composición ~45 %, un 25 % más grande y centrada; a la derecha IFRA,
+  resumen y distribución. El detalle de IFRA no cambia.
+- **Criterios (lista abierta):** fijados; en esta fórmula, el último primero; los más usados; frascos recientes.
+- **Botones:** cuadrados y pequeños, de lado la altura de una fila de la composición (unos 6 por fila; el usuario, después: «la gracia es que de que sean botones es que caben muchos más»), estilo del historial, orbe de fondo al 30–40 % como mucho, abreviatura arriba y
+  nombre real debajo. Un toque lo lleva a la barra de añadir con el último frasco usado y el foco en la cantidad.
+- Lo que no está en las frases (orden de los grupos, cuántos por grupo, el toque, el apilado en móvil) es propuesta de la sesión,
+  aceptada por el usuario con «me parece bien así».
+- Plan: `tareas/2026-12-18-banco-botonera.md`. Sin implementar.
+
