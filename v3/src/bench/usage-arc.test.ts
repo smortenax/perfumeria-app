@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Ratio } from "../core/arith/ratio";
 import { compose } from "../core/compose";
 import { COUMARIN } from "../core/fixtures/ifra-f001";
@@ -8,6 +10,7 @@ import { DILUENTS, type Material } from "../core/model/material";
 import type { UsageData } from "../lib/catalog/catalog";
 import { ARC, arcOf, arcPath, arcsOf, pointAt } from "./usage-arc";
 import { boundsOf, type MaterialIfra, type UsageBand } from "./usage-bar";
+import { UsageArc } from "./UsageArc";
 
 // The usage arc of the composition (V3-134). Positions are those of the card's strip, on a log
 // scale from 0,001 % (0) to 100 % (1): a decade is a fifth, so 1 % sits at 3/5 and 10 % at 4/5.
@@ -134,5 +137,98 @@ describe("the arcs of a composition", () => {
     expect(arcs.get(tincture.key)?.needle).toBeCloseTo((Math.log10(0.1 / 1.1) + 5) / 5, 6);
     expect(arcs.get(coumarin.key)?.zone).toBe("usual");
     expect(arcs.get(neutral.key)?.noData).toBe(true);
+  });
+});
+
+/** The arc as it is drawn: its classes say the colours (composition-plan.css), its label the words. */
+const drawnArc = (arc: ReturnType<typeof arcOf>) => renderToStaticMarkup(createElement(UsageArc, { arc }));
+const classOf = (html: string) => /class="(usage-arc[^"]*)"/.exec(html)?.[1] ?? "";
+const segmentsIn = (html: string) => [...html.matchAll(/class="arc-seg zone-([a-z]+)"/g)].map((m) => m[1]);
+
+describe("a limit that may be optimistic (Codex review of #162, P1)", () => {
+  const partial = (share: Ratio | null): MaterialIfra => ({
+    status: "ok",
+    base: "now",
+    partial: true,
+    marginUg: null,
+    marginLimitedBy: null,
+    solo: null,
+    aggregate: share === null ? null : { totalUg: Ratio.ONE, share, limitedBy: COUMARIN.key },
+  });
+  const words = "the limit may be optimistic: something could not be checked";
+
+  it("complete IFRA with a known limit: red stretch, no amber, no warning", () => {
+    const arc = arcOf(pct(4), boundsOf(band, limited(pct(50)), null), false);
+    const html = drawnArc(arc);
+    expect(arc.partial).toBe(false);
+    expect(classOf(html)).toBe("usage-arc at-usual");
+    expect(segmentsIn(html)).toContain("over");
+    expect(html).not.toContain("arc-partial");
+    expect(arc.label).not.toContain(words);
+  });
+
+  it("partial IFRA with a known limit: the limit amber, the dot, and the words in title and aria-label", () => {
+    const arc = arcOf(pct(4), boundsOf(band, partial(pct(50)), null), true);
+    const html = drawnArc(arc);
+    expect(classOf(html)).toBe("usage-arc at-usual partial");
+    expect(segmentsIn(html)).toContain("over");
+    expect(html).toContain("arc-partial");
+    expect(arc.label).toContain(words);
+    expect(html).toContain(`aria-label="${arc.label}"`);
+    expect(html).toContain(`title="${arc.label}"`);
+  });
+
+  it("partial IFRA with no ceiling to work out: no limit stretch, but the dot and the words", () => {
+    const arc = arcOf(pct(4), boundsOf(band, partial(null), null), true);
+    const html = drawnArc(arc);
+    expect(segmentsIn(html)).not.toContain("over");
+    expect(html).toContain("arc-partial");
+    expect(arc.label).toContain(words);
+  });
+
+  it("unknown IFRA: no limit stretch, no amber dot, and «limit unknown»", () => {
+    const arc = arcOf(pct(4), boundsOf(band, { status: "unknown" }, null), false);
+    const html = drawnArc(arc);
+    expect(segmentsIn(html)).not.toContain("over");
+    expect(html).not.toContain("arc-partial");
+    expect(arc.label).toContain("limit unknown");
+  });
+
+  it("partial IFRA with the limit reached or passed: past the limit stays red, and the words stay", () => {
+    for (const share of [pct(50), pct(70)]) {
+      const arc = arcOf(share, boundsOf(band, partial(pct(50)), null), true);
+      const html = drawnArc(arc);
+      expect(arc.zone).toBe("over");
+      // `at-over` keeps the stretch and the needle red over the amber of `partial` (composition-plan.css).
+      expect(classOf(html)).toBe("usage-arc at-over partial");
+      expect(arc.label.startsWith("Past the limit")).toBe(true);
+      expect(arc.label).toContain(words);
+    }
+  });
+});
+
+describe("without a usual use the arc is grey and dotted, whatever the limit (Codex review of #162, P1)", () => {
+  const product: UsageBand = { ...band, basis: "finished_product" };
+  const cases: Array<[string, ReturnType<typeof boundsOf>, Ratio]> = [
+    ["no band, no limit", boundsOf(undefined, limited(null), null), pct(4)],
+    ["no band, under a known limit", boundsOf(undefined, limited(pct(50)), null), pct(4)],
+    ["no band, at the limit", boundsOf(undefined, limited(pct(50)), null), pct(50)],
+    ["no band, past the limit", boundsOf(undefined, limited(pct(50)), null), pct(70)],
+    ["a finished-product band that cannot be converted, with a known limit", boundsOf(product, limited(pct(50)), null), pct(70)],
+  ];
+  for (const [name, bounds, share] of cases) {
+    it(name, () => {
+      const arc = arcOf(share, bounds);
+      const html = drawnArc(arc);
+      expect(arc.segments.map((s) => [s.zone, s.from, s.to])).toEqual([["nodata", 0, 1]]);
+      expect(segmentsIn(html)).toEqual(["nodata"]);
+      // `nodata` and no `at-…`: the needle is drawn neutral (composition-plan.css), never red.
+      expect(classOf(html)).toBe("usage-arc nodata");
+      expect(html).toContain("arc-needle");
+      if (bounds.limit !== null) expect(arc.label).toContain("limit 50.00 %");
+    });
+  }
+  it("past the limit, the words still say it", () => {
+    expect(arcOf(pct(70), boundsOf(undefined, limited(pct(50)), null)).label.startsWith("Past the limit · 70.00 %")).toBe(true);
   });
 });

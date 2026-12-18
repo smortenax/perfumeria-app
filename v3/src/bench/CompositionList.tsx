@@ -290,6 +290,8 @@ export function CompositionCard(props: {
           {t.count(aromatic.length)}
           {props.pending?.length ? ` · ${t.toWeighCount(props.pending.length)}` : ""}
         </span>
+        {/* The switch and «By note» together, so the compact list can end them over its figures (V3-134). */}
+        <span className="composition-controls">
         <span className="view-switch right" role="radiogroup" aria-label={t.viewLabel}>
           {(["aromatic", "bottle", "parts"] as const).map((v) => (
             <button
@@ -310,6 +312,7 @@ export function CompositionCard(props: {
             {t.byNote}
           </button>
         )}
+        </span>
         {/* Every number goes with its base (§1.1): the head says the one the list is in. */}
         <span className="composition-base muted tiny">{view === "aromatic" ? t.baseAromatic : view === "bottle" ? t.baseBottle : t.baseParts}</span>
       </div>

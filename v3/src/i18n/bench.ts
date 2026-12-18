@@ -570,6 +570,8 @@ export const texts = {
       bandUpTo: (high: string) => `usual up to ${high}`,
       limit: (value: string) => `limit ${value}`,
       limitUnknown: "limit unknown",
+      /** As the material card says it (`materialCard.partialCap`). */
+      partial: "the limit may be optimistic: something could not be checked",
       converted: "usual use given on the finished product, brought to the concentrate",
       undeclared: "the source does not say its base: read as the concentrate",
       unconvertible: "usual use given on the finished product, and this formula has no final batch to convert it",

@@ -28,8 +28,13 @@ export interface ArcSegment {
 export interface ArcView {
   /** The zone the material falls in; null when no usual use is known and no limit is reached (§1.2). */
   readonly zone: Zone | null;
-  /** True when no usual use is known: the arc is drawn grey and dotted, never in colour (§1.2). */
+  /**
+   * True when no usual use is known: the arc is one grey, dotted stretch and its needle neutral,
+   * never in colour (§1.2), even when an IFRA limit is known; the limit stays in the words.
+   */
   readonly noData: boolean;
+  /** The IFRA figures may be optimistic (something could not be checked): the limit is drawn amber and said. */
+  readonly partial: boolean;
   readonly segments: readonly ArcSegment[];
   /** Where the material stands along the arc, 0 to 1; null when it carries nothing aromatic. */
   readonly needle: number | null;
@@ -70,31 +75,37 @@ function across(at: number, inner: number, outer: number) {
 const pct = (x: Ratio) => formatPercent(x, x.lt(Ratio.of(1, 100)) ? 3 : 2);
 
 /** The words of the arc: «Usual use · 4.4 % (usual 1 – 8 %)», and the limit when it matters. */
-function labelOf(share: Ratio | null, zone: Zone | null, bounds: ZoneBounds): string {
+function labelOf(share: Ratio | null, zone: Zone | null, bounds: ZoneBounds, partial: boolean): string {
   const where = share === null ? t.nothing : pct(share);
   const head = `${zone ? t.zones[zone] : t.noUsage} · ${where}`;
   const band = bounds.max === null ? null : bounds.min === null ? t.bandUpTo(pct(bounds.max)) : t.band(pct(bounds.min), pct(bounds.max));
   const limit = !bounds.limitKnown ? t.limitUnknown : bounds.limit === null ? null : t.limit(pct(bounds.limit));
   const basis = bounds.basis === "converted" ? t.converted : bounds.basis === "undeclared" ? t.undeclared : bounds.basis === "unconvertible" ? t.unconvertible : null;
-  return [band ? `${head} (${band})` : head, limit, basis].filter(Boolean).join(" · ");
+  return [band ? `${head} (${band})` : head, limit, partial ? t.partial : null, basis].filter(Boolean).join(" · ");
 }
 
 /**
  * The arc of a material from its share of the aromatic matter and the frontiers of its zones
- * (`boundsOf`). `share` is null when the bottle holds no aromatic matter yet.
+ * (`boundsOf`). `share` is null when the bottle holds no aromatic matter yet. `partial` is the
+ * flag of `ifraOfMaterial`: the limit may be optimistic, as the material card says (§1.2).
+ * Without a usual use the arc is one dotted stretch, whatever the limit (V3-134): the card's strip
+ * keeps its red stretch, the arc does not.
  */
-export function arcOf(share: Ratio | null, bounds: ZoneBounds): ArcView {
+export function arcOf(share: Ratio | null, bounds: ZoneBounds, partial = false): ArcView {
   const zone = share === null ? null : zoneOf(share, bounds);
+  const noData = bounds.max === null;
+  const segments = noData ? [{ zone: "nodata" as const, from: 0, to: 1 }] : segmentsOf(bounds);
   const needle = share === null || share.sign() <= 0 ? null : usagePosition(share);
   const typicalAt = bounds.typical === null ? null : usagePosition(bounds.typical);
   return {
     zone,
-    noData: bounds.max === null,
-    segments: segmentsOf(bounds).map((s) => ({ ...s, path: arcPath(s.from, s.to) })),
+    noData,
+    partial,
+    segments: segments.map((s) => ({ ...s, path: arcPath(s.from, s.to) })),
     needle,
     needleLine: needle === null ? null : across(needle, ARC.stroke + 3, 3),
     typical: typicalAt === null ? null : across(typicalAt, ARC.stroke / 2, ARC.stroke / 2),
-    label: labelOf(share, zone, bounds),
+    label: labelOf(share, zone, bounds, partial),
   };
 }
 
@@ -129,7 +140,7 @@ export function arcsOf(
     }
     const bounds = boundsOf(bandOf(usageOf(m.key)), ifra, factor);
     // `aromaticParts` already hold the aromatic matter of each (a tincture, its share, V3-129).
-    out.set(m.key, arcOf(whole.isZero() ? null : part.massUg.div(whole), bounds));
+    out.set(m.key, arcOf(whole.isZero() ? null : part.massUg.div(whole), bounds, ifra?.status === "ok" && ifra.partial));
   }
   return out;
 }
