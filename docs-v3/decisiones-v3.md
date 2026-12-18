@@ -2417,3 +2417,22 @@ tintura pesada tal cual contaba entera como materia aromática.
 - Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
 - **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
 
+
+## V3-131 · Lo que quedaba de las familias de lo común (el usuario, 2026-12-18, de una en una en el hilo; tanda 90; desarrolla V3-117 a V3-120)
+
+*V3-130 lo usa la PR #155 (borrador del traductor de lecturas); por eso esta es la 131.*
+
+Cuatro preguntas, con opciones y la recomendación de la sesión; el usuario eligió en las cuatro la recomendada:
+
+- **Los disolventes no llevan familia.** La tanda 71 había dado una a siete (DPG, etanol, triacetina y TEC fruity, DEP woody,
+  benzoato de bencilo gourmand, IPM ozonic) con uno o dos votos. El usuario: «Sin familia (Recomendado)».
+- **Los comunes sin familia, desde sus propios descriptores.** `migracion-v3/web/datasets/sin_familia.py` lee la hoja maestra
+  y los textos de `material_descriptors.csv` y los pasa por `term-map-propuesta.csv` con las reglas de la 71. De 120, 27 con
+  propuesta; los otros 93 siguen sin datos. **(Propuesta de la sesión)** en texto libre no votan los adjetivos de intensidad
+  o color («mild», «soft», «strong», «white»…): en una etiqueta de dataset dicen familia; en una frase de tienda, no. El
+  usuario: «Las 27, Cuir a animal (Recomendado)»: el Cuir 17500 es una base de cuero; la regla le daba ozonic por «soapy».
+- **Los almizcles limpios, floral para siempre** (cierra el «de momento» de V3-120). La paleta ya mete powdery en floral;
+  animal queda para lo animálico. El usuario: «Floral, ya definitivo (Recomendado)».
+- **Las 8 disputas con la hoja maestra.** El usuario: «Mixto (Recomendado)»: tea tree green, melisa citrus, opopónaco gourmand
+  y ajedrea green, como la hoja; neroli floral, estragón spicy, angélica animal y ámbar gris animal, como la app.
+- `term-map-revisar.csv` no se tocó: era opcional y, si no se decía nada, valía la propuesta (seguimiento §3.1).
