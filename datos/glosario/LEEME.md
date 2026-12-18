@@ -15,6 +15,9 @@ genera [`scripts/generar_glosario.py`](../../scripts/generar_glosario.py) a part
   [`origen/nombres-comerciales.csv`](origen/nombres-comerciales.csv);
 - **del laboratorio, solo su categorización propia** (P48): la familia de cada fila del FIG
   y qué filas son naturales, de [`../fuente/`](../fuente/procedencia.json);
+- **las abreviaturas del sistema de la v3** (V3-132), aprobadas por el usuario, de
+  [`origen/abreviaturas-v3.csv`](origen/abreviaturas-v3.csv): mandan sobre las de arriba
+  (`codigo_origen` = `sistema-v3`); las propone `migracion-v3/abreviaturas/abreviaturas.py --glosario`;
 - **los usos habituales auditados**, de
   [`origen/usos-habituales.csv`](origen/usos-habituales.csv) (abajo).
 

@@ -28,6 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CODES = ROOT / "datos" / "glosario" / "origen" / "fig-materiales-codigos.csv"
+# Las abreviaturas del sistema de la v3 (V3-132), aprobadas por el usuario: mandan sobre las de arriba
+CODES_V3 = ROOT / "datos" / "glosario" / "origen" / "abreviaturas-v3.csv"
 # The layer of trade names over the glossary (P38): one row per CAS.
 TRADE = ROOT / "datos" / "glosario" / "origen" / "nombres-comerciales.csv"
 # IFRA's whole list of ingredients, read from its web (scripts/leer_transparency_list.py).
@@ -586,6 +588,14 @@ def main() -> None:
         m["codigo_origen"] = "generado"
         taken.add(m["codigo"])
 
+    # 5b. The v3 system's codes (V3-132), when there are: one per id, approved by the user.
+    if CODES_V3.exists():
+        v3codes = {r["id"]: r["codigo"] for r in read(CODES_V3) if r.get("codigo")}
+        for m in everything:
+            if m["id"] in v3codes:
+                m["codigo"] = v3codes[m["id"]]
+                m["codigo_origen"] = "sistema-v3"
+
     # 6. Constituents.
     constituents: list[dict] = []
     per_material: dict[str, list[dict]] = {}
@@ -930,6 +940,7 @@ def main() -> None:
         "solo_de_ifra": len(ordered) - len(materials),
         "codigos_del_usuario": sum(1 for m in ordered if m["codigo_origen"] == "usuario"),
         "codigos_generados": sum(1 for m in ordered if m["codigo_origen"] == "generado"),
+        "codigos_sistema_v3": sum(1 for m in ordered if m["codigo_origen"] == "sistema-v3"),
         "por_estado": {e: sum(1 for m in ordered if m["estado"] == e) for e in ESTADOS},
         "filas_de_constituyentes": len(constituents),
         "de_la_transparency_list": sum(1 for m in ordered if "ifra-transparencia" in m["fuentes"]),
@@ -958,6 +969,7 @@ def main() -> None:
         "fig": "Information derived from the IFRA Fragrance Ingredient Glossary, developed by The International Fragrance Association",
         "origenes": {
             CODES.relative_to(ROOT).as_posix(): {"sha256": sha256(CODES), "que_es": "filas del FIG con las abreviaturas del usuario, iteración no final"},
+            **({CODES_V3.relative_to(ROOT).as_posix(): {"sha256": sha256(CODES_V3), "que_es": "abreviaturas del sistema de la v3 (V3-132), aprobadas por el usuario"}} if CODES_V3.exists() else {}),
             **({TRADE.relative_to(ROOT).as_posix(): {"sha256": sha256(TRADE), "que_es": "nombres comerciales por CAS, con su fuente y su confianza (P38)"}}
                if TRADE.exists() else {}),
             **({TRANSPARENCY.relative_to(ROOT).as_posix(): {"sha256": sha256(TRANSPARENCY), "que_es": "IFRA Transparency List 2025, leída de su web"}}

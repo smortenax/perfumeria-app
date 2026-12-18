@@ -40,6 +40,7 @@ export interface MaterialResult {
   maker?: string;
   /** From Maese Lab's catalogue (2026-11-14). */
   maese?: true;
+  supplierShop?: string;
   /** A natural's form and variant, as its chip says them (P54). */
   form?: string;
   variant?: string;
@@ -188,7 +189,7 @@ export function resultOf(e: CatalogEntry, opts: Pick<ResultOptions, "maese" | "o
     ...(shopName(e) ? { shopName: shopName(e) } : {}),
     ...(e.plant ? { form: e.plant.form, variant: e.plant.variant } : {}),
     ...(e.documented ? { documented: e.maker?.name ?? "" } : {}),
-    ...(e.maker && !e.maker.general ? { maker: e.maker.name } : {}),
-    ...(opts.maese?.has(e.material.key) ? { maese: true } : {}),
+    ...(e.maker && !e.supplierShop && !e.maker.general ? { maker: e.maker.name } : {}),
+    ...(e.supplierShop ? { supplierShop: e.supplierShop } : opts.maese?.has(e.material.key) ? { maese: true } : {}),
   };
 }
