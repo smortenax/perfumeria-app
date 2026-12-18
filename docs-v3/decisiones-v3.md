@@ -2542,3 +2542,22 @@ que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero q
   llegaba. El usuario eligió en una tarjeta «Claude hace el arco; fusiono #127»: lo escribe Claude, con el mismo brief, y lo
   revisa Codex (R-060). Propuesta de la sesión, dentro del brief: el arco usa `segmentsOf` de la ficha, así que sin uso
   habitual pero con límite IFRA conocido conserva el tramo rojo de «pasado el límite», como la barra de la ficha.
+
+## V3-136 · Una botonera de añadir a la izquierda y la composición más grande y centrada (pedida por el usuario el 2026-12-18; plan, sin implementar)
+
+**Literal** (2026-12-18): «hay que hacer como un listado que sean los criterios, y luego ya se irán editando»; «lo de
+composición … 25% más grande»; un «launchpad de añadir cosas a la izquierda»; «lo de ifra en detalle de momento lo vamos a
+dejar así». Sobre las cuatro preguntas: «Vale, sí, me parece bien así». Sobre los botones: «que sean cuadrados … con el mismo
+estilo» que los del historial, «la imagen del material como de fondo con poca opacidad … 30-40% máximo», las abreviaturas
+nuevas arriba y el nombre real abajo, «los tamaños, los ratios … perfecto». Y: «cuando se implemente el app, que se haga así
+y ahora no hace falta gastar recursos en hacer».
+
+- **Disposición:** botonera ~25 % a la izquierda; composición ~45 %, un 25 % más grande y centrada; a la derecha IFRA,
+  resumen y distribución. El detalle de IFRA no cambia.
+- **Criterios (lista abierta):** fijados; en esta fórmula, el último primero; los más usados; frascos recientes.
+- **Botones:** cuadrados, 3 por fila, estilo del historial, orbe de fondo al 30–40 % como mucho, abreviatura arriba y
+  nombre real debajo. Un toque lo lleva a la barra de añadir con el último frasco usado y el foco en la cantidad.
+- Lo que no está en las frases (orden de los grupos, 8 por grupo, el toque, el apilado en móvil) es propuesta de la sesión,
+  aceptada por el usuario con «me parece bien así».
+- Plan: `tareas/2026-12-18-banco-botonera.md`. Sin implementar.
+
