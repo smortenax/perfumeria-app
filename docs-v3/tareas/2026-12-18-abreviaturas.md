@@ -114,7 +114,8 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
 
 ## 7. Después de decidir
 
-1. Script `migracion-v3/abreviaturas/abreviaturas.py`: propone para los 609 con el motivo de cada código y marca las
-   dudas; la revisas por bloques (moléculas, naturales, bases).
+1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada
+   código y marca las dudas (131). Salida: `propuesta-comunes.csv` e `informe.md`, por bloques (moléculas, bases, naturales).
+   **Sigue:** la revisas por bloques; lo que corrijas entra en `MANUAL` o `RAIZ_FIJA` del script, no a mano en el CSV.
 2. Tanda con lo aprobado; `aprobar.ts`; publicar.
 3. Llevar el generador al control de altas y al glosario.
