@@ -2,8 +2,8 @@
 
 *Generada por `migracion-v3/abreviaturas/abreviaturas.py` desde `v3/datos/materials.csv`. No cambia datos: es para revisar. La tabla entera, en `propuesta-comunes.csv`. Reglas: `docs-v3/tareas/2026-12-18-abreviaturas.md`.*
 
-**609 comunes:** natural 374; raíz 139; éster 31; base 21; derivado 16; isómero 12; sigla 10; aldehído Cn 4; línea 1; a mano 1.
-**Frente a hoy:** 379 nuevas, 226 cambian, 4 se quedan. **A revisar:** 131. Ninguna repetida.
+**609 comunes:** natural 374; raíz 125; éster 31; base 21; a mano 17; derivado 15; isómero 11; sigla 10; aldehído Cn 4; línea 1.
+**Frente a hoy:** 379 nuevas, 224 cambian, 6 se quedan. **A revisar:** 121. Ninguna repetida.
 
 ## Líneas que ya se ven
 
@@ -17,9 +17,11 @@
 | EUC | EUC Eucalyptol · EUC·T Eucalyptus globulus · EUC·O Eucalyptus globulus |
 | GER | GER Geraniol 98% · GER·Ac Geranyl acetate · GER·Opa Geranium · GER·O Geranium |
 | ION | αION Alpha ionone · βION Beta ionone · D·βION Dihydro-beta-ionone · M·γION Gamma methyl ionone |
+| LIN | E·LIN Ethyl linalool · LIN Linalool · LIN·Ac Linalyl acetate · LIN·iBu Linalyl isobutyrate |
 | LMM | LMM·O2 Lime · LMM·O Lime · LMM·Oc Lime |
 | MET | MET·An Methyl anthranilate · MET·Ci Methyl cinnamate · MET·Ln Methyl linolenate |
 | MGL | MGL·O Magnolia grandiflora · MGL·Tfl Magnolia grandiflora · MGL·T Magnolia grandiflora |
+| PEA | M·PEA 2-(2-methylphenyl)ethanol · PEA·Ac Phenethyl acetate · PEA Phenylethyl alcohol |
 | PHA | PHA·T Pinus halepensis · PHA·Trs Pinus halepensis · PHA·T2 Pinus halepensis · PHA·T3 Pinus halepensis · PHA·T4 Pinus halepensis |
 | PIS | PIS·Tfr Pistacia lentiscus · PIS·T Pistacia lentiscus · PIS·O Pistacia lentiscus |
 | PNS | PNS·Trs Pinus pinea · PNS·T2 Pinus pinea · PNS·T3 Pinus pinea · PNS·T Pinus pinea |
@@ -35,15 +37,15 @@
 | (Z)-woody amylene | PEO | **WAM** | iniciales de «woody amylene» |  |
 | 1-Octen-3-one Stabilised | OON | **OON** | iniciales de «Octen one Stabilised» |  |
 | 2,4-ivy carbaldehyde | DCC | **ICR** | iniciales de «ivy carbaldehyde» |  |
-| 2-(2-methylphenyl)ethanol | Ty | **MEE** | iniciales de «( methylphenyl)ethanol» | revisar: la raíz habitual estaba cogida |
-| 2-Acetylpyrazine | Ac5 | **ACN** | raíz de «Acetylpyrazine» | revisar: la raíz habitual estaba cogida |
+| 2-(2-methylphenyl)ethanol | Ty | **M·PEA** | metil + alcohol feniletílico (el usuario, 2026-12-18, revisión de moléculas) |  |
+| 2-Acetylpyrazine | Ac5 | **A·PYZ** | acetil + raíz común de las pirazinas (el usuario, 2026-12-18, revisión de moléculas) |  |
 | 2-cyclohexylidene-2-phenylacetonitrile | αCYB | **CPH** | iniciales de «cyclohexylidene phenylacetonitrile» |  |
-| 2-Hydroxybenzaldehyde | Sl | **H·BND** | H + raíz de «benzaldehyde» (D3) | revisar: el padre no está en lo común |
-| 2-Methylpyrazine | Me6 | **M·PYR** | M + raíz de «pyrazine» (D3) | revisar: el padre no está en lo común |
+| 2-Hydroxybenzaldehyde | Sl | **H·BZA** | hidroxi + benzaldehído (el usuario, 2026-12-18, revisión de moléculas) |  |
+| 2-Methylpyrazine | Me6 | **M·PYZ** | metil + raíz común de las pirazinas (el usuario, 2026-12-18, revisión de moléculas) |  |
 | 3,4-Xylenol | Xn | **XYL** | raíz de «Xylenol» |  |
 | 3-phenyl propyl alcohol | — | **PPR** | iniciales de «phenyl propyl» |  |
 | 4-Propylphenol | — | **PRO** | raíz de «Propylphenol» |  |
-| 5-methyl-2-propan-2-ylphenol | Thy | **M·PYL** | M + raíz de «propan ylphenol» (D3) | revisar: el padre no está en lo común |
+| 5-methyl-2-propan-2-ylphenol | Thy | **THY** | timol: línea con el tomillo (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Acetophenone | Ac3 | **ACE** | raíz de «Acetophenone» |  |
 | Aldambre | OxO | **ALD** | raíz de «Aldambre» |  |
 | Aldehyde C10 (decanal) | De9 | **C10** | el perfumista lo llama por su número de carbonos |  |
@@ -70,13 +72,13 @@
 | Amyl acetate | PA3 | **AMY·Ac** | raíz del alcohol (Amyl) + Ac (D3) |  |
 | Amyl salicylate | AMS | **AMY·Sa** | raíz del alcohol (Amyl) + Sa (D3) |  |
 | Aurantiol | HMA | **AUR** | raíz de «Aurantiol» |  |
-| Benzoic aldehyde (benzaldehyde) | Bz | **BAL** | iniciales de «Benzoic aldehyde» |  |
+| Benzoic aldehyde (benzaldehyde) | Bz | **BZA** | benzaldehído (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Benzyl acetate | BA8 | **BEN·Ac** | raíz del alcohol (Benzyl alcohol) + Ac (D3) |  |
 | Benzyl alcohol | BAL | **BEN** | raíz de «Benzyl» |  |
 | Benzyl benzoate | BBd | **BEN·Bz** | raíz del alcohol (Benzyl alcohol) + Bz (D3) |  |
 | Benzyl salicylate | BES | **BEN·Sa** | raíz del alcohol (Benzyl alcohol) + Sa (D3) |  |
 | Beta ionone | βIo | **βION** | β + raíz de «ionone» (R5) |  |
-| Beta-caryophyllene | βCa | **βCRN** | β + raíz de «caryophyllene» (R5) | revisar: la raíz habitual estaba cogida |
+| Beta-caryophyllene | βCa | **βCRY** | β + cariofileno (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Beta-pinene | βPi | **βPIN** | β + raíz de «pinene» (R5) |  |
 | Boisambrene Forte | FC | **BOI** | raíz de «Boisambrene Forte» |  |
 | Bornyl acetate | BOA | **BOR·Ac** | raíz del alcohol (Dextro,laevo-borneol) + Ac (D3) |  |
@@ -143,8 +145,8 @@
 | Guaiacol | Gua | **GUA** | raíz de «Guaiacol» |  |
 | Habanolide | OEN | **HAB** | raíz de «Habanolide» |  |
 | Hedione | MD8 | **HED** | raíz de «Hedione» |  |
-| Helional | αMB | **HEL** | raíz de «Helional» |  |
-| Heliotropin | Pi3 | **HLN** | raíz de «Heliotropin» | revisar: la raíz habitual estaba cogida |
+| Helional | αMB | **HLN** | HEL es de la heliotropina (el usuario, 2026-12-18, revisión de moléculas) |  |
+| Heliotropin | Pi3 | **HEL** | el clásico se queda HEL (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Hercolyn DW (methyl hydrogenated rosinate) | MES | **HDW** | iniciales de «Hercolyn DW» |  |
 | Hexyl acetate | HA8 | **HEX·Ac** | raíz del alcohol (Hexyl) + Ac (D3) |  |
 | Hexyl benzoate | HBE | **HEX·Bz** | raíz del alcohol (Hexyl) + Bz (D3) |  |
@@ -157,7 +159,7 @@
 | Isobutavan | VI | **VAN·iBu** | éster: isobutirato de vainillina (D3) |  |
 | Isobutyl acetate | IA2 | **IBU·Ac** | raíz del alcohol (Isobutyl) + Ac (D3) |  |
 | Isobutylquinoline (IBQ) | Bu4 | **IBQ** | sigla asentada (D6) |  |
-| Isolongifolene | Is3 | **ISO** | raíz de «Isolongifolene» |  |
+| Isolongifolene | Is3 | **I·LON** | I + raíz de «longifolene» (D3) | revisar: el padre no está en lo común |
 | Jasmal | AP | **JAS** | raíz de «Jasmal» |  |
 | Jasmin lactone | TPP | **JLC** | iniciales de «Jasmin lactone» |  |
 | Javanol | CMT | **JAV** | raíz de «Javanol» |  |
@@ -166,8 +168,8 @@
 | Levistamel | DPO | **LEV** | raíz de «Levistamel» |  |
 | Limonene | dlLi | **LIM** | raíz de «Limonene» |  |
 | Linalool | Li | **LIN** | raíz de «Linalool» |  |
-| Linalyl acetate | LIA | **LNL·Ac** | raíz del alcohol (Linalyl) + Ac (D3) | revisar: el alcohol no está en lo común |
-| Linalyl isobutyrate | LI | **LNL·iBu** | raíz del alcohol (Linalyl) + iBu (D3) | revisar: el alcohol no está en lo común |
+| Linalyl acetate | LIA | **LIN·Ac** | raíz del alcohol (Linalool) + Ac (D3) |  |
+| Linalyl isobutyrate | LI | **LIN·iBu** | raíz del alcohol (Linalool) + iBu (D3) |  |
 | Luminide | — | **LUM** | raíz de «Luminide» |  |
 | Magnolan | DTD | **MAG** | raíz de «Magnolan» |  |
 | Manzanate | EM15 | **MAN** | raíz de «Manzanate» |  |
@@ -175,7 +177,7 @@
 | Matcha Ketone | MN | **MKT** | iniciales de «Matcha Ketone» |  |
 | Mayol | ISC | **MAY** | raíz de «Mayol» |  |
 | Melon heptenal | DH3 | **MHP** | iniciales de «Melon heptenal» |  |
-| meta-Cresol | Cr2 | **CRL** | raíz de «meta Cresol» | revisar: la raíz habitual estaba cogida |
+| meta-Cresol | Cr2 | **mCRE** | isómero meta, como las letras griegas (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Methyl anthranilate | MA16 | **MET·An** | raíz del alcohol (Methyl) + An (D3) |  |
 | Methyl cedryl ketone | ACC | **M·CKT** | M + raíz de «cedryl ketone» (D3) | revisar: el padre no está en lo común |
 | Methyl cinnamate | MCI | **MET·Ci** | raíz del alcohol (Methyl) + Ci (D3) |  |
@@ -193,13 +195,13 @@
 | Natural coumarin | Cu | **COU** | raíz de «Natural coumarin» |  |
 | Nerol | Nl | **NER** | raíz de «Nerol» |  |
 | Nerolidol | NI | **NRL** | raíz de «Nerolidol» | revisar: la raíz habitual estaba cogida |
-| Norlimbanol | TRH | **NOR** | raíz de «Norlimbanol» |  |
+| Norlimbanol | TRH | **N·LML** | N + raíz de «limbanol» (D3) | revisar: el padre no está en lo común |
 | Octanal | Oc6 | **OCT** | raíz de «Octanal» |  |
 | Operanide | IDH | **OPE** | raíz de «Operanide» |  |
 | Orionide | — | **ORI** | raíz de «Orionide» |  |
 | Oxyoctaline formate | OF | **OXY·Fo** | raíz del alcohol (Oxyoctaline) + Fo (D3) | revisar: el alcohol no está en lo común |
 | Ozone propanal | αADE | **OPR** | iniciales de «Ozone propanal» |  |
-| Para-cresol | Cr4 | **CRE** | raíz de «Para cresol» |  |
+| Para-cresol | Cr4 | **pCRE** | isómero para, como las letras griegas (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Paradisamide | BUE | **PAR** | raíz de «Paradisamide» |  |
 | Phenethyl acetate | PA4 | **PEA·Ac** | raíz del alcohol (Phenylethyl alcohol) + Ac (D3) |  |
 | Phenylethyl alcohol | PA5 | **PEA** | sigla asentada (D6) |  |
@@ -212,9 +214,9 @@
 | Rose Crystals | TPC | **ROS** | raíz de «Rose Crystals» |  |
 | Rose oxide | TME | **ROX** | iniciales de «Rose oxide» |  |
 | Safraleine | Te | **SAF** | raíz de «Safraleine» |  |
-| Sandalmysore Core | MTC | **SCR** | iniciales de «Sandalmysore Core» |  |
-| Sandalore | TCMO | **SNR** | raíz de «Sandalore» | revisar: la raíz habitual estaba cogida |
-| Sandela | THYC | **SAN** | raíz de «Sandela» |  |
+| Sandalmysore Core | MTC | **SDM** | SD de sándalo + M de Mysore (el usuario, 2026-12-18) |  |
+| Sandalore | TCMO | **SDR** | SD de sándalo + R (el usuario, 2026-12-18) |  |
+| Sandela | THYC | **SDE** | SD de sándalo + E (el usuario, 2026-12-18) |  |
 | Scentolide | OXE | **SCE** | raíz de «Scentolide» |  |
 | Stemone | MH4 | **STE** | raíz de «Stemone» |  |
 | Strawberry glycidate 1 | EM17 | **SGL** | iniciales de «Strawberry glycidate 1» |  |
@@ -222,15 +224,15 @@
 | Styralyl Alcohol | αMAL | **STL** | raíz de «Styralyl» | revisar: la raíz habitual estaba cogida |
 | Styrene | St | **STY** | raíz de «Styrene» |  |
 | TEC | TEC | **TEC** | sigla asentada (D6) |  |
-| Terpinolene | Te2 | **TRP** | raíz de «Terpinolene» | revisar: la raíz habitual estaba cogida |
+| Terpinolene | Te2 | **TRN** | raíz de «Terpinolene» | revisar: la raíz habitual estaba cogida |
 | Terpinyl acetate | TAI | **TER·Ac** | raíz del alcohol (Alpha-terpineol) + Ac (D3) |  |
 | Thialdine | — | **THI** | raíz de «Thialdine» |  |
 | Thujopsene | — | **THU** | raíz de «Thujopsene» |  |
 | Tocopherol (vitamin E) | — | **TOC** | raíz de «Tocopherol» |  |
 | Tonalide | AHE | **TON** | raíz de «Tonalide» |  |
-| Triacetin | TRI | **TRN** | raíz de «Triacetin» | revisar: la raíz habitual estaba cogida |
+| Triacetin | TRI | **TRI** | el disolvente clásico se queda TRI (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Tricyclodecenyl isobutyrate | HY | **TRC·iBu** | raíz del alcohol (Tricyclodecenyl) + iBu (D3) | revisar: el alcohol no está en lo común |
-| Trimofix | AAA | **TRI** | raíz de «Trimofix» |  |
+| Trimofix | AAA | **TMX** | TRI es de la triacetina (el usuario, 2026-12-18, revisión de moléculas) |  |
 | Trisamber | IFD | **TRR** | raíz de «Trisamber» | revisar: la raíz habitual estaba cogida |
 | Tropicalia | BH | **TRO** | raíz de «Tropicalia» |  |
 | Ultravanil | EME | **U·VAN** | U + raíz de Vanillin (D3) |  |
@@ -346,8 +348,8 @@
 | Cananga odorata (flower, extra), essential oil | — | **CNG·O** | planta «Cananga» + essential oil (O) |  |
 | Canarium lozonicum (resin), tincture | — | **CNM·T** | planta «Canarium» + tincture (T) |  |
 | Canarium luzonicum (resin), essential oil | — | **CLU·O** | planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum) | revisar: otra especie con el mismo nombre |
-| Carnation, absolute | — | **CRT·A** | planta «Carnation» + absolute (A) |  |
-| Carrot seed, essential oil | — | **CAO·O** | planta «Carrot» + essential oil (O) |  |
+| Carnation, absolute | — | **CRN·A** | planta «Carnation» + absolute (A) |  |
+| Carrot seed, essential oil | — | **CRT·O** | planta «Carrot» + essential oil (O) |  |
 | Carum carvi (seed), essential oil | — | **CAU·O** | planta «Carum» + essential oil (O) |  |
 | Carum carvi (seeds), tincture | — | **CAU·T** | planta «Carum» + tincture (T) |  |
 | Cassia bark, essential oil | — | **CCA·O** | planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia) | revisar: otra especie con el mismo nombre |
@@ -482,7 +484,7 @@
 | Lime, essential oil | — | **LMM·Oc** | planta «Lime» + essential oil (O) + parte «peel» (c) |  |
 | Liquidambar orientalis (resin), tincture | — | **LIQ·T** | planta «Liquidambar» + tincture (T) |  |
 | Litsea Cubeba | LICO | **LIT·O** | planta «Litsea» + essential oil (O) |  |
-| Lonicera caprifolium (flower), dilution | — | **LON** | planta «Lonicera» | revisar: forma «dilution» sin letra |
+| Lonicera caprifolium (flower), dilution | — | **LNR** | planta «Lonicera» | revisar: forma «dilution» sin letra |
 | Lonicera periclymenum (flower), absolute | — | **LPE·A** | planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum) | revisar: otra especie con el mismo nombre |
 | Lotus (white), absolute | — | **LOT·A** | planta «Lotus» + absolute (A) |  |
 | Mace, tincture | — | **MAC·T** | planta «Mace» + tincture (T) |  |
@@ -578,8 +580,8 @@
 | Rue, essential oil | — | **RUE·O** | planta «Rue» + essential oil (O) |  |
 | Salvia apiana (leaf), tincture | — | **SAP·T** | planta «Salvia» + tincture (T); otra especie (Salvia apiana) | revisar: otra especie con el mismo nombre |
 | Salvia Officinalis | SDO | **SAL·O** | planta «Salvia» + essential oil (O) |  |
-| Sandalwood, essential oil | — | **SND·O** | planta «Sandalwood» + essential oil (O) |  |
-| Sandalwood, tincture | — | **SND·T** | planta «Sandalwood» + tincture (T) |  |
+| Sandalwood, essential oil | — | **SAN·O** | planta «Sandalwood» + essential oil (O) |  |
+| Sandalwood, tincture | — | **SAN·T** | planta «Sandalwood» + tincture (T) |  |
 | Santolina chamaecyparissus (leaf), tincture | — | **SNN·T** | planta «Santolina» + tincture (T) |  |
 | Sapindus saponaria (fruit), tincture | — | **SPS·T** | planta «Sapindus» + tincture (T) |  |
 | Schinus terebinthifolia (fruit), tincture | — | **SCH·T** | planta «Schinus» + tincture (T) |  |
@@ -622,7 +624,7 @@
 | Trigonella foenum (seeds), tincture | — | **TRL·T** | planta «Trigonella» + tincture (T) |  |
 | Tuberose, absolute | — | **TUB·A** | planta «Tuberose» + absolute (A) |  |
 | Turnera diffusa (leaf), tincture | — | **TUR·T** | planta «Turnera» + tincture (T) |  |
-| Turpentine essential (resin), essential oil | — | **TRT·O** | planta «Turpentine» + essential oil (O) |  |
+| Turpentine essential (resin), essential oil | — | **TRP·O** | planta «Turpentine» + essential oil (O) |  |
 | Ulva lactuca (plant), tincture | — | **ULV·T** | planta «Ulva» + tincture (T) |  |
 | Undaria pinnatifida (plant), tincture | — | **UNR·T** | planta «Undaria» + tincture (T) |  |
 | Valerian rhizome, essential oil | — | **VLN·O** | planta «Valerian» + essential oil (O) |  |

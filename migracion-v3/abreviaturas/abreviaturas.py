@@ -23,9 +23,30 @@ SIGLAS = [(r'^DPG\b', 'DPG'), (r'^DEP$', 'DEP'), (r'^IPM\b', 'IPM'), (r'^TEC$', 
           (r'\bC12 MNA\b', 'MNA'), (r'\bC11 MOA\b', 'MOA'), (r'^Allyl Amyl Glycolate$', 'AAG'),
           (r'^Phenylethyl alcohol$', 'PEA'), (r'^Ethanol$', 'EtOH')]
 # Casos que la regla no ve y se fijan a mano, con su motivo
-MANUAL = {'Isobutavan': ('VAN·iBu', 'éster: isobutirato de vainillina (D3)')}
+U = 'el usuario, 2026-12-18'
+MANUAL = {
+    'Isobutavan': ('VAN·iBu', 'éster: isobutirato de vainillina (D3)'),
+    # Revisión de las moléculas (el usuario, 2026-12-18: «Todas (Recomendado)»)
+    '5-methyl-2-propan-2-ylphenol': ('THY', f'timol: línea con el tomillo ({U}, revisión de moléculas)'),
+    '2-(2-methylphenyl)ethanol': ('M·PEA', f'metil + alcohol feniletílico ({U}, revisión de moléculas)'),
+    '2-Acetylpyrazine': ('A·PYZ', f'acetil + raíz común de las pirazinas ({U}, revisión de moléculas)'),
+    '2-Methylpyrazine': ('M·PYZ', f'metil + raíz común de las pirazinas ({U}, revisión de moléculas)'),
+    'Benzoic aldehyde (benzaldehyde)': ('BZA', f'benzaldehído ({U}, revisión de moléculas)'),
+    '2-Hydroxybenzaldehyde': ('H·BZA', f'hidroxi + benzaldehído ({U}, revisión de moléculas)'),
+    'Beta-caryophyllene': ('βCRY', f'β + cariofileno ({U}, revisión de moléculas)'),
+    'Heliotropin': ('HEL', f'el clásico se queda HEL ({U}, revisión de moléculas)'),
+    'Helional': ('HLN', f'HEL es de la heliotropina ({U}, revisión de moléculas)'),
+    'Triacetin': ('TRI', f'el disolvente clásico se queda TRI ({U}, revisión de moléculas)'),
+    'Trimofix': ('TMX', f'TRI es de la triacetina ({U}, revisión de moléculas)'),
+    'Para-cresol': ('pCRE', f'isómero para, como las letras griegas ({U}, revisión de moléculas)'),
+    'meta-Cresol': ('mCRE', f'isómero meta, como las letras griegas ({U}, revisión de moléculas)'),
+    # Los «sándalo» por nombre: SD + letra (el usuario, 2026-12-18: «el pequeño cambio de SD y luego poner R o poner E»)
+    'Sandalore': ('SDR', f'SD de sándalo + R ({U})'),
+    'Sandela': ('SDE', f'SD de sándalo + E ({U})'),
+    'Sandalmysore Core': ('SDM', f'SD de sándalo + M de Mysore ({U})'),
+}
 # Raices reservadas para el material clasico frente a uno raro con el mismo comienzo (R7)
-RAIZ_FIJA = {'ambergris': 'AMB'}
+RAIZ_FIJA = {'ambergris': 'AMB', 'thyme': 'THY'}
 LINAJE = {'6790-58-5': ('AXM', 'ambróxido (D4): Ambermor; si llegan, Ambroxan AXN, Ambrox Super AXS, Cetalox AXC')}
 ESTERS = {'acetate': 'Ac', 'propionate': 'Pr', 'butyrate': 'Bu', 'isobutyrate': 'iBu', 'salicylate': 'Sa',
           'benzoate': 'Bz', 'formate': 'Fo', 'hexanoate': 'Hx', 'lactate': 'La', 'decanoate': 'Dc', 'myristate': 'My',
@@ -113,7 +134,9 @@ def put(m, code, rule, why, check=''):
 # 1-3. Siglas, linajes, aldehidos Cn
 for m in mats:
     if m['name'] in MANUAL:
-        put(m, *(MANUAL[m['name']][:1]), 'a mano', MANUAL[m['name']][1]); continue
+        c = MANUAL[m['name']][0]
+        if taken.get(norm(c), '').startswith('raíz de'): taken.pop(norm(c))
+        put(m, c, 'a mano', MANUAL[m['name']][1]); continue
     for rx, s in SIGLAS:
         if re.search(rx, m['name']): put(m, s, 'sigla', 'sigla asentada (D6)'); break
     else:
@@ -128,7 +151,7 @@ names_l = {clean(m['name']).lower(): m for m in mats}
 
 ALCOHOL_ROOT = {'phenethyl': 'PEA', 'phenylethyl': 'PEA'}
 def nogreek(n): return ' '.join(w for w in n.split() if w.lower() not in GREEK)
-def parent_root(stem):
+def parent_root(stem, chem=False):
     """Raiz del padre de un ester o derivado: «Linal» -> la de Linalool si esta; si no, raiz del tallo."""
     if stem.lower() in ALCOHOL_ROOT: return ALCOHOL_ROOT[stem.lower()], 'Phenylethyl alcohol'
     key = stem.lower()[:6]
@@ -136,7 +159,7 @@ def parent_root(stem):
         def is_parent(m):
             c = nogreek(clean(m['name'])).lower(); w = c.split()
             if not c.startswith(key) or not (len(w) == 1 or (len(w) == 2 and w[1] == 'alcohol')): return False
-            if stem.lower().endswith('al') and w[0].endswith('ol') or stem.lower().endswith('ol') and w[0].endswith('al'): return False
+            if chem and (stem.lower().endswith('al') and w[0].endswith('ol') or stem.lower().endswith('ol') and w[0].endswith('al')): return False
             return True
         cands = sorted((m for m in mol if is_parent(m)), key=lambda m: len(nogreek(clean(m['name']))))
         if cands:
@@ -187,7 +210,7 @@ for m in sorted(mol, key=lambda m: len(m['name'])):
         put(m, a + r, 'isómero', f'{a} + raíz de «{b}» (R5)')
     elif k == 'subst':
         g = kk[3]
-        r, base = parent_root(b) if len(b.split()) == 1 else (roots.get(b.lower()) or root_of(b, b), None)
+        r, base = parent_root(b, True) if len(b.split()) == 1 else (roots.get(b.lower()) or root_of(b, b), None)
         if len(b.split()) > 1 and (sub := classify({'name': b})) and sub[0] == 'subst':
             r2, base = parent_root(sub[2]) if len(sub[2].split()) == 1 else (root_of(sub[2], sub[2]), None)
             r = f'{sub[1]}·{r2}'

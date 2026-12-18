@@ -3,15 +3,15 @@ id,nombre,tipo,hoy,propuesta,cambia,regla,motivo,revisar
 8e2e3c9e-0226-5ab1-8dc7-d9692f0b14ae,(Z)-woody amylene,molecule,PEO,WAM,sí,raíz,iniciales de «woody amylene»,
 5da0738b-c7ba-54a5-af01-386a3f8e0e0f,1-Octen-3-one Stabilised,molecule,OON,OON,no,raíz,iniciales de «Octen one Stabilised»,
 f39df852-d9a0-5805-a787-42a22b4c04c5,"2,4-ivy carbaldehyde",molecule,DCC,ICR,sí,raíz,iniciales de «ivy carbaldehyde»,
-73e6dbba-5ab2-57b2-97e4-1735af005ddd,2-(2-methylphenyl)ethanol,molecule,Ty,MEE,sí,raíz,iniciales de «( methylphenyl)ethanol»,revisar: la raíz habitual estaba cogida
-5b251cae-ea4b-53f6-b37d-3635997b1f4c,2-Acetylpyrazine,molecule,Ac5,ACN,sí,raíz,raíz de «Acetylpyrazine»,revisar: la raíz habitual estaba cogida
+73e6dbba-5ab2-57b2-97e4-1735af005ddd,2-(2-methylphenyl)ethanol,molecule,Ty,M·PEA,sí,a mano,"metil + alcohol feniletílico (el usuario, 2026-12-18, revisión de moléculas)",
+5b251cae-ea4b-53f6-b37d-3635997b1f4c,2-Acetylpyrazine,molecule,Ac5,A·PYZ,sí,a mano,"acetil + raíz común de las pirazinas (el usuario, 2026-12-18, revisión de moléculas)",
 84a3119f-a05b-5cae-a8c4-fa82119bbcac,2-cyclohexylidene-2-phenylacetonitrile,molecule,αCYB,CPH,sí,raíz,iniciales de «cyclohexylidene phenylacetonitrile»,
-aa83f1f1-92a9-5f1d-b9a8-83f3dca795bc,2-Hydroxybenzaldehyde,molecule,Sl,H·BND,sí,derivado,H + raíz de «benzaldehyde» (D3),revisar: el padre no está en lo común
-60324cfe-b04c-5a1c-9689-a96a91de13eb,2-Methylpyrazine,molecule,Me6,M·PYR,sí,derivado,M + raíz de «pyrazine» (D3),revisar: el padre no está en lo común
+aa83f1f1-92a9-5f1d-b9a8-83f3dca795bc,2-Hydroxybenzaldehyde,molecule,Sl,H·BZA,sí,a mano,"hidroxi + benzaldehído (el usuario, 2026-12-18, revisión de moléculas)",
+60324cfe-b04c-5a1c-9689-a96a91de13eb,2-Methylpyrazine,molecule,Me6,M·PYZ,sí,a mano,"metil + raíz común de las pirazinas (el usuario, 2026-12-18, revisión de moléculas)",
 f7a96966-533f-5a38-9500-d49e5be6a93d,"3,4-Xylenol",molecule,Xn,XYL,sí,raíz,raíz de «Xylenol»,
 8b5088ac-f08f-5e3a-a2bf-e5fe93e444ff,3-phenyl propyl alcohol,molecule,,PPR,nueva,raíz,iniciales de «phenyl propyl»,
 bead932d-eeb3-539d-bdb0-bfea834b56ac,4-Propylphenol,molecule,,PRO,nueva,raíz,raíz de «Propylphenol»,
-39632117-efe9-524c-a588-50164c5cf266,5-methyl-2-propan-2-ylphenol,molecule,Thy,M·PYL,sí,derivado,M + raíz de «propan ylphenol» (D3),revisar: el padre no está en lo común
+39632117-efe9-524c-a588-50164c5cf266,5-methyl-2-propan-2-ylphenol,molecule,Thy,THY,no,a mano,"timol: línea con el tomillo (el usuario, 2026-12-18, revisión de moléculas)",
 dcbd21c4-a278-522d-bc08-0a63071c9638,Acetophenone,molecule,Ac3,ACE,sí,raíz,raíz de «Acetophenone»,
 c1a357df-e7de-54cf-bdfb-9b3c79000814,Aldambre,molecule,OxO,ALD,sí,raíz,raíz de «Aldambre»,
 71700310-e26a-5a86-8449-5e6881c6895f,Aldehyde C10 (decanal),molecule,De9,C10,sí,aldehído Cn,el perfumista lo llama por su número de carbonos,
@@ -38,13 +38,13 @@ e4d36415-6b7e-513b-9d8b-65d0e4373e62,Ambrettolide,molecule,HH,AMT,sí,raíz,raí
 0f904c9a-7f89-575a-bdd0-36efc17cf7e4,Amyl acetate,molecule,PA3,AMY·Ac,sí,éster,raíz del alcohol (Amyl) + Ac (D3),
 c8aad349-54c1-5c52-8ae1-756aa9603c4f,Amyl salicylate,molecule,AMS,AMY·Sa,sí,éster,raíz del alcohol (Amyl) + Sa (D3),
 7895fb8e-fe78-569a-8124-d65513c5d50b,Aurantiol,molecule,HMA,AUR,sí,raíz,raíz de «Aurantiol»,
-18b23b93-1173-596e-8e9d-e039d23d4673,Benzoic aldehyde (benzaldehyde),molecule,Bz,BAL,sí,raíz,iniciales de «Benzoic aldehyde»,
+18b23b93-1173-596e-8e9d-e039d23d4673,Benzoic aldehyde (benzaldehyde),molecule,Bz,BZA,sí,a mano,"benzaldehído (el usuario, 2026-12-18, revisión de moléculas)",
 ff5374f3-1b5c-5633-8db9-fbdeb7376aa1,Benzyl acetate,molecule,BA8,BEN·Ac,sí,éster,raíz del alcohol (Benzyl alcohol) + Ac (D3),
 db2a2d88-3efe-5eec-8fb5-82fe795e7a12,Benzyl alcohol,molecule,BAL,BEN,sí,raíz,raíz de «Benzyl»,
 757a3763-020e-5c29-93cc-3b1fb1393e62,Benzyl benzoate,molecule,BBd,BEN·Bz,sí,éster,raíz del alcohol (Benzyl alcohol) + Bz (D3),
 4e08728b-6ff8-51d7-a6b0-a4b132984a33,Benzyl salicylate,molecule,BES,BEN·Sa,sí,éster,raíz del alcohol (Benzyl alcohol) + Sa (D3),
 f499981b-c7ef-53c5-bc9f-20e24218a042,Beta ionone,molecule,βIo,βION,sí,isómero,β + raíz de «ionone» (R5),
-10f05920-6464-5cf4-9812-2af8e37fa73d,Beta-caryophyllene,molecule,βCa,βCRN,sí,isómero,β + raíz de «caryophyllene» (R5),revisar: la raíz habitual estaba cogida
+10f05920-6464-5cf4-9812-2af8e37fa73d,Beta-caryophyllene,molecule,βCa,βCRY,sí,a mano,"β + cariofileno (el usuario, 2026-12-18, revisión de moléculas)",
 65a35d9a-bdf1-5e10-9a6d-10d1f134cb62,Beta-pinene,molecule,βPi,βPIN,sí,isómero,β + raíz de «pinene» (R5),
 e9d1a6f5-8677-5c11-a5d6-fec95c4dd043,Boisambrene Forte,molecule,FC,BOI,sí,raíz,raíz de «Boisambrene Forte»,
 b6807b63-f726-5206-aa22-87163fc2b5de,Bornyl acetate,molecule,BOA,BOR·Ac,sí,éster,"raíz del alcohol (Dextro,laevo-borneol) + Ac (D3)",
@@ -111,8 +111,8 @@ f725817f-0da6-5578-a50c-a16c296f76ae,Green ether,molecule,PIE,GET,sí,raíz,inic
 33723535-9c39-549e-ac36-713ff979711c,Guaiacol,molecule,Gua,GUA,no,raíz,raíz de «Guaiacol»,
 a775bc0a-ac54-533c-9b3e-c767deb1417d,Habanolide,molecule,OEN,HAB,sí,raíz,raíz de «Habanolide»,
 6bc36ada-c555-51a6-bdb7-af0950d7adf5,Hedione,molecule,MD8,HED,sí,raíz,raíz de «Hedione»,
-a02cf405-03b2-522a-8f12-9b67f6fc4e0a,Helional,molecule,αMB,HEL,sí,raíz,raíz de «Helional»,
-6fa3d19a-60bb-59c1-8a40-430e25d4e197,Heliotropin,molecule,Pi3,HLN,sí,raíz,raíz de «Heliotropin»,revisar: la raíz habitual estaba cogida
+a02cf405-03b2-522a-8f12-9b67f6fc4e0a,Helional,molecule,αMB,HLN,sí,a mano,"HEL es de la heliotropina (el usuario, 2026-12-18, revisión de moléculas)",
+6fa3d19a-60bb-59c1-8a40-430e25d4e197,Heliotropin,molecule,Pi3,HEL,sí,a mano,"el clásico se queda HEL (el usuario, 2026-12-18, revisión de moléculas)",
 82d018be-8ddc-5d7a-91fa-c3160cc39cf5,Hercolyn DW (methyl hydrogenated rosinate),molecule,MES,HDW,sí,raíz,iniciales de «Hercolyn DW»,
 651a2c8b-6e89-52ae-9bab-adca78f3f8cd,Hexyl acetate,molecule,HA8,HEX·Ac,sí,éster,raíz del alcohol (Hexyl) + Ac (D3),
 c8e1f07d-735c-5a42-845c-5355af84c369,Hexyl benzoate,molecule,HBE,HEX·Bz,sí,éster,raíz del alcohol (Hexyl) + Bz (D3),
@@ -125,7 +125,7 @@ e212c9e2-cd71-530c-9dff-5098c0d3fa19,Iso E Super,molecule,OT,ISP,sí,raíz,inici
 1120f7cf-11c0-57f6-9de8-331bc4ac12a7,Isobutavan,molecule,VI,VAN·iBu,sí,a mano,éster: isobutirato de vainillina (D3),
 5ba9489c-e34e-5ef4-a6f2-d9ea79edc81b,Isobutyl acetate,molecule,IA2,IBU·Ac,sí,éster,raíz del alcohol (Isobutyl) + Ac (D3),
 3144dd0d-c122-5e48-beef-c5dffbe6cd65,Isobutylquinoline (IBQ),molecule,Bu4,IBQ,sí,sigla,sigla asentada (D6),
-811d294d-778b-5ab8-8bef-e6217220fa9f,Isolongifolene,molecule,Is3,ISO,sí,raíz,raíz de «Isolongifolene»,
+811d294d-778b-5ab8-8bef-e6217220fa9f,Isolongifolene,molecule,Is3,I·LON,sí,derivado,I + raíz de «longifolene» (D3),revisar: el padre no está en lo común
 960113a8-0768-5e7b-b89f-17bb42bb9549,Jasmal,molecule,AP,JAS,sí,raíz,raíz de «Jasmal»,
 48b108cc-011a-5fab-8700-bd972e0e6668,Jasmin lactone,molecule,TPP,JLC,sí,raíz,iniciales de «Jasmin lactone»,
 3d4629e8-cd57-51e9-9d33-3f7dcf8173e3,Javanol,molecule,CMT,JAV,sí,raíz,raíz de «Javanol»,
@@ -134,8 +134,8 @@ c8896fa6-8958-575e-bd2b-ec417fce3bd3,Kephalis,molecule,TEE,KEP,sí,raíz,raíz d
 172c0617-e5e4-5d8f-99d8-b88ef60cd01d,Levistamel,molecule,DPO,LEV,sí,raíz,raíz de «Levistamel»,
 94f580d8-f952-55f2-bc83-1e0108132235,Limonene,molecule,dlLi,LIM,sí,raíz,raíz de «Limonene»,
 aed7c3f9-5e0d-569c-8846-03505f675bb8,Linalool,molecule,Li,LIN,sí,raíz,raíz de «Linalool»,
-583b62ee-9507-5c67-bbf3-0b9d1d5b63cc,Linalyl acetate,molecule,LIA,LNL·Ac,sí,éster,raíz del alcohol (Linalyl) + Ac (D3),revisar: el alcohol no está en lo común
-1edbca6b-90e2-5dc2-8819-c5b201f8e5ab,Linalyl isobutyrate,molecule,LI,LNL·iBu,sí,éster,raíz del alcohol (Linalyl) + iBu (D3),revisar: el alcohol no está en lo común
+583b62ee-9507-5c67-bbf3-0b9d1d5b63cc,Linalyl acetate,molecule,LIA,LIN·Ac,sí,éster,raíz del alcohol (Linalool) + Ac (D3),
+1edbca6b-90e2-5dc2-8819-c5b201f8e5ab,Linalyl isobutyrate,molecule,LI,LIN·iBu,sí,éster,raíz del alcohol (Linalool) + iBu (D3),
 f27ddd72-0e08-5b24-9c62-09589aeffdf7,Luminide,molecule,,LUM,nueva,raíz,raíz de «Luminide»,
 f230705a-08bd-53a3-ab61-d4bcebc6d9ab,Magnolan,molecule,DTD,MAG,sí,raíz,raíz de «Magnolan»,
 2af343c4-8fcb-54b8-9686-55d59df82860,Manzanate,molecule,EM15,MAN,sí,raíz,raíz de «Manzanate»,
@@ -143,7 +143,7 @@ f230705a-08bd-53a3-ab61-d4bcebc6d9ab,Magnolan,molecule,DTD,MAG,sí,raíz,raíz d
 b258c5c2-ae73-5849-ae8b-426c01b8fc9b,Matcha Ketone,molecule,MN,MKT,sí,raíz,iniciales de «Matcha Ketone»,
 80cdabab-46a8-5844-b8a7-d55b2005a780,Mayol,molecule,ISC,MAY,sí,raíz,raíz de «Mayol»,
 5d5e6db1-3b93-550b-a1ca-785d1821cbf1,Melon heptenal,molecule,DH3,MHP,sí,raíz,iniciales de «Melon heptenal»,
-a4ff5fda-3038-5073-8059-0869f8500daa,meta-Cresol,molecule,Cr2,CRL,sí,raíz,raíz de «meta Cresol»,revisar: la raíz habitual estaba cogida
+a4ff5fda-3038-5073-8059-0869f8500daa,meta-Cresol,molecule,Cr2,mCRE,sí,a mano,"isómero meta, como las letras griegas (el usuario, 2026-12-18, revisión de moléculas)",
 79621969-354b-5249-8298-cb677885811c,Methyl anthranilate,molecule,MA16,MET·An,sí,éster,raíz del alcohol (Methyl) + An (D3),
 06a75c0a-7505-57f6-abfe-2548ad14cf73,Methyl cedryl ketone,molecule,ACC,M·CKT,sí,derivado,M + raíz de «cedryl ketone» (D3),revisar: el padre no está en lo común
 790c6acc-ef9a-5e2d-a209-e46177a4af35,Methyl cinnamate,molecule,MCI,MET·Ci,sí,éster,raíz del alcohol (Methyl) + Ci (D3),
@@ -161,13 +161,13 @@ b265dcbf-9666-581a-8715-ca9b288e4b60,Muscone,molecule,MC2,MUS,sí,raíz,raíz de
 ae1cab23-77cc-54c6-b509-3a1aed02a4ac,Natural coumarin,molecule,Cu,COU,sí,raíz,raíz de «Natural coumarin»,
 0bc1d71e-8cc7-5877-94b2-f67822d7c43b,Nerol,molecule,Nl,NER,sí,raíz,raíz de «Nerol»,
 12656464-6146-5331-b047-0d417813cf05,Nerolidol,molecule,NI,NRL,sí,raíz,raíz de «Nerolidol»,revisar: la raíz habitual estaba cogida
-93a692cc-1d14-5e88-9df7-b59b7a4ef958,Norlimbanol,molecule,TRH,NOR,sí,raíz,raíz de «Norlimbanol»,
+93a692cc-1d14-5e88-9df7-b59b7a4ef958,Norlimbanol,molecule,TRH,N·LML,sí,derivado,N + raíz de «limbanol» (D3),revisar: el padre no está en lo común
 2085cb6c-aa8c-5a21-be58-bfa4370d6753,Octanal,molecule,Oc6,OCT,sí,raíz,raíz de «Octanal»,
 05e2b376-cda5-5983-981c-79a1a1f23007,Operanide,molecule,IDH,OPE,sí,raíz,raíz de «Operanide»,
 f21f161d-c78b-5156-a45d-acdac1c23eed,Orionide,molecule,,ORI,nueva,raíz,raíz de «Orionide»,
 bbddd037-673c-5479-82bf-d1e2e060b652,Oxyoctaline formate,molecule,OF,OXY·Fo,sí,éster,raíz del alcohol (Oxyoctaline) + Fo (D3),revisar: el alcohol no está en lo común
 fe003f99-aa46-5e35-9642-0ef997ff03d2,Ozone propanal,molecule,αADE,OPR,sí,raíz,iniciales de «Ozone propanal»,
-a192269c-2933-5883-a243-63d37eefee8c,Para-cresol,molecule,Cr4,CRE,sí,raíz,raíz de «Para cresol»,
+a192269c-2933-5883-a243-63d37eefee8c,Para-cresol,molecule,Cr4,pCRE,sí,a mano,"isómero para, como las letras griegas (el usuario, 2026-12-18, revisión de moléculas)",
 938af120-bbee-5d76-a974-269d0b64decf,Paradisamide,molecule,BUE,PAR,sí,raíz,raíz de «Paradisamide»,
 269bdf87-b064-5833-822d-0abc7a861cb1,Phenethyl acetate,molecule,PA4,PEA·Ac,sí,éster,raíz del alcohol (Phenylethyl alcohol) + Ac (D3),
 fdda03d2-9c1b-5f4c-ba1d-51a018a13791,Phenylethyl alcohol,molecule,PA5,PEA,sí,sigla,sigla asentada (D6),
@@ -180,9 +180,9 @@ f8611ea1-022b-57ff-b63c-3261640023da,Raspberry ketone,molecule,HYB,RKT,sí,raíz
 e3577dfe-1f2c-5929-90c7-ee935c2b88d4,Rose Crystals,molecule,TPC,ROS,sí,raíz,raíz de «Rose Crystals»,
 ff37315b-9a1f-57c8-90e1-eb9d23911346,Rose oxide,molecule,TME,ROX,sí,raíz,iniciales de «Rose oxide»,
 5a5e618f-26d5-563c-b6c0-26b2c1f9a8cf,Safraleine,molecule,Te,SAF,sí,raíz,raíz de «Safraleine»,
-70233a8d-4d59-5eb7-9a2f-ea7540d20032,Sandalmysore Core,molecule,MTC,SCR,sí,raíz,iniciales de «Sandalmysore Core»,
-19f1ffa9-7611-58de-8240-96094dced222,Sandalore,molecule,TCMO,SNR,sí,raíz,raíz de «Sandalore»,revisar: la raíz habitual estaba cogida
-a3e5311d-c996-5aab-b475-8485dfa8e153,Sandela,molecule,THYC,SAN,sí,raíz,raíz de «Sandela»,
+70233a8d-4d59-5eb7-9a2f-ea7540d20032,Sandalmysore Core,molecule,MTC,SDM,sí,a mano,"SD de sándalo + M de Mysore (el usuario, 2026-12-18)",
+19f1ffa9-7611-58de-8240-96094dced222,Sandalore,molecule,TCMO,SDR,sí,a mano,"SD de sándalo + R (el usuario, 2026-12-18)",
+a3e5311d-c996-5aab-b475-8485dfa8e153,Sandela,molecule,THYC,SDE,sí,a mano,"SD de sándalo + E (el usuario, 2026-12-18)",
 c83db25c-7ab0-5890-a6fb-348251297e72,Scentolide,molecule,OXE,SCE,sí,raíz,raíz de «Scentolide»,
 9117c547-e554-55c3-8945-c6819995ff49,Stemone,molecule,MH4,STE,sí,raíz,raíz de «Stemone»,
 45003ce6-9ba5-5f5d-9423-660a0fbb408f,Strawberry glycidate 1,molecule,EM17,SGL,sí,raíz,iniciales de «Strawberry glycidate 1»,
@@ -190,15 +190,15 @@ c83db25c-7ab0-5890-a6fb-348251297e72,Scentolide,molecule,OXE,SCE,sí,raíz,raíz
 4ece6002-e4c3-5607-9b43-b9ee20965442,Styralyl Alcohol,molecule,αMAL,STL,sí,raíz,raíz de «Styralyl»,revisar: la raíz habitual estaba cogida
 e8953e5a-2b57-56cb-9969-0f5781555f43,Styrene,molecule,St,STY,sí,raíz,raíz de «Styrene»,
 baae0ff9-eb1b-59e5-9e4e-31f84686acdb,TEC,molecule,TEC,TEC,no,sigla,sigla asentada (D6),
-7a5180b3-47d2-529f-8e6b-d086aff90d56,Terpinolene,molecule,Te2,TRP,sí,raíz,raíz de «Terpinolene»,revisar: la raíz habitual estaba cogida
+7a5180b3-47d2-529f-8e6b-d086aff90d56,Terpinolene,molecule,Te2,TRN,sí,raíz,raíz de «Terpinolene»,revisar: la raíz habitual estaba cogida
 0247ccac-d36a-5448-ab5d-c4fadf0b3c40,Terpinyl acetate,molecule,TAI,TER·Ac,sí,éster,raíz del alcohol (Alpha-terpineol) + Ac (D3),
 e8146902-46ac-59a2-8513-18567b6a1e55,Thialdine,molecule,,THI,nueva,raíz,raíz de «Thialdine»,
 7f2906ae-e37c-58af-b4a5-250109cfded4,Thujopsene,molecule,,THU,nueva,raíz,raíz de «Thujopsene»,
 b4b76187-21a4-5788-b63e-d4726368ccaf,Tocopherol (vitamin E),molecule,,TOC,nueva,raíz,raíz de «Tocopherol»,
 3cbb601a-8536-50a0-a5ac-a329a99bd4ae,Tonalide,molecule,AHE,TON,sí,raíz,raíz de «Tonalide»,
-8192e4ad-5c6b-5f22-ae89-8ccccce29b4e,Triacetin,molecule,TRI,TRN,sí,raíz,raíz de «Triacetin»,revisar: la raíz habitual estaba cogida
+8192e4ad-5c6b-5f22-ae89-8ccccce29b4e,Triacetin,molecule,TRI,TRI,no,a mano,"el disolvente clásico se queda TRI (el usuario, 2026-12-18, revisión de moléculas)",
 c4731b26-37f7-5031-a829-b31302e1b8a3,Tricyclodecenyl isobutyrate,molecule,HY,TRC·iBu,sí,éster,raíz del alcohol (Tricyclodecenyl) + iBu (D3),revisar: el alcohol no está en lo común
-c4628e26-5ea7-5b6c-a27e-155d0e291645,Trimofix,molecule,AAA,TRI,sí,raíz,raíz de «Trimofix»,
+c4628e26-5ea7-5b6c-a27e-155d0e291645,Trimofix,molecule,AAA,TMX,sí,a mano,"TRI es de la triacetina (el usuario, 2026-12-18, revisión de moléculas)",
 409ece8e-4208-5c1a-ade7-f3d503aa6994,Trisamber,molecule,IFD,TRR,sí,raíz,raíz de «Trisamber»,revisar: la raíz habitual estaba cogida
 ee24132e-4024-5efc-8420-9558ecdc672f,Tropicalia,molecule,BH,TRO,sí,raíz,raíz de «Tropicalia»,
 97d5ae22-1d38-5e63-87e0-6ef0638cab4e,Ultravanil,molecule,EME,U·VAN,sí,derivado,U + raíz de Vanillin (D3),
@@ -304,8 +304,8 @@ e7022c37-0828-54b5-95ec-e6d483b980a8,"Camellia sinensis (leaves), CO2 extract",n
 f27a6a35-de9b-588b-b384-7379bdfc21ca,"Cananga odorata (flower, extra), essential oil",natural,,CNG·O,nueva,natural,planta «Cananga» + essential oil (O),
 ddeab04b-41c5-5627-8f23-edbad92faa4d,"Canarium lozonicum (resin), tincture",natural,,CNM·T,nueva,natural,planta «Canarium» + tincture (T),
 02963a0f-b65d-5319-b9b4-38686a2a16d2,"Canarium luzonicum (resin), essential oil",natural,,CLU·O,nueva,natural,planta «Canarium» + essential oil (O); otra especie (Canarium luzonicum),revisar: otra especie con el mismo nombre
-1eab5aba-17fe-579a-b1fc-a8ea5fa6f14f,"Carnation, absolute",natural,,CRT·A,nueva,natural,planta «Carnation» + absolute (A),
-7afd60b5-96ac-5a54-8abb-23b841ea1460,"Carrot seed, essential oil",natural,,CAO·O,nueva,natural,planta «Carrot» + essential oil (O),
+1eab5aba-17fe-579a-b1fc-a8ea5fa6f14f,"Carnation, absolute",natural,,CRN·A,nueva,natural,planta «Carnation» + absolute (A),
+7afd60b5-96ac-5a54-8abb-23b841ea1460,"Carrot seed, essential oil",natural,,CRT·O,nueva,natural,planta «Carrot» + essential oil (O),
 1a849ab2-d1ea-5593-9484-f947946be115,"Carum carvi (seed), essential oil",natural,,CAU·O,nueva,natural,planta «Carum» + essential oil (O),
 2218ca9d-8b96-5fd0-96f5-3e49463947e5,"Carum carvi (seeds), tincture",natural,,CAU·T,nueva,natural,planta «Carum» + tincture (T),
 99b9f7a2-0819-5b4c-9701-5bf9f254d3c8,"Cassia bark, essential oil",natural,,CCA·O,nueva,natural,planta «Cassia» + essential oil (O); otra especie (Cinnamomun cassia),revisar: otra especie con el mismo nombre
@@ -440,7 +440,7 @@ b19e0779-c35e-5327-afa1-957b49cf4fdc,"Leptospermum scoparium (leaf), essential o
 76d2be07-0147-5c77-949b-15fe6622815f,"Lime, essential oil",natural,,LMM·Oc,nueva,natural,planta «Lime» + essential oil (O) + parte «peel» (c),
 4a25d1b0-47e8-5dee-afc5-40cf241c8b14,"Liquidambar orientalis (resin), tincture",natural,,LIQ·T,nueva,natural,planta «Liquidambar» + tincture (T),
 531e5ee3-62cb-57ac-852d-c0309f6d4516,Litsea Cubeba,natural,LICO,LIT·O,sí,natural,planta «Litsea» + essential oil (O),
-996a8ba4-331c-5734-abe4-a999d24d34ed,"Lonicera caprifolium (flower), dilution",natural,,LON,nueva,natural,planta «Lonicera»,revisar: forma «dilution» sin letra
+996a8ba4-331c-5734-abe4-a999d24d34ed,"Lonicera caprifolium (flower), dilution",natural,,LNR,nueva,natural,planta «Lonicera»,revisar: forma «dilution» sin letra
 f6a74461-be76-53a8-a042-4895de59ee3f,"Lonicera periclymenum (flower), absolute",natural,,LPE·A,nueva,natural,planta «Lonicera» + absolute (A); otra especie (Lonicera periclymenum),revisar: otra especie con el mismo nombre
 d2b65939-0ec6-5fd5-a319-7709d17a53bf,"Lotus (white), absolute",natural,,LOT·A,nueva,natural,planta «Lotus» + absolute (A),
 2d4e16ce-92ef-5533-b84e-e436600e8596,"Mace, tincture",natural,,MAC·T,nueva,natural,planta «Mace» + tincture (T),
@@ -536,8 +536,8 @@ e062c3de-007a-5046-ab71-48b04dd711d9,"Rosemary (ct. camphor), essential oil",nat
 8f4751a2-719f-5f05-838e-988315000196,"Rue, essential oil",natural,,RUE·O,nueva,natural,planta «Rue» + essential oil (O),
 02a5ec6b-2419-50b8-b837-faabab6b3b5e,"Salvia apiana (leaf), tincture",natural,,SAP·T,nueva,natural,planta «Salvia» + tincture (T); otra especie (Salvia apiana),revisar: otra especie con el mismo nombre
 68c3cb33-18a7-5acf-8c22-99170def7d0f,Salvia Officinalis,natural,SDO,SAL·O,sí,natural,planta «Salvia» + essential oil (O),
-7cffc17c-700c-5108-946d-ab4567485aa1,"Sandalwood, essential oil",natural,,SND·O,nueva,natural,planta «Sandalwood» + essential oil (O),
-2550c0e7-3627-5881-8ed8-9e651cca4baa,"Sandalwood, tincture",natural,,SND·T,nueva,natural,planta «Sandalwood» + tincture (T),
+7cffc17c-700c-5108-946d-ab4567485aa1,"Sandalwood, essential oil",natural,,SAN·O,nueva,natural,planta «Sandalwood» + essential oil (O),
+2550c0e7-3627-5881-8ed8-9e651cca4baa,"Sandalwood, tincture",natural,,SAN·T,nueva,natural,planta «Sandalwood» + tincture (T),
 d4a638e4-0659-5281-8d07-1cc214eee667,"Santolina chamaecyparissus (leaf), tincture",natural,,SNN·T,nueva,natural,planta «Santolina» + tincture (T),
 e5c38e4b-97dc-5546-8828-9b4f44343adc,"Sapindus saponaria (fruit), tincture",natural,,SPS·T,nueva,natural,planta «Sapindus» + tincture (T),
 3e1179db-ece2-5cff-946e-d6182883117d,"Schinus terebinthifolia (fruit), tincture",natural,,SCH·T,nueva,natural,planta «Schinus» + tincture (T),
@@ -580,7 +580,7 @@ bd30c4f7-e2fd-5091-9fad-bd8e9fd565b6,"Tonka bean (seeds), commercial tincture",n
 a1e69d39-73c6-5f37-89e8-23e716252558,"Trigonella foenum (seeds), tincture",natural,,TRL·T,nueva,natural,planta «Trigonella» + tincture (T),
 679a574b-c882-55b0-8a66-8f1f8756a270,"Tuberose, absolute",natural,,TUB·A,nueva,natural,planta «Tuberose» + absolute (A),
 6fcbafea-051e-5956-8030-2c87dc7a7e33,"Turnera diffusa (leaf), tincture",natural,,TUR·T,nueva,natural,planta «Turnera» + tincture (T),
-20564952-279c-54b4-9f77-e85831d8a177,"Turpentine essential (resin), essential oil",natural,,TRT·O,nueva,natural,planta «Turpentine» + essential oil (O),
+20564952-279c-54b4-9f77-e85831d8a177,"Turpentine essential (resin), essential oil",natural,,TRP·O,nueva,natural,planta «Turpentine» + essential oil (O),
 2cff5cb8-69b9-5d83-bf49-4f25ea56fcd9,"Ulva lactuca (plant), tincture",natural,,ULV·T,nueva,natural,planta «Ulva» + tincture (T),
 36156b39-f6d2-5a02-9e72-8a1a08e21099,"Undaria pinnatifida (plant), tincture",natural,,UNR·T,nueva,natural,planta «Undaria» + tincture (T),
 f86c487f-936e-5b84-aa93-285ea86cc6fe,"Valerian rhizome, essential oil",natural,,VLN·O,nueva,natural,planta «Valerian» + essential oil (O),
