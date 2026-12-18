@@ -594,41 +594,12 @@
     background: var(--panel);
   }
 
-  .more {
-    position: relative;
-  }
-
-  .field-label .more {
-    margin-left: var(--space-6);
-  }
-
-  /* 24 px to point at (audit F-15), in the room of the label's line: the margins give the space back. */
-  .plus {
-    width: 24px;
-    height: 24px;
-    margin: calc(-1 * var(--space-4)) -3px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-control);
-  }
-
-  .more .menu-pop {
-    top: 20px;
-    left: 0;
-    width: 230px;
-  }
-
-  .results-switches {
+  .search-scope {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-14);
-    padding: var(--space-2) var(--space-8) var(--space-8);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid var(--line-soft);
+    gap: var(--space-4) var(--space-8);
     font-size: var(--text-sm);
-    cursor: default;
   }
 
   .switch {
@@ -740,14 +711,9 @@
     overflow-wrap: anywhere;
   }
 
-  /* The keys that choose, on their own line above the switches (audit F-04: it used to crowd the label). */
-  .results-switches {
-    flex-wrap: wrap;
-    row-gap: var(--space-4);
-  }
-
-  .results-switches .hint {
-    flex-basis: 100%;
+  .results > .hint {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-sm);
     color: var(--muted);
   }
 
@@ -794,7 +760,7 @@
 
   .results {
     position: absolute;
-    top: 70px;
+    top: 100%;
     left: 0;
     width: max(100%, min(640px, 80vw));
     z-index: 40;
@@ -3304,15 +3270,15 @@
     flex: none;
   }
 
-  /* The bar without labels over its fields (2026-12-10): the material, with its «+» beside it. */
   .material-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
   }
 
   .material-row .material-field {
-    flex: 1;
+    flex: 1 1 calc(5 * var(--size-target));
     min-width: 0;
   }
 
@@ -3741,22 +3707,13 @@
   display: contents;
 }
 
-/* The add bar's results (F-01): the switches above, then the listbox, which keeps the rows' look. */
+/* The add bar's results (F-01): the keyboard hint above, then the listbox, which keeps the rows' look. */
 .bench-root .results-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* The add bar's search (2026-11-14): which library it looks in, and Maese Lab's materials marked. */
 .bench-root .library-pills .pill {
-  min-height: 32px;
+  min-height: var(--space-32);
 }
-
-.bench-root .maese-pill {
-  border-color: var(--border-control);
-  background: var(--surface-chip);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-

@@ -103,6 +103,7 @@ export interface CatalogEntry {
   /** Named by its trade name when it has one (P38): that is what the user knows it by. */
   readonly material: Material;
   readonly group: CatalogGroup;
+  readonly supplierShop?: string | undefined;
   /** The material's short code, the user's or a provisional one. */
   readonly code: string;
   /**

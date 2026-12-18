@@ -21,7 +21,7 @@ import { tabAfterKey } from "../tabs";
 import { type Filters, type IfraState, keepOf, NO_FILTERS } from "./browse";
 import type { GlossaryData } from "../db/useGlossary";
 import { Button } from "../Button";
-import { maeseKeys } from "../db/maese";
+import { maeseKeys, supplierShop } from "../db/maese";
 import { Pill } from "../ui/Chip";
 
 /** Every material that passes the filters is shown: a few hundred tiles paint fast enough (measured 2026-10-27). */
@@ -102,7 +102,6 @@ export function Glossary({
   };
 
   const scales = useMemo(() => orbScalesOf(data.catalog), [data.catalog]);
-  // What comes from Maese Lab's catalogue, marked on its tile (2026-11-14).
   const maese = useMemo(() => maeseKeys(data.catalog.materials.values()), [data.catalog]);
   const rows = useMemo(() => {
     const keep = keepOf(filters, data.catalog.have, (id) => data.ifraStates.get(id)?.state ?? "no-data");
@@ -357,7 +356,6 @@ function Tile({
   onOpen: (id: string) => void;
   marking: boolean;
   mark: Mark;
-  /** From Maese Lab's catalogue (2026-11-14). */
   maese: boolean;
 }) {
   const t = texts.glossary;
@@ -370,10 +368,11 @@ function Tile({
   const family = familyOf(data.catalog, material);
   const strength = material.strength ?? base?.strength ?? null;
   const traits = [family ? texts.sheet.families[family] : null, strength ? t.orb.strength(texts.sheet.strengths[strength]) : null].filter((x) => x).join(" · ");
+  const shop = supplierShop(material);
   const detail =
     material.ownerId === null
       ? [material.form, material.house].filter((x) => x).join(" · ")
-      : ([material.supplier, material.product].filter((x) => x)[0] ?? texts.kinds[material.kind]);
+      : (material.product ?? texts.kinds[material.kind]);
   const content = (
     <>
       {/* The orb in its frame, the text beside it (V3-73: the letters over the orb of V3-72 are dropped). */}
@@ -398,10 +397,8 @@ function Tile({
           {texts.ifraState[state]}
         </span>
         {have && <span className="have-chip">{t.haveMark}</span>}
-        {maese && (
-          <span className="have-chip maese-chip" title={texts.glossary.maeseHelp}>
-            {texts.glossary.maese}
-          </span>
+        {shop ? <span className="have-chip" title={material.supplier ?? undefined}>{shop}</span> : maese && (
+          <span className="have-chip" title={texts.glossary.maeseHelp}>{texts.glossary.maese}</span>
         )}
         {material.status && material.status !== "in_use" && <span className="status-chip">{texts.sheet.statuses[material.status]}</span>}
       </span>
