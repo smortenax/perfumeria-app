@@ -52,7 +52,7 @@ import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
 import { poursAsTheyStand, undoOf } from "./undo";
-import { bandOf, ifraOfMaterial, pourKey, previewPour, type Pour } from "./usage-bar";
+import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
 import { MaterialOrb } from "../ui/orb/MaterialOrb";
@@ -864,7 +864,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             composition={view.composition}
             ifra={cardIfra}
             band={bandOf(cardMaterial ? entryByKey.get(cardMaterial.key)?.usage : undefined)}
-            draft={preview}
+            draft={preview} productFactor={view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null}
             data={ifra}
             onOpenSheet={cardMaterial && props.onOpenMaterial && entryByKey.has(cardMaterial.key) ? () => props.onOpenMaterial!(cardMaterial.key) : undefined}
           />

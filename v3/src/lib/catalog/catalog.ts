@@ -69,8 +69,15 @@ export interface MaterialFamily {
  */
 export interface UsageData {
   readonly min?: Ratio;
+  /** The figure a source gives as typical, when it gives one: a tick inside the band (V3-133). */
+  readonly typical?: Ratio;
   readonly max?: Ratio;
   readonly ceiling?: Ratio;
+  /**
+   * What its percentages are of (V3-133): the concentrate, the finished product, or undeclared.
+   * Missing is the concentrate, as the v2 glossary gives it.
+   */
+  readonly basis?: "concentrate" | "finished_product" | "undeclared";
   readonly consensus: "consenso" | "recomendacion" | "techo";
   readonly sources: string;
   /** Where the ceiling comes from, when there is one. */

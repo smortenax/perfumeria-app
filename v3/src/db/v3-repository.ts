@@ -46,6 +46,8 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
       ? {
           ...(dose.min ? { min: dose.min } : {}),
           ...(dose.max ? { max: dose.max } : dose.typical ? { max: dose.typical } : {}),
+          ...(dose.typical && dose.max ? { typical: dose.typical } : {}),
+          basis: dose.basis,
           consensus: dose.authority === "consensus" ? "consenso" : "recomendacion",
           sources: dose.source,
         }
