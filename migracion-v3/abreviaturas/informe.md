@@ -255,7 +255,7 @@
 | Auranone | — | **AUA** | raíz de «Auranone» | revisar: la raíz habitual estaba cogida |
 | Avalone | — | **AVA** | raíz de «Avalone» |  |
 | Black Agar 296985 | — | **BAG** | raíz de «Black Agar 296985» |  |
-| Cassis Base 345 B | — | **XXX** | sin raíz libre | revisar: sin raíz libre |
+| Cassis Base 345 B | — | **CSI** | raíz de «Cassis Base 345 B» | revisar: la raíz habitual estaba cogida |
 | Civette Synthetic | — | **CVT** | raíz de «Civette Synthetic» | revisar: la raíz habitual estaba cogida |
 | Clearwood | — | **CLE** | raíz de «Clearwood» |  |
 | Cuir 17500 (Synarome) | — | **CUI** | raíz de «Cuir 17500» |  |

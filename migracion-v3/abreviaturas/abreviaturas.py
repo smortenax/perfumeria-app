@@ -76,6 +76,8 @@ def root_candidates(name):
         for i in range(len(dedup)):
             for j in range(i + 1, len(dedup)): out.append(w[0] + dedup[i] + dedup[j])
     for c in w[3:]: out.append(w[:2] + c)
+    for i in range(1, len(w)):
+        for j in range(i + 1, len(w)): out.append(w[0] + w[i] + w[j])
     return [o for i, o in enumerate(out) if len(o) == 3 and o not in out[:i]]
 
 def norm(code): return code.replace('·', '').lower()
