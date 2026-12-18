@@ -14,15 +14,19 @@ describe("the add bar's libraries (2026-11-14)", () => {
     expect(inMyLibrary(entry("other", "base"), undefined)).toBe(false);
   });
 
-  it("marks Maese Lab's materials by their sources, notes or supplier, and your versions of them", () => {
-    const m = (id: string, extra: object = {}) => ({ id, basedOnId: null, sources: null, notes: null, supplier: null, ...extra });
+  it("keeps catalogue citations on commons and marks user materials only by supplier or house", () => {
+    const m = (id: string, extra: object = {}) => ({ id, ownerId: null, house: null, basedOnId: null, sources: null, notes: null, supplier: null, ...extra });
     const keys = maeseKeys([
       m("cardamom-co2", { sources: "Name: Maese Lab, https://maeselab.com/cardamomo-co2/" }),
       m("celestolide", { notes: "Added on 2026-11-06 (batch 47), from Maese Lab's sheet" }),
-      m("mine", { basedOnId: "cardamom-co2" }),
-      m("bought", { supplier: "Maese Lab" }),
+      m("ambroxan", { sources: "Maese Lab" }),
+      m("my-ambroxan", { ownerId: "me", basedOnId: "ambroxan", supplier: "Perfumiarz" }),
+      m("bought", { ownerId: "me", supplier: "Maese Lab" }),
+      m("reduction", { ownerId: "me", house: "Maese Lab" }),
+      m("note", { ownerId: "me", notes: "Compare with maese" }),
+      m("citation", { ownerId: "me", sources: "Maese Lab" }),
       m("hedione", { sources: "TGSC" }),
     ]);
-    expect([...keys].sort()).toEqual(["bought", "cardamom-co2", "celestolide", "mine"]);
+    expect([...keys].sort()).toEqual(["ambroxan", "bought", "cardamom-co2", "celestolide", "reduction"]);
   });
 });

@@ -1,12 +1,18 @@
+import type { CatalogMaterial } from "./catalog";
+
 /**
- * The materials from Maese Lab's catalogue (2026-11-14), by what their data says: a common whose sources or
- * notes cite Maese Lab, or one of yours bought there; your version of such a common too.
+ * Mark user materials only by their own supplier or house, never by their common.
+ * For common glossary entries, keep catalogue matches from sources, notes or supplier.
  */
 export function maeseKeys(
-  materials: Iterable<{ readonly id: string; readonly basedOnId: string | null; readonly sources: string | null; readonly notes: string | null; readonly supplier: string | null }>,
+  materials: Iterable<Pick<CatalogMaterial, "id" | "ownerId" | "supplier" | "house" | "sources" | "notes">>,
 ): Set<string> {
-  const list = [...materials];
-  const says = (m: (typeof list)[number]) => /maese/i.test(`${m.sources ?? ""} ${m.notes ?? ""} ${m.supplier ?? ""}`);
-  const direct = new Set(list.filter(says).map((m) => m.id));
-  return new Set(list.filter((m) => direct.has(m.id) || (m.basedOnId !== null && direct.has(m.basedOnId))).map((m) => m.id));
+  const keys = new Set<string>();
+  for (const m of materials) {
+    const matches = m.ownerId === null
+      ? /maese/i.test(`${m.sources ?? ""} ${m.notes ?? ""} ${m.supplier ?? ""}`)
+      : /\bmaese\b/i.test(m.supplier ?? "") || /^maese lab$/i.test(m.house?.trim() ?? "");
+    if (matches) keys.add(m.id);
+  }
+  return keys;
 }
