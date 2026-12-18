@@ -2464,6 +2464,9 @@ detrás». Planteamiento, auditoría y reglas: `docs-v3/tareas/2026-12-18-abrevi
   (`JAVol`, `CALon`, `HABid`, y `ROSox` para los óxidos; el usuario: «ojo también a los óxidos»); lo sintético que imita un
   natural, su raíz + `·SY` (`CST·SY`; el usuario: «CST me gusta para Castorio»); raíces vetadas CAS, CTM y CUM (el usuario:
   «Cash suena raro de narices»), y Cashmeran `CSH` («es como Kashmir»).
+- **El glosario (2026-12-18):** el mismo generador después de lo común; terpenos `Tp`, oleorresina `OR`, destilado `D`,
+  goma `G` (el usuario: «Tp, OR, D, G»); procesos en minúscula tras el tipo, `LAV·Or`, `LEM·Odt`, `LEM·O5x` (el usuario:
+  «Sí, así»); variedad u origen tras la raíz y parte tras el tipo, `ORAb·Afl`, `CEDa·O` (el usuario: «Como N1 y D5»).
 - **(Propuesta de la sesión, en el planteamiento)** únicas sin distinguir mayúsculas; dos nombres parecidos conservan la letra
   que los distingue (Muscone `MSK`, Muscenone `MSN`); largo máximo 6 caracteres con modificadores; una vez dada, no cambia
   salvo por tanda.

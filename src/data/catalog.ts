@@ -207,16 +207,17 @@ function nearest(query: string, text: string): number {
 }
 
 /**
- * The diluents of the app: a code unique in the glossary, the icon (the sigla the
+ * The diluents of the app: a code unique in the glossary (with «d»: since V3-132 the glossary row of the same
+ * material has the plain sigla), the icon (the sigla the
  * trade knows them by), CAS, and the names they are searched by.
  */
 const DILUENT_DATA: ReadonlyArray<readonly [keyof typeof DILUENTS, string, string, string, string[]]> = [
-  ["dpg", "DPG", "DPG", "25265-71-8", ["Dipropilenglicol", "Dipropylene glycol"]],
-  ["alcohol", "EtOH", "EtOH", "64-17-5", ["Etanol", "Ethanol"]],
-  ["ipm", "IPM", "IPM", "110-27-0", ["Miristato de isopropilo", "Isopropyl myristate"]],
+  ["dpg", "DPGd", "DPG", "25265-71-8", ["Dipropilenglicol", "Dipropylene glycol"]],
+  ["alcohol", "EtOHd", "EtOH", "64-17-5", ["Etanol", "Ethanol"]],
+  ["ipm", "IPMd", "IPM", "110-27-0", ["Miristato de isopropilo", "Isopropyl myristate"]],
   ["dep", "DEPd", "DEP", "84-66-2", ["Ftalato de dietilo", "Diethyl phthalate"]],
-  ["tec", "TEC", "TEC", "77-93-0", ["Citrato de trietilo", "Triethyl citrate"]],
-  ["triacetina", "TRI", "TRI", "102-76-1", ["Triacetina", "Triacetin"]],
+  ["tec", "TECd", "TEC", "77-93-0", ["Citrato de trietilo", "Triethyl citrate"]],
+  ["triacetina", "TRId", "TRI", "102-76-1", ["Triacetina", "Triacetin"]],
   ["bb", "BBd", "BB", "120-51-4", ["Benzoato de bencilo", "Benzyl benzoate"]],
 ];
 

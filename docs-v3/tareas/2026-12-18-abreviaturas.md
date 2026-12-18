@@ -160,10 +160,30 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
       es el mismo material que otro común y debería ser un frasco suyo (V3-112). Es una pregunta de datos, no de
       abreviaturas; la abreviatura ya es la de su identidad.
 
+### El glosario (el usuario, 2026-12-18)
+
+El mismo generador, con `--glosario`, después de lo común, que no cede nada. Una fila del glosario con el CAS de una
+molécula común (o de un natural común, si ese CAS es solo suyo), o con su mismo nombre, toma su código; una sola fila por
+común, porque el catálogo exige códigos únicos. El resto, por las reglas, con el nombre comercial si lo tiene (D1).
+
+- [x] **G1. Formas nuevas de los naturales:** terpenos **Tp** (`LEM·Tp`), oleorresina **OR**, destilado **D**, goma o
+      resina en bruto **G**. El usuario: «Tp, OR, D, G (Recomendado)».
+- [x] **G2. Lo que se le hace a un aceite, en minúscula tras el tipo:** rectificado `r` (`LAV·Or`), desterpenado `dt`
+      (`LEM·Odt`), concentrado `5x`/`10x`, destilado `ds`, prensado `pr`, lavado `lv`, bajo en `b` + lo que baja
+      (`PAT·Obfe`, `LAV·Obc`), acetilado `ac`, oxidado `ox`, epoxidado `ep`. El usuario: «Sí, así (Recomendado)».
+- [x] **G3. Variedad u origen en minúscula tras la raíz; la parte tras el tipo:** naranja amarga `ORAb`, cedro de Atlas
+      `CEDa·O`, de China `CEDc·O`, del Himalaya `CEDh·O`; flor `ORAb·Afl`, hoja `ORA·Ah`. El usuario: «Como N1 y D5».
+- **Resultado:** 4347 del glosario, ninguna repetida; 247 vienen de lo común. Unas 300 llevan número porque chocan
+  (sinónimos del FIG, isómeros de posición, nombres químicos raros).
+- **Cómo entra:** lo aprobado va a `datos/glosario/origen/abreviaturas-v3.csv`, que `scripts/generar_glosario.py` aplica
+  sobre los códigos v1 (`codigo_origen` = `sistema-v3`). El glosario no está en `v3/datos/` y la v3 no lo lee: no publica.
+  En el catálogo de la v1, los disolventes pasan a `DPGd`, `EtOHd`, `IPMd`, `TECd`, `TRId` (como ya eran `DEPd`, `BBd`).
+
 ## 7. Después de decidir
 
 1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada
    código y marca las dudas (131). Salida: `propuesta-comunes.csv` e `informe.md`, por bloques (moléculas, bases, naturales).
    **Sigue:** la revisas por bloques; lo que corrijas entra en `MANUAL` o `RAIZ_FIJA` del script, no a mano en el CSV.
 2. [x] Tanda 92 con lo aprobado (2026-12-18, el usuario: «Apruebo la tanda 92»): 608 cambios en los 609 comunes; `aprobar.ts`; se publica al fusionar la PR #158.
-3. Llevar el generador al control de altas y al glosario.
+3. [x] El glosario (2026-12-18, G1-G3). **Sigue:** el control de altas (tarea F) y la hoja maestra, que hoy solo toma la
+   abreviatura de la app: puede tomar la del glosario por CAS para lo que aún no está dado de alta.
