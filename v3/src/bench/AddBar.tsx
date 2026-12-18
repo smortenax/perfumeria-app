@@ -26,7 +26,7 @@ import {
   type DiluentId,
   type MaterialPrefs,
 } from "./prefs";
-import { proposedWeighing } from "./assumptions";
+import { defaultPour, padBottle } from "./padCriteria";
 import { dilutionText, initials } from "./format";
 import { MaterialChip } from "../ui/FamilyIcon";
 import { newId } from "./state";
@@ -293,8 +293,8 @@ export function AddBar(props: {
   /** What a row stands for now: a plant's row, the option its chip is on. */
   const onChip = (r: Result): Result => (r.kind === "material" && r.plant ? r.plant.options[chips[r.plant.key] ?? r.plant.at] : r);
 
-  const select = (material: Material) => {
-    const p = prefsOf(material.key);
+  const select = (material: Material, preferred?: string | null) => {
+    const { prefs: p, weighing, percent: proposed } = defaultPour(material, entryOf.get(material.key));
     setGoal(null);
     setSelected(material);
     setQuery(material.name);
@@ -303,10 +303,8 @@ export function AddBar(props: {
     setError(null);
     setPrefs(p);
     // What the user chose last wins; without it, the product says what it is weighed at (D12), and the bar says it assumed it.
-    const weighing = proposedWeighing(entryOf.get(material.key), material.solvent, p.last !== undefined);
     setAssumed(weighing ?? null);
     // A solvent goes pure; so does a formula the first time, since it already carries its diluent (§3.6).
-    const proposed = material.solvent ? "100" : (weighing?.percent ?? p.last?.percent ?? (material.kind === "formula" ? "100" : percentOptions(p)[0]));
     setPercent(proposed);
     setLastPercent(isPure(proposed) ? (percentOptions(p).find((x) => !isPure(x)) ?? "10") : proposed);
     setDiluent(weighing?.diluent || (p.last?.diluent ?? diluentOptions(p)[0]));
@@ -316,7 +314,10 @@ export function AddBar(props: {
     setExtras([]);
     // The bottle you weighed last of it, while you have it (2026-12-10); if none, what came made pours from its factory bottle (V3-112).
     const mine = props.bottles?.(material.key) ?? [];
-    useBottle(mine.find((b) => b.id === props.lastBottle?.(material.key)) ?? mine.find((b) => b.factory) ?? null);
+    const last = props.lastBottle?.(material.key);
+    useBottle(padBottle(mine, preferred ?? undefined, last) ?? null);
+    // Only the popup waits for a new bottle. A direct selection keeps focus on quantity.
+    pendingBottle.current = null;
     setOtherOpen(null);
     props.onSelect?.(material);
   };
@@ -361,8 +362,7 @@ export function AddBar(props: {
       newBottleRef.current?.focus();
     },
     select(material: Material, from) {
-      select(material);
-      if (from?.bottle) pendingBottle.current = from.bottle;
+      select(material, from?.bottle);
       setGoal(from?.goalMg ?? null);
       quantityRef.current?.focus();
     },

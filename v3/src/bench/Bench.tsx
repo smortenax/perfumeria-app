@@ -19,7 +19,7 @@ import { BottleFrame } from "./Bottle";
 import { OdourMapPlaceholder, RepartoCard } from "./Charts";
 import { EvaporationCard } from "./EvaporationCard";
 import { AgainstPlanCard, PlanSteps, usePlanOnBench } from "../planner/AgainstPlanCard";
-import { AddTabs } from "./AddTabs";
+import { AddTabs, MaterialPad } from "./AddTabs";
 import { pourOf } from "./plan-pour";
 import { continueInNewFormula } from "../db/continue";
 import { evaporation } from "./evaporation";
@@ -277,6 +277,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const [notice, setNotice] = useState<string | null>(null);
   // Using the recipe writes down what you do not have on the shopping list, and says so with Undo (V3-79).
   const [shoppingNote, setShoppingNote] = useState<{ text: string; ids: string[] } | null>(null);
+  const showAdd = useRef<() => void>(null);
   const addBar = useRef<AddBarHandle>(null);
   const narrow = useMediaQuery(NARROW);
   const [weighOpen, setWeighOpen] = useState(false);
@@ -711,9 +712,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
   return (
     <div className="bench">
-      {/* The bench as one page that scrolls (V3-73): the head, the bottle and its grams, the add bar
-          with what the chosen material carries under it, the composition beside the charts, and the
-          history docked at the bottom. */}
+      {/* The history stays docked at the bottom. */}
       <header className="formula-head">
         <button
           type="button"
@@ -832,7 +831,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       {!narrow && (<>{figures}{weighFold}</>)}
 
-      <AddTabs all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} plan={
+      <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} plan={
         <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
       <AddBar
         ref={addBar}
@@ -875,6 +874,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       <FailureNote message={view.error && `${texts.bench.computeError}: ${view.error}`} />
 
       <div className="bench-grid">
+        <MaterialPad local={local} data={props.data} adds={adds} entries={entryByKey}
+          known={known} orbOf={orbOf(50)} selected={cardMaterial} last={lastBottles} bar={addBar} showAdd={showAdd} />
         <div className="bench-col">
           <CompositionCard
             composition={view.composition}
@@ -895,7 +896,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           />
           <IfraPanel report={view.report} empty={empty} {...(ifraBase ? { base: ifraBase } : {})} onBase={setChosenBase} specifications={specifications} assumptions={assumptions} />
         </div>
-        {/* The side holds the verdict and the charts only (V3-73), with room for the odour map. */}
         <aside className="side">
           <IfraSummary report={view.report} empty={empty} {...(ifraBase ? { base: ifraBase } : {})} />
           <SummaryCard summary={summary} />

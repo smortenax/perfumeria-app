@@ -1,6 +1,10 @@
 import { roundedNumber } from "../format/numbers";
 /** The interface's texts, in English, the app's one standard language (V3-71; CLAUDE.md: the interface reads them from here). */
 export const texts = {
+  shortcuts: {
+    pinned: "Pinned", formula: "In this formula", frequent: "Most used", recent: "Recently made",
+    more: "More", less: "Less", pin: "Pin", unpin: "Unpin", hint: "Select a material in Add to pin it here.",
+  },
   app: {
     name: "Perfumery",
     version: "v3",

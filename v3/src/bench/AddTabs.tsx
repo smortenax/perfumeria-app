@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, type Ref, useImperativeHandle, useEffect, useState } from "react";
 import { texts } from "../i18n/en";
 import "./add-tabs.css";
 
@@ -9,13 +9,14 @@ const t = texts.planQueue;
  * material) and «Plan» (its steps, «3 of 5 weighed»). Without a plan there is only the add bar. Both stay mounted, so
  * what you were writing in one is there when you come back. It opens on the plan while something in it is left to weigh.
  */
-export function AddTabs(props: { readonly plan: ReactNode; readonly done: number; readonly all: number; readonly children: ReactNode }) {
+export function AddTabs(props: { readonly ref?: Ref<() => void>; readonly plan: ReactNode; readonly done: number; readonly all: number; readonly children: ReactNode }) {
   const pending = props.all > props.done;
   const [tab, setTab] = useState<"add" | "plan" | null>(null);
   useEffect(() => {
     if (tab === null && props.all > 0) setTab(pending ? "plan" : "add");
     if (tab === "plan" && !pending) setTab("add");
   }, [tab, pending, props.all]);
+  useImperativeHandle(props.ref, () => () => setTab("add"), []);
   if (props.all === 0) return <>{props.children}</>;
   const shown = tab ?? (pending ? "plan" : "add");
   return (
@@ -39,3 +40,5 @@ export function AddTabs(props: { readonly plan: ReactNode; readonly done: number
     </div>
   );
 }
+
+export { MaterialPad } from "./MaterialPad";
