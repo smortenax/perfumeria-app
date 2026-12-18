@@ -2505,3 +2505,21 @@ miligramos de un acorde que de repente me van a mover unos límites, pues estar�
   se pasa al concentrado con los lotes de la fórmula (× producto / materia aromática, en la base de la lectura IFRA); sin
   materia aromática en el frasco no se puede, y se dice. El que no declara su base se dibuja como del concentrado, y se dice.
   De `material_doses.csv`: 371 + 54 filas del concentrado, 34 del producto final, 147 sin declarar.
+
+## V3-134 · La composición, más compacta, con un arco de uso por material (pedida por el usuario el 2026-12-18; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-18): «la barra de composición es muy larga … hay mucho espacio vacío y pues tienes como que hacer
+scroll»; «poner una parte nueva que lo que te diga sea en una forma de rueda … donde cae el uso del material versus su uso
+habitual»; «Solo scrolleando puedes ver si tienes un material muy por encima de lo normal». Sobre la forma: «un círculo …
+pero que tenga los tramos dibujados para saber en qué parte del tramo estás»; «un semicírculo cuadra mejor, porque el
+círculo entero parece que es que tengas que completarlo»; «o incluso un círculo de 120 grados»; «todo es horizontal, como
+que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero que sea información importante». La base:
+«la decisión la tomamos como materia aromática»; y el arco del esbozo: «el gráfico podemos dejar este mismo de momento».
+
+- **La fila, compacta:** nombre y barra de cantidad más corta; mg y % a su lado; el conmutador de vista y «By note» encima de las cifras.
+- **El arco (~140°)**, con los tramos de la barra de uso (V3-133): traza, uso habitual, acento fuerte, pasado el límite (rojo);
+  una aguja donde cae el material, en la misma escala logarítmica. Sin dato de uso, gris punteado.
+- **Base: la materia aromática**, la de la barra de uso; el arco no cambia con el conmutador aromatic / bottle / parts.
+- **Pendiente:** los materiales cuyo IFRA viene por constituyentes (el usuario: «eso ya se mira, se propone ahora cómo hacerlo»).
+- **Lo escribe Codex** (el usuario: «Deja esta tarea pendiente para que la haga Codex … y luego ya la auditaremos»). Brief:
+  `tareas/2026-12-18-arco-uso.md`.
