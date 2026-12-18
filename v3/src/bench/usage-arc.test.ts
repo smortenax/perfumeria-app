@@ -12,8 +12,9 @@ import { ARC, arcOf, arcPath, arcsOf, pointAt } from "./usage-arc";
 import { boundsOf, type MaterialIfra, type UsageBand } from "./usage-bar";
 import { UsageArc } from "./UsageArc";
 
-// The usage arc of the composition (V3-134). Positions are those of the card's strip, on a log
-// scale from 0,001 % (0) to 100 % (1): a decade is a fifth, so 1 % sits at 3/5 and 10 % at 4/5.
+// The usage arc of the composition (V3-134), scaled on each material's usual use (V3-135): the
+// left third is two decades below its minimum, the middle third its minimum to its maximum, the
+// right third its maximum to ten times it. Without a usual use, the card's strip (0,001 % to 100 %).
 
 const pct = (n: number, d = 100) => Ratio.of(n, d);
 const band: UsageBand = { min: pct(1, 1000), typical: pct(1), max: pct(10), fuente: "test" };
@@ -53,11 +54,14 @@ describe("the arc of a material (V3-134)", () => {
     const arc = arcOf(pct(4, 100), boundsOf(band, limited(pct(50)), null));
     expect(arc.segments.map((s) => s.zone)).toEqual(["trace", "usual", "accent", "over"]);
     expect(arc.segments[0].from).toBe(0);
-    expect(arc.segments[1].from).toBeCloseTo(2 / 5, 9); // 0,1 %
-    expect(arc.segments[2].from).toBeCloseTo(4 / 5, 9); // 10 %
+    expect(arc.segments[1].from).toBeCloseTo(1 / 3, 9); // the minimum, 0,1 %
+    expect(arc.segments[2].from).toBeCloseTo(2 / 3, 9); // the maximum, 10 %
+    // The limit, 50 %, is five times the maximum: log10(5) of the decade past it.
+    expect(arc.segments[3].from).toBeCloseTo(2 / 3 + Math.log10(5) / 3, 6);
     expect(arc.segments[3].to).toBe(1);
     expect(arc.zone).toBe("usual");
-    expect(arc.needle).toBeCloseTo((Math.log10(0.04) + 5) / 5, 6);
+    // 4 % in a usual use of 0,1 % to 10 % (two decades): log10(40) / 2 of the middle third.
+    expect(arc.needle).toBeCloseTo(1 / 3 + Math.log10(40) / 2 / 3, 6);
     expect(arc.typical).not.toBeNull();
     expect(arc.noData).toBe(false);
     expect(arc.label).toBe("Usual use · 4.00 % (usual 0.100 % – 10.00 %) · limit 50.00 %");
@@ -133,7 +137,9 @@ describe("the arcs of a composition", () => {
     const arcs = arcsOf(formula, data, composition, report, (key) => usage.get(key));
     expect([...arcs.keys()].sort()).toEqual([coumarin.key, neutral.key, tincture.key].sort());
     // Aromatic matter: 0,01 g + 0,99 g + a tenth of 1 g = 1,1 g; coumarin is 0,01 / 1,1 of it.
-    expect(arcs.get(coumarin.key)?.needle).toBeCloseTo((Math.log10(0.01 / 1.1) + 5) / 5, 6);
+    // Coumarin is inside its usual 0,1 % to 10 %: log10(0,909 % / 0,1 %) / 2 of the middle third.
+    expect(arcs.get(coumarin.key)?.needle).toBeCloseTo(1 / 3 + Math.log10(0.01 / 1.1 / 0.001) / 2 / 3, 6);
+    // The tincture has no usual use: its needle stays on the card's strip, 0,1 / 1,1 of it.
     expect(arcs.get(tincture.key)?.needle).toBeCloseTo((Math.log10(0.1 / 1.1) + 5) / 5, 6);
     expect(arcs.get(coumarin.key)?.zone).toBe("usual");
     expect(arcs.get(neutral.key)?.noData).toBe(true);
@@ -239,5 +245,36 @@ describe("without a usual use the arc is grey and dotted, whatever the limit (Co
   });
   it("past the limit, the words still say it", () => {
     expect(arcOf(pct(70), boundsOf(undefined, limited(pct(50)), null)).label.startsWith("Past the limit · 70.00 %")).toBe(true);
+  });
+});
+
+describe("every arc reads the same way, whatever the material's usual use (the user, 2026-12-18; V3-135)", () => {
+  // The user's bench: Veraspice at 16,4 % with a usual use up to 1 %; Hedione at 8,96 % with 1 % to 30 %.
+  const veraspice = arcOf(pct(16_422, 100_000), boundsOf({ max: pct(1), fuente: "Perfumers Apprentice", basis: "undeclared" }, null, null));
+  const hedione = arcOf(pct(8_955, 100_000), boundsOf({ min: pct(1), max: pct(30), fuente: "test" }, null, null));
+
+  it("sixteen times the usual maximum sits at the end of the arc; inside the usual use, in the middle third", () => {
+    expect(veraspice.zone).toBe("accent");
+    expect(veraspice.needle).toBe(1);
+    expect(hedione.zone).toBe("usual");
+    expect(hedione.needle).toBeGreaterThan(1 / 3);
+    expect(hedione.needle).toBeLessThan(2 / 3);
+  });
+
+  it("the zones take the same thirds for every material", () => {
+    const thirds = (a: typeof hedione) => a.segments.map((s) => [s.zone, Math.round(s.from * 1e6) / 1e6, Math.round(s.to * 1e6) / 1e6]);
+    expect(thirds(hedione)).toEqual([["trace", 0, 0.333333], ["usual", 0.333333, 0.666667], ["accent", 0.666667, 1]]);
+    // Without a minimum, the usual use starts at the left end.
+    expect(thirds(veraspice)).toEqual([["usual", 0, 0.666667], ["accent", 0.666667, 1]]);
+  });
+
+  it("the words say how far past the usual maximum", () => {
+    expect(veraspice.label).toContain("16× the usual maximum");
+    expect(hedione.label).not.toContain("the usual maximum");
+  });
+
+  it("a limit under the maximum cuts the usual use", () => {
+    const arc = arcOf(pct(4), boundsOf({ min: pct(1), max: pct(10), fuente: "test" }, limited(pct(5)), null));
+    expect(arc.segments.map((s) => s.zone)).toEqual(["trace", "usual", "over"]);
   });
 });

@@ -568,6 +568,8 @@ export const texts = {
       nothing: "no aromatic matter yet",
       band: (low: string, high: string) => `usual ${low} – ${high}`,
       bandUpTo: (high: string) => `usual up to ${high}`,
+      /** How far past the usual maximum (V3-135): «16× the usual maximum». */
+      times: (n: string) => `${n}× the usual maximum`,
       limit: (value: string) => `limit ${value}`,
       limitUnknown: "limit unknown",
       /** As the material card says it (`materialCard.partialCap`). */
