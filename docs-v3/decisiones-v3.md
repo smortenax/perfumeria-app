@@ -2555,9 +2555,9 @@ y ahora no hace falta gastar recursos en hacer».
 - **Disposición:** botonera ~25 % a la izquierda; composición ~45 %, un 25 % más grande y centrada; a la derecha IFRA,
   resumen y distribución. El detalle de IFRA no cambia.
 - **Criterios (lista abierta):** fijados; en esta fórmula, el último primero; los más usados; frascos recientes.
-- **Botones:** cuadrados, 3 por fila, estilo del historial, orbe de fondo al 30–40 % como mucho, abreviatura arriba y
+- **Botones:** cuadrados y pequeños, de lado la altura de una fila de la composición (unos 6 por fila; el usuario, después: «la gracia es que de que sean botones es que caben muchos más»), estilo del historial, orbe de fondo al 30–40 % como mucho, abreviatura arriba y
   nombre real debajo. Un toque lo lleva a la barra de añadir con el último frasco usado y el foco en la cantidad.
-- Lo que no está en las frases (orden de los grupos, 8 por grupo, el toque, el apilado en móvil) es propuesta de la sesión,
+- Lo que no está en las frases (orden de los grupos, cuántos por grupo, el toque, el apilado en móvil) es propuesta de la sesión,
   aceptada por el usuario con «me parece bien así».
 - Plan: `tareas/2026-12-18-banco-botonera.md`. Sin implementar.
 

@@ -30,16 +30,21 @@ en un solo archivo de configuración, fácil de ampliar o reordenar. Para empeza
 3. **Los más usados** en todas sus fórmulas.
 4. **Frascos hechos hace poco.**
 
-Un material sale una sola vez, en el primer grupo que le toque. Unos 8 botones por grupo y luego «más».
+Un material sale una sola vez, en el primer grupo que le toque. Por grupo, las filas que quepan (unas dos) y luego «más».
 
 ## 3. Los botones
 
-- **Cuadrados, 3 por fila**, con el mismo estilo que las tarjetas del historial (`v3/src/bench/HistoryDock.tsx`).
+- **Cuadrados y pequeños: el lado, la altura de una fila de la composición** (a su tamaño nuevo). El usuario, 2026-12-18:
+  «la gracia es que de que sean botones es que caben muchos más»; «tiene sentido que tengan de tamaño de altura lo mismo
+  que las líneas horizontales … de la composición»; el cuadrado del esquema «es prácticamente 4 cuadrados del tamaño
+  correcto». Así caben unos 6 por fila en vez de 3 (el número sale del ancho, no se fuerza). El esquema los dibuja
+  demasiado grandes: manda esta medida, no el esquema.
+- Mismo estilo que las tarjetas del historial (`v3/src/bench/HistoryDock.tsx`).
 - **El orbe del material, de fondo, llenando el cuadrado, con un 30–40 % de opacidad como mucho**, para que el texto negro
   se lea encima. (El usuario: «la imagen del material como de fondo con poca opacidad… 30-40% máximo».) No se dibujó en el
   esquema a propósito: «aquí como mockup no hace falta… Yo lo digo para futuro»; «cuando se implemente el app, que se haga así».
 - **Arriba, la abreviatura** del sistema nuevo (V3-132), grande; **debajo, el nombre real** y su dilución, pequeño.
-  Tamaños y proporción como en el esquema («ISO·E» sobre «Iso E Super»), que el usuario dio por buenos.
+  La proporción entre las dos líneas, como en el esquema («ISO·E» sobre «Iso E Super»), que el usuario dio por buena, escalada al botón pequeño; si el nombre real no cabe, se corta con puntos suspensivos y sale entero al pasar por encima.
 - Se comprueba el contraste del texto sobre el orbe más oscuro (suelo de accesibilidad del vault de diseño).
 
 ## 4. Qué hace un toque
