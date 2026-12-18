@@ -36,3 +36,16 @@ describe("the aromatic share of a material (V3-129)", () => {
     expect([aromaticShareOf(c, oil), aromaticShareOf(c, alcohol), aromaticShareOf(c, amber)]).toEqual([undefined, undefined, undefined]);
   });
 });
+
+describe("what came diluted carries its factory bottle (V3-129)", () => {
+  it("with its diluents as the engine's materials", async () => {
+    const { aromaticShareField } = await import("./aromatic-share");
+    const cocoa = m("cocoa", { form: "absolute" });
+    const eth = m("eth", { solvent: true });
+    const c = catalogOf([cocoa, eth], [["cocoa", [factory]]]);
+    const field = aromaticShareField(c, cocoa, (x) => ({ key: x.id, kind: "base", name: x.name, ...(x.solvent ? { solvent: true } : {}) }));
+    expect(field.asHad?.fraction.toString()).toBe("1/10");
+    expect(field.asHad?.diluents.map((d) => [d.material.key, d.material.solvent, d.fraction.toString()])).toEqual([["eth", true, "9/10"]]);
+    expect(aromaticShareField(c, m("oil"), () => ({ key: "", kind: "base", name: "" }))).toEqual({});
+  });
+});

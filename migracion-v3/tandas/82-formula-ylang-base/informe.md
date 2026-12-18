@@ -22,7 +22,7 @@
 | 8 | Bálsamo de tolú | 40 % DPG+etanol (7-oct) | 1 | 12,8 | el del 2026-10-07, el más cercano al 40 % |
 | 9 | Hydroxyambran | 10 % (desde el 50 % IPM; frasco por localizar) | 1 | 12,8 | el más cercano al 10 % hecho entre el 25-nov y el 3-dic |
 | 10 | Salicilato de bencilo | puro (provisional en la app) | 2 | 34,1 | puro |
-| 11 | Amber Xtreme | 1 % (frasco por localizar) | 2 | 25,6 | el más cercano al 1 % hecho entre el 25-nov y el 3-dic |
+| 11 | Amber Xtreme | 1 % (frasco por localizar) | 2 | 25,6 | tu único frasco: el del 2026-11-26, al 1,25 % («at 1 %»), fijado por id (corrección del 4-dic) |
 | 12 | Ambrocenide | 2 % (frasco por localizar) | 2 | 25,6 | el más cercano al 2 % hecho entre el 25-nov y el 3-dic |
 | 13 | Ultravanil | 1 % (desde el 80 % DPG; por localizar) | 2 | 25,6 | el más cercano al 1 % hecho entre el 25-nov y el 3-dic |
 | 14 | Gamma-valerolactona | 20 % (por localizar) | 2 | 25,6 | el más cercano al 20 % hecho entre el 25-nov y el 3-dic |
@@ -41,7 +41,7 @@
 | 27 | Ambrettolide | 10 % DPG (7-oct, 0,10081) | 4 | 51,1 | el del 2026-10-07, exacto |
 | 28 | Scentolide | 5 % (por localizar) | 4 | 51,1 | el más cercano al 5 % hecho entre el 25-nov y el 3-dic |
 | 29 | Ambrox Super | 5 % (por localizar) | 5 | 63,9 | el más cercano al 5 % hecho entre el 25-nov y el 3-dic |
-| 30 | Ambermor | 5 % etanol (23-sep, 0,05) | 5 | 63,9 | el del 2026-09-23, exacto |
+| 30 | Ambermor | 5 % etanol (23-sep, 0,05) | 5 | 63,9 | el del 2026-09-23 que sigue sin archivar (corrección del 4-dic) |
 | 31 | Auranone | puro | 5 | 85,2 | puro |
 | 32 | Isobutavan | 10 % etanol (26-oct, 0,100006) | 5 | 63,9 | el del 2026-10-26, exacto |
 
@@ -49,3 +49,17 @@
 - **Ambermor 5 %:** tienes dos frascos iguales del 23-sep; va el ámbar con el que trabajas, no el «bote de reserva».
 - **Salicilato de bencilo:** el provisional que tienes en la app (`1579f2dc…`), puro.
 - **Norlimbanol:** el de etanol del 17-nov (9,931 %), confirmado por el usuario. Viene en la tanda 59.
+
+## Corrección del 2026-12-04
+
+La primera carga (`cargar-pendientes.ts`) se paró en dos líneas, y no entró nada:
+
+- **Línea 11, Amber Xtreme:** el único frasco que tienes es el del 2026-11-26, al 1,25 % («at 1 %»).
+  Está a más del 15 % del 1 % de la línea, así que no encajaba. Ahora la línea fija ese frasco por
+  su id (`357fbb92…`).
+- **Línea 30, Ambermor:** el frasco fijado (`17d958d5…`) lo archivaste en la app el 2026-11-20. El
+  otro frasco del 23-sep (`059aeda8…`) es igual: también al 5 % en alcohol de 96º. Ahora la línea
+  fija ese.
+
+Propuesta de la sesión para que la fórmula entre ya. El usuario pidió el 4-dic: «no se ha cargado
+puedes hacerlo ahora desde el pc?».
