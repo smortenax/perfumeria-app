@@ -228,6 +228,15 @@ describe("without a usual use the arc is grey and dotted, whatever the limit (Co
       if (bounds.limit !== null) expect(arc.label).toContain("limit 50.00 %");
     });
   }
+  it("no band and a partial IFRA reading: still grey and dotted, but the amber dot and the words stay (second review of #162)", () => {
+    const partialLimit: MaterialIfra = { ...limited(pct(50)), partial: true } as MaterialIfra;
+    const arc = arcOf(pct(4), boundsOf(undefined, partialLimit, null), true);
+    const html = drawnArc(arc);
+    expect(segmentsIn(html)).toEqual(["nodata"]);
+    expect(classOf(html)).toBe("usage-arc nodata partial");
+    expect(html).toContain("arc-partial");
+    expect(arc.label).toContain("the limit may be optimistic: something could not be checked");
+  });
   it("past the limit, the words still say it", () => {
     expect(arcOf(pct(70), boundsOf(undefined, limited(pct(50)), null)).label.startsWith("Past the limit · 70.00 %")).toBe(true);
   });
