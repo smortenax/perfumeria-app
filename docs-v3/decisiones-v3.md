@@ -2439,3 +2439,38 @@ Cuatro preguntas, con opciones y la recomendación de la sesión; el usuario eli
   tu código del glosario cuando su CAS lleva a uno solo. El usuario: «Las 124 moléculas (Recomendado)». Los naturales no
   (su CAS es solo candidato); los ~380 que quedan piden una regla para generarlas, sin decidir.
 - `term-map-revisar.csv` no se tocó: era opcional y, si no se decía nada, valía la propuesta (seguimiento §3.1).
+
+
+## V3-133 · La barra de uso, por tramos, y los constituyentes cerca de su techo, antes de añadir (pedida por el usuario el 2026-12-18; el cómo es propuesta de la sesión)
+
+*V3-132 la usa la rama de las abreviaturas (`claude/abreviaturas-sistema`); por eso esta es la 133.*
+
+**Literal** (2026-12-18): «el gráfico es muy poco legible … no se sabe muy bien lo que estás poniendo»; «no se actualiza en
+tiempo real cuando pones el material con la dilución»; «que precompute, conforme vas poniendo los números, si te estás
+pasando de cifras». Los tramos: abajo «traza», luego «usual use», por encima «heavy accent» («esta materia está
+predominando»), que no es un error, y arriba «el límite» (IFRA o el tope del material). Sobre los constituyentes: «no te tiene
+que calcular el del material internamente, sino te tiene que computar con el resto de la mezcla»; «si voy a poner 40
+miligramos de un acorde que de repente me van a mover unos límites, pues estaría bien saberlo»; «con un baremo de más o menos
+5 %, de pasarte con IFRA, pues que te lo diga … cumarina, 97 % del máximo de IFRA. Ya te la estás jugando»; y que no sea
+«algo súper alarmante»: a mitad de fórmula un material suele estar desfasado hasta que se pone el resto.
+
+- **La barra, por tramos**, en % de la materia aromática y en escala logarítmica: traza (hasta el mínimo habitual), uso
+  habitual (hasta el máximo, con el típico como raya), acento fuerte (hasta el límite) y pasado el límite (rojo). Encima, en
+  grande, dónde te deja lo que tecleas (o dónde estás, si no tecleas) y el tramo; debajo, cuántos mg **del frasco en la mano**
+  llegan al uso habitual y al límite. Nada en verde; sin dato de uso, rayado gris, «no usual-use data».
+- **El límite es el del frasco en la mano**: el margen IFRA de esa adición, con su dilución y su diluyente (que en las bases
+  «al completar» y «frasco» también diluye) y con lo que aportan los demás materiales; incluye los topes del fabricante.
+  Llegar a él es pasarse; la barra dice «pasado el límite» justo cuando IFRA dice que se pasa. Sin datos IFRA: «limit
+  unknown», nunca libre.
+- **El techo de uso** (lo más que alguien cita, p. ej. TGSC) es una marca, no el límite. El usuario, 2026-12-18: «Marca, no
+  límite (Recomendado)».
+- **Se calcula antes de Enter**, con el material, el frasco o la dilución y el peso; sin peso, ya dice cuánto cabe del frasco.
+  Vale para un acorde (fórmula como material), por sus constituyentes.
+- **Debajo, una barrita por constituyente** que esa adición lleva al 95 % de su techo o más (o pasa): sustancia IFRA, tope
+  del fabricante o grupo que se suma. «Cumarina ▬ 97.4 % of the IFRA max»: ámbar cerca, rojo pasado; «at worst» si una carga
+  sin dato cuenta entera; una prohibida que la adición sube sale siempre. Las que la adición no mueve, o quedan lejos, no salen.
+  **(Lectura de la sesión)** «más o menos 5 %» se lee como «desde el 95 % del techo».
+- **(Propuesta de la sesión, sin confirmar: la pregunta quedó sin respuesta)** El uso habitual dado en % del producto final
+  se pasa al concentrado con los lotes de la fórmula (× producto / materia aromática, en la base de la lectura IFRA); sin
+  materia aromática en el frasco no se puede, y se dice. El que no declara su base se dibuja como del concentrado, y se dice.
+  De `material_doses.csv`: 371 + 54 filas del concentrado, 34 del producto final, 147 sin declarar.

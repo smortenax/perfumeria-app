@@ -8,12 +8,13 @@ import { texts } from "../i18n/bench";
 import { useExplain } from "./Explain";
 import { familyLook } from "../ui/family";
 import { roomText } from "./composition-ifra";
-import { amountText, initials, massText, shareText } from "./format";
+import { amountText, initials, shareText } from "./format";
 import { FamilyIcon } from "../ui/FamilyIcon";
 import { ProvenanceButton } from "./Provenance";
-import { carriedOf, USAGE_DECADES, usagePosition } from "./material-card";
-import type { Cap, MaterialIfra, Preview, UsageBand } from "./usage-bar";
-import { bandOverIfra } from "./usage-bar";
+import { carriedOf, usagePosition } from "./material-card";
+import type { MaterialIfra, NearCeiling, Preview, UsageBand, Zone, ZoneBounds } from "./usage-bar";
+import { aromaticOfUnit, boundsOf, pourFor, zoneOf } from "./usage-bar";
+import { drawn } from "../format/numbers";
 import { Chip } from "../ui/Chip";
 
 const t = texts.materialCard;
@@ -144,158 +145,187 @@ function MarginBox(props: { ifra: MaterialIfra | null }) {
 /** A place on the strip, 0 to 1: a share of zero is the left edge, since a log scale has no zero. */
 const placeOf = (share: Ratio | null): number | null => (share === null ? null : share.isZero() ? 0 : usagePosition(share));
 
-/** What the strip draws at one of its marks: where, and what it says on hover. */
-interface Mark {
-  readonly at: number;
-  readonly title: string;
-  readonly tone: Tone;
-}
-
-/** A ceiling of the strip as a mark, or null when the material has none or it has no place on the strip. */
-function capMark(
-  cap: Cap | null,
-  title: (share: string, mass: string, substance: string, base: string) => string,
-  ifra: Extract<MaterialIfra, { status: "ok" }>,
-  substanceName: (key: string) => string,
-): Mark | null {
-  const at = cap ? placeOf(cap.share) : null;
-  if (!cap || cap.share === null || at === null) {
-    return null;
-  }
-  const share = cap.share.isZero() ? t.zeroCap : formatPercent(cap.share, 3);
-  const text = [title(share, massText(cap.totalUg), substanceName(cap.limitedBy), ifraT.ifraBases[ifra.base]), ifra.partial ? t.partialCap : null]
-    .filter(Boolean)
-    .join(". ");
-  return { at, title: text, tone: cap.share.isZero() ? "red" : ifra.partial ? "amber" : "neutral" };
+/** One stretch of the strip: where it starts and ends (0 to 1), and what it is. */
+interface Segment {
+  readonly zone: Zone | "nodata";
+  readonly from: number;
+  readonly to: number;
 }
 
 /**
- * «Uso habitual»: a strip from 0,001 % to 100 % of the aromatic matter on a log scale, with four
- * variables (P57, P59): the band of the recommended use, tinted softly (it says «sin dato» until
- * the data comes); the IFRA ceiling of the material alone, a triangle from above; the IFRA ceiling
- * with what the others add, a triangle from below; and what the formula carries, a bar. While
- * typing, a fourth mark, hollow, shows where the pour would leave it. No ceiling, no triangles;
- * unknown, a notice, never green (§1.2).
+ * The stretches of the strip (V3-133), from the left: a trace up to the usual minimum, the usual
+ * use up to its maximum, a heavy accent up to the limit, and past the limit to the end. Without a
+ * usual use, one hatched stretch up to the limit: «no data», never a zone made up (§1.2).
+ */
+export function segmentsOf(bounds: ZoneBounds): Segment[] {
+  const limitAt = bounds.limit === null ? 1 : (placeOf(bounds.limit) ?? 0);
+  const out: Segment[] = [];
+  const push = (zone: Segment["zone"], from: number, to: number) => {
+    const end = Math.min(to, limitAt);
+    if (end > from) out.push({ zone, from, to: end });
+  };
+  if (bounds.max === null) {
+    push("nodata", 0, 1);
+  } else {
+    const minAt = bounds.min === null ? 0 : (placeOf(bounds.min) ?? 0);
+    const maxAt = placeOf(bounds.max) ?? 0;
+    push("trace", 0, minAt);
+    push("usual", minAt, maxAt);
+    push("accent", maxAt, 1);
+  }
+  if (bounds.limit !== null && limitAt < 1) {
+    out.push({ zone: "over", from: limitAt, to: 1 });
+  }
+  return out;
+}
+
+/**
+ * «Uso habitual», by zones (V3-133): a strip from 0,001 % to 100 % of the aromatic matter, on a
+ * log scale, cut into a trace, the usual use, a heavy accent and past the limit. Above it, in
+ * large, where what is being typed leaves the material (or where it stands, with nothing typed)
+ * and the zone; under it, how many mg of the bottle in hand each zone takes. A heavy accent is
+ * not an error; reaching the limit is. The limit is IFRA's with the rest of the formula, the
+ * manufacturers' caps included; the use ceiling is only a mark (the user, 2026-12-18).
  */
 function UsageBox(props: {
   band: UsageBand | undefined;
+  bounds: ZoneBounds;
   ifra: MaterialIfra | null;
-  holds: { at: number; title: string } | null;
-  draft: Mark | null;
+  /** Where the formula stands now, as a share of the aromatic matter; null when nothing aromatic. */
+  holds: Ratio | null;
+  /** The same, only when it carries something: a zero has no place on the strip. */
+  holdsMark: Ratio | null;
+  draft: Preview | null;
+  /** The mg of each zone in the bottle in hand; null when they cannot be worked out. */
+  pours: { readonly toMin: Ratio | null; readonly toMax: Ratio | null; readonly toLimit: Ratio | null; readonly fraction: Ratio } | null;
   substanceName: (key: string) => string;
 }) {
-  const { band, ifra, holds, draft } = props;
-  const ok = ifra?.status === "ok" ? ifra : null;
-  const solo = ok ? capMark(ok.solo, t.soloTitle, ok, props.substanceName) : null;
-  const all = ok ? capMark(ok.aggregate, t.allTitle, ok, props.substanceName) : null;
-  const low = band?.min ? placeOf(band.min) : null;
-  const high = band?.max ? placeOf(band.max) : null;
-  const lowText = band?.min ? formatPercent(band.min, 3) : null;
-  const recommendation = band?.recommendation === true;
-  // With the ceiling alone (one source, P59 A), the head says so: a ceiling, never a band.
-  const bandText = band?.max
-    ? t.band(lowText, formatPercent(band.max, 3))
-    : band?.ceiling
-      ? t.ceilingOnly(formatPercent(band.ceiling.value, 3))
-      : null;
+  const { band, bounds, ifra, holds, draft, pours } = props;
+  const typing = draft !== null && draft.massUg > 0n;
+  const shown = typing ? draft.share : holds;
+  const zone = shown === null ? null : zoneOf(shown, bounds);
+  const segments = segmentsOf(bounds);
+  const pct = (x: Ratio) => formatPercent(x, 3);
   const bandTitle = band?.max
-    ? t.bandTitle(lowText, formatPercent(band.max, 3), band.fuente, recommendation)
-    : band?.ceiling
-      ? t.ceilingTitle(formatPercent(band.ceiling.value, 3), band.ceiling.fuente)
-      : null;
-  // The use ceiling is a small diamond of its own, apart from IFRA's triangles.
-  const ceilingAt = band?.ceiling ? placeOf(band.ceiling.value) : null;
-  const ceilingTitle = band?.ceiling ? t.ceilingTitle(formatPercent(band.ceiling.value, 3), band.ceiling.fuente) : null;
-  const overIfra = bandOverIfra(band, ifra);
-  const label = [t.usage, bandTitle ?? t.noData, overIfra ? t.overIfra : null, ceilingTitle, solo?.title, all?.title, holds?.title, draft?.title].filter(Boolean).join(". ");
-  // Each mark says what it is only on hover: a press away too, one line each (plan 8.6).
+    ? t.bandTitle(band.min ? pct(band.min) : null, pct(band.max), band.fuente, band.recommendation === true)
+    : null;
+  const basisNote = t.basisNote[bounds.basis];
+  const limitText =
+    !bounds.limitKnown
+      ? t.limitUnknown
+      : bounds.limit === null
+        ? t.noLimit
+        : t.limitAt(pct(bounds.limit), props.substanceName((draft?.limit.kind === "at" ? draft.limit.limitedBy : ifra?.status === "ok" ? ifra.aggregate?.limitedBy : "") ?? ""));
+  const holdsAt = placeOf(props.holdsMark);
+  const draftAt = typing ? placeOf(draft.share) : null;
+  const frontier = (share: Ratio | null, label: string, kind: string) => {
+    const at = placeOf(share);
+    return at === null || share === null ? null : { at, text: `${label} ${formatPercent(share, 2)}`, kind };
+  };
+  const frontiers = [
+    frontier(bounds.min, "", "min"),
+    frontier(bounds.max, "", "max"),
+    frontier(bounds.limit, t.limitShort, "limit"),
+  ].filter((f): f is { at: number; text: string; kind: string } => f !== null);
+  // The maximum is written ending at its frontier and the limit starting at its own, so the two do not
+  // overlap; the minimum gives way when it is too close to the maximum.
+  const labels = frontiers.filter((f) => f.kind !== "min" || !frontiers.some((g) => g.kind === "max" && g.at - f.at < 0.12));
+  const mg = (ug: Ratio | null) => (ug === null ? "—" : formatMilligrams(ug));
+  const poursText = pours
+    ? [
+        bounds.max !== null && pours.toMax !== null
+          ? t.poursUsual(bounds.min !== null && pours.toMin?.sign() ? mg(pours.toMin) : null, mg(pours.toMax))
+          : null,
+        bounds.limit !== null && pours.toLimit !== null ? t.poursLimit(mg(pours.toLimit)) : null,
+      ].filter(Boolean)
+    : [];
+  const headline = shown === null ? t.noValue : formatPercent(shown, shown.lt(Ratio.of(1, 100)) ? 3 : 2);
+  const label = [t.usage, headline, zone ? t.zones[zone] : t.zoneNoData, bandTitle ?? t.noData, limitText].join(". ");
   const explain = useExplain(texts.explain.usage, [
     t.usageHelp,
     bandTitle ?? t.noData,
-    overIfra && t.overIfra,
+    basisNote,
+    band?.ceiling && t.ceilingTitle(pct(band.ceiling.value), band.ceiling.fuente),
+    limitText,
+    ifra?.status === "ok" && ifra.partial && t.partialCap,
     ifra?.status === "unknown" && t.uncheckedHelp,
-    ceilingTitle,
-    solo?.title,
-    all?.title,
-    holds?.title,
-    draft?.title,
   ]);
   return (
-    <div className="mc-box usage" title={t.usageHelp}>
+    <div className="mc-box usage zoned" title={t.usageHelp}>
       <span className="mc-box-head">
         <span className="mc-box-label">
           {t.usage} {explain.button}
         </span>
-        <span className={overIfra ? "mc-box-note over-ifra" : "mc-box-note"} title={overIfra ? `${t.overIfra} ${bandTitle ?? ""}` : (bandTitle ?? undefined)}>
-          {overIfra ? "⚑ " : ""}
-          {bandText ?? t.noData}
+        <span className="usage-now">
+          <span className="num usage-share">{headline}</span>
+          <span className={`usage-zone zone-${zone ?? "nodata"}`}>{zone ? t.zones[zone] : t.zoneNoData}</span>
+          <span className="mc-box-note">{typing ? t.withPour : t.now}</span>
         </span>
       </span>
-      <span className={high !== null ? "usage-strip with-band" : "usage-strip"} role="img" aria-label={label}>
-        {/* A tick each decade: six of them from 0,001 % to 100 %. */}
-        {Array.from({ length: USAGE_DECADES + 1 }, (_, i) => (
-          <span key={i} className="usage-tick" style={{ left: `${(i / USAGE_DECADES) * 100}%` }} />
+      <span className="usage-strip zoned" role="img" aria-label={label}>
+        {segments.map((s) => (
+          <span key={s.zone} className={`usage-seg zone-${s.zone}`} style={{ left: `${s.from * 100}%`, width: `${(s.to - s.from) * 100}%` }} title={s.zone === "nodata" ? t.zoneNoData : t.zones[s.zone]} />
         ))}
-        {band && high !== null && (
-          <span
-            className={recommendation ? "usage-band recommendation" : "usage-band"}
-            style={{ left: `${(low ?? 0) * 100}%`, width: `${(high - (low ?? 0)) * 100}%` }}
-            title={bandTitle ?? undefined}
-          />
+        {bounds.typical && placeOf(bounds.typical) !== null && (
+          <span className="usage-typical" style={{ left: `${(placeOf(bounds.typical) as number) * 100}%` }} title={t.typical(pct(bounds.typical))} />
         )}
-        {ceilingAt !== null && <span className="usage-ceiling" style={{ left: `${ceilingAt * 100}%` }} title={ceilingTitle ?? undefined} />}
-        {holds && <span className="usage-mark" style={{ left: `${holds.at * 100}%` }} title={holds.title} />}
-        {draft && <span className={`usage-mark draft tone-${draft.tone}`} style={{ left: `${draft.at * 100}%` }} title={draft.title} />}
-        {solo && <span className={`usage-cap solo tone-${solo.tone}`} style={{ left: `${solo.at * 100}%` }} title={solo.title} />}
-        {all && <span className={`usage-cap all tone-${all.tone}`} style={{ left: `${all.at * 100}%` }} title={all.title} />}
+        {bounds.ceiling && placeOf(bounds.ceiling) !== null && (
+          <span className="usage-ceiling" style={{ left: `${(placeOf(bounds.ceiling) as number) * 100}%` }} title={band?.ceiling ? t.ceilingTitle(pct(band.ceiling.value), band.ceiling.fuente) : undefined} />
+        )}
+        {holdsAt !== null && <span className="usage-mark" style={{ left: `${holdsAt * 100}%` }} title={holds ? t.holds(pct(holds)) : undefined} />}
+        {draftAt !== null && draft?.share && (
+          <span className={`usage-mark draft zone-${zone ?? "nodata"}`} style={{ left: `${draftAt * 100}%` }} title={t.draftTitle(pct(draft.share))} />
+        )}
       </span>
-      <span className="usage-scale" aria-hidden="true">
-        <span>{t.usageFrom}</span>
-        <span className="usage-base">{t.usageBase}</span>
-        <span>{t.usageTo}</span>
-      </span>
-      <span className="usage-legend">
-        {ifra?.status === "unknown" ? (
-          <span className="legend-unchecked" title={t.uncheckedHelp}>
-            {t.unchecked}
+      <span className="usage-frontiers" aria-hidden="true">
+        {labels.map((f) => (
+          <span key={f.kind} className={`usage-frontier ${f.kind}`} style={{ left: `${f.at * 100}%` }}>
+            {f.text}
           </span>
-        ) : (
-          <>
-            {solo && (
-              <span>
-                <i className="sw solo" />
-                {t.legendSolo}
-              </span>
-            )}
-            {all && (
-              <span>
-                <i className="sw all" />
-                {t.legendAll}
-              </span>
-            )}
-            {ceilingAt !== null && (
-              <span title={ceilingTitle ?? undefined}>
-                <i className="sw ceiling" />
-                {t.legendCeiling}
-              </span>
-            )}
-            {holds && (
-              <span>
-                <i className="sw holds" />
-                {t.legendHolds}
-              </span>
-            )}
-            {draft && (
-              <span>
-                <i className={`sw draft tone-${draft.tone}`} />
-                {t.legendDraft}
-              </span>
-            )}
-          </>
-        )}
+        ))}
+        {!bounds.limitKnown && <span className="usage-frontier limit unknown">{t.limitUnknownShort}</span>}
       </span>
+      <span className="usage-facts">
+        {poursText.length > 0 && pours && (
+          <span className="usage-pours">
+            {t.poursOf(formatPercent(pours.fraction, 2))} {poursText.join(" · ")}
+          </span>
+        )}
+        {basisNote && <span className="usage-basis">{basisNote}</span>}
+      </span>
+      {typing && draft.near.length > 0 && <NearList near={draft.near} />}
       {explain.panel}
     </div>
+  );
+}
+
+/**
+ * The constituents the pour moves to 95 % of their ceiling or past it (V3-133): one small bar
+ * each, from 0 to its ceiling. It informs, it does not stop anything: a formula half made is often
+ * out of balance until the rest is poured.
+ */
+function NearList(props: { near: readonly NearCeiling[] }) {
+  return (
+    <ul className="usage-near" aria-label={t.nearTitle}>
+      {props.near.map((n) => {
+        const over = n.used === null || !n.used.lt(Ratio.ONE);
+        const width = n.used === null ? 100 : Math.min(100, drawn(n.used, 4) * 100);
+        const figure = n.used === null ? t.prohibited : t.nearUsed(formatPercent(n.used, 1));
+        const of = n.kind === "supplier" ? t.ofSupplier : n.kind === "group" ? t.ofGroup : t.ofIfra;
+        return (
+          <li key={n.key} className={over ? "over" : "near"} title={[n.before !== null && n.used !== null ? t.nearFrom(formatPercent(n.before, 0)) : null, n.worstCase ? t.atWorst : null].filter(Boolean).join(". ")}>
+            <span className="near-name">{n.name}</span>
+            <span className="near-bar">
+              <span style={{ width: `${width}%` }} />
+            </span>
+            <span className="num near-figure">
+              {figure} {n.used !== null && of}
+              {n.worstCase ? ` · ${t.atWorstShort}` : ""}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -323,6 +353,8 @@ export function MaterialCard(props: {
   band?: UsageBand | undefined;
   /** What adding the pour being typed would do (P57); null when nothing is being typed. */
   draft?: Preview | null;
+  /** What a share of the finished product is of the aromatic matter (`productPerAromatic`, V3-133). */
+  productFactor?: Ratio | null;
   /** IFRA data, for the names of the substances. */
   data: IfraData;
   /** Opens its sheet in Materials (the launcher, 2026-10-15); without it, no link. */
@@ -349,18 +381,20 @@ export function MaterialCard(props: {
     ? { text: formatPercent(Ratio.ZERO, 0), exact: formatPercent(Ratio.ZERO, 0) }
     : shareText(carried.countedUg, carried.baseUg);
   // Where the formula stands on the strip: of the aromatic matter only, which is the strip's base.
-  const at = carried.base === "aromatic" && !carried.baseUg.isZero() ? usagePosition(carried.countedUg.div(carried.baseUg)) : null;
-  const holds = at === null ? null : { at, title: t.holds(share.text) };
-  // The fourth mark (P57): where the pour being typed would leave the material, red if it breaks a ceiling.
+  const holds = carried.base === "aromatic" && !carried.baseUg.isZero() ? carried.countedUg.div(carried.baseUg) : null;
+  const holdsMark = holds?.sign() ? holds : null; // nothing carried has no place on a log strip
   const { draft } = props;
-  const draftAt = draft ? placeOf(draft.share) : null;
-  const draftBroken = draft ? draft.breaks.length > 0 || draft.worsens.length > 0 : false;
-  const draftMark: Mark | null =
-    draft && draft.share !== null && draftAt !== null
+  // The frontiers of the zones (V3-133), and the mg of the bottle in hand that reach each one.
+  const bounds = boundsOf(props.band, props.ifra ?? null, props.productFactor ?? null, draft?.limit);
+  const q = aromaticOfUnit(material);
+  const aromaticUg = props.composition?.aromaticUg ?? Ratio.ZERO;
+  const pours =
+    draft && q !== null && !material.solvent
       ? {
-          at: draftAt,
-          tone: draftBroken ? "red" : props.ifra?.status === "ok" && props.ifra.partial ? "amber" : "neutral",
-          title: [t.draftTitle(formatPercent(draft.share, 3)), ...draftWarnings(draft)].join(". "),
+          toMin: bounds.min && pourFor(bounds.min, q, carried, aromaticUg, draft.fraction),
+          toMax: bounds.max && pourFor(bounds.max, q, carried, aromaticUg, draft.fraction),
+          toLimit: draft.limit.kind === "at" ? draft.limit.bottleUg : null,
+          fraction: draft.fraction,
         }
       : null;
   const substanceName = (key: string) => props.data.substances.get(key)?.name ?? key;
@@ -388,7 +422,7 @@ export function MaterialCard(props: {
         </span>
       </div>
       <MarginBox ifra={props.ifra ?? null} />
-      <UsageBox band={props.band} ifra={props.ifra ?? null} holds={holds} draft={draftMark} substanceName={substanceName} />
+      <UsageBox band={props.band} bounds={bounds} ifra={props.ifra ?? null} holds={holds} holdsMark={holdsMark} draft={draft ?? null} pours={pours} substanceName={substanceName} />
     </div>
   );
 }
