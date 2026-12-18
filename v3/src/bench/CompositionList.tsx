@@ -1,11 +1,11 @@
 import "./composition-plan.css";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { aromaticOf, type Composition, type Line, type Part } from "../core/compose";
 import { formatPercent } from "../core/display";
 import type { IfraBase, IfraData, IfraReport } from "../core/ifra";
-import type { Change } from "../core/model/formula";
+import type { Change, Formula } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import type { MaterialFamily } from "../lib/catalog/catalog";
+import type { MaterialFamily, UsageData } from "../lib/catalog/catalog";
 import { texts } from "../i18n/bench";
 import { describeLineIfra, detailOfLineIfra, type LineIfra } from "./composition-ifra";
 import { familyText } from "../ui/family";
@@ -14,6 +14,8 @@ import { FamilyIcon } from "../ui/FamilyIcon";
 import { byNote } from "./notes";
 import { barWidth } from "./bars";
 import { Ratio } from "../core/arith/ratio";
+import { arcsOf } from "./usage-arc";
+import { UsageArc } from "./UsageArc";
 
 const t = texts.composition;
 
@@ -69,6 +71,11 @@ export function CompositionCard(props: {
   tierOf?: (key: string) => string | null | undefined;
   /** What the plan still has to weigh (V3-125): grey, striped lines after the weighed ones, with what to put. */
   pending?: readonly { readonly key: string; readonly name: string; readonly bottle: string; readonly toPut: string | null }[];
+  /**
+   * With the formula and each material's usual use, every line gets its usage arc (V3-134), on the
+   * aromatic matter whatever the switch shows; without them, the list is as before.
+   */
+  arcs?: { readonly formula: Formula; readonly entries: ReadonlyMap<string, { readonly usage?: UsageData | undefined }>; readonly upTo?: number | undefined };
 }) {
   const [grouped, setGroupedState] = useState(rememberedByNote);
   const setGrouped = (next: boolean) => {
@@ -82,6 +89,13 @@ export function CompositionCard(props: {
     setViewState(next);
   };
   const comp = props.composition;
+  const { arcs: arcInput, report, ifra, ifraBase } = props;
+  // Worked out once per formula, frame and base (V3-134): `ifraOfMaterial` for 66 lines is not per render.
+  const [formula, entries, upTo] = [arcInput?.formula, arcInput?.entries, arcInput?.upTo];
+  const arcs = useMemo(
+    () => (formula && entries && comp ? arcsOf(formula, ifra, comp, report, (key) => entries.get(key)?.usage, ifraBase, upTo) : null),
+    [formula, entries, upTo, comp, report, ifra, ifraBase],
+  );
   // The aromatic matter of each, a tincture's share and not its alcohol (V3-129).
   const aromatic = comp ? comp.aromaticParts : [];
   // In the bottle the diluents are lines too, and the % is over everything in it (§1.1).
@@ -231,6 +245,7 @@ export function CompositionCard(props: {
               {amountText(part.massUg)}
             </span>
             <span className="num row-share">{view === "parts" ? partsText(part.massUg, baseUg) : share.text}</span>
+            {arcs && <UsageArc arc={arcs.get(part.material.key)} />}
             <span className="row-bar" aria-hidden="true">
               <i style={{ width: `${barWidth(part.massUg, largest) * 100}%` }} />
             </span>
@@ -268,13 +283,15 @@ export function CompositionCard(props: {
   };
 
   return (
-    <div className="card composition">
+    <div className={`card composition${arcs ? " compact" : ""}`}>
       <div className="composition-head">
         <span className="composition-title">{t.title}</span>
         <span className="muted small">
           {t.count(aromatic.length)}
           {props.pending?.length ? ` · ${t.toWeighCount(props.pending.length)}` : ""}
         </span>
+        {/* The switch and «By note» together, so the compact list can end them over its figures (V3-134). */}
+        <span className="composition-controls">
         <span className="view-switch right" role="radiogroup" aria-label={t.viewLabel}>
           {(["aromatic", "bottle", "parts"] as const).map((v) => (
             <button
@@ -295,6 +312,7 @@ export function CompositionCard(props: {
             {t.byNote}
           </button>
         )}
+        </span>
         {/* Every number goes with its base (§1.1): the head says the one the list is in. */}
         <span className="composition-base muted tiny">{view === "aromatic" ? t.baseAromatic : view === "bottle" ? t.baseBottle : t.baseParts}</span>
       </div>

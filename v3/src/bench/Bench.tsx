@@ -882,8 +882,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             adds={adds}
             report={view.report}
             ifra={ifra}
-            {...(lineIfra ? { lineIfra } : {})}
-            {...(ifraBase ? { ifraBase } : {})}
+            {...(lineIfra ? { lineIfra } : {})} {...(ifraBase ? { ifraBase } : {})}
+            arcs={{ formula, entries: entryByKey, upTo: frame ?? undefined }}
             iconOf={(key) => icons.get(key)}
             orbOf={orbOf(28)}
             chemicalOf={(key) => chemical.get(key)}
