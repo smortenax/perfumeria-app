@@ -282,3 +282,26 @@ describe("compose: a tincture is mostly its alcohol (V3-129)", () => {
     expect(c.aromaticRangeUg.low.eq(c.aromaticUg) && c.aromaticRangeUg.high.eq(c.aromaticUg)).toBe(true);
   });
 });
+
+describe("compose: a pour recorded neat of what only exists diluted (V3-129)", () => {
+  // The user, 2026-12-15: «la del cacao es porque es una dilución en realidad». Your cocoa came at 10 % in
+  // alcohol; pours of it recorded at 100 % before its factory bottle was said counted ten times its matter.
+  const COCOA: Material = {
+    key: "own:cocoa",
+    kind: "own",
+    name: "Cocoa, absolute",
+    asHad: { fraction: Ratio.fromDecimal("0.1"), diluents: [{ material: ALCOHOL, fraction: Ratio.fromDecimal("0.9") }] },
+  };
+
+  it("reads it as poured from its factory bottle", () => {
+    const c = compose(formula(add(COCOA, 100n * MG), add(A, 10n * MG)));
+    expect(massOf(formula(add(COCOA, 100n * MG)), COCOA).eq(Ratio.of(10n * MG))).toBe(true);
+    expect(c.aromaticUg.eq(Ratio.of(20n * MG))).toBe(true);
+    expect(c.lines[0].diluent?.key).toBe(ALCOHOL.key);
+  });
+
+  it("a pour recorded from a bottle keeps what it says", () => {
+    const c = compose(formula(add(COCOA, 100n * MG, "1", ALCOHOL)));
+    expect(c.aromaticUg.eq(Ratio.of(1n * MG))).toBe(true);
+  });
+});

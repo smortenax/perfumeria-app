@@ -2417,6 +2417,21 @@ tintura pesada tal cual contaba entera como materia aromática.
 - Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
 - **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
 
+**Ampliación (2026-12-15, mismo día).** El usuario: «Sigue teniendo el problema el geranio … Las otras que recuerdo así
+de memoria pues son el cacao, la de... La de ámbar gris también … Las que tenga en mi stock se tienen que ponderar todas.
+Por ejemplo, la del cacao es porque es una dilución en realidad».
+
+- **(Propuesta de la sesión)** Lo que vino diluido y tiene su frasco de fábrica (el cacao y el ámbar gris, al 10 % en
+  etanol) no podía pesarse puro: una adición suya apuntada al 100 % y sin diluyente se lee como hecha desde ese frasco,
+  con su % y su diluyente (`core/compose.ts`, `pouredAsHad`). Arregla las fórmulas anteriores al frasco de fábrica. Una
+  adición apuntada con su frasco no cambia. Esto sí cambia IFRA: el material cuenta lo que de verdad había.
+- **Tus tinturas** (según tu cuenta del 2026-12-11): ambreta, canela, cardamomo verde, cardamomo villoso y tonka, por la
+  estimación del 10 %.
+- **El geranio búlgaro** no tiene frasco de fábrica: su común es el absoluto, que según Maese Lab es sólido. Maese vende
+  también «DILUCION de ABS. Geranio Búlgaro», «Pureza 50% - Diluido 50% en Bioetanol 96º»
+  (https://maeselab.com/dilucion-de-abs-geranio-bulgaro/). Si es ese, se dice en su ficha («Comes diluted»: 50 %, etanol) y
+  sus adiciones de antes se leen así.
+
 
 ## V3-131 · Lo que quedaba de las familias de lo común (el usuario, 2026-12-18, de una en una en el hilo; tanda 90; desarrolla V3-117 a V3-120)
 
