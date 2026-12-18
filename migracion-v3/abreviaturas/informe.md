@@ -2,14 +2,15 @@
 
 *Generada por `migracion-v3/abreviaturas/abreviaturas.py` desde `v3/datos/materials.csv`. No cambia datos: es para revisar. La tabla entera, en `propuesta-comunes.csv`. Reglas: `docs-v3/tareas/2026-12-18-abreviaturas.md`.*
 
-**609 comunes:** natural 373; raíz 116; éster 31; a mano 29; base 19; derivado 15; isómero 11; sigla 10; aldehído Cn 4; línea 1.
-**Frente a hoy:** 379 nuevas, 227 cambian, 3 se quedan. **A revisar:** 42. Ninguna repetida.
+**609 comunes:** natural 373; raíz 115; a mano 33; éster 30; base 19; derivado 13; isómero 11; sigla 10; aldehído Cn 4; línea 1.
+**Frente a hoy:** 379 nuevas, 227 cambian, 3 se quedan. **A revisar:** 41. Ninguna repetida.
 
 ## Líneas que ya se ven
 
 | Familia | Abreviaturas |
 |---|---|
 | BEN | BEN·Ac Benzyl acetate · BEN·Bz Benzyl benzoate · BEN·Sa Benzyl salicylate |
+| CED | CED·Ac Cedryl acetate · CED·O Cedarwood · CED·T Cedrus deodara |
 | CER | CER·Ts Ceratonia siliqua · CER·Tf Ceratonia siliqua · CER·Tt Ceratonia siliqua |
 | CPSs | CPSs·Trs Cupressus sempervirens · CPSs·T Cupressus sempervirens · CPSs·O Cypress leaf |
 | ETH | ETH·Ac Ethyl acetate · ETH·Dc Ethyl decanoate · ETH·La Ethyl lactate · ETH·My Ethyl myristate · ETH·Pg Ethyl pelargonate · ETH·PhA Ethyl phenyl acetate |
@@ -86,8 +87,8 @@
 | Carvacrol | Cr | **CARol** | raíz de «Carvacrol» + «-ol» (ol, D8) |  |
 | Cashmeran | DPI | **CSH** | el sonido de Kashmir; CAS no (el usuario, 2026-12-18) |  |
 | Cedramber | CME | **CDR** | raíz de «Cedramber» | revisar: la raíz habitual estaba cogida |
-| Cedrol | Ce3 | **CEDol** | raíz de «Cedrol» + «-ol» (ol, D8) |  |
-| Cedryl acetate | CA4 | **CED·Ac** | raíz del alcohol (Cedrol) + Ac (D3) |  |
+| Cedrol | Ce3 | **CEDol** | línea del cedro + «-ol» (D8; el usuario: «Todo en CED») |  |
+| Cedryl acetate | CA4 | **CED·Ac** | éster del cedrol, línea del cedro (D3) |  |
 | Cinnamalva (cinnamyl nitrile) | CN | **CIN·NTR** | cinamil + nitrilo (D7) |  |
 | Cinnamyl Alcohol | CA6 | **CINol** | raíz de «Cinnamyl» + «-ol» (ol, D8) |  |
 | cis-3-Hexenol | He9 | **HXLol** | raíz de «Hexenol» + «-ol» (ol, D8) | revisar: la raíz habitual estaba cogida |
@@ -150,8 +151,8 @@
 | Hexyl acetate | HA8 | **HEX·Ac** | raíz del alcohol (Hexyl) + Ac (D3) |  |
 | Hexyl benzoate | HBE | **HEX·Bz** | raíz del alcohol (Hexyl) + Bz (D3) |  |
 | Hydroxyambran | βCM | **H·AMN** | H + raíz de «ambran» (D3) | revisar: el padre no está en lo común |
-| Hydroxycitronellal (Cyclosia) | Ho | **H·CTL** | H + raíz de «citronellal» (D3) | revisar: el padre no está en lo común |
-| Hydroxycitronellol | Hyd | **H·CIT** | H + raíz de Citronellol (D3) |  |
+| Hydroxycitronellal (Cyclosia) | Ho | **H·CIT** | H + citronela; el aldehído, el que se usa, sin terminación (el usuario, 2026-12-18) |  |
+| Hydroxycitronellol | Hyd | **H·CITol** | H + citronela + «-ol» para no chocar con el aldehído (el usuario, 2026-12-18) |  |
 | Indole | Id | **IND** | raíz de «Indole» |  |
 | IPM (isopropyl myristate) | IsM | **IPM** | sigla asentada (D6) |  |
 | Iso E Super | OT | **ISP** | iniciales de «Iso E Super» |  |
@@ -307,11 +308,11 @@
 | Artemisia annua (leaf), essential oil | — | **ART·O** | planta «Artemisia» + essential oil (O) |  |
 | Artemisia dracunculus (plant), essential oil | — | **ARTd·O** | planta «Artemisia» + essential oil (O); otra especie (Artemisia dracunculus) |  |
 | Artemisia maritima (aerial parts), tincture | — | **ARTm·T** | planta «Artemisia» + tincture (T); otra especie (Artemisia maritima) |  |
-| Atlas cedarwood | CATO | **CDD·O** | planta «cedarwood» + essential oil (O) |  |
+| Atlas cedarwood | CATO | **CEDa·O** | planta «Cedrus» + essential oil (O); otra especie (Cedrus atlantica (Endl.) Manetti ex Carrière) |  |
 | Backhousia citriodora (leaf), essential oil | — | **BAC·O** | planta «Backhousia» + essential oil (O) |  |
 | Barosma betulina (leaf), essential oil | — | **BAR·O** | planta «Barosma» + essential oil (O) |  |
 | Beeswax, tincture | — | **BEE·T** | planta «Beeswax» + tincture (T) |  |
-| Benzoin resinoid | BSR | **BNN·R** | planta «Benzoin» + resinoid (R) |  |
+| Benzoin resinoid | BSR | **BNZ·R** | planta «Benzoin» + resinoid (R) |  |
 | Bergamot mint herb, essential oil | — | **MENc·O** | planta «Mentha», línea de Dextro,laevo-menthol + essential oil (O); otra especie (Mentha citrata) |  |
 | Bergamot peel, essential oil | — | **BER·O** | planta «Bergamot» + essential oil (O) |  |
 | Bergamot, bergapten-free | BFO | **BER·Ofcf** | planta «Bergamot» + essential oil (O) + variante (fcf, N2) |  |
@@ -356,13 +357,13 @@
 | Cassie, absolute | — | **CSS·A** | planta «Cassie» + absolute (A) |  |
 | Castoreum | CtA | **CST·A** | planta «Castor» + absolute (A) |  |
 | Cedarleaf, essential oil | — | **CDF·O** | planta «Cedarleaf» + essential oil (O) |  |
-| Cedarwood, essential oil | — | **CDDm·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus mexicana) |  |
-| Cedarwood, essential oil | — | **CDDd·O** | planta «Cedarwood» + essential oil (O); otra especie (Cedrus deodara) |  |
-| Cedarwood, essential oil | — | **CDDv·O** | planta «Cedarwood» + essential oil (O); otra especie (Juniperus virginiana) |  |
-| Cedarwood, tincture | — | **CDDv·T** | planta «Cedarwood» + tincture (T); otra especie (Juniperus virginiana) |  |
-| Cedrelopsis grevei (bark), essential oil | — | **CDL·O** | planta «Cedrelopsis» + essential oil (O) |  |
-| Cedrus deodara (wood), tincture | — | **CDS·T** | planta «Cedrus» + tincture (T) |  |
-| Cedrus libani (bark), essential oil | — | **CDSl·O** | planta «Cedrus» + essential oil (O); otra especie (Cedrus libani) |  |
+| Cedarwood, essential oil | — | **CEDm·O** | planta «Cedrus» + essential oil (O); otra especie (Juniperus mexicana) |  |
+| Cedarwood, essential oil | — | **CED·O** | planta «Cedrus» + essential oil (O) |  |
+| Cedarwood, essential oil | — | **CEDv·O** | planta «Cedrus» + essential oil (O); otra especie (Juniperus virginiana) |  |
+| Cedarwood, tincture | — | **CEDv·T** | planta «Cedrus» + tincture (T); otra especie (Juniperus virginiana) |  |
+| Cedrelopsis grevei (bark), essential oil | — | **CDS·O** | planta «Cedrelopsis» + essential oil (O) |  |
+| Cedrus deodara (wood), tincture | — | **CED·T** | planta «Cedrus» + tincture (T) |  |
+| Cedrus libani (bark), essential oil | — | **CEDl·O** | planta «Cedrus» + essential oil (O); otra especie (Cedrus libani) |  |
 | Celery seed, essential oil | — | **CEL·O** | planta «Celery» + essential oil (O) |  |
 | Ceratonia siliqua (pods, dried), tincture | — | **CER·Ts** | planta «Ceratonia» + tincture (T) + variante (s, N2) |  |
 | Ceratonia siliqua (pods, fresh), tincture | — | **CER·Tf** | planta «Ceratonia» + tincture (T) + variante (f, N2) |  |
@@ -370,7 +371,7 @@
 | Cetraria islandica (aerial parts), tincture | — | **CET·T** | planta «Cetraria» + tincture (T) |  |
 | Ceylon cinnamon (bark), tincture | — | **CNN·T** | planta «cinnamon» + tincture (T) |  |
 | Ceylon cinnamon, bark essential oil | CIBO | **CNNz·O** | planta «cinnamon» + essential oil (O); otra especie (Cinnamomum zeylanicum Blume / Cinnamomum verum J.Presl (Lauraceae)) |  |
-| Chinese cedarwood, essential oil | CECO | **CHI·O** | planta «Chinese» + essential oil (O) |  |
+| Chinese cedarwood, essential oil | CECO | **CEDf·O** | planta «Cedrus» + essential oil (O); otra especie (Cupressus funebris Endl. (ScenTree, Scent.vn). An article (J. Essential Oil Res. 2008, via search engine) questions that the commercial «chino» oil is solely from that species: it is probably a mixture of several Cupressaceae, with β-biotol and β-biotone markers that suggest Platycladus orientalis wood.) |  |
 | Cilantro | COSO | **CIL·O** | planta «Cilantro» + essential oil (O) |  |
 | Cinnamomum camphora (bark), essential oil | — | **CNM·O** | planta «Cinnamomum» + essential oil (O) |  |
 | Cinnamosma fragrans (leaf), essential oil | — | **CNS·O** | planta «Cinnamosma» + essential oil (O) |  |
@@ -594,8 +595,8 @@
 | Spruce, essential oil | — | **SPR·O** | planta «Spruce» + essential oil (O) |  |
 | Star anise seed, tincture | — | **STA·T** | planta «Star» + tincture (T) |  |
 | Stevia rebaudiana (leaf), tincture | — | **STV·T** | planta «Stevia» + tincture (T) |  |
-| Styrax benzoin (resin), dilution | — | **STXb** | planta «Styrax» (diluido: sin marca); otra especie (Styrax benzoin) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
-| Styrax benzoin (resin), tincture | — | **STXb·T** | planta «Styrax» + tincture (T); otra especie (Styrax benzoin) |  |
+| Styrax benzoin (resin), dilution | — | **BNZs** | planta «Benzoin» (diluido: sin marca); otra especie (Styrax benzoin) | revisar: viene diluido; si es el mismo material que otro común, sería un frasco de ese |
+| Styrax benzoin (resin), tincture | — | **BNZs·T** | planta «Benzoin» + tincture (T); otra especie (Styrax benzoin) |  |
 | Styrax resinoid (storax) | StR | **STX·R** | planta «Styrax» + resinoid (R) |  |
 | Suederal | — | **SUE** | planta «Suederal» | revisar: forma «semi-synthetic» sin letra |
 | Sweet fennel seed, essential oil | — | **FEN·O** | planta «fennel» + essential oil (O) |  |

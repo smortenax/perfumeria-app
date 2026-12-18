@@ -146,6 +146,20 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
       sin variante (la bergamota de cáscara `BER·O`); los ylang siguen con su número de destilación. El usuario: «Sí, en
       minúscula».
 
+### Los 42 marcados (el usuario, 2026-12-18)
+
+- [x] **Los cedros, todos en CED**, también los «cedarwood» que botánicamente son enebros: deodara `CED·O`/`CED·T`, Atlas
+      `CEDa·O`, libani `CEDl·O`, Virginia `CEDv·O`/`CEDv·T`, Texas `CEDm·O`, China `CEDf·O`; cedrol `CEDol`, acetato de cedrilo
+      `CED·Ac`. El usuario: «Todo en CED (Recomendado)».
+- [x] **El benjuí en BNZ:** Siam `BNZ·R`, Sumatra `BNZs·T` y `BNZs` (el diluido); storax `STX·R`. El usuario: «Benjuí en BNZ».
+- [x] **Hidroxicitronelal `H·CIT`**, el que se usa; hidroxicitronelol `H·CITol`. El usuario: «H·CIT el aldehído».
+- [x] **El resto sale bien por las reglas** y se queda como está: raíces alternativas cuando la habitual ya estaba cogida
+      (`AMTid`, `AMLol`, `NRLol`, `HXLol`, `TRN`, `CDR`…), ésteres de alcoholes que no están en lo común (`GPN·Ac`,
+      `TRC·iBu`, `OXY·Fo`) y derivados cuyo padre llegará con el glosario (`E·MAL`, `I·LON`, `N·LML`, `M·PAM`).
+- [ ] **Los 6 diluidos** (Acacia dealbata, Amber, Cynara, Lonicera caprifolium, Sideritis, Styrax benzoin): mirar si alguno
+      es el mismo material que otro común y debería ser un frasco suyo (V3-112). Es una pregunta de datos, no de
+      abreviaturas; la abreviatura ya es la de su identidad.
+
 ## 7. Después de decidir
 
 1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada

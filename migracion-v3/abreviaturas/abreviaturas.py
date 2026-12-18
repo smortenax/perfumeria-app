@@ -47,6 +47,10 @@ MANUAL = {
     'Cashmeran': ('CSH', f'el sonido de Kashmir; CAS no ({U})'),
     'Rose Crystals': ('RCR', 'ROS es de la rosa natural (R7)'),
     'Guaiyl acetate (acetylated palo santo)': ('GUA·Ac', 'éster: acetato de guayilo, línea del guayaco (D3)'),
+    'Hydroxycitronellal (Cyclosia)': ('H·CIT', 'H + citronela; el aldehído, el que se usa, sin terminación (el usuario, 2026-12-18)'),
+    'Cedrol': ('CEDol', 'línea del cedro + «-ol» (D8; el usuario: «Todo en CED»)'),
+    'Cedryl acetate': ('CED·Ac', 'éster del cedrol, línea del cedro (D3)'),
+    'Hydroxycitronellol': ('H·CITol', 'H + citronela + «-ol» para no chocar con el aldehído (el usuario, 2026-12-18)'),
     # Familias químicas con raíz propia (D7, el usuario: «MTN, NTR, LCT con punto»)
     'Furfuryl mercaptan': ('F·MTN', 'furfuril + mercaptano (D7)'),
     'Phenylethyl Mercaptan': ('P·MTN', 'feniletil + mercaptano (D7)'),
@@ -60,7 +64,7 @@ MANUAL = {
     'Civette Synthetic': ('CIV·SY', 'civeta sintética (D9)'),
 }
 # Raices reservadas para el material clasico frente a uno raro con el mismo comienzo (R7)
-RAIZ_FIJA = {'ambergris': 'AMB', 'thyme': 'THY', 'castoreum': 'CST', 'castor': 'CST', 'civet': 'CIV', 'rose': 'ROS', 'rosa': 'ROS'}
+RAIZ_FIJA = {'ambergris': 'AMB', 'thyme': 'THY', 'castoreum': 'CST', 'castor': 'CST', 'civet': 'CIV', 'rose': 'ROS', 'rosa': 'ROS', 'cedrus': 'CED', 'benzoin': 'BNZ'}
 # Raices que no se dan nunca porque se leen raro (el usuario, 2026-12-18: «Cash suena raro de narices»)
 VETADAS = {'CAS', 'CTM', 'CUM'}
 LINAJE = {'6790-58-5': ('AXM', 'ambróxido (D4): Ambermor; si llegan, Ambroxan AXN, Ambrox Super AXS, Cetalox AXC')}
@@ -271,7 +275,8 @@ def line_root(base):
 sp_roots = {}         # especie -> raiz propia cuando comparte genero o nombre con otra (R7)
 # N1 · Otra especie con el mismo nombre de planta: la raíz de la planta + la especie en minúscula (el usuario, 2026-12-18:
 # «Raíz + letra de especie»). Las que tienen un nombre común asentado, a mano (el usuario: «ppm para peppermint me gusta»).
-SPECIES_FIJA = {'mentha piperita': 'PPM'}
+SPECIES_FIJA = {'mentha piperita': 'PPM',
+                'styrax benzoin': 'BNZs'}  # benjuí de Sumatra; el de Siam (tonkinensis) es el BNZ principal
 def species_root(r, species, group):
     k = species.lower()
     if k in SPECIES_FIJA: return SPECIES_FIJA[k]
@@ -284,7 +289,12 @@ def species_root(r, species, group):
             sp_roots[k] = c; return c
     return r + ep
 # Lo que el nombre común agrupa mal, a su género (Bergamot mint es una menta, no una bergamota)
-GRUPO_FIJO = {'Bergamot mint herb, essential oil': 'mentha'}
+GRUPO_FIJO = {'Bergamot mint herb, essential oil': 'mentha',
+              # Los cedros, todos en CED, también los «cedarwood» que son enebros (el usuario: «Todo en CED»)
+              'Cedarwood, essential oil': 'cedrus', 'Cedarwood, tincture': 'cedrus',
+              'Atlas cedarwood': 'cedrus', 'Chinese cedarwood, essential oil': 'cedrus',
+              # El benjuí en BNZ; STX queda para el storax (el usuario: «Benjuí en BNZ»)
+              'Benzoin resinoid': 'benzoin', 'Styrax benzoin (resin), dilution': 'benzoin', 'Styrax benzoin (resin), tincture': 'benzoin'}
 groups = collections.defaultdict(list)
 for m in nat:
     base = GRUPO_FIJO.get(m['name']) or (m['species'].split()[0] if latin(m) else common_word(m))
@@ -344,7 +354,7 @@ ENDINGS = [('oxide', 'ox'), ('ide', 'id'), ('one', 'on'), ('ol', 'ol')]
 for m in mats:
     if m['kind'] != 'molecule' or m['id'] not in res: continue
     code, rule, why, check = res[m['id']]
-    if rule not in ('raíz', 'a mano') or not code or '·' in code or not code[0].isupper() or not code.isalpha(): continue
+    if rule not in ('raíz', 'a mano') or not code or '·' in code or code != code.upper() or not code.isalpha(): continue
     ws = [w for w in words(clean(m['name'])) if w.lower() not in GENERIC and len(w) > 1]
     last = ws[-1].lower() if ws else ''
     for e, mark in ENDINGS:
