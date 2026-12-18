@@ -2435,4 +2435,7 @@ Cuatro preguntas, con opciones y la recomendación de la sesión; el usuario eli
   animal queda para lo animálico. El usuario: «Floral, ya definitivo (Recomendado)».
 - **Las 8 disputas con la hoja maestra.** El usuario: «Mixto (Recomendado)»: tea tree green, melisa citrus, opopónaco gourmand
   y ajedrea green, como la hoja; neroli floral, estragón spicy, angélica animal y ámbar gris animal, como la app.
+- **Abreviaturas: las tuyas del glosario de la v1, en las moléculas** (tanda 91). Una molécula común sin abreviatura toma
+  tu código del glosario cuando su CAS lleva a uno solo. El usuario: «Las 124 moléculas (Recomendado)». Los naturales no
+  (su CAS es solo candidato); los ~380 que quedan piden una regla para generarlas, sin decidir.
 - `term-map-revisar.csv` no se tocó: era opcional y, si no se decía nada, valía la propuesta (seguimiento §3.1).

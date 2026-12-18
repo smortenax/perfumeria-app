@@ -67,18 +67,20 @@ sesión, pero ninguno escribe en `v3/datos/` sin una tanda aprobada.
 
 ### 3.1 Cerrar lo que quedó de las familias
 
-- [ ] **(tú) Revisar `term-map-revisar.csv`** (61 términos y su descriptor del FIG). Opcional: si no se dice
+- [x] **(tú) Revisar `term-map-revisar.csv`** *(2026-12-18, PR #PRNUM: no se tocó; vale la propuesta, V3-131)* (61 términos y su descriptor del FIG). Opcional: si no se dice
       nada, vale la propuesta. Se corrige en la columna `descriptor_fig_elegido`.
-- [ ] **(tú) Los almizcles limpios.** Se pusieron en floral «de momento, luego ya iteraremos» (V3-120).
+- [x] **(tú) Los almizcles limpios.** *(2026-12-18, PR #PRNUM: floral, ya definitivo; el usuario: «Floral, ya definitivo», V3-131)* Se pusieron en floral «de momento, luego ya iteraremos» (V3-120).
       Queda volver sobre ello: si un almizcle limpio es floral, animal o pide otra cosa (por ejemplo, dónde va
       *powdery* en la paleta).
-- [ ] **Revisar familias raras de la tanda 71:** DPG quedó en fruity y DEP en woody, cada uno con un solo voto.
+- [x] **Revisar familias raras de la tanda 71:** *(2026-12-18, PR #PRNUM: los 7 disolventes, sin familia; el usuario: «Sin familia», tanda 90)* DPG quedó en fruity y DEP en woody, cada uno con un solo voto.
       Son disolventes; *propuesta de la sesión:* que los disolventes no lleven familia. **Decide el usuario.**
-- [ ] **Los 120 comunes sin familia** (casi todos naturales sin datos). Ver cuáles tienen ya datos en la hoja
+- [x] **Los 120 comunes sin familia** *(2026-12-18, PR #PRNUM: 27 reciben familia en la tanda 90, de `sin_familia.py`; los otros 93 no tienen ningún dato, ver abajo)* (casi todos naturales sin datos). Ver cuáles tienen ya datos en la hoja
       maestra (familia de la hoja ≠ vacía) y proponerlos en una tanda.
-- [ ] **Las 8 familias en que la hoja maestra no coincide con la app** (`maestra/informe.md`, «Disputas»):
+- [x] **Las 8 familias en que la hoja maestra no coincide con la app** *(2026-12-18, PR #PRNUM: «Mixto»: tea tree, melisa, opopónaco y ajedrea a la hoja; el resto como la app; tanda 90)* (`maestra/informe.md`, «Disputas»):
       Winter savory, Neroli, Melissa, estragón, angélica, tea tree, opopónaco, ámbar gris en tintura. **(tú)**
-- [ ] **Abreviaturas:** 503 de 609 comunes no tienen. Proponer con la regla de las que ya hay (tarea C).
+- [x] **Abreviaturas, las tuyas en las moléculas** *(2026-12-18, PR #PRNUM: tanda 91, 124 códigos tuyos del glosario de la v1 por CAS; 230 de 609 con abreviatura)*
+- [ ] **Abreviaturas, el resto (379):** naturales (su CAS es solo candidato; en el glosario, 49 con código, 8 repetidos) y lo que no está en el glosario. Hace falta una regla para generarlas. **Decide el usuario.**
+- [ ] **Los 93 comunes sin familia ni datos** (casi todas tinturas de Ferwer y Maese): necesitan una fuente nueva (la ficha de la tienda, TGSC desde el PC). La especie da pista en 14 (`sin-familia-propuesta.csv`, `pista_especie`), que no vota.
 
 ### 3.2 Corregir identidades (CAS y nombres)
 
@@ -182,8 +184,7 @@ camino hasta SHRPA"». La forma y sus reglas, en `migracion-v3/maestra/informe-f
 | Decisión | Dónde se explica |
 |---|---|
 | Método de fuerza, horas y uso | §3.4; `migracion-v3/web/fuerza/resultados.md` |
-| Almizcles limpios: floral o no | §3.1; V3-120 |
-| Disolventes sin familia | §3.1 |
+| Regla para las abreviaturas que faltan (379) | §3.1 |
 | Tandas 20 y 21 (afirmaciones con ★) | §3.4; V3-70 |
 | Techo IFRA del hexil cinámico | §3.2 |
 | Qué fuentes nuevas buscar primero | §3.3 |
