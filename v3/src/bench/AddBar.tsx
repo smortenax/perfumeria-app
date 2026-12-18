@@ -520,7 +520,7 @@ export function AddBar(props: {
       return null;
     }
     try {
-      const massUg = parseMass(quantity, unit);
+      const massUg = quantity.trim() === "" ? 0n : parseMass(quantity, unit); // no weight yet still reads the bottle (V3-133)
       if (mix) {
         const read = readMix(mix, extras);
         return "error" in read ? null : { material: selected, massUg, ...read };
