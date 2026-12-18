@@ -1,5 +1,8 @@
 import { DrizzleAppSchema } from "@powersync/drizzle-driver";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { list, timestamps } from "./columns";
+import { euAllergens, ifraSpecExclusions, ifraVariantRules } from "./schema-layers";
+import { formulaPlanLines, plans } from "./schema-plans";
 
 /**
  * The browser's copy of the data (V3-9): the server's tables again (db/schema/), in SQLite.
@@ -8,8 +11,8 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
  * lists as JSON text. Every synced table has its own text id, a uuid.
  */
 
-const list = (name: string) => text(name, { mode: "json" }).$type<string[]>();
-const timestamps = { createdAt: text("created_at"), updatedAt: text("updated_at") };
+export * from "./schema-layers";
+export * from "./schema-plans";
 
 export const materialCategories = sqliteTable("material_categories", {
   id: text("id").primaryKey(),
@@ -263,6 +266,7 @@ export const formulas = sqliteTable("formulas", {
   finalBatchUg: text("final_batch_ug"),
   markers: list("markers"),
   role: text("role"),
+  planId: text("plan_id"),
   ...timestamps,
 });
 
@@ -293,19 +297,6 @@ export const macerations = sqliteTable("macerations", {
   startedOn: text("started_on"),
   endedOn: text("ended_on"),
   checked: text("checked", { mode: "json" }).$type<number[]>(),
-  ...timestamps,
-});
-
-/** The plan of a formula (V3-98): its materials in relative parts, and the shape the user picked. */
-export const formulaPlanLines = sqliteTable("formula_plan_lines", {
-  id: text("id").primaryKey(),
-  ownerId: text("owner_id"),
-  formulaId: text("formula_id"),
-  materialId: text("material_id"),
-  parts: text("parts"),
-  shape: text("shape"),
-  position: integer("position"),
-  groupName: text("group_name"),
   ...timestamps,
 });
 
@@ -502,24 +493,6 @@ export const ifraAnnex = sqliteTable("ifra_annex", {
   ...timestamps,
 });
 
-export const ifraVariantRules = sqliteTable("ifra_variant_rules", {
-  id: text("id").primaryKey(),
-  standardId: text("standard_id"),
-  field: text("field"),
-  match: text("match"),
-  pattern: text("pattern"),
-  variant: text("variant"),
-  ...timestamps,
-});
-
-export const ifraSpecExclusions = sqliteTable("ifra_spec_exclusions", {
-  id: text("id").primaryKey(),
-  standardId: text("standard_id"),
-  process: text("process"),
-  note: text("note"),
-  ...timestamps,
-});
-
 /**
  * What Supabase refused to take (a broken rule, a row it does not allow): kept here, in this
  * browser only, instead of being dropped, so that nothing is lost in silence.
@@ -562,6 +535,7 @@ export const tables = {
   shoppingItems,
   macerations,
   formulaPlanLines,
+  plans,
   labEvaluations,
   labAxes,
   ifraStandards,
@@ -570,6 +544,7 @@ export const tables = {
   ifraAnnex,
   ifraVariantRules,
   ifraSpecExclusions,
+  euAllergens,
   dataVersion,
   uploadRejections,
 };
@@ -602,6 +577,7 @@ export const AppSchema = new DrizzleAppSchema({
   shoppingItems,
   macerations,
   formulaPlanLines,
+  plans,
   labEvaluations,
   labAxes,
   ifraStandards,
@@ -610,6 +586,7 @@ export const AppSchema = new DrizzleAppSchema({
   ifraAnnex,
   ifraVariantRules,
   ifraSpecExclusions,
+  euAllergens,
   dataVersion,
   uploadRejections: { tableDefinition: uploadRejections, options: { localOnly: true } },
 });

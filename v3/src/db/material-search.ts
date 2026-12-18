@@ -22,12 +22,17 @@ export function searchFieldsOf(catalog: Catalog, m: CatalogMaterial): SearchFiel
   const abbreviation = pick((x) => x.abbreviation);
   const cas = pick((x) => x.cas) ?? "";
   const aliases = [...new Set([...m.aliases, ...(base?.aliases ?? [])])];
-  const names = [m.name, ...aliases, ...(m.product ? [m.product] : [])];
+  // Your version is found by its common material's name too (2026-12-11: «Rockrose labdanum» finds your «Láudano de jara»).
+  const names = [m.name, ...aliases, ...(m.product ? [m.product] : []), ...(base && base.name !== m.name ? [base.name] : [])];
   return {
     abbreviation,
     cas,
     aliases,
-    search: normalize([abbreviation ?? "", ...names, cas, ...m.otherCas, ...(base?.otherCas ?? []), pick((x) => x.species) ?? "", pick((x) => x.inci) ?? ""].join(" ")),
+    // Who sells it and where it is from, so a second word picks among your versions (2026-12-11: «si digo laudo,
+    // que tiene que esperar a que diga, por ejemplo, de Marruecos o de España … o de Harrison Joseph o de Maese Lab»).
+    search: normalize(
+      [abbreviation ?? "", ...names, cas, ...m.otherCas, ...(base?.otherCas ?? []), pick((x) => x.species) ?? "", pick((x) => x.inci) ?? "", m.supplier ?? "", m.house ?? "", m.origin ?? "", m.originRegion ?? ""].join(" "),
+    ),
     folded: names.map(fold),
   };
 }
@@ -46,8 +51,9 @@ export interface PickOption extends SearchEntry {
  */
 export function pickOptionsOf(catalog: Catalog, keep: (m: CatalogMaterial) => boolean): PickOption[] {
   const options: PickOption[] = [];
+  const shadowed = shadowedByYours(catalog);
   for (const m of catalog.materials.values()) {
-    if (m.kind === "frozen" || !keep(m)) continue;
+    if (m.kind === "frozen" || shadowed.has(m.id) || !keep(m)) continue;
     const f = searchFieldsOf(catalog, m);
     const detail = m.ownerId !== null ? (m.supplier ?? m.product ?? undefined) : texts.picker.common;
     options.push({
@@ -63,6 +69,27 @@ export function pickOptionsOf(catalog: Catalog, keep: (m: CatalogMaterial) => bo
     });
   }
   return options.sort((a, b) => a.name.localeCompare(b.name, "es") || (a.group === "own" ? -1 : 0) - (b.group === "own" ? -1 : 0));
+}
+
+/** Your versions of a common material that are still in use (not frozen formulas, not archived), by name. */
+export const versionsOf = (catalog: Catalog, commonId: string): CatalogMaterial[] =>
+  [...catalog.materials.values()]
+    .filter((m) => m.basedOnId === commonId && m.ownerId !== null && m.kind !== "frozen" && m.status !== "archived")
+    .sort((a, b) => a.name.localeCompare(b.name, "es") || (a.supplier ?? "").localeCompare(b.supplier ?? "", "es"));
+
+/**
+ * The common materials you have a version of (V3-5). In a picker your version stands for them: your bottles hang from it,
+ * not from the common one (2026-12-11: the plan took the common Veramoss and «Rockrose labdanum», which have no bottles,
+ * while your 9.99 % and 19.99 % bottles are of your versions). Found by the common's name as well (searchFieldsOf).
+ */
+export function shadowedByYours(catalog: Catalog): ReadonlySet<string> {
+  const shadowed = new Set<string>();
+  for (const m of catalog.materials.values()) {
+    if (m.basedOnId && m.ownerId !== null && m.kind !== "frozen" && m.status !== "archived") shadowed.add(m.basedOnId);
+  }
+  // A common one with bottles of yours of its own (made on it in the app) stays: hiding it would hide them.
+  for (const id of shadowed) if ((catalog.dilutions?.get(id) ?? []).some((d) => !d.archivedAt)) shadowed.delete(id);
+  return shadowed;
 }
 
 /**

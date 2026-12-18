@@ -35,10 +35,17 @@ const PENDING = [
   "70-tus-nombres-constituyentes",
   "73-tus-aislados-guia",
   "76-tu-frasco-de-ajenjo",
+  "78-tu-eugenol-guia",
   "79-tus-frascos-de-fabrica",
   "80-frascos-18-19-nov",
   "81-narcisse-puro",
   "82-formula-ylang-base", // a formula: loaded by cargar-formula.ts
+  "84-archivar-repetidos",
+  "85-tu-salicilato-de-bencilo",
+  "86-tus-frascos-exactos",
+  "87-tus-dos-laudanos",
+  "88-sin-neat",
+  "89-tu-geranio-bulgaro",
 ];
 
 const email = process.argv[2];

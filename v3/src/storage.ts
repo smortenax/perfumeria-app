@@ -29,6 +29,8 @@ export const STORAGE_KEYS = {
   labelsTab: "perfumeria.labels.tab.v1",
   /** Whether the drawer of batches in Labels was left open: «open» or «closed». */
   labelsLocker: "perfumeria.labels.locker.v1",
+  /** The smallest you can weigh on your scale, in mg, as you wrote it (V3-125, «Make it at» of a plan). */
+  scaleMinimum: "perfumeria.scale.minimum.v1",
 } as const;
 
 export type StorageKey = keyof typeof STORAGE_KEYS;

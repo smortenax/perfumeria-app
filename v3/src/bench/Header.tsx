@@ -44,28 +44,41 @@ export function IntentionCard(props: { header: FormulaHeader; onChange: (header:
 
 /**
  * Free notes on the formula (F7): what you think of it, what to try next. Kept apart from the
- * engine's header: written when you leave the field, never into the history.
+ * engine's header: written when you leave the field, never into the history. A button in the name's line that opens
+ * them (V3-125: «notas, intención, información, es mucho texto»); it says when there are some.
  */
 export function NotesCard(props: { notes: string; onSave: (notes: string) => void }) {
   const [text, setText] = useState(props.notes);
+  const [open, setOpen] = useState(false);
   const saved = useRef(props.notes);
   // Another device or a version changed them: show those, unless you are typing over them.
   useEffect(() => {
     setText((t) => (t === saved.current ? props.notes : t));
     saved.current = props.notes;
   }, [props.notes]);
+  const lines = text.split("\n").filter((l) => l.trim() !== "").length;
   return (
-    <label className="card intention-card notes-card">
-      <span className="label">{texts.bench.notes}</span>
-      <textarea
-        value={text}
-        placeholder={texts.bench.notesPlaceholder}
-        onChange={(e) => setText(e.target.value)}
-        onBlur={() => {
-          if (text !== saved.current) props.onSave(text);
-        }}
-      />
-    </label>
+    <span className="notes-door options-wrap">
+      <button type="button" className="tool word" aria-expanded={open} title={text.trim() || texts.bench.notesPlaceholder} onClick={() => setOpen(!open)}>
+        {lines > 0 ? texts.bench.notesCount(lines) : texts.bench.notes}
+      </button>
+      {open && (
+        <label className="card intention-card notes-card menu-pop notes-pop">
+          <span className="label">{texts.bench.notes}</span>
+          <textarea
+            autoFocus
+            value={text}
+            placeholder={texts.bench.notesPlaceholder}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+            onBlur={() => {
+              if (text !== saved.current) props.onSave(text);
+              setOpen(false);
+            }}
+          />
+        </label>
+      )}
+    </span>
   );
 }
 

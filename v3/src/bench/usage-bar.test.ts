@@ -5,7 +5,19 @@ import { COUMARIN } from "../core/fixtures/ifra-f001";
 import { checkIfra, type IfraBase, type IfraData, type IfraMaterial, type IfraSubstance } from "../core/ifra";
 import type { Change, Formula, FormulaHeader } from "../core/model/formula";
 import { DILUENTS, type Material } from "../core/model/material";
-import { bandOverIfra, ifraOfMaterial, pourKey, previewPour, unitOf, type MaterialIfra } from "./usage-bar";
+import {
+  bandOverIfra,
+  boundsOf,
+  ifraOfMaterial,
+  pourFor,
+  pourKey,
+  previewPour,
+  productPerAromatic,
+  shareAt,
+  unitOf,
+  zoneOf,
+  type MaterialIfra,
+} from "./usage-bar";
 
 // The bar of the usual use and IFRA while typing (P57, P58, P59). Every number is worked out by
 // hand in its comment. Coumarin's ceiling is L = 0,015. The final batch is F = 10 g (10⁷ µg) and
@@ -251,5 +263,159 @@ describe("the red flag of P60: the usual use past the IFRA ceiling of the materi
     expect(bandOverIfra({ max: pct(5), fuente: "prueba" }, { status: "unknown" })).toBe(false);
     expect(bandOverIfra({ max: pct(5), fuente: "prueba" }, ok(null))).toBe(false);
     expect(bandOverIfra({ max: pct(5), fuente: "prueba" }, null)).toBe(false);
+  });
+});
+
+// V3-133: the bar by zones and the constituents near their ceiling, worked out before Enter.
+describe("constituents near their ceiling while typing (V3-133)", () => {
+  const pour = (m: Material, massUg: bigint) => ({ material: m, massUg, fraction: Ratio.ONE, diluent: null });
+  // Coumarin 140 000 µg of 150 000 allowed (L·F), now: 14/15 ≈ 93 % of its ceiling.
+  const f = formulaOf("now", add("c", coumarin, 140_000n), add("n", neutral, 860_000n));
+  const before = checkIfra(f, data);
+
+  it("under 95 % it is not said; from 95 % it is, with its share of the ceiling before and after", () => {
+    // 1 000 more: 141 000 / 150 000 = 94 %.
+    expect(previewPour(f, data, before, pour(coumarin, 1_000n)).near).toEqual([]);
+    // 3 000 more: 143 000 / 150 000 = 143/150 ≈ 95,3 %.
+    const p = previewPour(f, data, before, pour(coumarin, 3_000n));
+    expect(p.near.map((n) => [n.name, n.kind, n.used?.toString(), n.before?.toString(), n.worstCase])).toEqual([
+      ["Cumarina", "ifra", "143/150", "14/15", false],
+    ]);
+  });
+
+  it("past the ceiling it is said too: 160 000 is 16/15 of it", () => {
+    const p = previewPour(f, data, before, pour(coumarin, 20_000n));
+    expect(p.near.map((n) => n.used?.toString())).toEqual(["16/15"]);
+  });
+
+  it("a pour that brings none of it says nothing, however close the substance is", () => {
+    expect(previewPour(f, data, before, pour(neutral, 50_000n)).near).toEqual([]);
+  });
+
+  it("an accord moves its constituents: 10 000 µg of an accord half coumarin take it to 145 000, 29/30", () => {
+    const alcohol: Material = { key: DILUENTS.alcohol.key, kind: "base", name: "Alcohol", solvent: true };
+    const accord: Formula = { header: noBatch, history: [add("a", coumarin, G), add("b", alcohol, G)] };
+    const vector = vectorOf(accord);
+    const accordMaterial: Material = { key: vector.id, kind: "formula", name: "Acorde", vector };
+    const p = previewPour(f, data, before, pour(accordMaterial, 10_000n));
+    expect(p.near.map((n) => [n.name, n.used?.toString()])).toEqual([["Cumarina", "29/30"]]);
+  });
+
+  it("a prohibited substance the pour adds to is always said, with no share of a ceiling of zero", () => {
+    const p = previewPour(f, data, before, pour(banned, 1_000n));
+    expect(p.near.map((n) => [n.name, n.used])).toEqual([["Prohibida", null]]);
+  });
+
+  it("a load without data counts whole, and says it is the worst case", () => {
+    const p = previewPour(f, data, before, pour(blind, 5_000n));
+    expect(p.near.map((n) => [n.name, n.worstCase])).toEqual([["Cumarina", true]]);
+  });
+
+  it("with no weight yet, nothing is poured: the share is the formula's and the bottle's fraction is kept", () => {
+    const p = previewPour(f, data, before, { material: coumarin, massUg: 0n, fraction: Ratio.of(1, 10), diluent: DILUENTS.alcohol });
+    expect(p.share?.toString()).toBe("7/50"); // 140 000 / 1 000 000
+    expect(p.fraction.toString()).toBe("1/10");
+    expect(p).toMatchObject({ massUg: 0n, near: [], breaks: [], worsens: [] });
+  });
+});
+
+describe("the zones of the strip (V3-133)", () => {
+  const pct = (n: number, d = 100) => Ratio.of(n, d);
+  const band = { min: pct(1, 1000), typical: pct(1), max: pct(5), fuente: "prueba", ceiling: { value: pct(8), fuente: "TGSC" } };
+  const limited = (share: Ratio | null): MaterialIfra => ({
+    status: "ok",
+    base: "now",
+    partial: false,
+    marginUg: null,
+    marginLimitedBy: null,
+    solo: null,
+    aggregate: share === null ? null : { totalUg: Ratio.ONE, share, limitedBy: COUMARIN.key },
+  });
+
+  it("trace, usual use, heavy accent and past the limit; the use ceiling is a mark, never the limit", () => {
+    const b = boundsOf(band, limited(pct(10)), null);
+    expect(b).toMatchObject({ basis: "concentrate", limitKnown: true });
+    expect(zoneOf(pct(5, 100_000), b)).toBe("trace"); // 0,005 %
+    expect(zoneOf(pct(1), b)).toBe("usual");
+    expect(zoneOf(pct(5), b)).toBe("usual"); // the maximum is still usual
+    expect(zoneOf(pct(6), b)).toBe("accent");
+    expect(zoneOf(pct(9), b)).toBe("accent"); // past the use ceiling of 8 %: not past the limit
+    expect(zoneOf(pct(10), b)).toBe("over"); // reaching the limit is past it
+  });
+
+  it("without a usual use there is no zone made up, only past the limit (§1.2)", () => {
+    const b = boundsOf(undefined, limited(pct(10)), null);
+    expect(zoneOf(pct(1), b)).toBeNull();
+    expect(zoneOf(pct(20), b)).toBe("over");
+  });
+
+  it("an unknown limit is never free: no red, and it says it is unknown", () => {
+    const b = boundsOf(band, { status: "unknown" }, null);
+    expect(b).toMatchObject({ limit: null, limitKnown: false });
+    expect(zoneOf(pct(50), b)).toBe("accent");
+  });
+
+  it("no ceiling: a known absence, the accent runs to the end", () => {
+    const b = boundsOf(band, limited(null), null);
+    expect(b).toMatchObject({ limit: null, limitKnown: true });
+  });
+
+  it("a band of the finished product is brought to the concentrate; with nothing to divide by, it is not drawn", () => {
+    const product = { ...band, basis: "finished_product" as const };
+    // At 20 % of aromatic matter in the product, the factor is 5: 5 % of the product is 25 % of the concentrate.
+    const b = boundsOf(product, limited(null), Ratio.of(5));
+    expect([b.min?.toString(), b.max?.toString(), b.basis]).toEqual(["1/200", "1/4", "converted"]);
+    // 8 % × 5 = 40 %; a share above 100 % is held at the whole.
+    expect(boundsOf({ ...product, ceiling: { value: pct(30), fuente: "x" } }, null, Ratio.of(5)).ceiling?.toString()).toBe("1");
+    const none = boundsOf(product, limited(null), null);
+    expect(none).toMatchObject({ max: null, basis: "unconvertible" });
+    expect(boundsOf({ ...band, basis: "undeclared" }, null, null).basis).toBe("undeclared");
+  });
+
+  it("what a share of the product is of the aromatic matter: F / A, 10⁷ / 10⁶ = 10", () => {
+    const formula = formulaOf("now", add("n", neutral, 1_000_000n));
+    const report = checkIfra(formula, data);
+    expect(productPerAromatic(report, compose(formula).aromaticUg)?.toString()).toBe("10");
+    expect(productPerAromatic(report, Ratio.ZERO)).toBeNull();
+  });
+
+  it("the mg of the bottle in hand that reach a share: the inverse of shareAt", () => {
+    // A = 10⁶, nothing carried, q = 1: 5 % needs Δ = 50 000 / 0,95 = 10⁶/19 of the material, 10⁷/19 of a 10 % bottle.
+    const carried = { pureUg: Ratio.ZERO, countedUg: Ratio.ZERO, base: "aromatic" as const, baseUg: Ratio.of(1_000_000) };
+    const bottle = pourFor(pct(5), Ratio.ONE, carried, Ratio.of(1_000_000), Ratio.of(1, 10));
+    expect(bottle?.toString()).toBe("10000000/19");
+    expect(shareAt(Ratio.of(1_000_000, 19), Ratio.ONE, carried, Ratio.of(1_000_000))?.toString()).toBe("1/20");
+    // Already past it: nothing more to pour; 100 % is never reached.
+    const past = { ...carried, pureUg: Ratio.of(100_000), countedUg: Ratio.of(100_000) };
+    expect(pourFor(pct(5), Ratio.ONE, past, Ratio.of(1_000_000), Ratio.ONE)?.isZero()).toBe(true);
+    expect(pourFor(Ratio.ONE, Ratio.ONE, carried, Ratio.of(1_000_000), Ratio.ONE)).toBeNull();
+  });
+});
+
+describe("the limit of the bottle in hand agrees with IFRA while typing (V3-133)", () => {
+  // Completed base: the alcohol of a 10 % bottle grows the product too, so it fits more than a tenth of the pure room.
+  const f = formulaOf("completed", add("c", coumarin, 20_000n), add("n", neutral, 980_000n));
+  const before = checkIfra(f, data);
+  const diluted = (massUg: bigint) => ({ material: coumarin, massUg, fraction: Ratio.of(1, 10), diluent: DILUENTS.alcohol });
+
+  it("past the limit exactly when IFRA breaks: at the limit nothing breaks, a little more breaks it", () => {
+    const limit = previewPour(f, data, before, diluted(0n)).limit;
+    if (limit.kind !== "at") throw new Error("no limit");
+    const at = BigInt(limit.bottleUg.toFixed(0)) - 1n; // rounded down, one microgram under
+    const under = previewPour(f, data, before, diluted(at));
+    const over = previewPour(f, data, before, diluted(at + 1_000n));
+    expect(under.breaks).toEqual([]);
+    expect(over.breaks.map((b) => b.name)).toEqual(["Cumarina"]);
+    const bounds = boundsOf(undefined, null, null, limit);
+    expect(zoneOf(under.share as Ratio, bounds)).toBeNull();
+    expect(zoneOf(over.share as Ratio, bounds)).toBe("over");
+    // The pure material's room, as the margin box says it, is much less than ten times smaller.
+    const pure = previewPour(f, data, before, { material: coumarin, massUg: 0n, fraction: Ratio.ONE, diluent: null }).limit;
+    expect(pure.kind === "at" && limit.bottleUg.gt(pure.bottleUg.mul(Ratio.of(10)))).toBe(true);
+  });
+
+  it("unknown when the material cannot be checked; none when nothing limits it", () => {
+    expect(previewPour(f, data, before, { material: unchecked, massUg: 0n, fraction: Ratio.ONE, diluent: null }).limit).toEqual({ kind: "unknown" });
+    expect(previewPour(f, data, before, { material: neutral, massUg: 0n, fraction: Ratio.ONE, diluent: null }).limit).toEqual({ kind: "none" });
   });
 });

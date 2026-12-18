@@ -11,6 +11,7 @@ export const texts = {
     intention: "Intention",
     intentionPlaceholder: "What this formula is for",
     notes: "Notes",
+    notesCount: (n: number) => `Notes · ${n}`,
     notesPlaceholder: "What you think of it, what to try next",
     unsaved: "not saved",
     savesOnAdd: "saves itself in the library when you add",
@@ -46,9 +47,9 @@ export const texts = {
       empty: "Nothing to undo.",
       reweigh: "A reweighing cannot be undone: what evaporated does not come back. Correct it with a note or a mass.",
       note: "A note cannot be undone: it stays in the history.",
-      inexact: "That mass was left in fractions of a microgram after a reweighing and cannot be returned to exactly.",
       missing: "The line to go back to cannot be found.",
-    } as Record<"empty" | "reweigh" | "note" | "inexact" | "missing", string>,
+      reweighed: "A reweighing came after that line, and weighed the bottle without it: pour it again with the add bar if it is still there.",
+    } as Record<"empty" | "reweigh" | "note" | "missing" | "reweighed", string>,
   },
 
   /** The bench's four big figures (audit F-15 L2, V3-93). */
@@ -59,6 +60,8 @@ export const texts = {
     materials: "aromatic materials",
     maxIfra: "max. use (IFRA)",
     none: "—",
+    /** With a tincture whose share is an estimate (V3-129): the figure and where it can fall. */
+    aromaticRange: (share: string, low: string, high: string) => `${share} (${low} – ${high})`,
   },
   grams: {
     frameWeight: "Bottle weight",
@@ -74,7 +77,8 @@ export const texts = {
     edit: "Click to write, in grams",
     invalid: "Invalid figure",
     /** The bottle and its grams, folded into one line on a phone (audit F-06 L2). */
-    summary: (inBottle: string, tare: string | null) => `${inBottle} in the bottle · ${tare === null ? "bottle not weighed" : `tare ${tare}`}`,
+    summary: (inBottle: string, tare: string | null, work: string | null = null, final: string | null = null) =>
+      [`${inBottle} in the bottle`, work && `working batch ${work}`, final && `final batch ${final}`, tare === null ? "bottle not weighed" : `tare ${tare}`].filter(Boolean).join(" · "),
     showWeights: "The bottle and its grams",
   },
 
@@ -96,13 +100,35 @@ export const texts = {
     D: "distillate",
   },
 
+  /** Dictation in the add bar (2026-12-11: the plan's, brought to the formula). */
+  dictation: {
+    dictate: "Dictate",
+    stop: "Stop",
+    noDictation: "This browser cannot dictate (Chrome can).",
+    error: (e: string) => `Dictation stopped: ${e}`,
+    help: "Press to dictate: the material, then its bottle, then what the scale shows; it is added and waits for the next.",
+    listening: {
+      material: () => "Listening · material",
+      bottle: (name: string | null) => `Listening · bottle of ${name ?? "the material"}`,
+      mass: (name: string | null) => `Listening · scale for ${name ?? "the material"}`,
+    } as Record<string, (name: string | null) => string>,
+    steps: { material: "Material", bottle: "Bottle", mass: "Weight" } as Record<string, string>,
+    heard: (text: string) => `heard «${text}»`,
+    /** What it heard, and what it took it to be among your words. */
+    understood: (heard: string, taken: string) => `heard «${heard}» → «${taken}»`,
+    notYours: (text: string) => `«${text}» is none of your materials: say it again or type it`,
+    notUnderstood: (field: string, text: string) => `Did not catch the ${field} in «${text}»: say it again or pick it`,
+    fieldNames: { material: "material", bottle: "bottle", mass: "mass" } as Record<string, string>,
+    added: (name: string, mass: string) => `Added ${mass} of ${name}`,
+    commands:
+      "Say the material. «material», «frasco», «peso»: back to a field; «siguiente»: let it go; «para»: stop. A name in doubt: «el primero», «la segunda».",
+  },
+
   addBar: {
     /** The plain variant of a form, among its variants (P54). */
     plainVariant: "plain",
     documented: (maker: string) => `Documented: its manufacturer's IFRA certificate${maker ? ` (${maker})` : ""} is in the database`,
-    more: "Quick new material or formula as material",
-    quickMaterial: "Quick new material…",
-    formulaAsMaterial: "Formula as material…",
+    formulaAsMaterial: "Browse all formulas…",
     formulaTag: "formula",
     keptOnChoosing: "saved as a material when chosen",
     include: "Include",
@@ -112,7 +138,7 @@ export const texts = {
     libraryHelp: "All materials: the whole catalogue, what you do not have too. My library: your versions, what you have, and the diluents.",
     formulas: "Formulas & accords",
     maese: "Maese",
-    maeseHelp: "From Maese Lab's catalogue",
+    maeseHelp: "Supplied by Maese Lab",
     material: "Material",
     pickHint: "Enter or Tab to choose",
     search: "Search by name or CAS",
@@ -147,7 +173,6 @@ export const texts = {
     inShop: (name: string) => `in the shop: ${name}`,
     inGlossary: (name: string) => `in the glossary: ${name}`,
     casMissing: (cas: string) => `CAS ${cas} is not in the glossary: write the material's name`,
-    casKnown: (cas: string) => `CAS ${cas} is already in the glossary: search for it in the add bar`,
     casInvalid: (text: string) => `«${text}» is not a valid CAS: write the material's name`,
     diluentGroup: "Diluent",
     otherDiluent: "Another diluent (→ from the diluent)",
@@ -181,6 +206,20 @@ export const texts = {
     theRest: "the rest",
     removeDiluent: (name: string) => `Remove ${name}`,
     addDiluent: "+ Diluent",
+    /** The bottle boxes (2026-12-10, the approved sketch): strength above, what goes with it below. */
+    searchMaterial: "Material, by name or CAS",
+    bottlesHere: "Choose the material: its bottles show here.",
+    neatPill: "neat",
+    pure100Pill: "100 %",
+    otherPercent: "other %",
+    lastTag: "the last you weighed",
+    inDiluents: (names: string) => `in ${names}`,
+    madeOn: (day: string) => `made ${day}`,
+    neatDetail: "as you have it · no diluent",
+    pure100Detail: "100 % neat · not as it came",
+    sameAsBottle: (pill: string) => `the same as your ${pill} bottle`,
+    mixDiluents: "mix…",
+    otherDiluentShort: "other…",
   },
 
   /** The card of the material chosen in the add bar, under it (P57). */
@@ -203,7 +242,8 @@ export const texts = {
     unchecked: "not checked",
     uncheckedHelp: "This material cannot be checked against IFRA: whether it has a ceiling is unknown. It never counts as free",
     usage: "Usual use",
-    usageHelp: "In which band of the % of aromatic matter the material is usually used, on a logarithmic scale",
+    usageHelp:
+      "Where the material stands in % of the aromatic matter, on a logarithmic scale: a trace, its usual use, a heavy accent (it dominates, not an error) and past the limit. It is worked out with what you type and the rest of the formula, before you add it",
     overIfra: "The usual use goes past the IFRA cap of this material alone, with this formula's batches: IFRA rules, and the band is only a guide.",
     /** The four marks of the strip, in its legend (P59). */
     legendSolo: "cap alone",
@@ -234,6 +274,37 @@ export const texts = {
     usageTo: "100",
     usageBase: "% of the aromatic matter",
     holds: (share: string) => `The formula has ${share} of the aromatic matter`,
+    /** The zones of the strip (V3-133): a heavy accent is not an error; past the limit is. */
+    zones: { trace: "trace", usual: "usual use", accent: "heavy accent", over: "past the limit" },
+    zoneNoData: "no usual-use data",
+    now: "now",
+    withPour: "with what you type",
+    typical: (value: string) => `Typical: ${value} of the aromatic matter`,
+    limitShort: "limit",
+    limitAt: (share: string, substance: string) =>
+      `Limit: ${share} of the aromatic matter, where ${substance} reaches its ceiling counting what the other materials bring (IFRA or the manufacturer's cap)`,
+    noLimit: "No IFRA ceiling or manufacturer's cap limits this material in this formula",
+    limitUnknown: "The limit is unknown: this material cannot be checked against IFRA, so it never counts as free",
+    limitUnknownShort: "limit unknown",
+    poursOf: (pct: string) => `Of this bottle (${pct}):`,
+    poursUsual: (low: string | null, high: string) => (low === null ? `usual up to ${high}` : `usual ${low}–${high}`),
+    poursLimit: (mass: string) => `limit at ${mass}`,
+    basisNote: {
+      concentrate: null,
+      none: null,
+      converted: "The source gives it in % of the finished product: brought to the concentrate with this formula's batches",
+      undeclared: "The source does not say whether it is % of the concentrate or of the finished product: drawn as the concentrate",
+      unconvertible: "The source gives it in % of the finished product, and with no aromatic matter in the bottle yet it cannot be brought to the concentrate",
+    } as Record<"concentrate" | "none" | "converted" | "undeclared" | "unconvertible", string | null>,
+    nearTitle: "Constituents this pour takes near their ceiling",
+    nearUsed: (pct: string) => `${pct}`,
+    ofIfra: "of the IFRA max",
+    ofSupplier: "of the manufacturer's cap",
+    ofGroup: "of the group's ceiling",
+    prohibited: "prohibited",
+    nearFrom: (pct: string) => `Before this pour: ${pct}`,
+    atWorst: "Counting the worst case: a load without data counts whole",
+    atWorstShort: "at worst",
     noValue: "—",
     noData: "no data",
   },
@@ -430,7 +501,7 @@ export const texts = {
     asIsUnknown: "As it is: the working and the final batch are needed to know its concentration",
     required: "With a requirement: at another concentration",
     concentration: "Concentration in the final product (%)",
-    total: "Amount of final product (g)",
+    total: "Amount of final product",
     unreadable: "Write a valid amount and concentration (more than 0 and up to 100 %).",
     concentrate: (percent: string) => `Concentrate (${percent} of the total)`,
     alcohol: "Alcohol",
@@ -454,6 +525,9 @@ export const texts = {
   },
   menu: {
     options: "Options",
+    /** The bar of buttons beside the path (V3-125). */
+    export: "Export ▾",
+    mark: "Mark ▾",
     useFormula: "Use the formula…",
     save: "Save",
     saveAs: "Save as…",
@@ -491,10 +565,15 @@ export const texts = {
     byNote: "By note",
     notes: { top: "Top", heart: "Heart", base: "Base", unknown: "No note stated", diluents: "Diluents" } as Record<string, string>,
     count: (n: number) => `${n} ${n === 1 ? "material" : "materials"}`,
+    toWeighCount: (n: number) => `${n} to weigh`,
+    toWeigh: "to weigh",
+    pendingTitle: "In the plan, not weighed yet: what to put of its bottle",
     /** The base of the column, said with the switch (§1.1, P57): every number goes with its base. */
-    baseAromatic: "mg neat · % of the aromatic matter",
+    baseAromatic: "mg of aromatic matter (a tincture, its share) · % of the aromatic matter",
     baseBottle: "mg neat · % of the bottle",
-    baseParts: "mg neat · parts per 1000 of the aromatic matter",
+    baseParts: "mg of aromatic matter · parts per 1000 of the aromatic matter",
+    /** In the bottle's frame: what the tinctures bring that is not aromatic matter (V3-129). */
+    tinctureCarrier: "Alcohol of the tinctures",
     viewLabel: "Basis of the percentages",
     viewAromatic: "aromatic matter",
     viewBottle: "bottle",
@@ -514,6 +593,10 @@ export const texts = {
     poured: "Poured",
     pure: "Neat material",
     pureValue: (mass: string, share: string) => `${mass} · ${share} of the aromatic matter`,
+    aromaticShare: "Aromatic matter in it",
+    /** A tincture (V3-129): the part of it that counts, its share, the range of an estimate and where it comes from. */
+    aromaticShareValue: (mass: string, share: string, range: string | null, basis: string) =>
+      `${mass}: ${share} of what was poured${range ? ` (an estimate, between ${range})` : ""}; the rest is its alcohol. ${basis}`,
     pureValueBottle: (mass: string, share: string) => `${mass} · ${share} of the bottle`,
     insideFormula: "inside a formula used as a material",
     ifra: "IFRA",
@@ -569,7 +652,14 @@ export const texts = {
     seeHere: "See up to here",
     editMass: "Change mass…",
     remove: "Remove",
-    removed: "Removed later",
+    /** A pour taken away: it stays where it was poured, and counts for nothing (2026-12-14). */
+    removed: "Taken away: it stays here, struck through, and is not counted. The reweighings after it are worked out without it.",
+    /** The pour of a chip taken away, as its tooltip says it. */
+    struck: (poured: string) => `Taken away · ${poured}`,
+    /** A pour whose mass was changed: as it stands now, and what was first typed. */
+    corrected: (poured: string, first: string) => `${poured} (corrected; first typed ${first})`,
+    /** What a reweighing left of a pour, beside what was poured. */
+    nowInBottle: (mass: string) => `${mass} in the bottle now`,
     note: "Note",
     reweigh: (grams: string) => `Reweighed: ${grams} gross`,
     setMass: (name: string, mass: string) => `${name}: mass changed to ${mass}`,
@@ -583,6 +673,33 @@ export const texts = {
     unweighable: "Unweighable: less than 5 mg",
     weighError: (error: string) => `Weighing error: ±${error} (1 mg scale)`,
     close: "Close",
+  },
+
+  /** «Quitar peso» (V3-125): what came out of the bottle, without weighing what is left. */
+  continueNew: {
+    button: "Continue in a new formula",
+    help: "The mix as it is now goes, as one block, into a new formula: you go on adding there",
+    title: "Continue in a new formula",
+    intro: "The mix as it is now is kept as a material, so what you change here later does not change it, and it goes into a new formula as one block. There you go on adding.",
+    name: "Name of the new formula",
+    nameOf: (name: string) => `${name} +`,
+    blockOf: (name: string) => `${name} (mix)`,
+    bench: "Bench",
+    amount: "How much of the mix goes in",
+    all: (g: string) => `All of it: ${g}`,
+    invalid: "Write how much of the mix goes in: more than zero",
+    nameNeeded: "The new formula needs a name",
+    go: "Continue",
+  },
+  removeWeight: {
+    button: "− Remove weight",
+    help: "What you took out of the bottle (a strip, a test): every line goes down by its share",
+    title: "Remove weight",
+    intro: "What you took out of the bottle: a strip, a test. Every line goes down by its share, so the proportions stay. No need to weigh what is left.",
+    label: "Taken out",
+    after: (before: string, after: string) => `${before} → ${after} in the bottle`,
+    tooMuch: "That is all there is, or more: write less than what is in the bottle",
+    invalid: "Write how much you took out: more than zero",
   },
 
   dialogs: {
@@ -624,8 +741,8 @@ export const texts = {
     reweighWithBottle: (tare: string) => `With the bottle: you write the gross and the app subtracts the tare (${tare} g)`,
     reweighWithBottleNoTare: "With the bottle: its tare is needed, in «Bottle weight»",
     reweighTared: "With the bottle tared on the scale: you write what is left",
-    grossLabel: "Gross weight (g)",
-    netLabel: "What is left (g)",
+    grossLabel: "Gross weight",
+    netLabel: "What is left",
     needTare: "Reweighing needs the container's tare: write it in «Bottle weight».",
     tooLight: "The gross must be more than the tare.",
     tooHeavy: (max: string) =>
@@ -635,8 +752,6 @@ export const texts = {
     emptyNote: "Write the note.",
     noteTitle: "Note in the history",
     noteLabel: "What has changed, to keep in mind",
-    quickTitle: "Quick new material",
-    quickLabel: "Name (stays provisional, no IFRA)",
     saveAsTitle: "Save as",
     saveAsName: "Name",
     saveAsKind: "What is it?",
@@ -647,7 +762,7 @@ export const texts = {
     saveAsSameVial: "Still in the same vial?",
     sameVialYes: "Yes: the vial goes to the variation, and the original stays as a recipe with no vial",
     sameVialNo: "No: new vial, with its tare",
-    newTare: "Tare of the new vial (g)",
+    newTare: "Tare of the new vial",
     newCapacity: "Capacity of the new vial (mL, optional)",
   },
 } as const;

@@ -192,6 +192,16 @@
 }
 
 /* After the frame looked at: the chip fades, its amount keeps its contrast and its dot is hollow. */
+/* A pour taken away later: where it was poured, struck through, counted for nothing (2026-12-14). */
+.pfh-chip.struck {
+  opacity: 0.4;
+  background-image: linear-gradient(to top right, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.pfh-amount.struck {
+  text-decoration: line-through;
+}
+
 .pfh-chip.future {
   opacity: var(--pfh-future);
 }

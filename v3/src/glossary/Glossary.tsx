@@ -1,5 +1,4 @@
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from "react";
-import { dilutionsCsv, materialsCsv } from "../export/tables";
 import { type CatalogMaterial, type Family, MATERIAL_KINDS, type MaterialKind } from "../db/catalog";
 import { normalize } from "../db/search";
 import type { FormulaMarker, FormulaRecord } from "../db/formulas";
@@ -8,7 +7,10 @@ import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { orbLookOf, orbMarksOf, type OrbScales, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
 import { FramedOrb } from "../ui/orb/FramedOrb";
 import { MaterialOrb } from "../ui/orb/MaterialOrb";
-import { paletteMarkdown, paletteOf } from "./palette-export";
+import { usePaletteExport } from "./usePaletteExport";
+import { dilutionsCsv, materialsCsv } from "../export/tables";
+import { today } from "../format/numbers";
+import { downloadText } from "../lib/download";
 import { initials } from "./initials";
 import { PrintGlossary } from "../export/PrintGlossary";
 import { texts } from "../i18n/en";
@@ -19,9 +21,7 @@ import { tabAfterKey } from "../tabs";
 import { type Filters, type IfraState, keepOf, NO_FILTERS } from "./browse";
 import type { GlossaryData } from "../db/useGlossary";
 import { Button } from "../Button";
-import { maeseKeys } from "../db/maese";
-import { today } from "../format/numbers";
-import { downloadText } from "../lib/download";
+import { maeseKeys, supplierShop } from "../db/maese";
 import { Pill } from "../ui/Chip";
 
 /** Every material that passes the filters is shown: a few hundred tiles paint fast enough (measured 2026-10-27). */
@@ -63,19 +63,8 @@ export function Glossary({
   const [traitFilters, setTraitFilters] = useState<TraitFilters>(NO_TRAIT_FILTERS);
   const [sort, setSort] = useState<Sort>("name");
   const [message, setMessage] = useState<string | null>(null);
-  // «Exportar paleta»: your materials by their names, copied or as a Markdown file.
-  const [paletteNote, setPaletteNote] = useState<string | null>(null);
-  const palette = () => paletteMarkdown(paletteOf(data.catalog), new Date());
-  const copyPalette = async () => {
-    const text = palette();
-    const copied = await navigator.clipboard
-      ?.writeText(text)
-      .then(() => true)
-      .catch(() => false);
-    // Where the clipboard API is not allowed (some embedded browsers), the old way: a selected text.
-    const done = copied || copyBySelection(text);
-    setPaletteNote(done ? t.paletteCopied(paletteOf(data.catalog).length) : t.paletteNoClipboard);
-  };
+  // «Exportar paleta», the page to share and «Export data»: usePaletteExport.
+  const palette = usePaletteExport(data.catalog);
   // «Export data» (V3-80): your materials and your dilutions, two plain tables.
   const exportData = () => {
     const day = today();
@@ -84,11 +73,7 @@ export function Glossary({
       [`my-dilutions-${day}.csv`, dilutionsCsv(data.catalog)],
     ] as const)
       downloadText(name, text, "csv");
-    setPaletteNote(t.dataExported);
-  };
-  const downloadPalette = () => {
-    downloadText(`my-palette-${today()}.md`, palette(), "markdown");
-    setPaletteNote(t.paletteDownloaded(paletteOf(data.catalog).length));
+    palette.setNote(t.dataExported);
   };
   const [marking, setMarking] = useState(false);
   // «Print or save as PDF» (V3-80): your materials as the grid shows them, only while printing.
@@ -117,7 +102,6 @@ export function Glossary({
   };
 
   const scales = useMemo(() => orbScalesOf(data.catalog), [data.catalog]);
-  // What comes from Maese Lab's catalogue, marked on its tile (2026-11-14).
   const maese = useMemo(() => maeseKeys(data.catalog.materials.values()), [data.catalog]);
   const rows = useMemo(() => {
     const keep = keepOf(filters, data.catalog.have, (id) => data.ifraStates.get(id)?.state ?? "no-data");
@@ -179,11 +163,14 @@ export function Glossary({
           >
             {marking ? t.markDone : t.markMode}
           </Button>
-          <Button variant="secondary" hidden={tab !== "own"} onClick={() => void copyPalette()}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={() => void palette.copy()}>
             {t.copyPalette}
           </Button>
-          <Button variant="secondary" hidden={tab !== "own"} onClick={downloadPalette}>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={palette.download}>
             {t.downloadPalette}
+          </Button>
+          <Button variant="secondary" hidden={tab !== "own"} onClick={palette.share}>
+            {t.sharePalette}
           </Button>
           <Button variant="secondary" hidden={tab !== "own" || !onImport} onClick={onImport}>
             {t.importSheet}
@@ -210,7 +197,7 @@ export function Glossary({
           </Button>
         </span>
       </div>
-      {paletteNote && tab === "own" && <p className="hint">{paletteNote}</p>}
+      {palette.note && tab === "own" && <p className="hint">{palette.note}</p>}
       {printing && <PrintGlossary data={data} onDone={() => setPrinting(false)} />}
       <div className="tools">
         <label className="search">
@@ -369,7 +356,6 @@ function Tile({
   onOpen: (id: string) => void;
   marking: boolean;
   mark: Mark;
-  /** From Maese Lab's catalogue (2026-11-14). */
   maese: boolean;
 }) {
   const t = texts.glossary;
@@ -382,10 +368,11 @@ function Tile({
   const family = familyOf(data.catalog, material);
   const strength = material.strength ?? base?.strength ?? null;
   const traits = [family ? texts.sheet.families[family] : null, strength ? t.orb.strength(texts.sheet.strengths[strength]) : null].filter((x) => x).join(" · ");
+  const shop = supplierShop(material);
   const detail =
     material.ownerId === null
       ? [material.form, material.house].filter((x) => x).join(" · ")
-      : ([material.supplier, material.product].filter((x) => x)[0] ?? texts.kinds[material.kind]);
+      : (material.product ?? texts.kinds[material.kind]);
   const content = (
     <>
       {/* The orb in its frame, the text beside it (V3-73: the letters over the orb of V3-72 are dropped). */}
@@ -410,10 +397,8 @@ function Tile({
           {texts.ifraState[state]}
         </span>
         {have && <span className="have-chip">{t.haveMark}</span>}
-        {maese && (
-          <span className="have-chip maese-chip" title={texts.glossary.maeseHelp}>
-            {texts.glossary.maese}
-          </span>
+        {shop ? <span className="have-chip" title={material.supplier ?? undefined}>{shop}</span> : maese && (
+          <span className="have-chip" title={texts.glossary.maeseHelp}>{texts.glossary.maese}</span>
         )}
         {material.status && material.status !== "in_use" && <span className="status-chip">{texts.sheet.statuses[material.status]}</span>}
       </span>
@@ -601,22 +586,6 @@ function FormulaTile({
       ))}
     </Clickable>
   );
-}
-
-/** Copies a text by selecting it: the way before the clipboard API, still allowed where that one is not. */
-function copyBySelection(text: string): boolean {
-  const area = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.append(area);
-  area.select();
-  try {
-    return document.execCommand("copy");
-  } catch {
-    return false;
-  } finally {
-    area.remove();
-  }
 }
 
 /** A tile that opens what it shows when it can; else, only shown. */

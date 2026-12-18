@@ -1,5 +1,6 @@
+import "./composition-plan.css";
 import { useState, type ReactNode } from "react";
-import type { Composition, Line, Part } from "../core/compose";
+import { aromaticOf, type Composition, type Line, type Part } from "../core/compose";
 import { formatPercent } from "../core/display";
 import type { IfraBase, IfraData, IfraReport } from "../core/ifra";
 import type { Change } from "../core/model/formula";
@@ -66,6 +67,8 @@ export function CompositionCard(props: {
   onAgain?: (material: Material) => void;
   /** The tier of a material (V3-41), for the list by notes (F3); without it, there is no such list. */
   tierOf?: (key: string) => string | null | undefined;
+  /** What the plan still has to weigh (V3-125): grey, striped lines after the weighed ones, with what to put. */
+  pending?: readonly { readonly key: string; readonly name: string; readonly bottle: string; readonly toPut: string | null }[];
 }) {
   const [grouped, setGroupedState] = useState(rememberedByNote);
   const setGrouped = (next: boolean) => {
@@ -79,7 +82,8 @@ export function CompositionCard(props: {
     setViewState(next);
   };
   const comp = props.composition;
-  const aromatic = comp ? comp.parts.filter((p) => !p.material.solvent) : [];
+  // The aromatic matter of each, a tincture's share and not its alcohol (V3-129).
+  const aromatic = comp ? comp.aromaticParts : [];
   // In the bottle the diluents are lines too, and the % is over everything in it (§1.1).
   // In parts (V3-58), the aromatic matter in 1000 parts, as the smell view.
   const shown = comp ? (view === "bottle" ? comp.parts : aromatic) : [];
@@ -120,12 +124,22 @@ export function CompositionCard(props: {
         : own.map((l) => pouredText(l.massUg, l.fraction, l.diluent?.name, l.secondDiluent, l.moreDiluents)).join(" · "),
     ]);
     // A diluent is no aromatic matter: its share is the bottle's, the only one it has (P49, P57).
+    // A tincture weighs whole in the bottle; only its share is aromatic matter (V3-129).
+    const asHad = comp?.parts.find((p) => p.material.key === m.key) ?? part;
+    const aromaticUg = aromaticOf(asHad);
     lines.push([
       t.pure,
       m.solvent
-        ? t.pureValueBottle(pureText(part.massUg), comp && !comp.totalUg.isZero() ? formatPercent(part.massUg.div(comp.totalUg), 2) : "")
-        : t.pureValue(pureText(part.massUg), comp && !comp.aromaticUg.isZero() ? formatPercent(part.massUg.div(comp.aromaticUg), 2) : ""),
+        ? t.pureValueBottle(pureText(asHad.massUg), comp && !comp.totalUg.isZero() ? formatPercent(asHad.massUg.div(comp.totalUg), 2) : "")
+        : t.pureValue(pureText(asHad.massUg), comp && !comp.aromaticUg.isZero() ? formatPercent(aromaticUg.div(comp.aromaticUg), 2) : ""),
     ]);
+    if (m.aromaticShare && !m.solvent) {
+      const s = m.aromaticShare;
+      lines.push([
+        t.aromaticShare,
+        t.aromaticShareValue(pureText(aromaticUg), formatPercent(s.typical, 0), s.low.eq(s.high) ? null : `${formatPercent(s.low, 0)} – ${formatPercent(s.high, 0)}`, s.basis),
+      ]);
+    }
 
     let ifraText: string;
     if (m.solvent && m.kind === "base" && !props.ifra.materials.has(m.key)) {
@@ -257,7 +271,10 @@ export function CompositionCard(props: {
     <div className="card composition">
       <div className="composition-head">
         <span className="composition-title">{t.title}</span>
-        <span className="muted small">{t.count(aromatic.length)}</span>
+        <span className="muted small">
+          {t.count(aromatic.length)}
+          {props.pending?.length ? ` · ${t.toWeighCount(props.pending.length)}` : ""}
+        </span>
         <span className="view-switch right" role="radiogroup" aria-label={t.viewLabel}>
           {(["aromatic", "bottle", "parts"] as const).map((v) => (
             <button
@@ -297,6 +314,15 @@ export function CompositionCard(props: {
               ))
             : shown.map(row)
         )}
+        {props.pending?.map((p) => (
+          <div key={`plan-${p.key}`} className="row-pending" title={t.pendingTitle}>
+            <span className="row-name">
+              {p.name} · {t.toWeigh}
+            </span>
+            <span className="num">{p.bottle}</span>
+            <span className="num">{p.toPut ?? "—"}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

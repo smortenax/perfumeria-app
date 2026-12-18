@@ -6,5 +6,7 @@ export default defineConfig({
   define: { __DEV_LOGINS__: "[]" },
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+    // A stylesheet read as text (`?raw`: the palette page carries the tokens and its own style) is read, not emptied.
+    css: { include: [/\.css\?raw$/] },
   },
 });

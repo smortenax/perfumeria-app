@@ -106,8 +106,10 @@ export function initials(name: string): string {
 }
 
 /** The bottle and its grams in one line, for a phone (audit F-06 L2): what it holds and its tare. */
-export function weighSummary(totalUg: Ratio, tareUg: bigint | null): string {
-  return texts.grams.summary(formatGrams(totalUg, 3), tareUg === null ? null : formatGrams(Ratio.of(tareUg), 3));
+/** The bottle and its grams in one short line (V3-125: «se podría resumir en una línea corta»). */
+export function weighSummary(totalUg: Ratio, tareUg: bigint | null, work: bigint | null = null, final: bigint | null = null): string {
+  const g = (ug: bigint | null) => (ug === null ? null : formatGrams(Ratio.of(ug), 3));
+  return texts.grams.summary(formatGrams(totalUg, 3), g(tareUg), g(work), g(final));
 }
 
 const ONE_PERCENT = Ratio.of(1, 100);

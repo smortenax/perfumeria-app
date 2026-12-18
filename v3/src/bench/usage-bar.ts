@@ -2,7 +2,7 @@ import { Ratio } from "../core/arith/ratio";
 import { compose, type Composition } from "../core/compose";
 import { checkIfra, marginOf, type IfraBase, type IfraData, type IfraReport, type IfraSubstance } from "../core/ifra";
 import type { Change, Formula, SecondDiluent } from "../core/model/formula";
-import type { Material } from "../core/model/material";
+import { aromaticPerUnit, type Material } from "../core/model/material";
 import type { UsageData } from "../lib/catalog/catalog";
 import { carriedOf, type Carried } from "./material-card";
 import { readingIn } from "./ifra-panel";
@@ -28,11 +28,15 @@ import { readingIn } from "./ifra-panel";
  */
 export interface UsageBand {
   readonly min?: Ratio;
+  /** A tick inside the band, when a source gives a typical figure (V3-133). */
+  readonly typical?: Ratio;
   /** Undefined when only the use ceiling is known: no band is drawn, only its mark. */
   readonly max?: Ratio;
   readonly fuente: string;
   readonly recommendation?: boolean;
   readonly ceiling?: { readonly value: Ratio; readonly fuente: string | undefined };
+  /** What its percentages are of (V3-133); missing is the concentrate. */
+  readonly basis?: "concentrate" | "finished_product" | "undeclared";
 }
 
 /** The band of a catalog entry, or undefined when its usual use is a gap (§1.2). */
@@ -40,7 +44,9 @@ export function bandOf(usage: UsageData | undefined): UsageBand | undefined {
   return usage
     ? {
         ...(usage.min ? { min: usage.min } : {}),
+        ...(usage.typical ? { typical: usage.typical } : {}),
         ...(usage.max ? { max: usage.max } : {}),
+        ...(usage.basis ? { basis: usage.basis } : {}),
         fuente: usage.sources,
         recommendation: usage.consensus === "recomendacion",
         ...(usage.ceiling ? { ceiling: { value: usage.ceiling, fuente: usage.ceilingSource } } : {}),
@@ -91,9 +97,8 @@ export function unitOf(material: Material, data: IfraData): Unit {
   let aromatic = Ratio.ZERO;
   let pending = false;
   for (const { material: part, weight } of made) {
-    if (!part.solvent) {
-      aromatic = aromatic.add(weight);
-    }
+    // A tincture brings only its share of aromatic matter (V3-129).
+    aromatic = aromatic.add(weight.mul(aromaticPerUnit(part)));
     if (part.solvent && part.kind === "base" && !data.materials.has(part.key)) {
       continue; // a diluent with nothing to check
     }
@@ -258,10 +263,51 @@ export interface Pour {
   readonly moreDiluents?: readonly SecondDiluent[];
 }
 
+/**
+ * A constituent the pour moves close to its ceiling or past it (V3-133): an IFRA substance, a
+ * manufacturer's cap, or a group summed against its ceilings. `used` is the worst case over the
+ * ceiling, in the base of the reading: 1 is the ceiling. Null for a prohibited substance, whose
+ * ceiling of zero cannot be a share of anything.
+ */
+export interface NearCeiling {
+  readonly key: string;
+  readonly name: string;
+  readonly kind: "ifra" | "supplier" | "group";
+  readonly used: Ratio | null;
+  /** The same before the pour. */
+  readonly before: Ratio | null;
+  /** Part of it is a worst case: a load without data counts whole (§1.2). */
+  readonly worstCase: boolean;
+}
+
+/**
+ * From what share of its ceiling a constituent the pour moves is said while typing (V3-133). The
+ * user, 2026-12-18: «con un baremo de más o menos 5 %, de pasarte con IFRA, pues que te lo diga».
+ */
+export const NEAR_CEILING = Ratio.of(95, 100);
+
+/** The limit of a pour (V3-133): unknown (never free, §1.2), none, or at a mass of the bottle in hand. */
+export type PourLimit =
+  | { readonly kind: "unknown" }
+  | { readonly kind: "none" }
+  | { readonly kind: "at"; readonly bottleUg: Ratio; readonly share: Ratio | null; readonly limitedBy: string; readonly partial: boolean };
+
 /** What adding the pour would do: where it leaves the material on the strip, and which ceilings it breaks. */
 export interface Preview {
+  /** The pour as typed: a mass of zero while the weight is still empty, to read the bottle alone. */
+  readonly massUg: bigint;
+  /** What of the bottle being poured is the material (V3-133): the mg of each zone are of this bottle. */
+  readonly fraction: Ratio;
   /** Share of the aromatic matter the material would be after adding it; null when it is not aromatic matter. */
   readonly share: Ratio | null;
+  /** The constituents the pour moves to 95 % of their ceiling or past it, the closest first (V3-133). */
+  readonly near: readonly NearCeiling[];
+  /**
+   * The limit for the bottle in hand (V3-133): how much of it fits before a ceiling is passed,
+   * counting what the rest of the formula brings and the mass its diluent adds, and the share of
+   * the aromatic matter the material would then be. It is the frontier of «past the limit».
+   */
+  readonly limit: PourLimit;
   /** Substances that are within their ceiling now and would pass it (verdict «exceeds» in the base). */
   readonly breaks: readonly { readonly key: string; readonly name: string }[];
   /** Substances already over their ceiling that the pour would load even more. */
@@ -287,8 +333,9 @@ export function previewPour(formula: Formula, data: IfraData, before: IfraReport
     ...(pour.secondDiluent ? { secondDiluent: pour.secondDiluent } : {}),
     ...(pour.moreDiluents?.length ? { moreDiluents: pour.moreDiluents } : {}),
   };
-  const after: Formula = { header: formula.header, history: [...formula.history, change] };
-  const report = checkIfra(after, data);
+  // A pour with no weight yet changes nothing: it only says which bottle is in hand (V3-133).
+  const after: Formula = pour.massUg > 0n ? { header: formula.header, history: [...formula.history, change] } : formula;
+  const report = pour.massUg > 0n ? checkIfra(after, data) : before;
   const verdictOf = (r: IfraReport, key: string) => r.readings.find((x) => x.base === base)?.checks.find((c) => c.key === key)?.verdict;
   const breaks: Array<{ key: string; name: string }> = [];
   const worsens: Array<{ key: string; name: string }> = [];
@@ -308,7 +355,200 @@ export function previewPour(formula: Formula, data: IfraData, before: IfraReport
   const carried = carriedOf(composition, pour.material);
   const share =
     pour.material.solvent || carried.baseUg.isZero() || carried.base !== "aromatic" ? null : carried.countedUg.div(carried.baseUg);
-  return { share, breaks, worsens };
+  const near = pour.massUg > 0n ? nearCeilings(before, report, base) : [];
+  return { massUg: pour.massUg, fraction: pour.fraction, share, breaks, worsens, near, limit: pourLimit(formula, data, pour, base) };
+}
+
+/**
+ * The limit of the bottle in hand (V3-133): `marginOf` of the pour as it is, with its fraction and
+ * its diluent, in the formula as it stands. A diluent adds mass, and in the bottle and completed
+ * bases that mass dilutes the product: a bottle at 10 % fits more than a tenth of the pure
+ * material's room. Its share is where the material would stand on the strip at that mass.
+ */
+export function pourLimit(formula: Formula, data: IfraData, pour: Pour, base: IfraBase): PourLimit {
+  const margin = marginOf(formula, data, { material: pour.material, fraction: pour.fraction, diluent: pour.diluent }, base);
+  if (margin.kind === "unknown") {
+    return { kind: "unknown" };
+  }
+  if (margin.kind === "unbounded") {
+    return { kind: "none" };
+  }
+  const composition = compose(formula);
+  const carried = carriedOf(composition, pour.material);
+  const q = aromaticOfUnit(pour.material);
+  const totalUg = carried.pureUg.add(margin.pouredUg.mul(pour.fraction));
+  const share = pour.material.solvent || q === null ? null : shareAt(totalUg, q, carried, composition.aromaticUg);
+  return { kind: "at", bottleUg: margin.pouredUg, share, limitedBy: margin.limitedBy, partial: margin.partial };
+}
+
+/**
+ * The constituents a pour moves to `NEAR_CEILING` of their ceiling or past it (V3-133): those whose
+ * worst case over the ceiling grows with the pour, in the base `base`. The others are not said
+ * while typing: they are not the sensitive ones. A prohibited substance the pour adds to is always
+ * said. The groups are summed as `checkIfra` sums them, each member over its own ceiling.
+ */
+export function nearCeilings(before: IfraReport, after: IfraReport, base: IfraBase): NearCeiling[] {
+  const out: NearCeiling[] = [];
+  const finalOf = (report: IfraReport, supplier: boolean) => (supplier ? report.supplierReadings : report.readings).find((r) => r.base === base)?.finalUg;
+  const usedOf = (ug: Ratio, finalUg: Ratio | undefined, limit: Ratio): Ratio | null =>
+    limit.isZero() ? null : finalUg && !finalUg.isZero() ? ug.div(finalUg).div(limit) : Ratio.ZERO;
+  for (const supplier of [false, true]) {
+    const checks = supplier ? after.supplierChecks : after.checks;
+    const was = supplier ? before.supplierChecks : before.checks;
+    const finalAfter = finalOf(after, supplier);
+    const finalBefore = finalOf(before, supplier);
+    for (const check of checks) {
+      const prior = was.find((c) => c.substance.key === check.substance.key);
+      const priorUg = prior?.worstUg ?? Ratio.ZERO;
+      if (!check.worstUg.gt(priorUg)) {
+        continue; // the pour does not bring any of it
+      }
+      const limit = check.substance.limit;
+      const used = usedOf(check.worstUg, finalAfter, limit);
+      const usedBefore = usedOf(priorUg, finalBefore, limit);
+      // It moves only if its share of the ceiling grows: a weak pour can dilute it in the bottle.
+      if (used !== null && (used.lt(NEAR_CEILING) || (usedBefore !== null && !used.gt(usedBefore)))) {
+        continue;
+      }
+      out.push({
+        key: check.substance.key,
+        name: check.substance.name,
+        kind: supplier ? "supplier" : "ifra",
+        used,
+        before: usedBefore,
+        worstCase: !check.worstUg.eq(check.knownUg),
+      });
+    }
+  }
+  const finalAfter = finalOf(after, false);
+  const finalBefore = finalOf(before, false);
+  const groupSum = (report: IfraReport, group: string, finalUg: Ratio | undefined) => {
+    const members = report.checks.filter((c) => c.substance.combined === group && !c.substance.supplier && c.substance.limit.sign() > 0);
+    return {
+      sum: finalUg && !finalUg.isZero() ? Ratio.sum(members.map((c) => c.worstUg.div(finalUg).div(c.substance.limit))) : Ratio.ZERO,
+      worstCase: members.some((c) => !c.worstUg.eq(c.knownUg)),
+    };
+  };
+  for (const { group } of after.combinedChecks) {
+    const now = groupSum(after, group, finalAfter);
+    const then = groupSum(before, group, finalBefore);
+    if (now.sum.gt(then.sum) && !now.sum.lt(NEAR_CEILING)) {
+      out.push({ key: `group:${group}`, name: group, kind: "group", used: now.sum, before: then.sum, worstCase: now.worstCase });
+    }
+  }
+  // The prohibited first, then the closest to its ceiling.
+  return out.sort((a, b) => (a.used === null ? -1 : b.used === null ? 1 : b.used.cmp(a.used)));
+}
+
+/** The zones of the strip (V3-133), from the bottom: a trace, the usual use, a heavy accent, past the limit. */
+export type Zone = "trace" | "usual" | "accent" | "over";
+
+/**
+ * The frontiers of the zones, all as a share of the aromatic matter (V3-133):
+ * - `min`, `typical`, `max`: the usual use, in the concentrate; null when not known (§1.2);
+ * - `limit`: the IFRA ceiling with what the other materials bring (the aggregate cap), the
+ *   manufacturers' caps included; null when there is none or it is not known, which `limitKnown` tells apart;
+ * - `basis`: how the band reached the concentrate: as it was given, from the finished product
+ *   with this formula's batches, undeclared (drawn as the concentrate, and said), or not at all.
+ * The use ceiling (the most anyone cites) is a mark, never the limit (the user, 2026-12-18).
+ */
+export interface ZoneBounds {
+  readonly min: Ratio | null;
+  readonly typical: Ratio | null;
+  readonly max: Ratio | null;
+  readonly ceiling: Ratio | null;
+  readonly limit: Ratio | null;
+  readonly limitKnown: boolean;
+  readonly basis: "concentrate" | "converted" | "undeclared" | "unconvertible" | "none";
+}
+
+/**
+ * What a share of the finished product is of the aromatic matter, for this formula (V3-133): the
+ * product the IFRA reading divides by (`finalUg` in the base) over the aromatic matter of the
+ * bottle. A material that is `p` of the product is `p × finalUg / A` of the aromatic matter. Null
+ * when the bottle has no aromatic matter yet: then nothing can be converted.
+ */
+export function productPerAromatic(report: IfraReport | null, aromaticUg: Ratio, chosen?: IfraBase): Ratio | null {
+  if (!report || aromaticUg.isZero()) {
+    return null;
+  }
+  const finalUg = readingIn(report, chosen).finalUg;
+  return finalUg.isZero() ? null : finalUg.div(aromaticUg);
+}
+
+/** The frontiers of the zones of a material (V3-133); `factor` is `productPerAromatic`. */
+export function boundsOf(band: UsageBand | undefined, ifra: MaterialIfra | null, factor: Ratio | null, pour?: PourLimit): ZoneBounds {
+  // The bottle in hand, when there is one (its diluent counts); else the material poured pure.
+  const limitKnown = pour ? pour.kind !== "unknown" : ifra?.status === "ok";
+  const limit = pour ? (pour.kind === "at" ? pour.share : null) : ifra?.status === "ok" ? (ifra.aggregate?.share ?? null) : null;
+  if (!band) {
+    return { min: null, typical: null, max: null, ceiling: null, limit, limitKnown, basis: "none" };
+  }
+  const product = band.basis === "finished_product";
+  if (product && factor === null) {
+    return { min: null, typical: null, max: null, ceiling: null, limit, limitKnown, basis: "unconvertible" };
+  }
+  // A share of the aromatic matter is at most the whole of it.
+  const scale = (x: Ratio | undefined) => {
+    if (x === undefined) return null;
+    const y = product ? x.mul(factor as Ratio) : x;
+    return y.gt(Ratio.ONE) ? Ratio.ONE : y;
+  };
+  return {
+    min: scale(band.min),
+    typical: scale(band.typical),
+    max: scale(band.max),
+    ceiling: scale(band.ceiling?.value),
+    limit,
+    limitKnown,
+    basis: product ? "converted" : band.basis === "undeclared" ? "undeclared" : "concentrate",
+  };
+}
+
+/**
+ * The zone a share falls in (V3-133): past the limit when it reaches it; without a usual use known,
+ * null, never a zone made up; over its maximum, a heavy accent, which is not an error; under its
+ * minimum, a trace. With no minimum, everything up to the maximum is the usual use.
+ */
+export function zoneOf(share: Ratio, bounds: ZoneBounds): Zone | null {
+  if (bounds.limit !== null && !share.lt(bounds.limit)) {
+    return "over";
+  }
+  if (bounds.max === null) {
+    return null;
+  }
+  if (share.gt(bounds.max)) {
+    return "accent";
+  }
+  return bounds.min !== null && share.lt(bounds.min) ? "trace" : "usual";
+}
+
+/**
+ * What one unit of the material brings of aromatic matter, IFRA aside: 1 for an ordinary
+ * material, its share for a tincture (V3-129), the sum of its components for a formula.
+ */
+export function aromaticOfUnit(material: Material): Ratio | null {
+  if (material.kind !== "formula") {
+    return material.solvent ? Ratio.ZERO : aromaticPerUnit(material);
+  }
+  if (!material.vector) {
+    return null;
+  }
+  return Ratio.sum(material.vector.components.map((c) => c.proportion.mul(aromaticPerUnit(c.material))));
+}
+
+/**
+ * How much of the bottle in hand takes the material to the share `share` of the aromatic matter
+ * (V3-133), in µg of the bottle: the inverse of `shareAt`. From (Ca + q·Δ) / (A + q·Δ) = s,
+ * Δ = (s·A − Ca) / (q·(1 − s)) of the material, and Δ / f of a bottle that is `f` of it. Zero when
+ * the formula is already past it; null when no amount reaches it (a share of 100 %, nothing aromatic).
+ */
+export function pourFor(share: Ratio, aromaticPerUnit: Ratio, carried: Carried, aromaticUg: Ratio, fraction: Ratio): Ratio | null {
+  if (!share.lt(Ratio.ONE) || aromaticPerUnit.sign() <= 0 || fraction.sign() <= 0) {
+    return null;
+  }
+  const delta = share.mul(aromaticUg).sub(carried.countedUg).div(aromaticPerUnit.mul(Ratio.ONE.sub(share)));
+  return delta.sign() <= 0 ? Ratio.ZERO : delta.div(fraction);
 }
 
 /**

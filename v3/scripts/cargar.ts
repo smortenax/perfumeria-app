@@ -38,6 +38,7 @@ const ORDER = [
   "ifra_annex",
   "ifra_variant_rules",
   "ifra_spec_exclusions",
+  "eu_allergens",
 ] as const;
 
 const tables = new Map<string, PgTable>(

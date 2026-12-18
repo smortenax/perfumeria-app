@@ -32,6 +32,8 @@ export interface HistoryItem {
   orb?: (size: number) => ReactNode;
   /** An addition's family: its colour and «Woody · floral hue» (P48). */
   family?: { colour: string; title: string };
+  /** An addition taken away later: it stays where it was poured, struck through, and counts for nothing. */
+  struck?: boolean;
 }
 
 /** The dock's words, from the app's texts (V3-71). Never params. */

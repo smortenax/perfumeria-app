@@ -52,6 +52,8 @@ streams:
       - SELECT * FROM macerations WHERE owner_id = auth.user_id()
       # The plan of each formula (V3-98).
       - SELECT * FROM formula_plan_lines WHERE owner_id = auth.user_id()
+      # Your plans on their own (V3-125).
+      - SELECT * FROM plans WHERE owner_id = auth.user_id()
       # Your tastings (V3-62): every row carries its owner, so no JOIN.
       - SELECT * FROM tasting_sessions WHERE user_id = auth.user_id()
       - SELECT * FROM tasting_strips WHERE user_id = auth.user_id()
@@ -73,6 +75,8 @@ streams:
       - SELECT * FROM ifra_annex
       - SELECT * FROM ifra_variant_rules
       - SELECT * FROM ifra_spec_exclusions
+      # The EU's fragrance allergens (Annex III), a regulation layer like IFRA's.
+      - SELECT * FROM eu_allergens
 
   # The exactness check of step 3.1: only who subscribes to it (the database tests), never
   # the app, which does not subscribe.

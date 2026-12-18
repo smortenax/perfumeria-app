@@ -141,3 +141,32 @@
 .labels-locker .labels-batches:last-child {
   margin-bottom: 0;
 }
+
+/* The allergen label of a finished perfume (AllergenLabel.tsx). */
+.allergen-text {
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+}
+.allergen-qr {
+  display: block;
+  width: 10rem;
+  height: auto;
+  margin-block: var(--space-12);
+}
+.allergen-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.allergen-table th,
+.allergen-table td {
+  text-align: left;
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.allergen-warn {
+  color: var(--status-amber);
+}
+.allergen-note {
+  color: var(--text-muted);
+}

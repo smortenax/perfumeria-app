@@ -82,7 +82,7 @@ const GAP = 1.2;
 export function RepartoCard(props: { composition: Composition | null; familyOf?: (key: string) => MaterialFamily | undefined }) {
   const [hover, setHover] = useState<number | null>(null);
   const comp = props.composition;
-  const aromatic = comp ? comp.parts.filter((p) => !p.material.solvent) : [];
+  const aromatic = comp ? comp.aromaticParts : [];
   const total = comp && !comp.aromaticUg.isZero() ? comp.aromaticUg : null;
   const segments = total
     ? aromatic.map((p) => {

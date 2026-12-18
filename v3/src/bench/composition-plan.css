@@ -1,0 +1,16 @@
+/* What the plan still has to weigh (V3-125): grey, striped, after the weighed lines. */
+.row-pending {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 6rem;
+  align-items: center;
+  column-gap: var(--space-8);
+  min-height: var(--size-target);
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-40);
+  color: var(--text-muted);
+  background: repeating-linear-gradient(135deg, transparent 0 var(--space-6), var(--surface-sunken) var(--space-6) var(--space-12));
+  border-top: 1px solid var(--border-subtle);
+}
+.row-pending .num {
+  text-align: right;
+  font-family: var(--font-figures);
+}

@@ -225,10 +225,9 @@ describe("the catalog, from the glossary and IFRA's own files (P37)", () => {
     // Two of F-001 that did not come out (plan, review of 2026-09-27).
     expect(searchCatalog(catalog.entries, "diphenyl oxide")[0].cas).toBe("101-84-8");
     expect(searchCatalog(catalog.entries, "allyl amyl glycolate")[0].cas).toBe("67634-00-8");
-    // Its trade abbreviation is the icon; the user's code still finds it.
+    // Its trade abbreviation is the icon, and since V3-132 also its code (the v1 code, ALM, is gone).
     const aag = searchCatalog(catalog.entries, "AAG")[0];
-    expect([aag.cas, aag.icon]).toEqual(["67634-00-8", "AAG"]);
-    expect(searchCatalog(catalog.entries, "ALM")[0].cas).toBe("67634-00-8");
+    expect([aag.cas, aag.icon, aag.code]).toEqual(["67634-00-8", "AAG", "AAG"]);
     expect(searchCatalog(catalog.entries, "phenylethyl alcohol")[0].cas).toBe("60-12-8");
     expect(searchCatalog(catalog.entries, "beta-PEA")[0].cas).toBe("60-12-8");
     // The functional test (P52): p-ethylphenol by the CAS with zeros of more, and by its

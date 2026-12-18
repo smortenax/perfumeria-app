@@ -1,0 +1,278 @@
+id,name,based_on_id,supplier,product,status,aliases,common
+0004b03c-ab6f-5374-b462-f3375d27860f,salida geranio,,,,,{},false
+004114ce-5838-5383-94fb-5977a86c7472,Styrallyl acetate,496bed70-8061-5983-9aea-354c6ebec56a,Perfumiarz,Styrallyl Acetate,,"{""Acetato de estiralilo""}",false
+00985efe-b947-5a20-8f85-990c8f672a3c,Ambermor,beb2bf23-02ba-5bb0-b23c-52e53350b648,Maese Lab,AMBERMOR IFF,,{},false
+035d809b-6a76-519d-9bf5-6f50d1481bab,Cocoa Thiazole 10% (IPM),f8dded99-d24f-5c36-bcc1-d78fe7410498,Perfumiarz,Cocoa Thiazole 10% (IPM),,{},false
+0461137a-fd9a-53f0-b72f-31aff555da4b,Gamma Valerolactone,6516cf5b-3df4-5266-af42-958e67aff470,Perfumiarz,Gamma Valerolactone,,{},false
+04e99a2d-b2ae-53fc-892d-fab0044a1ed9,Alpha ionone,34e07538-b715-59ec-96eb-d922ecb3f2cc,Olfatorium (kit de iniciación),"Ionona Alpha, Olfatorium",,"{""Ionona Alpha""}",false
+06631b5e-dda8-5beb-b3f5-4d91f6757eee,1-Octen-3-one Stabilised,5da0738b-c7ba-54a5-af01-386a3f8e0e0f,Harrison Joseph,,,{},false
+07485410-0a67-5d77-b1e5-3488bf4d9226,Helional,a02cf405-03b2-522a-8f12-9b67f6fc4e0a,Perfumiarz,Helional®,,{},false
+0924f2c3-9425-578c-b76a-0d450527b62e,Diphenyl Oxide,a0004a51-0c58-55f8-b523-81e6afd58d96,Maese Lab,Diphenyl Oxide,,{},false
+0a7f16f5-e31f-5931-97b6-67c43614ea5a,Aldehyde C18 (gamma-nonalactone),11281cd2-4341-5e1b-9e49-cc2c367de10c,Maese Lab,Aldehyde C18,,"{""Aldehído C18 (gamma-nonalactona)""}",false
+0c36a484-853d-5d87-ada8-17b9a46bf312,Magnolan,f230705a-08bd-53a3-ab61-d4bcebc6d9ab,Maese Lab,MAGNOLAN,,{},false
+0c5859b6-f7fd-5772-8077-037692901288,Guaiacol,33723535-9c39-549e-ac36-713ff979711c,Olfatorium,Guaiacol,,{},false
+0cd8da4b-f8ec-57a1-9c08-92c0bbe0ea9b,"Tolu balsam, resinoid",a21c3f03-679b-56bd-ac45-b4cc95d088cf,Perfumiarz,Tolu Balsam Resinoide,,"{""Bálsamo de Tolú, resinoide""}",false
+0d17e735-24d9-5cda-936b-03fc31bc5d6e,Natural coumarin,ae1cab23-77cc-54c6-b509-3a1aed02a4ac,Maese Lab,Cumarina Natural Cristalizada - Fracción,,"{""Cumarina natural""}",false
+0d6f6d2a-45b1-5fef-83ee-810735737a86,sillon+cuero,,,,,{},false
+0d854d38-9888-59bc-9e49-b12657ecaab8,Guaiyl acetate (acetylated palo santo),88219b7d-2adb-58a6-b6ae-59879ec1edcb,Olfatorium,Palo Santo Acetilado / Acetato de Guayilo Técnico,,"{""Acetato de guayilo (palo santo acetilado)""}",false
+0db7ccab-fce8-51a7-9ada-642611aa5bc9,Matcha Ketone 5% (TEC),b258c5c2-ae73-5849-ae8b-426c01b8fc9b,Perfumiarz,Matcha Ketone 5% (TEC),,{},false
+0edb5a70-aab6-52ee-8c67-04a1966f1484,Whisky lactone,8bd2bf1b-645d-5c68-b313-0d3157c3d3f3,Maese Lab,Whisky Lactona - (METIL OCTALACTONA),,"{""Whisky lactona""}",false
+0fa41c26-cc14-573f-ad7d-bf9d8fe97843,Fig Base,29456506-21fc-52e3-b7d9-048cd94fb741,Perfumiarz,Fig Base,,{},false
+116d2dba-35e9-5ce3-ade3-f53bc6ca2688,Eucalyptol,742b89fe-f78a-504f-bae1-c36a35629daa,Perfumiarz,Eucalyptol Natural,,{Eucaliptol},false
+12fc05b3-b593-536c-bd52-425a939033fb,Lavender,a367b36a-7424-5591-8baa-b245b6b56d52,Olfatorium (kit de iniciación),"Lavanda, Olfatorium",,{Lavanda},false
+13260b08-e0f9-5bcf-b0e7-4220428e9906,Indole,5c8591db-77ed-57d8-8905-74a806b2c562,Maese Lab,Indol,,{Indol},false
+140e4f7e-4600-5daa-b40d-992e0a6d859b,Veramoss,02a466c2-feeb-50eb-9dd7-e544e8335d00,Maese Lab,Veramoss (Evernyl),,{},false
+14de022e-2517-429d-9b8a-64848d41971e,YlangA-Freak 1,,,,,{},false
+153cde1f-f7dd-5ff1-b564-e44b106ca011,Corazon+salida,,,,,{},false
+1579f2dc-c839-58c9-bbcb-b368e9878d31,Benzyl salicylate,,,,archived,{},false
+1601fc12-516c-53a8-899d-596be320985f,"Hyraceum (Africa stone), absolute",7e8265a2-c890-5476-a722-23ed3282820f,Maese Lab,ABS. Hyraceum (Piedra de África),,"{""Hyraceum (piedra de África), absoluto""}",false
+17839621-0183-5203-b86f-2c53bd47fff1,"Mugwort (Artemisia vulgaris), essential oil",dbe5c994-22b2-54d2-950a-16dd2b8811a3,Maese Lab,Aceite Esencial de Artemisa - 100% Natural,,"{""Artemisa (Artemisia vulgaris), aceite esencial""}",false
+19dc175a-a09a-4c42-97f2-0c6cf0f4dfe3,casis,,,,archived,{},false
+1a1e565f-3458-5afd-8d98-8fad242711fa,Hedione,6bc36ada-c555-51a6-bdb7-af0950d7adf5,Olfatorium (kit de iniciación),"Hedione ®, Olfatorium",,{},false
+1a72c0a2-0c46-594d-828e-ed415d1bfc12,Cinnamalva 50% (DPG),e0b7d24f-3165-5cb5-a37d-3d4f35c6e0a8,Perfumiarz,Cinnamalva 50% (DPG),,{},false
+1c1416b0-9910-5fb8-966e-44234de8f8a1,Spearminty oil,,,,,{},false
+1c566e52-6fe0-41e2-b0b2-47cafbe651ee,flores melocoton,,,,,{},false
+1ca31a8b-14cd-53e8-88eb-356bdbbcf9b1,Hydroxyambran 50% (IPM),6b56b04f-80b4-574f-b56b-e3dd88de9ff5,Perfumiarz,Hydroxyambran 50% (IPM),,{},false
+1d76f09a-6f92-5ec3-8b13-40cc2d8ecd5e,Ethyl vanillin,96d723c1-3334-5960-a545-dc17ab203dae,Maese Lab,Ethyl vanillin,,"{""Etil vainillina""}",false
+1d90b2db-bf91-5742-b4a4-4b00140c4809,Beta ionone,f499981b-c7ef-53c5-bc9f-20e24218a042,Perfumiarz,Ionone beta,,"{""Ionona beta""}",false
+1e450725-3557-5a7d-8948-d12e0ba43646,Ultravanil 80% (DPG),97d5ae22-1d38-5e63-87e0-6ef0638cab4e,Perfumiarz,Ultravanil 80% (DPG),,{},false
+1e48a934-bee3-5924-bd64-c486e20733bd,Polysantol,00a2cbc3-f864-5113-ba58-3e11b89d4d7c,Olfatorium (kit de iniciación),"Polysantal (Polysantol), Olfatorium",,{},false
+1eebace2-682b-5a1f-ac59-69ca73ae9c16,Aldehyde C11 MOA,c0bcc866-20e7-5f2a-8a3a-2c4fc79ded81,Perfumiarz,Aldehyde C11 MOA,,"{""Aldehído C11 MOA""}",false
+2107464b-03f1-59f9-902f-e9aa72673f15,Styrax resinoid (storax),40467aee-1425-530e-96b7-644290b0ebc2,Olfatorium (kit de iniciación),"Resinoide de Estirax, Olfatorium",,"{""Resinoide de estírax (estoraque)""}",false
+2136b42c-4199-548d-a92e-0c17be2ab146,Atlas cedarwood,c46ca31c-992a-5149-8fb8-d2c8893e16b5,Olfatorium (kit de iniciación),"Cedro Atlas, Olfatorium",,"{""Cedro Atlas""}",false
+21a78291-2b6c-5875-b7a8-30cac442d776,Castoreum,dd7f46b0-6edc-5ef6-bfe2-3167b66f1308,Maese Lab,Absoluto de Castoreum - 20 %,,{},false
+21a9e7bb-3fe4-57e0-8f08-12be5fe67d37,Raspberry ketone,f8611ea1-022b-57ff-b63c-3261640023da,Maese Lab,RASPBERRY KETONE,,{},false
+230bde4f-e14e-5b2d-b359-90e1ef82e6e8,Bornyl Acetate,b6807b63-f726-5206-aa22-87163fc2b5de,Perfumiarz,Bornyl Acetate,,{},false
+23201ae6-18bd-543b-87fa-167d9aa17c87,Salvia Officinalis,68c3cb33-18a7-5acf-8c22-99170def7d0f,Olfatorium (kit de iniciación),"Salvia Officinalis, Olfatorium",,{},false
+24699f59-f4ff-5a5e-b7b6-2d9472a5dc66,Paradisamide,938af120-bbee-5d76-a974-269d0b64decf,Perfumiarz (muestra),Paradisamide,archived,{},false
+25dc2339-51c5-5ef1-8ca7-8661352fc6bd,"Villous cardamom, tincture",0df7a786-5996-512d-bb47-f5369bc0b603,Maese Lab,Tintura de cardamomo villoso,,"{""Cardamomo villoso, tintura""}",false
+26f57873-e67b-5817-aaa6-40313dce09ac,Jasmin Floraline 99,05a65be3-e5d1-5ff6-8c20-f4d27762c404,Perfumiarz,Jasmin Floraline 99,,{},false
+27326dca-c41c-549d-902a-e073d478aa4d,Petitgrain Bigarade,6e302f4c-430b-54c4-bae6-d197d807d5b7,Perfumiarz,Petitgrain Bigarade,,{},false
+273fd0a3-adaf-5cd2-9932-9d4a8a3577b2,Methyl anthranilate,79621969-354b-5249-8298-cb677885811c,Maese Lab,Antranilato Metilo,,"{""Antranilato de metilo""}",false
+27ba6b05-6b5c-5f4e-ad71-3535c7b82a41,Yuzu Distilled,a63be7f1-b001-561e-a3c6-eecb0c2d56f6,Perfumiarz,Yuzu Distilled,,{},false
+28f9ba46-0f48-5fb7-882b-ceb7b4745c41,Levistamel 25% (TEC),172c0617-e5e4-5d8f-99d8-b88ef60cd01d,Perfumiarz,Levistamel 25% (TEC),,{},false
+2a5a7789-77c7-4e3f-ba19-54d976c24a29,concrrrt,,,,,{},false
+2b51f140-13b6-5715-9a5e-216ed7e59a21,Kephalis,c8896fa6-8958-575e-bd2b-ec417fce3bd3,Perfumiarz,Kephalis,,{},false
+2bfd55b5-6ef2-5d1c-8e92-9a555c0334be,Para-cresol,a192269c-2933-5883-a243-63d37eefee8c,Perfumiarz,Para Cresol 10% (IPM),,{},false
+2cc1f035-2239-55cc-90ed-49f43084c47e,Galaxolide,bf546832-255d-502b-ac7d-cb76f3a8be74,Olfatorium (kit de iniciación),"Astrolide PURO (aka Galaxolide), Olfatorium",,{},false
+2d530f4c-8acd-549d-baa2-53e836c1e52d,Ambergris,37629fb1-f6da-5654-a221-a6381ddb9cd8,Maese Lab,Tintura de ámbar gris purificada,,"{""Ámbar gris, tintura comercial (purificado)"",""Ambergris, commercial tincture (purified)""}",false
+2de07355-4e44-52f7-bae6-19d21c951042,"Wormwood, essential oil",40f89c9f-8ef5-5f92-87a9-31d9454a3194,Perfumiarz (muestra),Wormwood Oil (artemisia absinthium),,"{""Ajenjo, aceite esencial""}",false
+2e15873e-5419-5037-b67b-47a8ebbaf4a8,Velvione™,448a5e1c-f5df-55cf-be37-e5f173680e7d,Perfumiarz,Velvione™,,{},false
+2e6c380e-f2ab-4373-b6b6-5245732c8c6b,AuraFix,,,,,{},false
+32cf0742-b056-56f6-a2db-b8d2e0d1305f,Linalyl acetate,583b62ee-9507-5c67-bbf3-0b9d1d5b63cc,Perfumiarz,Linalyl Acetate,,"{""Acetato de linalilo""}",false
+32fb3fd8-cf73-5aeb-8ded-53c808e4b3d3,Cypriol / Nagarmotha EO,f5d717d2-a948-5705-8b66-1a9b62450fe7,Harrison Joseph,,,{},false
+33d93cfe-0d9b-50e2-8b20-a6bd0fc78453,Artemisia herba-alba oil,,,,,{},false
+344e0f06-7a90-56e3-adf1-8fe8917f48bb,Olibanum Oil (Oman),5d8aa4ac-ec07-5d7f-8a42-8ce7e9b17ec9,Perfumiarz,Olibanum Oil (Oman),,{},false
+3451a97c-bbf7-5b67-8a94-2b67f18551c6,Alpha-hexyl cinnamic aldehyde,c833332c-de03-50d6-9703-c7c8eddbb59e,Maese Lab,Aldehido alfa hexil cinamico,,"{""Aldehído alfa-hexil cinámico""}",false
+35638b82-6ad4-5df4-ba4e-23eedad9e45e,Stemone,9117c547-e554-55c3-8945-c6819995ff49,Olfatorium (kit de iniciación),"Stemone, Olfatorium",,{},false
+36e3d2f2-0e90-58d9-aa06-5baebf30975b,Muscone,b265dcbf-9666-581a-8715-ca9b288e4b60,Perfumiarz,Muscone,,{},false
+3763cf88-d2fe-5769-a1f0-b3d4139d84a7,trufa abs,,,,,{},false
+37c3a561-3d74-57f1-9d30-c25d63751692,Tropicalia™,ee24132e-4024-5efc-8420-9558ecdc672f,Perfumiarz,Tropicalia™,,{},false
+38083b23-83d8-58df-a3e2-ee18dcea8b2e,Ethyl-4-phenol,7b0624e2-d76d-5ff1-9bce-a750fcbb3459,Maese Lab,Etil-4-Fenol Aroma Chemicals,,{Etil-4-fenol},false
+3968433f-4ae9-5e08-a0ee-db3a4f9eae08,Ambrox Super (powder),beb2bf23-02ba-5bb0-b23c-52e53350b648,Perfumiarz,Ambrox Super (powder),,{},false
+3b12a58b-a979-54cf-801a-24293cc20d13,Cilantro,d8e3c147-0e14-5acc-9b5d-00530d0aae5b,Olfatorium (kit de iniciación),"Cilantro (semillas), Olfatorium",,{},false
+3bdf78d8-c6ac-5347-a0a3-71cac2a82b47,"Tonka bean (seeds), commercial tincture",bd30c4f7-e2fd-5091-9fad-bd8e9fd565b6,Maese Lab,Haba tonka semillas Perfumería — capturas de su ficha: [ficha técnica](media/2026-09-18-haba-tonka-ficha-tecnica-maeselab.png) · [dosificación](media/2026-09-18-haba-tonka-dosificacion-maeselab.png),,"{""Haba tonka (semillas), tintura comercial""}",false
+3c0d4f2e-f073-5e4f-acd0-baad6e6399ff,Phytone,,,,,{},false
+3c130508-3c20-5c88-ab04-36099476df34,"Green cardamom, tincture",22845271-91e5-51d8-818e-1bb6c4c4094f,Maese Lab,Tintura de cardamomo verde,,"{""Cardamomo verde, tintura""}",false
+3c2e00ec-52c2-5578-bc4b-cdcee866a4a1,Habanolide,a775bc0a-ac54-533c-9b3e-c767deb1417d,Perfumiarz,Habanolide®,,{},false
+3ccab0bf-79fa-51fd-8ab7-5957247b5bb4,Cumin Nitrile,740512a1-0aed-5035-912c-2dcdb89a9291,Harrison Joseph,,,{},false
+3ce03b4b-84ff-5323-8bba-c4d9c5c56f71,Isobutavan,1120f7cf-11c0-57f6-9de8-331bc4ac12a7,Perfumiarz,Isobutavan,,{},false
+3e8ed69c-f632-5234-a338-dd456de4f654,Osmanthus absolute,befdfa36-6b6a-5d8b-9fd0-605017d1f455,Maese Lab,Absoluto de Osmanthus,,{},false
+3f797334-7c7d-5e43-956f-09a3aa1a03ff,Ambrox DL,beb2bf23-02ba-5bb0-b23c-52e53350b648,Perfumiarz,Ambrox DL,,{},false
+3fb50db5-acaa-586b-9f87-e83578246b08,Ylang Ylang Oil Extra,f27a6a35-de9b-588b-b384-7379bdfc21ca,Perfumiarz,Ylang Ylang Oil Extra,,{},false
+44965b9a-4bbe-5b81-8c6f-4518267b0d6a,idkGaidansing,,,,,{},false
+457234a6-d6ba-5693-9626-020c2460c7c3,Linalool,aed7c3f9-5e0d-569c-8846-03505f675bb8,Olfatorium (kit de iniciación),"Linalol, Olfatorium",,{Linalol},false
+45fa87bb-96d0-54de-9696-56845dcc5204,Fructalate,f131a5bb-c3b9-5de1-bed6-57f5a03352b8,Perfumiarz,Fructalate,,{},false
+48124208-8862-5429-b202-6a92975d4f36,Ysamber® K,eaea5ef7-3a53-5e4c-bd10-d9202611c4e4,Perfumiarz,Ysamber® K,,{},false
+482fa28e-d879-4120-85ca-8a9e7528f55f,wg monster novel,,,,,{},false
+484d48f1-e67e-5c3f-a63d-d583dbc26560,Allyl cinnamate,,,,,{},false
+484dbe25-eb73-5aa7-b275-6149be79d1d2,Heliotropin,6fa3d19a-60bb-59c1-8a40-430e25d4e197,Perfumiarz,Heliotropine 25% DPG,,{Heliotropina},false
+485d0003-4df2-5ff3-adc5-8958bb121e83,Sandaltouch,19f1ffa9-7611-58de-8240-96094dced222,Maese Lab,Sandaltoch - Simil Sandalore,,{},false
+48edbca7-e895-5ef4-aecc-684b44d82257,Luminide,f27ddd72-0e08-5b24-9c62-09589aeffdf7,Perfumiarz,Luminide™ 25% (DPG),,{},false
+48f5af60-583f-5356-9bf4-5b6c5814f4dc,Aurantiol,7895fb8e-fe78-569a-8124-d65513c5d50b,Maese Lab,Aurantiol,,{},false
+4a7976ae-e4c8-53c4-b8f3-f200d087a424,ZaraTobacoCollection,,,,,{},false
+4c95f3ae-bbc6-5dcb-b42c-d7710590ff82,Ethyl Maltol,00acd9d3-9918-55cd-ba14-e0621469a8f1,Olfatorium (kit de iniciación),"Ethyl Maltol, Olfatorium",,{},false
+4d08b254-436f-5c9f-ae83-fbc83e4ad13f,Aldehyde C12 MNA,a5898f66-c8af-5ab6-aec9-21d6c7f873fb,Olfatorium,Aldehyde C-12 MNA,,"{""Aldehído C12 MNA""}",false
+4f48c720-cfd8-5bb4-b295-21bf65c49699,Benzyl salicylate,,,,archived,{},false
+4f6868f8-fff0-5779-b18a-8913c7c8da77,Geraniol 98%,b3cde9d2-a12b-51f4-8c04-64f9fd83bd64,Maese Lab,Geraniol 98 % Nat,,{},false
+51a36885-dfcf-5222-a41b-1c1972991bc7,Cedramber,7327f0ce-5f21-5213-bdf1-a1335ece2061,Perfumiarz,Cedramber®,,{},false
+54ee6116-4e63-4c01-a04f-7613cbc1b36e,Zara preblend,,,,,{},false
+5534e09e-a9b2-5f15-a809-be3aca02454a,Ac Manzana Verde,,,,,{},false
+5536ae0c-25f0-5aa1-a11f-8e935a5bbdd0,Mandarin,19f5072c-dcc5-5f96-a226-269c5b413c6d,Olfatorium (kit de iniciación),"Mandarina, Olfatorium",,{Mandarina},false
+553caeb4-e292-51c3-a9d5-37006b8618d2,"3,4-Xylenol",f7a96966-533f-5a38-9500-d49e5be6a93d,Perfumiarz,"3,4-Xylenol 10% (IPM)",,"{""3,4-Xilenol""}",false
+580b0235-cbc8-569c-b8d3-34e168e66def,Truffle essence,41a1db79-71d5-5a84-8732-4334c81fb21e,Maese Lab,Esencia aromática de Trufa,,"{""Esencia de trufa""}",false
+5a017b38-d8dc-5155-804e-e541831a1f5b,Thyme absolute,,,,,{},false
+5a7a8797-f148-536c-904e-ddaaa6730dc6,Tea tree oil,,,,,{},false
+5c49af25-bb04-4925-9f8c-5446b41c83d8,benz ovdose,,,,,{},false
+5c906dde-e98b-5801-9150-0fa7627b1eb8,Orionide™ Oliffac,f21f161d-c78b-5156-a45d-acdac1c23eed,Perfumiarz,Orionide™ Oliffac,,{},false
+5d0c4a21-e59d-5ed1-ba95-6d279a24739a,Pear Bold Base,260541db-b76a-5904-a59f-d19666a57626,Perfumiarz,Pear Bold Base,,{},false
+5fe6dae9-c384-5485-bae8-52f0f58af430,Timbersilk,e212c9e2-cd71-530c-9dff-5098c0d3fa19,Maese Lab,Timbersilk,,{},false
+60f511b5-e4b6-599f-9bbf-9f9872071704,Phenethyl acetate,269bdf87-b064-5833-822d-0abc7a861cb1,Maese Lab,PHENETHYL ACETATE,,{},false
+6140b382-9197-518f-9daa-d2e654519b0a,Delta Decalactone,38adcfe2-bf52-5770-87ac-e32b8f17453a,Perfumiarz,Delta Decalactone,,{},false
+61970b33-ecac-5a13-bedc-d71f9ed12e64,ZaraTobacoCollection,,,,,{},false
+61dd4958-eeba-5526-b09c-55bf65237ede,NaturalCuir,,,,,{},false
+626a53d7-5ff7-5a4e-bcc7-b133e2216bb0,Trisamber®,409ece8e-4208-5c1a-ade7-f3d503aa6994,Perfumiarz,Trisamber®,,{},false
+62fc45c0-1406-4e19-b286-26f48933bc5a,CArrrrv2,,,,,{},false
+639f61cc-7929-50ed-ab14-5f1407b0b1b5,Isobutylquinoline (IBQ),3144dd0d-c122-5e48-beef-c5dffbe6cd65,Maese Lab,,,"{""Isobutilquinoleína (IBQ)""}",false
+6433e25b-6edd-5cf6-89e7-446af6b72baf,Aldehyde C12 lauric (dodecanal),5ae9ba7b-91c0-513a-91f9-6fd96d157693,Maese Lab,ALDEHYDE C12,,{},false
+6521a3d2-2f86-531c-808e-44ebfcc3d41c,Iso E Super,e212c9e2-cd71-530c-9dff-5098c0d3fa19,Olfatorium (kit de iniciación),"Iso E Super ®, Olfatorium",,{},false
+65a301e2-2b63-5be3-a32a-f000f7671217,Gamma methyl ionone,7e985a26-3d02-5715-b8e8-59215a279e9e,Maese Lab,Methyl Ionone Gamma,,"{""Metil ionona gamma""}",false
+66bd34c6-e1ee-5f8b-9f41-188bb38c0460,IPM (isopropyl myristate),cf125c5d-97fa-5752-a44b-642f7f3361f9,Olfatorium,,,"{""IPM (miristato de isopropilo)""}",false
+6726e41f-1e4a-53e7-8e18-8c3e9e3989d5,Vanillin,e81a2002-9bef-5daf-b122-4b9d31918606,Maese Lab,Vainillina o Vainillin,,{Vainillina},false
+674a8d65-61ad-517c-9519-904938aa1dc2,Peomosa (Maese Lab),73e6dbba-5ab2-57b2-97e4-1735af005ddd,Maese Lab,Peomosa,,{},false
+6751df4e-5cf5-5a57-ae4b-ab3b62854287,Benzyl acetate,ff5374f3-1b5c-5633-8db9-fbdeb7376aa1,Maese Lab,Acetato Bencilo,,"{""Acetato de bencilo""}",false
+68262d05-dca9-5efa-86c9-ac685c1c04e0,Aldehyde C10 (decanal),71700310-e26a-5a86-8449-5e6881c6895f,Olfatorium,Aldehyde C-10 (decanal),,"{""Aldehído C10 (decanal)""}",false
+68767ffb-4f6b-513c-8033-b11c84196dd0,Lemon,26c81b1e-4094-53a8-a79f-d93388cf3754,Olfatorium (kit de iniciación),"Limón, Olfatorium",,{Limón},false
+69511ad8-210b-47cd-b05d-e9461300c24d,asph,,,,,{},false
+6aeab40e-7115-5799-bc1f-3ab0250d8a82,Thialdine,e8146902-46ac-59a2-8513-18567b6a1e55,Harrison Joseph,,,{},false
+6b5e08c0-14da-5574-9161-5d07f1a81cc1,Amyl salicylate,c8aad349-54c1-5c52-8ae1-756aa9603c4f,Maese Lab,Salicilato de amilo 98%,,{},false
+6cf6ec20-bd68-5bf2-a98d-3cb3fcdfb8dd,Aldehyde C14 (gamma-undecalactone),bcae9711-ebd5-5d5f-af71-8163cfd03c76,Maese Lab,Aldehyde C14,,"{""Aldehído C14 (gamma-undecalactona)""}",false
+6d47e377-d050-567e-be5b-bb995f5c479b,DPG (dipropylene glycol),2027b1c9-0d48-5111-b189-2011b3fef123,,,,"{""DPG (dipropilenglicol)""}",false
+6e8651b9-889e-5e92-8d20-ee1e75cc6cc9,Ambrinol S,21315025-6548-5fea-a15f-4c9be0198109,Perfumiarz,Ambrinol S,,{},false
+6ed09019-7827-4725-8aa7-f65a511398c6,aFondo,,,,,{},false
+714ef6b1-220b-5927-82db-b6f36a35570f,Hedione® HC,6bc36ada-c555-51a6-bdb7-af0950d7adf5,Perfumiarz,Hedione® HC,,{},false
+72f0ecb2-97e0-54c9-9cca-fc734527d33a,Boisambrene Forte,e9d1a6f5-8677-5c11-a5d6-fec95c4dd043,Maese Lab,Boisambrene Forte - Aroma Chemicals,,{},false
+74d6ca54-7c71-540d-9ade-a70029e588c6,Paradisamide,938af120-bbee-5d76-a974-269d0b64decf,Perfumiarz,Paradisamide,,{},false
+787b0e3a-443f-58f8-bcd2-9cdf8dd6ae30,Javanol,3d4629e8-cd57-51e9-9d33-3f7dcf8173e3,Maese Lab,Javanol (Givaudan),,{},false
+7c0b0fef-d6ee-5b87-9881-9a219cfb08c5,Ethyl Pelargonate,e81b232b-2c22-56cf-b0d4-7434a5047a9f,Perfumiarz,Ethyl Pelargonate,,{},false
+7cc0d008-b91b-551e-9933-e9c0c91e810b,Exaltolide Total,99cbb5b1-4ef4-5255-9c75-5e89d8a32279,Maese Lab,Exaltolide Total,,{},false
+7cd12680-e89e-5dcd-be28-c63f88d07560,Geranyl acetate,f98d26ea-d252-5ddc-8602-956e39c4185c,Perfumiarz,Geranyl Acetate Pure,,"{""Acetato de geranilo""}",false
+7d454a34-e4e1-5889-bd97-02bbd75738b2,Ambrettolide,e4d36415-6b7e-513b-9d8b-65d0e4373e62,Perfumiarz,Ambrettolide,,{},false
+7e068d51-df90-5a0a-a996-9457e6cb9209,Geosmin,8e328d6d-e5b4-57f7-a036-feae12ab2e97,Perfumiarz,Geosmin,,{Geosmina},false
+7e7126d0-5cd6-4b4b-a017-aa5b5f7cde21,Tocopherol (vitamin E),b4b76187-21a4-5788-b63e-d4726368ccaf,,,,{},false
+7fad2980-455e-555c-aaf4-ea556b433ae4,Bergamot oil,,,,,{},false
+80381a8d-6a19-532d-b999-af7dbb48e1a3,Tobacco absolute,81768544-f612-5a82-b792-f1becdf3d2d5,Olfatorium (kit de iniciación),"Absoluto de tabaco 10 % DPG, Olfatorium",,"{""Absoluto de Tabaco""}",false
+80f8f8b8-37ef-53a4-960a-ee3948f6c393,Suederal,7b46db90-485c-5a1f-ac65-a944fb216beb,Olfatorium,Suederal,,{},false
+813d1399-5790-4628-8ae0-94afddb6be0a,TruMonster,,,,,{},false
+81df803c-38d6-543f-ab8b-99db527b222d,Florex,,,,,{},false
+82ccc3c3-1ef3-5699-a720-123459870f83,Orchindone,,,,,{},false
+82f6a5c0-996c-59aa-93f1-6e973d7b6848,Synthetic castoreum,06e5196c-ccf7-5807-abb3-b336912764ff,Perfumiarz,Castoreum Synthetic,,"{""Castóreo sintético""}",false
+85c3b387-a515-5dcc-9292-b36e58be74a3,"Frankincense (Boswellia sacra), essential oil",14edcb90-06fd-51e0-9194-56778ab5abc7,Maese Lab,Aceite Esencial de Incienso - Olíbano - 100% Natural,,"{""Olíbano (Boswellia sacra), aceite esencial""}",false
+86abd370-83dc-54dc-9ea4-d7aedb737126,Benzoic aldehyde (benzaldehyde),18b23b93-1173-596e-8e9d-e039d23d4673,Olfatorium,Aldehído Benzoico,,"{""Aldehído benzoico (benzaldehído)""}",false
+87204505-c135-54b2-8426-fa69560c1e12,Wool Absolute,82060fb3-11cd-5397-b056-eb7ae2b01fec,Perfumiarz,Wool Absolute,,{},false
+8786b17b-82c8-5769-bc7c-291615d8cf51,Mayol,80cdabab-46a8-5844-b8a7-d55b2005a780,Olfatorium (kit de iniciación),"Mayol ®, Olfatorium",,{},false
+89851233-e877-5135-a7c5-5cda10d35e95,Eucalyptus oil,,,,,{},false
+8a134de3-55e0-54a7-aef6-70138cc71618,"Tolu, balsam, gum",,,,,{},false
+8a4fec3a-bd2a-5863-b55e-d266010f6e78,Tocopherol (vitamin E),b4b76187-21a4-5788-b63e-d4726368ccaf,Maese Lab,Vitamina E - Tocopherol líquido,,{},false
+8af211ef-e5ac-5aa9-8749-6d01440e693a,Ambroxan® (powder),beb2bf23-02ba-5bb0-b23c-52e53350b648,Perfumiarz,Ambroxan® (powder),,{},false
+8b12a1f4-6a12-5d2d-99c7-3f36bcc3f90e,guia,,,,,{},false
+8bed6283-2aa4-5c26-9b4a-96d67a6ff19d,Allyl Amyl Glycolate,4b077177-b545-5f0f-8b44-fd0c72c22db3,Olfatorium (kit de iniciación),"Allyl Amyl Glycolate, Olfatorium",,{},false
+8da0e7e4-1eaa-58b1-b10f-8eaf931f1b5a,Eugenol 98%,edbc453b-fcdf-5c8b-9537-41ef2a62f206,Maese Lab,Eugenol 98 %,,{},false
+8f44429d-17eb-522c-aaf3-7509c9025c76,Ac Manzana Verde,,,,,{},false
+91130a46-824f-5fb7-bc50-51d5a4728367,"Bergamot, bergapten-free",798f4933-21c6-5840-a52b-8f4d4bf10c64,Olfatorium (kit de iniciación),"Bergamota sin bergaptenos, Olfatorium",,"{""Bergamota sin bergaptenos""}",false
+914dc392-b6e7-484c-9ed7-9ceee0d8c3fa,Ylang-AFreakFlowers,,,,,{},false
+914e5efa-1b1d-58a2-beb5-b33d7b51e754,cis-3-Hexenol,806c29dc-7e0e-52d4-a0db-82f669ec7131,Perfumiarz,Cis-3-hexenol,,{},false
+930dea12-0318-5f40-85aa-8c3985571177,Ambrostar®,97eaf150-cea7-57f5-9af3-85c3b7343e29,Perfumiarz,Ambrostar®,,{},false
+9509f40b-2d5f-5287-8357-5fd691bec2b2,Sandalmysore Core,70233a8d-4d59-5eb7-9a2f-ea7540d20032,Olfatorium (kit de iniciación),"Sandalmysore Core, Olfatorium",,{},false
+950a0df2-f803-57fb-adc3-0a9724a686ce,Safraleine,5a5e618f-26d5-563c-b6c0-26b2c1f9a8cf,Maese Lab,Safraleine,,{},false
+95e94db4-83d6-5d35-b163-1ff66c69a832,Ambrocenide Crystals,47577e82-302d-5628-8d47-7bf060a50913,Perfumiarz,Ambrocenide Crystals,,{},false
+96c6ebe9-13a2-500f-b317-3ff8a353baf6,"Oakmoss, absolute",c811f0e8-c0e4-5a40-9d87-f7cb3bdba3eb,Perfumiarz,Oakmoss Absolute 50% (IPM),,"{""Musgo de roble, absoluto""}",false
+96f98fca-0902-5dee-a8c7-de7bbbd4250d,Hydroxycitronellal (Cyclosia),af613a1d-6887-55d9-8826-d5b140f4c586,Perfumiarz,Cyclosia® (Hydroxycitronellal),,"{""Hidroxicitronelal (Cyclosia)""}",false
+97ae13bb-789c-5cfe-9674-f2bd8c250894,Datilat,3898d63a-a529-5a88-ab47-f478cd2def46,Perfumiarz (muestra),Datilat,,{},false
+9a01e26b-6134-5358-bf39-e2627e4e9710,Thujopsene natural,7f2906ae-e37c-58af-b4a5-250109cfded4,Perfumiarz,Thujopsene natural,,{},false
+9a681668-f771-55af-a22c-b877507987b0,Hot Milk Bold Base,b7542bba-2644-5db2-b866-237c139fed3d,Perfumiarz,Hot Milk Bold Base,,{},false
+9af0bdcd-31c7-5796-9287-0563a7a28c35,4-Propylphenol,bead932d-eeb3-539d-bdb0-bfea834b56ac,Harrison Joseph,,,{},false
+9fc06753-e66c-58c5-991e-80a64417caef,Ethyl Linalool,c1527260-3df1-5271-9bc6-198192b06bb8,Perfumiarz,Ethyl Linalool,,{},false
+9ffe080b-19a9-5cd6-bfa1-08dd6e73c6a6,Vertenex (PTBCHA),54b91bc4-e0b7-5b89-bc53-da87c5312a00,Olfatorium (kit de iniciación),"PTBCHA aka Vertenex ®, Olfatorium",,{},false
+a0a838eb-69f1-5ac9-a493-9623dd2b1972,Phenylethyl alcohol,fdda03d2-9c1b-5f4c-ba1d-51a018a13791,Olfatorium (kit de iniciación),"Alcohol Feniletílico, Olfatorium",,"{""Alcohol Feniletílico""}",false
+a17373af-b7c0-583d-b2e5-b77446b6bcdb,Prismantol,8232e6ac-5912-5bdd-8f3a-4a95ce336a1d,Perfumiarz,Prismantol 50% (DPG),,{},false
+a1c5ed8f-e9cd-5a62-9b0f-b21bbddf4dea,Sweet orange,a6792a1c-cfa5-58ed-9eb4-9651c2987e68,Olfatorium (kit de iniciación),"Naranja (dulce), Olfatorium",,"{""Naranja dulce""}",false
+a1d24ca2-44cf-4c06-9049-00b361737ce8,CarInterior,,,,,{},false
+a2588472-886a-5723-96ec-624ed5a9b293,Filbertone,76f0d086-01d7-533e-bdf5-d3be8dccc36c,Perfumiarz,Filbertone 1% (TEC),,{},false
+a319b22e-ae59-5325-9bc5-5567fbe07b07,Ethanol,8c6d2ffa-b0e9-562e-815c-a77973deb67e,,,,{Etanol},false
+a4084471-3c0b-590a-9bc1-5ae0d926f19b,Isolongifolene,811d294d-778b-5ab8-8bef-e6217220fa9f,Perfumiarz,Isolongifolene,,{},false
+a59cac01-951f-5c44-8ef1-6be052df397d,"Ceylon cinnamon, bark essential oil",8d028700-a88e-571a-acff-86dd5993a896,Maese Lab,Aceite Esencial de Canela - 100% Natural (corteza),,"{""Canela de Ceilán, aceite esencial de corteza""}",false
+a6f65bdb-bc36-510f-8a07-fed352b959b5,Ethyl decanoate,cf11e7c9-da38-556e-a70b-dde88eba5d29,Harrison Joseph,,,{},false
+a71403f6-f3f3-58e6-b939-baf06c89b71a,Maritima,67558761-934e-5dda-bfc4-3ac075db3ca5,Perfumiarz,Maritima,,{},false
+a77f9b31-e967-5a7f-b455-00ad9d222fb9,2-Acetylpyrazine,5b251cae-ea4b-53f6-b37d-3635997b1f4c,Maese Lab,2-Acetilpirazina,,{2-Acetilpirazina},false
+a7e27ca8-2ffd-579c-b60a-8e9f4e28f813,Propionic acid,,,,,{},false
+a924f079-2a85-5628-b005-810d4822442a,Auranone,e885d87e-90c3-5be4-bf02-87abf93d2fc9,Perfumiarz,Auranone®,,{},false
+aab37b1c-d065-49ac-b4ab-7c1661ee4f13,MAtiz2,,,,,{},false
+ab72ac42-5016-5e62-8b80-7c07f844e630,Phenylethyl Mercaptan,4352551b-fca9-5d6a-8bf5-c175015da6e3,Harrison Joseph,,,{},false
+ad33d2a0-4056-5d42-b8b6-4a7817b54a74,Intreleven aldehyde,,,,,{},false
+ae5e0df8-a147-5eea-9bb2-ef753e28cc4e,Manzanate,2af343c4-8fcb-54b8-9686-55d59df82860,Maese Lab,MANZANATE,,{},false
+aec3ca62-6824-52d2-9777-f19e3d6baeb7,Hercolyn DW,82d018be-8ddc-5d7a-91fa-c3160cc39cf5,Perfumiarz,Hercolyn DW,,{},false
+aeebc7ac-f0f1-5141-9eb0-61ebd9d346a6,Dartanol,a4c3d63b-a406-5761-888e-785cb9c707c5,Maese Lab,Dartanol,,{},false
+af969e99-90d3-538c-89ae-b1e2f2a96b1b,Orris Givco,1d34571f-3db7-5d74-8563-941ae683219b,Perfumiarz,Orris Givco® 204/2/20,,{},false
+b01aa91c-2833-5cc1-84a2-483ac71cb756,Oxyoctaline Formate,bbddd037-673c-5479-82bf-d1e2e060b652,Perfumiarz,Oxyoctaline Formate,,{},false
+b0ef74c8-4525-50a0-b68f-aaf7e201fa57,Clearwood,e1d782ce-6be8-5ab0-b644-91fbb4a8b186,Maese Lab,Clearwood,,{},false
+b1a11d94-16f3-54f3-93a5-a709e8f3f750,Rose Crystals,e3577dfe-1f2c-5929-90c7-ee935c2b88d4,Harrison Joseph,,,{},false
+b1be8f1b-02b2-58c9-8b3e-2c12f1fb0836,Melonal,5d5e6db1-3b93-550b-a1ca-785d1821cbf1,Perfumiarz,Melonal,,{},false
+b35aa17c-fc9f-56a9-b363-b394eeb8e853,Litsea Cubeba,531e5ee3-62cb-57ac-852d-c0309f6d4516,Olfatorium (kit de iniciación),"Litsea Cubeba, Olfatorium",,{},false
+b3c70a2f-e5f8-5722-8031-8d3a236cb017,Edenolide,abb648e9-d683-5fbc-8d33-6c5d1efe2015,Perfumiarz,Edenolide,,{},false
+b43547e9-147d-5c98-b2c0-4fd008c3b86a,Irone,,,,,{},false
+b444bde9-8e54-5a1f-a938-76a4a8567b15,Rockrose labdanum,5b667d33-88cc-57ef-b266-9c2f68238683,Maese Lab,Absoluto de Cistus Jara - Labdanum,,"{""Láudano de jara""}",false
+b67c9fd7-9f05-5389-97f6-67dfd518c577,Cinnamon tincture,ad69af61-3863-58ac-9bfc-661e7e4b2cb6,Maese Lab,Extracto de Canela - Tintura,,{},false
+b6d53dd3-f517-5acf-a9b4-e5f8fcc4733b,Vinyl Sulfurol,b29f1fc2-79ee-5894-9276-40c2d1796884,Harrison Joseph,,,{},false
+b7efffc3-1d9d-52d1-906b-abd0e1a135ab,Furfuryl Mercaptan 1% (DPG),32f084b8-39ee-520e-ab28-e4004dee883e,Perfumiarz,Furfuryl Mercaptan 1% (DPG),,{},false
+b825366d-ce00-59f0-9f7c-c5eabb74fdca,Cuir 17500,b41c38bf-2ab7-5e93-b2f5-2814d49bbb57,Perfumiarz,Cuir 17500,,{},false
+b8c28be3-3a20-5f85-80a7-af71d93e7aee,Aldambre,c1a357df-e7de-54cf-bdfb-9b3c79000814,Perfumiarz,Aldambre,,{},false
+b9035207-b7e5-5c68-985e-22c945106f1b,"Honey, aromatic essence",dc039041-25a9-5729-8e46-5ddf03fae94d,Maese Lab,Esencia Aromática de Miel (Miel Olimpus),,"{""Miel, esencia aromática""}",false
+ba6101af-7b88-5857-a663-899dccdd139b,2-Hydroxybenzaldehyde,aa83f1f1-92a9-5f1d-b9a8-83f3dca795bc,Perfumiarz,2-hydroxybenzaldehyde 10% (IPM),,{2-Hidroxibenzaldehído},false
+bbb59262-3fc4-590c-9f4e-fd2f1a4e0135,"Ambrette, tincture",7345c296-c9d6-552a-938e-9a4cd7295776,Maese Lab,Tintura de ambreta (ambretta),,"{""Ambreta, tintura""}",false
+bcbe23fb-3a4b-5536-a165-b94287a97e99,"Myrrh, essential oil",7c27cec2-aaf6-510f-a49f-7e94fd626f20,Perfumiarz,Myrrh Oil,,"{""Mirra, aceite esencial""}",false
+bda01cb2-d8e2-5d09-8bb8-f493a6606d34,Ginger Oil Fresh (Madagascar),0cdb7271-5a6c-593b-8073-836ad051cbae,Perfumiarz,Ginger Oil Fresh (Madagascar),,{},false
+bdc4ce59-deae-5aa1-9a32-5d090ac9b1d4,"Mugwort (Artemisia vulgaris), essential oil",dbe5c994-22b2-54d2-950a-16dd2b8811a3,Maese Lab,Aceite Esencial de Artemisa - 100% Natural,archived,"{""Artemisa (Artemisia vulgaris), aceite esencial""}",false
+bde27045-0548-5f3c-bb18-638b033c4d52,Isobutyl acetate,5ba9489c-e34e-5ef4-a6f2-d9ea79edc81b,Harrison Joseph,,,{},false
+bfcaddd4-2b80-5ce7-b825-5d5cbde829cf,Calone,32878c3d-1325-5e6c-a953-99127c2ecb86,Perfumiarz,Calone® (powder),,{},false
+bfe0f5e3-2af9-533b-bd07-cb2ae30baa4d,CuirESmarron,,,,,{},false
+c3f5fd86-539a-562c-848a-bf5b872301dc,"Cocoa, absolute",e58dea4b-4eb9-5016-9170-b24862f8aaab,Maese Lab,"absoluto de cacao de Ghana al 10 % en alcohol, Maese Lab",,"{""Cacao, absoluto""}",false
+c4797f88-af87-5920-9270-bc8fa3a5d24d,Coffee Absolute,ab17b4c1-1997-5231-a6f1-498db99c2780,Perfumiarz,Coffee Absolute,,{},false
+c702719d-9a55-5dd5-b6be-7af912acf310,Patchouli Crude Organic (Madagascar),ad12f677-be7b-5716-bb76-c9e25cc5aecc,Perfumiarz,Patchouli Crude Organic (Madagascar),,{},false
+c7175cf1-2549-509c-9e64-11ed2a350737,Terpinyl acetate,0247ccac-d36a-5448-ab5d-c4fadf0b3c40,Perfumiarz,Terpinyl Acetate,,"{""Acetato de terpinilo""}",false
+c91a1b25-9105-5895-8b26-b7db2c862239,Rose oxide,ff37315b-9a1f-57c8-90e1-eb9d23911346,Olfatorium,Rose Oxide,,"{""Óxido de rosa""}",false
+c92da9ec-ea16-5216-bb93-5150670f3427,"Pink pepper (Schinus molle), essential oil",7cdb990c-f772-5f51-a6d3-c2acbd9b7c03,Maese Lab,Aceite Esencial de Aguaribay o Pimienta Rosa- 100% Natural,,"{""Pimienta rosa (Schinus molle), aceite esencial""}",false
+cab6014d-f5d1-5701-b5ec-cf8cd7eb0412,Fructone,c929f861-af9a-5a82-baea-57e3594cff73,Maese Lab,Fructone 99% Natural,,{},false
+cb0f2efe-00ec-5d48-9298-0270fb2e7345,Ylanganate,b3e2e7c7-7b43-55d5-8b81-c02f9b189e80,Perfumiarz,Ylanganate,,{},false
+cbd44221-db2f-5df8-a17a-4a0d0fe65a62,Black Agar 296985,eba059ae-a78a-53ba-9364-490848cf0f2a,Perfumiarz,Black Agar 296985,,{},false
+cc9da844-ab53-5430-a659-f18762c69bb8,Benzyl salicylate,4e08728b-6ff8-51d7-a6b0-a4b132984a33,,,,"{""Salicilato de bencilo""}",false
+ccd63f82-a82a-54ef-8e46-af545ff58a2e,"Galbanum, essential oil",fad2e266-92d9-5b6c-8543-6c879feb8d3f,Maese Lab,Aceite Esencial de Gálbano - 100% Natural,,"{""Gálbano, aceite esencial""}",false
+ce1da5e0-5c63-59d6-a7f4-1389cf10bca9,juancuir turbulent,,,,,{},false
+ce513266-140b-590d-9ae8-ddb03d17be7f,"Opopanax, essential oil",f508019d-d671-5b65-8cd0-45df69026eae,Maese Lab,Aceite Esencial de Opoponax - 100% natural,,"{""Opopónax, aceite esencial""}",false
+cf5f422f-56ed-5b03-a2b7-5942ca02b300,Meta Cresol 10 % (DPG),a4ff5fda-3038-5073-8059-0869f8500daa,Perfumiarz,Meta Cresol 10 % (DPG),,{},false
+d015acf7-a085-5843-9b01-2d02a141cc82,Cassis Base 345 B,15271dd5-2bab-5ed0-a742-f86d66485282,Perfumiarz,Cassis Base 345 B,,{},false
+d09b998c-ce9a-51f5-8757-328f8b15c2c4,Cade oil (juniper),9936992a-d945-506e-8f79-20d54b56384d,Maese Lab,Aceite Esencial de Enebro Cade,,"{""Aceite de cade (enebro)""}",false
+d3d5c8c7-3b33-59ed-9443-185564de92a7,Shangralide,c6123c69-30e9-56db-b0ae-abe74150427f,Perfumiarz,Shangralide Oliffac 0712,,{},false
+d4b1ecca-1043-4cb9-8025-d0eda2b45f41,YlangAF Oil OD,,,,,{},false
+d60c083b-cd5e-562f-ac26-c5a61bd20246,church accord olibanum heavy,,,,,{},false
+d6d99bad-90e6-5178-aae0-f0475d624e5a,Frangipani Bold Base,5fdf16ee-32eb-5d24-9b16-116ae94490b2,Perfumiarz,Frangipani Bold Base,,{},false
+d7ca01cb-9d83-438e-8b84-14d11947982a,MAtizMonster,,,,,{},false
+d9f95d5c-865b-52e0-9651-dc04fad44d03,Methyl linolenate,88b33f5f-bc67-58d8-a0c2-c0be338762b0,Harrison Joseph,,,{},false
+dbe03ff1-f1f3-53ef-9d79-205f725233da,2-Methyl Pyrazine 5% (IPM),60324cfe-b04c-5a1c-9689-a96a91de13eb,Perfumiarz,2-Methyl Pyrazine 5% (IPM),,{},false
+e081d7a9-8da1-5dfb-baee-54a1e1fa20c7,Jasmea,,,,,{},false
+e0a27d27-a745-43fe-ab2c-9561b57040f5,MonsterE,,,,,{},false
+e1b1b313-c963-4f84-9207-570afe37b24f,Monster,,,,,{},false
+e2f3f6a6-8511-54c6-8a73-d34e18c21150,Lactoscatone,,,,,{},false
+e35b955e-a573-53f0-bcdb-644652b6b50e,Citronellol 96%,dda00385-0450-5cd3-ab34-bc43903879be,Maese Lab,Citronellol 96%,,{},false
+e3de766e-d596-5d2f-b282-5da05d13fe75,Ambrarome,c3da0773-7b86-5a25-967d-70878f526a18,Perfumiarz,Ambrarome 50% (DPG),,{},false
+e3ea3b78-c829-5e55-8054-c000d60a82af,"Black pepper, absolute",49ea9a32-0751-5759-9f43-9811d76b4d54,Perfumiarz,Black Pepper Absolute,,"{""Pimienta negra, absoluto""}",false
+e48a50cb-bc83-5ec9-8d71-ba6277ec7aaa,Amber Xtreme™,97c08b4d-9509-5c8c-92f2-a6acfd472e7a,Perfumiarz,Amber Xtreme™,,{},false
+e4a8bdb1-7271-55d2-9890-8097f156a769,Rockrose labdanum,5b667d33-88cc-57ef-b266-9c2f68238683,Harrison Joseph,,,"{""Láudano de jara""}",false
+e4da053b-7e6c-59ed-9fef-656c3c270614,"Chinese cedarwood, essential oil",924d227f-c444-58f1-9d4a-229a950e2476,Maese Lab,Aceite Esencial de Cedro Chino - 100% natural,,"{""Cedro chino, aceite esencial""}",false
+e6681653-8236-5c2b-93ec-a33d7b6edd3a,alpha-Irone,,,,,{},false
+e7c40519-28e7-50aa-a3a6-e9be0de9779d,Dihydromyrcenol,4b92b472-dea7-5138-a2fa-8de78181afa5,Olfatorium (kit de iniciación),"Dihydromircenol, Olfatorium",,{},false
+e7e28071-773f-5e71-9f72-3b69ebddaed4,Scentolide,c83db25c-7ab0-5890-a6fb-348251297e72,Perfumiarz,Scentolide,,{},false
+e7ec2e5c-a6e2-53f7-8573-8e2e692b4cf7,Methyl Pamplemousse,bce96d26-a651-56fd-beba-3cf582d6b5be,Olfatorium (kit de iniciación),"Methyl Pamplemousse, Olfatorium",,{},false
+ea25bf37-203e-50c4-8ddb-9f99247693c7,Anisole,,,,,{},false
+eb951f65-bfb4-526d-9494-8638bac658b6,Methyl cinnamate,790c6acc-ef9a-5e2d-a209-e46177a4af35,Perfumiarz,Methyl Cinnamate 50%,,"{""Cinamato de metilo""}",false
+ec478c81-0abd-5c5d-a4bd-d4b8e57b711d,Alpha-amyl cinnamic aldehyde,16c36d4c-5c48-5d51-a080-2cf2e321405c,,,,"{""Aldehído alfa-amil cinámico""}",false
+eccddfdf-b4d2-5f10-aa0b-455e5fe6d354,Norlimbanol,93a692cc-1d14-5e88-9df7-b59b7a4ef958,Maese Lab,NORLIMBANOL,,{},false
+eddcce30-c42e-5dac-b5fe-381f00f75951,Vetiver,ffec42bc-466d-504a-9883-3ba18c6059f4,Olfatorium (kit de iniciación),"Vetiver Haití, Olfatorium",,{},false
+ef0e237d-8ae1-57a1-8567-d4bb5b956ae9,Narcisse Oxyacetate,8de08292-2c2d-59c5-859e-2090f26df287,Harrison Joseph,,,{},false
+f087d4d9-689c-5d17-bebb-bf6bcbe97dbb,"Juniper (berries), essential oil",3a4efae9-c9e4-501f-a7d2-6a39fa2b801e,Maese Lab,Aceite Esencial de Enebro - 100% Natural,,"{""Enebro (bayas), aceite esencial""}",false
+f0f1542f-053b-5945-a59d-dca996929965,Cashmeran,d7d171a5-b8d2-5e94-b75b-3629fba7669b,Maese Lab,Cashmeran,,{},false
+f2c7668a-6ba6-58b2-8a01-1a591134e451,Ebanol,fa154065-2cc6-57f3-851c-aa9a0e1472e3,Maese Lab,Ebanol,,{},false
+f2e3ed79-9193-53cc-9f6c-eadb8a4bcc1d,Patchouli,ad12f677-be7b-5716-bb76-c9e25cc5aecc,Olfatorium (kit de iniciación),"Patchouli, Olfatorium",,{},false
+f3ed2528-77cc-5fce-86e7-8459e73a08e0,Benzoin resinoid,09b9cadf-1311-5002-b027-5f0a0b77bfdb,"Olfatorium (kit de iniciación) · Perfumiarz (recompra, puro)","Benjuí 50 % DPG, Olfatorium",,"{""Resinoide de benjuí""}",false
+f425ed31-522f-50b1-a1ae-10378c75c691,Operanide,05e2b376-cda5-5983-981c-79a1a1f23007,Perfumiarz,Operanide,,{},false
+f4bdbfa6-5d1c-5b6b-8871-d35f6f5533f2,Dewfruit TEC,e035f8a6-1eb5-5d37-ac18-e207ba77750e,Perfumiarz (muestra),Dewfruit TEC AB 2927R/3,,{},false
+f68bce32-7e8c-507e-8150-71779cc3210d,Prunella,32b2d283-5e18-5609-aa85-e73c813388cf,Perfumiarz,Prunella® 975617,,{},false
+f8013790-6977-5d77-87a4-f9edc44d7e4a,Jasmal,960113a8-0768-5e7b-b89f-17bb42bb9549,Perfumiarz,Jasmal,,{},false
+f8bd1685-141d-52af-9931-6dd1f8841a91,Muscenone®,17af28d8-a8bb-548b-931f-198524658039,Perfumiarz,Muscenone®,,{},false
+f99c28f7-b203-5d45-8ac5-0d2f3ea37a86,Florosa,797168ad-6c06-59ec-bd0f-2a9aac8167b7,Maese Lab,Florosa Aroma Chemicals,,{},false
+fc550ef7-c44a-4732-9866-0b82212342f9,toojucy,,,,,{},false
+fd0cca53-77c2-5700-9080-de31aad76c07,Oakwood Chip SFE,300751b7-7572-578d-aee3-5d77dd36ee4f,Perfumiarz,Oakwood Chip SFE,,{},false
+fd57796a-718b-5296-a61d-2d897756edb5,Lime oil,,,,,{},false
+fe1e2540-3ccd-54e3-9ffd-e02bf1a16edc,Alpha-pinene,7177d7ca-ae99-5a1c-bac0-9a3ddeb34e77,Maese Lab,Alfa Pineno,,{},false
+fe877bf0-45c1-5719-89c6-8a35c05205af,Veraspice™,81a3a9ca-9bcb-5828-981b-f0b8afba81d3,Perfumiarz,Veraspice™,,{},false
+ff7a64b7-0d08-53ef-ba70-2655f0da3d24,Ethylene Brassylate,fc4dbb8f-859f-537d-a317-a852e9c7c7f7,Olfatorium (kit de iniciación),"Ethylene Brassylate, Olfatorium",,{},false

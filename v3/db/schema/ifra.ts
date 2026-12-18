@@ -158,3 +158,38 @@ export const ifraSpecExclusions = pgTable(
   },
   (t) => [check("ifra_spec_exclusions_process", sql`length(trim(${t.process})) > 0`)],
 );
+
+/**
+ * The fragrance allergens the EU's cosmetics regulation has declared on the label (Annex III of
+ * Regulation (EC) 1223/2009, as Regulation (EU) 2023/1545 left it): one row per entry of the annex.
+ * Not IFRA's, but a regulation layer like it: written only by the loading script, read by whoever
+ * signs in. A substance is matched by its CAS; a natural (an oil, an extract) by its CAS, its
+ * glossary names or its species and part.
+ */
+export const euAllergens = pgTable(
+  "eu_allergens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** The entry's reference number in Annex III: «84», «347». */
+    annexRef: text("annex_ref").notNull(),
+    /** How it is written on the label: the annex's own term («Citral», «Lavandula Oil/ Extract») or its glossary name. */
+    labelName: text("label_name").notNull(),
+    /** The names of the common ingredients glossary (INCI) the entry covers. */
+    names: text("names").array().notNull().default(sql`'{}'::text[]`),
+    cas: text("cas").array().notNull().default(sql`'{}'::text[]`),
+    kind: text("kind").notNull(),
+    /** For a natural: the botanical species it is about («cananga odorata»), and the parts, if it names some. */
+    species: text("species").array().notNull().default(sql`'{}'::text[]`),
+    parts: text("parts").array().notNull().default(sql`'{}'::text[]`),
+    /** Above this fraction of the finished product, it is declared: 0,001 % in leave-on products, 0,01 % in rinse-off ones. */
+    leaveOnThreshold: numeric("leave_on_threshold").notNull(),
+    rinseOffThreshold: numeric("rinse_off_threshold").notNull(),
+    source: text("source").notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    unique("eu_allergens_ref").on(t.annexRef),
+    check("eu_allergens_kind", sql`${t.kind} in ('substance', 'natural')`),
+    check("eu_allergens_thresholds", sql`${t.leaveOnThreshold} > 0 and ${t.leaveOnThreshold} < 1 and ${t.rinseOffThreshold} > 0 and ${t.rinseOffThreshold} < 1`),
+  ],
+);

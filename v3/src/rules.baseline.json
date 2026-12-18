@@ -19,7 +19,7 @@
   },
   "R1 spaces in CSS": {
     "App.css": 2,
-    "bench/bench.css": 29,
+    "bench/bench.css": 27,
     "dilution/dilutions.css": 3,
     "planner/planner.css": 4,
     "tasting/tasting.css": 1,
@@ -44,7 +44,7 @@
     "glossary/MaterialFilters.tsx": 1,
     "glossary/SheetHero.tsx": 5,
     "labels/LabelTest.tsx": 1,
-    "planner/Planner.tsx": 3,
+    "planner/Planner.tsx": 2,
     "ScreenState.tsx": 1,
     "tasting/Tasting.tsx": 1,
     "ui/orb/FramedOrb.tsx": 2,
@@ -101,8 +101,6 @@
     "bench/Bench.tsx -> formulation/useMacerations",
     "bench/Bench.tsx -> labels/TrialLabel",
     "bench/Bench.tsx -> planner/AgainstPlanCard",
-    "bench/Bench.tsx -> planner/Planner",
-    "bench/Bench.tsx -> planner/lines",
     "bench/switcher.ts -> glossary/Glossary",
     "dilution/AddWeigh.tsx -> labels/content",
     "dilution/AddWeigh.tsx -> labels/jobs",
@@ -124,13 +122,12 @@
   ],
   "R6 tauri": {},
   "R7 long files": {
-    "bench/AddBar.tsx": 1014,
-    "bench/Bench.tsx": 1145,
+    "bench/AddBar.tsx": 858,
+    "bench/Bench.tsx": 1040,
     "core/ifra.ts": 635,
     "db/formulas.ts": 613,
-    "db/local/schema.ts": 614,
     "db/materials.ts": 678,
-    "glossary/Glossary.tsx": 633,
+    "glossary/Glossary.tsx": 602,
     "tasting/Tasting.tsx": 928
   }
 }

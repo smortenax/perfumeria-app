@@ -12,7 +12,7 @@ const t = texts.addBar;
  * One row of a search of a material, as the bench's add bar draws it (2026-12-03): every search of a
  * material shows its rows so (the user: «la misma lista y el mismo formato»). Its icon in its family's
  * colour, its name with the maker's tick and trade code, the chemical, shop and glossary names it was
- * found by, Maese Lab's mark, its CAS, and the chips of its forms or makers. IFRA's state and standard,
+ * found by, the supplier, its CAS, and the chips of its forms or makers. IFRA's state and standard,
  * only where `ifra` (the formula's bar); the dilutions leave them out. Drawn inside an option of a
  * listbox under `.bench-root` (ui/Dialog.tsx), whose styles it reads (bench/bench.css).
  */
@@ -60,10 +60,8 @@ export function MaterialResultRow(props: {
       </span>
       {r.tag && <Chip tone="quiet">{r.tag}</Chip>}
       {!plant && r.maker && <Chip tone="quiet">{r.maker}</Chip>}
-      {r.kind === "material" && r.maese && (
-        <Chip tone="quiet" className="maese-pill" title={t.maeseHelp}>
-          {t.maese}
-        </Chip>
+      {r.supplierShop ? <Chip tone="quiet">{r.supplierShop}</Chip> : r.maese && (
+        <Chip tone="quiet" title={t.maeseHelp}>{t.maese}</Chip>
       )}
       {props.ifra && r.state && (
         <span className={`state state-${r.state}`} title={t.stateHelp[r.state]}>

@@ -1,8 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
-import { formatDecimal } from "../core/display";
 import type { LocalDatabase } from "../db/local/database";
-import { loadPlan, type PlanRow, removePlanLine, setPlanParts, setPlanShape } from "../db/plans";
+import { useLastBottles } from "../db/last-bottles";
+import { useRefusedLine } from "./refused";
+import { addWeighedLine, editPlanLine, loadPlan, type PlanRow, removePlanLine, setPlanParts, setPlanShape } from "../db/plans";
 import { PALETTE } from "../families/palette";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
@@ -13,8 +14,10 @@ import type { CatalogEntry } from "../lib/catalog/catalog";
 import { Button } from "../Button";
 import type { Catalog } from "../db/catalog";
 import { planToJson } from "./plan-json";
-import { planLinesOf, type ShownLine } from "./lines";
-import { dropsOf, partsText, stepDrops } from "./parts-text";
+import { isWeighedPlan, planLinesOf, type ShownLine } from "./lines";
+import { stepDrops } from "./parts-text";
+import { DropRow } from "./DropRow";
+import { WeighedPlan, type LineChange } from "./WeighedPlan";
 import { indexAt, level, MOMENTS, PERCEIVED_EXPONENT, PLATEAU_SLOW, profileAt, SHAPE_IDS, type ShapeId } from "./profile";
 import "./planner.css";
 import { fixedNumber, today } from "../format/numbers";
@@ -51,8 +54,8 @@ export function usePlan(local: LocalDatabase, formulaId: string): readonly PlanR
   useEffect(() => {
     const abort = new AbortController();
     local.powerSync.watch(
-      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ?",
-      [formulaId],
+      "SELECT count(*) AS n, max(updated_at) AS at FROM formula_plan_lines WHERE formula_id = ? OR plan_id = ?",
+      [formulaId, formulaId],
       { onResult: () => void loadPlan(local.db, local.userId, formulaId).then(setRows) },
       { signal: abort.signal },
     );
@@ -73,6 +76,7 @@ const colour = (l: ShownLine) => (l.family ? (PALETTE.get(l.family)?.light ?? "v
 const pct = (x: number) => `${fixedNumber(x * 100, x < 0.1 ? 1 : 0)} %`;
 const when = (h: number) => (h === 0 ? t.justApplied : h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${h} h` : `${Math.round(h / 24)} days`);
 const hoursOf = (l: ShownLine) => (l.hours ? Number(l.hours.num) / Number(l.hours.den) : null);
+const NO_LAST: ReadonlyMap<string, string> = new Map();
 const shortName = (name: string) => name.split(",")[0];
 
 /**
@@ -80,16 +84,32 @@ const shortName = (name: string) => name.split(",")[0];
  * how they share the space by parts × impact, how each fades on a blotter, and how many compete at
  * each moment. Nothing here weighs: the bench compares what is weighed with it.
  */
-export function Planner(props: { data: GlossaryData; local: LocalDatabase; formulaId: string; onBack: () => void; onImport?: () => void }) {
+export function Planner(props: {
+  data: GlossaryData;
+  local: LocalDatabase;
+  /** A formula's id, or (V3-125) one of your plans'. */
+  formulaId: string;
+  onBack: () => void;
+  onImport?: () => void;
+  /** What goes above the lines: for a plan on its own (V3-125), «Start a formula from this plan» and its formulas. */
+  above?: (rows: readonly PlanRow[]) => ReactNode;
+}) {
   const { data, local, formulaId } = props;
   const rows = usePlan(local, formulaId);
   const lines = useMemo(() => planLinesOf(data.catalog, rows), [data.catalog, rows]);
   const [error, setError] = useState<string | null>(null);
-  const name = data.formulas.find((f) => f.id === formulaId)?.name ?? "";
-  const options = useMemo(() => {
-    const planned = new Set(rows.map((r) => r.materialId));
-    return pickOptionsOf(data.catalog, (m) => !m.solvent && !planned.has(m.id) && (m.ownerId === null || m.ownerId === local.userId));
-  }, [data.catalog, rows, local.userId]);
+  const plan = data.plans.find((p) => p.id === formulaId);
+  const name = plan?.name ?? data.formulas.find((f) => f.id === formulaId)?.name ?? "";
+  const refused = useRefusedLine(local);
+  const lastUsed = useLastBottles(local);
+  const every = useMemo(() => pickOptionsOf(data.catalog, (m) => !m.solvent && (m.ownerId === null || m.ownerId === local.userId)), [data.catalog, local.userId]);
+  const planned = useMemo(() => new Set(rows.map((r) => r.materialId)), [rows]);
+  const options = useMemo(() => every.filter((o) => !planned.has(o.id)), [every, planned]);
+  const optionsFor = (key: string) => every.filter((o) => o.id === key || !planned.has(o.id));
+  const fail = (e: unknown): never => {
+    setError(`${t.writeError}: ${e instanceof Error ? e.message : String(e)}`);
+    throw e;
+  };
   const write = (work: () => Promise<unknown>) => {
     setError(null);
     work().catch((e: unknown) => setError(`${t.writeError}: ${e instanceof Error ? e.message : String(e)}`));
@@ -98,16 +118,24 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
     <PlannerView
       name={name}
       lines={lines}
+      catalog={data.catalog}
+      weighed={isWeighedPlan(rows)}
       options={options}
+      optionsFor={optionsFor}
       entries={searchEntriesOf(data)}
-      error={error}
+      lastUsed={lastUsed}
+      error={error ?? refused}
       onBack={props.onBack}
+      ownPlan={plan !== undefined}
+      top={props.above?.(rows)}
       onImport={props.onImport}
       onExport={rows.length > 0 ? () => downloadPlan(name, planFile(data.catalog, name, rows)) : undefined}
       onAdd={(id) => write(() => setPlanParts(local.db, local.userId, formulaId, id, Ratio.ONE))}
       onParts={(l, parts) => write(() => setPlanParts(local.db, local.userId, formulaId, l.key, parts))}
       onShape={(l, shape) => write(() => setPlanShape(local.db, local.userId, l.rowId, shape))}
       onRemove={(l) => write(() => removePlanLine(local.db, local.userId, l.rowId))}
+      onAddWeighed={(id, dilutionId) => addWeighedLine(local.db, local.userId, formulaId, { materialId: id, dilutionId, massUg: null }).catch(fail)}
+      onEdit={(l, change) => editPlanLine(local.db, local.userId, formulaId, l.rowId, change).catch(fail)}
     />
   );
 }
@@ -116,11 +144,20 @@ export function Planner(props: { data: GlossaryData; local: LocalDatabase; formu
 export function PlannerView(props: {
   name: string;
   lines: readonly ShownLine[];
+  catalog: Catalog;
+  /** Weighed on the scale (2026-12-10), or counted in drops. */
+  weighed: boolean;
   options: readonly PickOption[];
+  optionsFor: (key: string) => readonly PickOption[];
   /** The bench's entries, for the search (ui/MaterialPicker.tsx). */
   entries: readonly CatalogEntry[];
+  /** The bottle you weighed last of each material (db/last-bottles.ts); none in the examples. */
+  lastUsed?: ReadonlyMap<string, string>;
   error: string | null;
   onBack: () => void;
+  /** A plan on its own (V3-125): its name, under «Plans», and what goes above its lines. */
+  ownPlan?: boolean;
+  top?: ReactNode;
   /** «Import plan» and «Export plan» (V3-100); without them, the head shows neither. */
   onImport?: () => void;
   onExport?: () => void;
@@ -128,8 +165,13 @@ export function PlannerView(props: {
   onParts: (line: ShownLine, parts: Ratio) => void;
   onShape: (line: ShownLine, shape: ShapeId | null) => void;
   onRemove: (line: ShownLine) => void;
+  onAddWeighed: (materialId: string, dilutionId: string | null) => Promise<string>;
+  onEdit: (line: ShownLine, change: LineChange) => Promise<void>;
 }) {
   const { name, error } = props;
+  // A plan in drops is weighed from here on: its drops stay kept, and it counts by mass once a line has one.
+  const [toWeighed, setToWeighed] = useState(false);
+  const weighed = props.weighed || toWeighed;
   const [perceived, setPerceived] = useState(false);
   const [exponent, setExponent] = useState(PERCEIVED_EXPONENT);
   const [slow, setSlow] = useState(PLATEAU_SLOW);
@@ -177,7 +219,8 @@ export function PlannerView(props: {
             <path d="M10 3L5 8l5 5" />
           </svg>
         </button>
-        <h1>{t.of(name)}</h1>
+        {props.ownPlan && <span className="planner-crumb">{texts.plans.crumb} /</span>}
+        <h1>{props.ownPlan ? name : t.of(name)}</h1>
         <span className="planner-tag">{t.onBlotter}</span>
         {(props.onImport || props.onExport) && (
           <span className="planner-io">
@@ -194,20 +237,44 @@ export function PlannerView(props: {
           </span>
         )}
       </header>
-      <p className="planner-intro">{t.intro}</p>
+      {props.top}
+      <p className="planner-intro">{weighed ? t.weighedIntro : t.intro}</p>
       <FailureNote message={error} />
 
-      <div className="planner-bench">
+      <div className={weighed ? "planner-bench weighed" : "planner-bench"}>
         <section className="planner-plan" aria-label={t.title}>
-          <MaterialPicker label={t.add} placeholder={t.addPlaceholder} options={props.options} entries={props.entries} quietWhenEmpty onPick={props.onAdd} />
-          {lines.length === 0 ? (
-            <p className="planner-muted">{t.empty}</p>
+          {weighed ? (
+            <WeighedPlan
+              catalog={props.catalog}
+              lines={lines}
+              options={props.options}
+              optionsFor={props.optionsFor}
+              entries={props.entries}
+              lastUsed={props.lastUsed ?? NO_LAST}
+              onAdd={props.onAddWeighed}
+              onEdit={props.onEdit}
+              onShape={props.onShape}
+              onRemove={props.onRemove}
+            />
           ) : (
-            <ul className="planner-rows">
-              {lines.map((l) => (
-                <PlanLineRow key={l.rowId} line={l} onParts={(p, wait) => setParts(l, p, wait)} onStep={(by) => step(l, by)} onShape={(s) => props.onShape(l, s)} onRemove={() => props.onRemove(l)} />
-              ))}
-            </ul>
+            <>
+              <p className="planner-muted">
+                {t.toWeighedHelp}{" "}
+                <Button variant="secondary" onClick={() => setToWeighed(true)}>
+                  {t.toWeighed}
+                </Button>
+              </p>
+              <MaterialPicker label={t.add} placeholder={t.addPlaceholder} options={props.options} entries={props.entries} quietWhenEmpty onPick={props.onAdd} />
+              {lines.length === 0 ? (
+                <p className="planner-muted">{t.empty}</p>
+              ) : (
+                <ul className="planner-rows">
+                  {lines.map((l) => (
+                    <DropRow key={l.rowId} line={l} onParts={(p, wait) => setParts(l, p, wait)} onStep={(by) => step(l, by)} onShape={(s) => props.onShape(l, s)} onRemove={() => props.onRemove(l)} />
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </section>
 
@@ -233,7 +300,7 @@ export function PlannerView(props: {
                 </label>
               )}
             </p>
-            <ShareBar label={t.byParts} items={counted.map((l) => ({ line: l, value: view(Number(l.parts.num) / Number(l.parts.den)) }))} />
+            <ShareBar label={weighed ? t.byPure : t.byParts} items={counted.map((l) => ({ line: l, value: view(Number(l.parts.num) / Number(l.parts.den)) }))} />
             <ShareBar label={perceived ? t.byPerceived : t.byIndex} items={counted.map((l) => ({ line: l, value: view(indexAt(l, 0, slow) ?? 0) }))} />
           </section>
 
@@ -311,67 +378,6 @@ export function PlannerView(props: {
         </div>
       </div>
     </div>
-  );
-}
-
-function PlanLineRow(props: { line: ShownLine; onParts: (parts: Ratio, wait: number) => void; onStep: (by: 1 | -1) => void; onShape: (shape: ShapeId | null) => void; onRemove: () => void }) {
-  const l = props.line;
-  const [typed, setTyped] = useState<string | null>(null);
-  const hours = hoursOf(l);
-  // Whole drops count as you type; leaving the box writes what it says, or puts back what was there.
-  const type = (text: string) => {
-    setTyped(text);
-    const drops = dropsOf(text);
-    if (drops !== null) props.onParts(Ratio.of(drops), 800);
-  };
-  const commit = () => {
-    if (typed === null) return;
-    const drops = dropsOf(typed);
-    if (drops !== null) props.onParts(Ratio.of(drops), 0);
-    setTyped(null);
-  };
-  return (
-    <li className="planner-row">
-      <span className="planner-dot" style={{ background: colour(l) }} aria-hidden="true" />
-      <span className="planner-name">
-        {l.name}
-        {l.group && <small className="planner-group">{l.group}</small>}
-        <small>
-          {l.impact !== null ? t.impact(l.impact) : <span className="planner-unknown">{t.noImpact}</span>} ·{" "}
-          {hours !== null ? t.hours(formatDecimal(l.hours!, l.hours!.isInteger() ? 0 : 1)) : <span className="planner-unknown">{t.noHours}</span>} ·{" "}
-          <select aria-label={t.shapeOf(l.name)} value={l.picked ?? ""} onChange={(e) => props.onShape(e.target.value === "" ? null : (e.target.value as ShapeId))}>
-            <option value="">{l.fallback ? t.byDefault(t.shapes[l.fallback]) : t.noShape}</option>
-            {SHAPE_IDS.map((s) => (
-              <option key={s} value={s}>
-                {t.shapes[s]}
-              </option>
-            ))}
-          </select>
-        </small>
-      </span>
-      <span className="planner-step">
-        <button type="button" aria-label={t.less(l.name)} onClick={() => props.onStep(-1)}>
-          −
-        </button>
-        <input
-          inputMode="numeric"
-          aria-label={t.partsOf(l.name)}
-          aria-invalid={typed !== null && dropsOf(typed) === null}
-          value={typed ?? partsText(l.parts)}
-          onChange={(e) => type(e.target.value)}
-          onBlur={commit}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur();
-          }}
-        />
-        <button type="button" aria-label={t.more(l.name)} onClick={() => props.onStep(1)}>
-          +
-        </button>
-        <button type="button" className="planner-remove" aria-label={t.remove(l.name)} title={t.remove(l.name)} onClick={props.onRemove}>
-          ×
-        </button>
-      </span>
-    </li>
   );
 }
 

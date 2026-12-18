@@ -2197,3 +2197,311 @@ aceite como rinde la planta, como si fuera 1:1».
   como V3-29.
 - **Todo es literatura:** sale acotado, nunca dentro (V3-7). El certificado de análisis del frasco
   manda sobre esto en cuanto llega.
+
+## V3-122 · Los alérgenos de la UE de un perfume terminado (pedida por el usuario el 2026-12-04; la lectura es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-04): «dentro de la fórmula haya una función que te calcule exactamente
+los alérgenos que se tienen que declarar … cuando lo dé como perfume, le puedo dar un botón que sea
+crear la etiqueta de alérgenos, y si se puede crear en etiqueta o si no se hace en QR, o que como mínimo
+haya la información de texto de los alérgenos»; «no hace falta que esté para todas las cosas, solo para
+lo que se hace perfume, porque si no va a quedar muy caótico». Resuelve lo que V3-56 dejó aparte.
+
+**Lectura (propuesta de la sesión):**
+
+- **Qué es:** el Anexo III del Reglamento (CE) 1223/2009 tal como lo dejó el 2023/1545: 81 entradas
+  (moléculas y aceites enteros) que se declaran en la lista de ingredientes por encima del 0,001 % del
+  producto final en lo que se queda en la piel. No es IFRA (topes de uso) ni la SDS/CLP (peligro del
+  concentrado). Tanda 83, tabla `eu_allergens`, capa de regulación aparte, como la de IFRA.
+- **Cómo se cuenta:** con el motor de IFRA, cada entrada como una «sustancia» con su umbral de tope,
+  sobre el lote final (con el alcohol). Se suma venga de donde venga; un aceite de la lista se declara
+  por su nombre y además por lo que lleva. Una cifra de literatura cuenta su máximo: si solo el peor
+  caso pasa el umbral, se declara igual, marcado con «*». Lo que no tiene composición se nombra aparte.
+- **Dónde:** solo en las fórmulas marcadas «terminada»: un botón en la cabecera del banco abre la
+  lista, de más a menos, con el texto para copiar y un QR de ese texto. Cómo va a la etiqueta (texto o
+  QR en la P15) queda para cuando el usuario lo decida.
+
+## V3-123 · La paleta es lo que tienes, y se comparte como una página (pedida por el usuario el 2026-12-05; la regla es propuesta de la sesión, aprobada)
+
+**Literal del usuario** (2026-12-05): «hay algún material que simplemente no tengo y que está ahí, figura
+ahí en la paleta … tendría que haber una función de exportar la paleta, pero de una manera un poco más
+comprensible»; «un file en HTML que tenga un buscador y que te deje como filtrar … para un compañero que
+quiere ver los materiales que tengo … una pequeña descripción y el buscador». Ante el plan: «Todo eso
+bien u la paleta perfecto lo único es revisar antes todos los materiales por consistencia a ver si de
+verdad los tengo y cortar duplicados como salicilato de bencilo».
+
+**Por qué fallaba:** la paleta sacaba todo material a tu nombre. Se colaban los provisionales que creó
+la importación de tus fórmulas viejas (22: nombres de una fórmula, no frascos, como Benzyl salicylate
+dos veces o «trufa abs»), los disolventes y lo gastado o archivado; y no salían los comunes marcados
+«lo tengo».
+
+**La regla (propuesta de la sesión, aprobada):** tus versiones y materiales propios, y los comunes con
+«lo tengo» si no tienes ya una versión suya; nunca una fórmula congelada, un disolvente ni lo
+«depleted» o «archived»; un provisional, solo con un frasco tuyo o con «lo tengo»; dos con el mismo
+nombre, tienda y producto, uno (el que tiene frascos). Lo que queda fuera se lista al final del
+Markdown con su porqué (`glossary/palette-export.ts`).
+
+**La página:** «Share palette (.html)» descarga un solo archivo que se abre sin la app ni red
+(`glossary/palette-page.ts`): dos líneas por material (color de la familia, nombre, CAS, salida,
+corazón o fondo, horas en tira, impacto en cinco puntos y tus frascos; debajo, las facetas o el primer
+descriptor), con buscador, familias y orden. Sin IFRA ni datos físicos. En inglés, como la app (V3-71).
+
+## V3-124 · El plan se pesa en mg, gota a gota, y se dicta campo a campo (decidida por el usuario el 2026-12-10; el cómo es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-10): «trabajar con partes es muy práctico, pero da a veces lugar a errores porque luego
+los materiales tienen diferentes pesos»; «el plan no fallaba en la intensidad … Es más bien por cómo funcionaban los
+pesos. Puede haber hasta un error del doble»; «yo diría de hacerlo los miligramos en la báscula gota a gota, tal y como
+se van aplicando»; «el dictado debería funcionar primero identificando el material y luego identificando los gramos …
+identificando también las diluciones»; «que no tenga que identificarlo todo de golpe, sino que se vaya identificando
+conforme lo agrego»; «si doy de alta un material y el frasco se ha puesto uno incorrecto, se pueda cambiar al frasco
+correcto sin que se quite el material y sin que se quiten los gramos»; «utilice el propio motor de búsqueda que ya hay
+… y utilice el dictado como únicamente leer la terminología»; «alguna especie de guardarraíl para que no te vaya a la
+opción siempre ahí más rápido»; «una especie de cola encima del buscador donde se vayan poniendo los materiales
+automáticamente»; «de estándar estuvieran en miligramos y que tengan un pequeño selector a la derecha». Ante el diseño:
+«empieza ya con todo».
+
+**Por qué:** una gota pesa según la tensión superficial, el gotero y el disolvente, no solo según la densidad (que tienen
+234 de los 609 comunes de la hoja maestra). Pasar gotas a masa metía un factor de hasta ×2 sin base. Pesar da la cifra de
+la báscula, con su error de pesada y nada más. Las gotas calculadas quedan para cuando los datos estén pulidos («a lo
+mejor desde ahí sí que me sale a cuenta la practicidad de trabajar con gotas»).
+
+**Lo que hace (propuesta de la sesión):**
+- Cada línea del plan guarda **lo que marca la báscula** (`mass_ug`) y **el frasco** del que sale (`dilution_id`; vacío,
+  el material como lo tienes). Cuenta por su **materia pura** (masa × fracción exacta del frasco). Una línea sin masa
+  o con un frasco que ya no está no cuenta, y lo dice: nunca vale 0.
+- Un plan es «pesado» si una línea tiene masa o ninguna tiene gotas. Los planes en gotas siguen igual, con un botón para
+  pasarlos a mg sin perder las gotas.
+- **Dictado** (Web Speech API, es-ES; local si el navegador lo ofrece): material → frasco → mg → línea nueva. La voz solo
+  escribe en el buscador del formulador, que **elige solo cuando es seguro** (un único resultado, o el primero se llama
+  exactamente así y el segundo no). Si no, la lista espera un clic. Un frasco o una masa que no se entienden dejan el
+  campo como estaba y lo dicen. Órdenes: «siguiente», «material», «frasco», «peso», «para».
+- **En el banco**, encima de la barra de añadir, la **cola del plan**: cada material en su orden, con su frasco y lo que
+  hay que poner, escalado al lote que se diga. Un clic lo pone en la barra con la cifra en gris; lo vertido se tacha.
+- La caja de masa común (mg por defecto, botón a g) pasa también a la tara, el repesado y «usar la fórmula».
+
+**Ajuste (2026-12-11):** el usuario: «cuando hay varias instancias del material … que el contexto de la siguiente palabra
+que diga sea para una de las 3 opciones y no resete el buscador desde cero». Propuesta de la sesión: un nombre con varias
+versiones tuyas (o formas de una planta) ya no se coge solo; espera a la palabra siguiente, que se suma a la anterior
+(«láudano» → «láudano Maese»). La búsqueda encuentra también por proveedor, casa y origen. Si las dos palabras juntas no
+encuentran nada, la segunda se busca sola.
+
+
+## V3-125 · El plan va antes que la fórmula, y el banco se limpia (pedida por el usuario el 2026-12-10; el cómo es propuesta de la sesión, aprobada por bocetos)
+
+El usuario, 2026-12-10: «el plan en cierta manera debería ir antes de la fórmula… del plan puedes pasar a una fórmula»;
+«la mitad del bloque de arriba de la pantalla es bastante ruido… notas, intención, información, es mucho texto, y con lo
+de Final Batch, Working Batch… se podría resumir en una línea corta»; «algunas de las opciones que hay arriba en el
+desplegable deberían ser simplemente botones»; un repesado que sea «simplemente quitar peso… pones 21, y entonces le has
+quitado 21 miligramos»; «export, que todo sea un desplegable»; «lo de undo y redo, quitarlo… dejarlo en botones». Tras los
+bocetos: «me parece bien, la parte de arriba con lo que son las opciones y con los desplegables»; los iconos y el
+historial, como estaban. Eligió en tarjeta construir primero la fase 1.
+
+**Fases (propuesta de la sesión; bocetos en `/mnt/project-files/diseno/plan-y-banco/`):**
+1. **Banco más limpio:** fila de botones junto a la ruta (Plan, deshacer, rehacer, etiquetas, Remove weight, Export ▾,
+   Mark ▾, ☰); nombre, intención y notas en una línea; los gramos en una línea que se abre; el ☰ con lo de poco uso.
+2. **El plan como cosa propia:** pestaña Plans; «Start a formula from this plan» con «Make it at» (escala lo que cae
+   y marca lo que queda por debajo de lo mínimo que puedes pesar, un mínimo que pone el usuario); fórmulas del plan.
+3. **Pestaña Plan del banco** (4 pasos a la vista, scroll al que toca) y lo pendiente en gris en la composición.
+4. **«Continue in a new formula»:** la mezcla, como bloque, a una fórmula nueva con la cantidad que se añade.
+
+**A futuro:** abrir el plan sobre una fórmula ya pesada, con la mezcla como un bloque («dejar pausado a futuro»).
+
+**Construido (2026-12-10; el usuario: «primero se acaba todo y luego fusionar»; los desplegables Export y Mark, «hacia la
+derecha teniendo en cuenta espacio y margenes»).** Propuestas de la sesión, sin decidir por el usuario:
+- El plan propio es una tabla `plans`; sus líneas siguen en `formula_plan_lines`, con `plan_id` en vez de `formula_id`
+  (una de las dos). Una fórmula empezada desde un plan lleva `plan_id` y una copia de sus líneas: cambiar el plan después
+  no cambia la fórmula. Los planes de fórmula que ya había siguen igual; «Save as a plan» hace uno propio.
+- «Make it at» va al lote de trabajo de la fórmula, y la cola del banco escala el plan a él. Un plan en gotas no tiene
+  gramos: no se escala. Lo mínimo que puedes pesar se guarda en este navegador, no en la cuenta.
+- «Continue in a new formula» guarda la mezcla como material congelado (V3-49) y lo echa, entero o la cantidad que digas,
+  en una fórmula nueva del banco que elijas.
+
+**Ajuste (2026-12-10, tras probarlo):** el usuario: «la parte de empezar una fórmula con este plan… está por encima de la
+parte de dictado y de selección, cuando lo que importa al principio es el dictado y selección… que vivan en sitios
+separados». El plan se abre en el dictado y la selección; una flecha vertical a la derecha lleva a «Start a formula», con
+«Make it at» y las fórmulas del plan, y una flecha atrás vuelve al plan.
+
+**Ajuste (2026-12-11):** el usuario: «si lo utilizo en el mismo bote, habrá que tener en cuenta la mezcla que ya hay …
+o si selecciono que no voy a utilizarlo, pues que no me tenga en cuenta lo que ya he pesado … que haya una opción para
+seleccionar si quiero que esto sea parte de la formulación o simplemente hacerlo con un bote vacío». Al empezar la
+fórmula se elige: «In an empty bottle» (lo de antes, por defecto) o «In the plan's bottle». Con el segundo, lo que el
+plan pesó entra en la fórmula como vertido, cada uno desde su frasco, y la cola pide solo el resto (por materia pura).
+Propuesta de la sesión: un paso está hecho a partir de nueve décimas de lo pedido.
+
+**Ajuste (2026-12-11, más tarde):** el usuario: «otro me sale como neat, pero no lo tengo neat, lo tengo al 10% en DPG».
+Un material que vino diluido ya no ofrece «100 % neat» en el plan, en Diluciones ni en el banco: lo que no tienes no es un
+frasco. Cambia la regla de 2026-12-03 que lo dejaba al final de la lista.
+
+**Ajuste (2026-12-11, de madrugada):** el usuario: «con que ponga, yo qué sé, 25% DPG y 50% IPM, ya está. No hace falta que
+me salga como viene de fábrica, porque eso es más dudoso que simplemente poner lo que hay y lo que tiene». El frasco de
+fábrica se muestra como los demás, con su % y su disolvente: sin «As I have it», «as it came» ni la marca «factory». Sigue
+siendo el primero de la lista y el de partida por defecto.
+
+## V3-126 · La hoja maestra recoge y no decide: sujeto, asignación y afirmación por separado (pedida por el usuario el 2026-12-10; la forma sale de la auditoría frente a SHRPA)
+
+**Literal del usuario** (2026-12-10): «Qué es la hoja: una recopilación del punto de vista de cada fuente sobre cada
+material y cada parámetro. Recoge y no decide. Seguirá existiendo como recopilación, y más adelante sus datos se
+elegirán y se exportarán a SHRPA»; «rehacer maestra.py para que dé la forma propuesta»; «En los naturales, el CAS solo
+da un candidato en matches, no una asignación»; «Una fuente por casa»; y, en la tarjeta («¿Qué hace maestra.csv con lo
+que en un natural solo casa por CAS?»): «Lo cuenta, como hoy».
+
+- `migracion-v3/maestra/` da `sources`, `subjects`, `claims` y `matches`, y `fields.csv` (en inglés, con su capa de
+  SHRPA). `maestra.csv` es una vista con las columnas de siempre, porque SHRPA la lee.
+- Un candidato (natural por CAS, CAS en más de un material, CAS de la ficha distinto) cuenta en la vista como hoy; al
+  exportar a SHRPA solo valdrán las asignaciones.
+- **Sigue abierto:** dónde viven en SHRPA los datos de olor y física elegidos (opciones A, B y C de la auditoría).
+
+## V3-127 · El plan, en pausa; su dictado pasa a la fórmula y espera tus palabras (decidida por el usuario el 2026-12-11; el cómo es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-11): «si voy a pesar los materiales uno a uno y seleccionar los botes igualmente y
+poniendo los miligramos, directamente tiene más sentido que esté en la parte de fórmula»; «de momento lo de prueba lo
+vamos a dejar como está»; «Lo que sí que quiero que se exporte de la prueba a la fórmula es, obviamente, la parte de
+dictado»; «el dictado donde se describe el material está más abajo que los primeros materiales y entonces todo el rato te
+manda hacia abajo»; «que el dictado de voz esté esperando que yo diga alguna de las palabras que hay en el glosario de
+las cosas que sí que voy a decir, que son básicamente los materiales, las categorías de los materiales, tags como
+español, o si digo, yo que sé, Madagascar … no voy a decir limpiador».
+
+- **El plan (V3-124, V3-125) queda como está, en pausa.** El concepto de prueba se rediseñará más adelante; no se borra
+  nada ni se cambia su pantalla.
+- **(Propuesta de la sesión)** El dictado entra en la barra de añadir del banco, arriba y siempre en el mismo sitio:
+  material → frasco → peso, y el peso dicho se añade. Las mismas órdenes que en el plan.
+- **(Propuesta de la sesión)** El reconocedor del navegador no se puede cerrar a una lista de palabras. Por eso lo que
+  oye se lleva después a tu vocabulario (`lib/vocabulary.ts`): de sus cinco intentos, el que dice más palabras tuyas;
+  cada palabra que no es tuya, a la más cercana por sonido, o fuera; los lugares dichos en español («España»,
+  «Marruecos»), a como los escribe tu biblioteca. Tus nombres siguen pesando en el reconocedor donde Chrome lo permite.
+- **Sigue abierto:** las familias («frutal», «woody») no se buscan todavía en el buscador; dictarlas pide antes que el
+  buscador las entienda.
+
+## V3-128 · Cambiar la masa o quitar un material corrige la entrada donde se puso (2026-12-14)
+
+El usuario, 2026-12-14, tras ver Angels Symphony mal (un Boisambrene dictado como 3.048 g en vez de 3,048 mg, un
+repesado de 593 mg y después el Boisambrene quitado): «lo que debería hacer sería que se borre el material en la misma
+instancia, puede que dejando rastro de lo que ha pasado»; «lo que debería hacer es como permanecerse a la entrada pero no
+computarla … yo veo que está un material y que está tachado, pero el cómputo que te suma todos los materiales no»; «lo que
+se debería hacer sería editar la entrada en la que se puso el material»; «que no haya lugar a estos errores».
+
+**Qué pasaba:** un cambio de masa o un «quitar» se aplicaba al final del historial, después de los repesados. El repesado
+de 593 mg había escalado todo contra los 3.048 g (un 0,02 % de lo que era), y quitar el Boisambrene después no lo deshacía.
+
+- **(Propuesta de la sesión, sobre la frase del usuario)** Una corrección (`set-mass`, `remove`) enmienda su adición donde
+  se hizo: el motor la vuelve a pasar con la masa corregida, o sin ella si se quitó, y los repesados de después escalan lo
+  que había de verdad (`core/compose.ts`, `correctionsOf`). La corrección sigue en el historial como un fotograma más.
+- Al ver un fotograma anterior, cuentan las correcciones hechas hasta ese fotograma; así un material congelado en un punto
+  no cambia por lo que se corrigió después.
+- En el historial, la adición quitada se queda en su sitio, tachada, y no cuenta; la corregida enseña su masa nueva y la
+  que se escribió primero. «Cambiar masa» pide la masa pesada, no lo que dejó un repesado.
+- **Deshacer:** un cambio de masa vuelve a la masa anterior; un «quitar» se deshace volviendo a añadir el material al
+  final, salvo si hubo un repesado entre medias (ese repesado se calculó sin él): entonces se avisa.
+- No cambia nada guardado: las fórmulas con correcciones después de un repesado se recalculan solas, bien.
+
+## V3-129 · Una tintura cuenta como materia aromática solo su parte (pedida por el usuario el 2026-12-15; el cómo es propuesta de la sesión; desarrolla V3-102)
+
+**Literal** (orko kill, 2026-12-15): «la tintura de otras cosas que están al 100%, por ejemplo la de ambreta, la de
+cardamomo … cuando están en la parte de materia aromática no deberían ser ponderados como si fueran 100% materia
+aromática … aunque haya 100 miligramos de tintura de ambreta, de esos 100 miligramos a lo mejor la materia aromática son
+30 miligramos o 20 miligramos … descuajaringa todo el esquema de materia aromática y lo que es más importante, descuajaringa
+el porcentaje final del perfume»; «hay que buscar o bien cada uno una escala o hacer una escala más o menos genérica».
+
+**Qué pasaba:** V3-102 ya daba a cada tintura su parte de materia, pero solo se usaba para IFRA. En la composición, una
+tintura pesada tal cual contaba entera como materia aromática.
+
+- **(Propuesta de la sesión)** La parte es la de V3-102: la que diga el producto; si no la dice, la estimación genérica,
+  10 % (entre 3 y 20 %; Scentspiracy, citando a Arctander, 1960, y a Sell, 2006). Las reducciones de tintura de Maese Lab,
+  su ficha: «Pureza 50% - Bioetanol 96º 50%». Las fichas de las tinturas de Maese dan las «cargas» y la graduación, no la
+  parte: por eso, de momento, la genérica para todas.
+- **Qué cambia:** la tintura sigue pesando entera en el frasco (vista «bottle», etiquetas, IFRA), y como materia aromática
+  cuenta su parte; el resto es su alcohol. Cambian el % de materia aromática del frasco (con su horquilla, porque es una
+  estimación: «11,2 % (10,4 – 12,9 %)»), el desglose y su orden, familias, notas, evaporación, la barra de uso y los
+  exportes. En el marco del frasco, ese alcohol sale aparte («Alcohol of the tinctures»).
+- **IFRA no cambia:** su composición ya es la de la tintura tal como se tiene (V3-102, V3-121).
+- **Lo que vino con su frasco de fábrica** (V3-112, como el ámbar gris al 10 %) no la cuenta: el frasco ya lleva su alcohol.
+- Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
+- **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
+
+
+## V3-131 · Lo que quedaba de las familias de lo común (el usuario, 2026-12-18, de una en una en el hilo; tanda 90; desarrolla V3-117 a V3-120)
+
+*V3-130 lo usa la PR #155 (borrador del traductor de lecturas); por eso esta es la 131.*
+
+Cuatro preguntas, con opciones y la recomendación de la sesión; el usuario eligió en las cuatro la recomendada:
+
+- **Los disolventes no llevan familia.** La tanda 71 había dado una a siete (DPG, etanol, triacetina y TEC fruity, DEP woody,
+  benzoato de bencilo gourmand, IPM ozonic) con uno o dos votos. El usuario: «Sin familia (Recomendado)».
+- **Los comunes sin familia, desde sus propios descriptores.** `migracion-v3/web/datasets/sin_familia.py` lee la hoja maestra
+  y los textos de `material_descriptors.csv` y los pasa por `term-map-propuesta.csv` con las reglas de la 71. De 120, 27 con
+  propuesta; los otros 93 siguen sin datos. **(Propuesta de la sesión)** en texto libre no votan los adjetivos de intensidad
+  o color («mild», «soft», «strong», «white»…): en una etiqueta de dataset dicen familia; en una frase de tienda, no. El
+  usuario: «Las 27, Cuir a animal (Recomendado)»: el Cuir 17500 es una base de cuero; la regla le daba ozonic por «soapy».
+- **Los almizcles limpios, floral para siempre** (cierra el «de momento» de V3-120). La paleta ya mete powdery en floral;
+  animal queda para lo animálico. El usuario: «Floral, ya definitivo (Recomendado)».
+- **Las 8 disputas con la hoja maestra.** El usuario: «Mixto (Recomendado)»: tea tree green, melisa citrus, opopónaco gourmand
+  y ajedrea green, como la hoja; neroli floral, estragón spicy, angélica animal y ámbar gris animal, como la app.
+- **Abreviaturas: las tuyas del glosario de la v1, en las moléculas** (tanda 91). Una molécula común sin abreviatura toma
+  tu código del glosario cuando su CAS lleva a uno solo. El usuario: «Las 124 moléculas (Recomendado)». Los naturales no
+  (su CAS es solo candidato); los ~380 que quedan piden una regla para generarlas, sin decidir.
+- `term-map-revisar.csv` no se tocó: era opcional y, si no se decía nada, valía la propuesta (seguimiento §3.1).
+
+## V3-132 · Un sistema nuevo de abreviaturas, por el nombre de uso (el usuario, 2026-12-18, de una en una en el hilo; cambia la base de P37/P39 para las abreviaturas)
+
+El usuario: «creo que las abreviaturas de hecho se hacían por el constituyente, no por el material … eso es de cuando antes
+planteábamos el CAS como más importante»; «si la de vainillina es de una manera, la etilvainillina tiene que ser parecida a la
+de vainillina con una E delante»; «buscar una manera inteligente de ir nombrándolas que realmente tenga cierta intuición
+detrás». Planteamiento, auditoría y reglas: `docs-v3/tareas/2026-12-18-abreviaturas.md`.
+
+- **Del nombre de uso**, no del constituyente ni del IUPAC: raíz de 3 letras del nombre comercial o común. El usuario: «Del
+  nombre de uso (Recomendado)».
+- **Se repasan todas:** los comunes, las fichas por dar de alta y todo el glosario de la app. El usuario: «se tienen que
+  repasar todas … la de todos los materiales que hay en el glosario de la app». Las que ya cumplen se conservan.
+- **Los derivados, raíz del padre con punto medio:** Ethyl linalool `E·LNL`, Linalyl acetate `LNL·Ac`. El usuario: «Punto
+  medio: E·LNL (Recomendado)».
+- **Líneas solo de linajes claros** (ambróxidos `AX…`, iononas, jasmonatos, linalol y sus ésteres); lo que solo huele parecido,
+  raíz propia: la familia ya la da el color. El usuario: «Solo linajes claros (Recomendado)».
+- **Naturales: planta (nombre común) + tipo (P40) + parte** si hay varias: `LAV·O`, `PIM·Oh`. El usuario: «Planta + tipo +
+  parte (Recomendado)».
+- **Solo se respetan las siglas asentadas del sector** (IBQ, DPG, DEP, IPM, TEC, MNA…); los códigos de la v1 pasan por la regla.
+  El usuario: «Solo siglas asentadas (Recomendado)».
+- **Segunda vuelta, al revisar las moléculas (2026-12-18):** familias químicas con raíz propia y punto (`F·MTN`, `C·NTR`,
+  `J·LCT`, `A·PYZ`; el usuario: «MTN, NTR, LCT con punto»); la terminación en dos minúsculas en las moléculas por su raíz
+  (`JAVol`, `CALon`, `HABid`, y `ROSox` para los óxidos; el usuario: «ojo también a los óxidos»); lo sintético que imita un
+  natural, su raíz + `·SY` (`CST·SY`; el usuario: «CST me gusta para Castorio»); raíces vetadas CAS, CTM y CUM (el usuario:
+  «Cash suena raro de narices»), y Cashmeran `CSH` («es como Kashmir»).
+- **El glosario (2026-12-18):** el mismo generador después de lo común; terpenos `Tp`, oleorresina `OR`, destilado `D`,
+  goma `G` (el usuario: «Tp, OR, D, G»); procesos en minúscula tras el tipo, `LAV·Or`, `LEM·Odt`, `LEM·O5x` (el usuario:
+  «Sí, así»); variedad u origen tras la raíz y parte tras el tipo, `ORAb·Afl`, `CEDa·O` (el usuario: «Como N1 y D5»).
+- **(Propuesta de la sesión, en el planteamiento)** únicas sin distinguir mayúsculas; dos nombres parecidos conservan la letra
+  que los distingue (Muscone `MSK`, Muscenone `MSN`); largo máximo 6 caracteres con modificadores; una vez dada, no cambia
+  salvo por tanda.
+
+
+## V3-133 · La barra de uso, por tramos, y los constituyentes cerca de su techo, antes de añadir (pedida por el usuario el 2026-12-18; el cómo es propuesta de la sesión)
+
+*V3-132 la usa la rama de las abreviaturas (`claude/abreviaturas-sistema`); por eso esta es la 133.*
+
+**Literal** (2026-12-18): «el gráfico es muy poco legible … no se sabe muy bien lo que estás poniendo»; «no se actualiza en
+tiempo real cuando pones el material con la dilución»; «que precompute, conforme vas poniendo los números, si te estás
+pasando de cifras». Los tramos: abajo «traza», luego «usual use», por encima «heavy accent» («esta materia está
+predominando»), que no es un error, y arriba «el límite» (IFRA o el tope del material). Sobre los constituyentes: «no te tiene
+que calcular el del material internamente, sino te tiene que computar con el resto de la mezcla»; «si voy a poner 40
+miligramos de un acorde que de repente me van a mover unos límites, pues estaría bien saberlo»; «con un baremo de más o menos
+5 %, de pasarte con IFRA, pues que te lo diga … cumarina, 97 % del máximo de IFRA. Ya te la estás jugando»; y que no sea
+«algo súper alarmante»: a mitad de fórmula un material suele estar desfasado hasta que se pone el resto.
+
+- **La barra, por tramos**, en % de la materia aromática y en escala logarítmica: traza (hasta el mínimo habitual), uso
+  habitual (hasta el máximo, con el típico como raya), acento fuerte (hasta el límite) y pasado el límite (rojo). Encima, en
+  grande, dónde te deja lo que tecleas (o dónde estás, si no tecleas) y el tramo; debajo, cuántos mg **del frasco en la mano**
+  llegan al uso habitual y al límite. Nada en verde; sin dato de uso, rayado gris, «no usual-use data».
+- **El límite es el del frasco en la mano**: el margen IFRA de esa adición, con su dilución y su diluyente (que en las bases
+  «al completar» y «frasco» también diluye) y con lo que aportan los demás materiales; incluye los topes del fabricante.
+  Llegar a él es pasarse; la barra dice «pasado el límite» justo cuando IFRA dice que se pasa. Sin datos IFRA: «limit
+  unknown», nunca libre.
+- **El techo de uso** (lo más que alguien cita, p. ej. TGSC) es una marca, no el límite. El usuario, 2026-12-18: «Marca, no
+  límite (Recomendado)».
+- **Se calcula antes de Enter**, con el material, el frasco o la dilución y el peso; sin peso, ya dice cuánto cabe del frasco.
+  Vale para un acorde (fórmula como material), por sus constituyentes.
+- **Debajo, una barrita por constituyente** que esa adición lleva al 95 % de su techo o más (o pasa): sustancia IFRA, tope
+  del fabricante o grupo que se suma. «Cumarina ▬ 97.4 % of the IFRA max»: ámbar cerca, rojo pasado; «at worst» si una carga
+  sin dato cuenta entera; una prohibida que la adición sube sale siempre. Las que la adición no mueve, o quedan lejos, no salen.
+  **(Lectura de la sesión)** «más o menos 5 %» se lee como «desde el 95 % del techo».
+- **El uso del producto final, al concentrado** (el usuario, 2026-12-18: «Pasar y avisar»). El uso habitual dado en % del producto final
+  se pasa al concentrado con los lotes de la fórmula (× producto / materia aromática, en la base de la lectura IFRA); sin
+  materia aromática en el frasco no se puede, y se dice. El que no declara su base se dibuja como del concentrado, y se dice.
+  De `material_doses.csv`: 371 + 54 filas del concentrado, 34 del producto final, 147 sin declarar.

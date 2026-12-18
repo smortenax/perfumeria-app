@@ -5,6 +5,7 @@ import type { Material } from "../core/model/material";
 import { makeVector } from "../core/model/vector";
 import { compose } from "../core/compose";
 import type { Catalog, CatalogMaterial } from "./catalog";
+import { aromaticShareField } from "./aromatic-share";
 import { bigintFromText, numericFromRatio, ratioFromNumeric } from "./exact";
 import * as local from "./local/schema";
 import type { LocalDb } from "./materials";
@@ -41,6 +42,7 @@ export interface FormulaRecord {
   readonly finalBatchUg: bigint | null;
   readonly markers: readonly FormulaMarker[];
   readonly role: string | null;
+  readonly planId: string | null; // The plan it was started from (V3-125); null when it was not.
   readonly createdAt: string | null;
   /** When its header last changed (its steps say when they were made). */
   readonly updatedAt: string | null;
@@ -59,6 +61,7 @@ export interface NewFormula {
   readonly finalBatchUg?: bigint | null;
   readonly markers?: readonly FormulaMarker[];
   readonly role?: string | null;
+  readonly planId?: string | null;
 }
 
 /** One event as written (decisions §3.4): the engine's changes, by material id. */
@@ -161,6 +164,7 @@ export async function createFormula(db: LocalDb, ownerId: string, input: NewForm
     finalBatchUg: text(input.finalBatchUg),
     markers,
     role: input.role?.trim() || null,
+    planId: input.planId ?? null,
     createdAt: stamp,
     updatedAt: stamp,
   });
@@ -231,6 +235,7 @@ export async function copyFormula(
     workBatchUg: source.workBatchUg,
     finalBatchUg: source.finalBatchUg,
     role: source.role,
+    planId: source.planId,
   });
   const events = (await db.select().from(local.formulaEvents).where(eq(local.formulaEvents.formulaId, sourceId))).sort((a, b) => (a.id < b.id ? -1 : 1));
   const renamed = new Map<string, string>();
@@ -352,15 +357,16 @@ export async function loadFormulas(db: LocalDb, ownerId: string): Promise<Formul
     finalBatchUg: f.finalBatchUg ? bigintFromText(f.finalBatchUg) : null,
     markers: (f.markers ?? []) as FormulaMarker[],
     role: f.role,
+    planId: f.planId ?? null,
     createdAt: f.createdAt,
     updatedAt: f.updatedAt,
   }));
 }
 
 /** A material of the catalog as the engine sees it: its id is its key, two lines of it are one substance. */
-export function engineMaterial(m: CatalogMaterial): Material {
+export function engineMaterial(m: CatalogMaterial, catalog: Catalog): Material {
   const kind = m.kind === "provisional" ? "provisional" : m.kind === "frozen" ? "formula" : m.ownerId === null ? "base" : "own";
-  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}) };
+  return { key: m.id, kind, name: m.name, ...(m.cas ? { cas: m.cas } : {}), ...(m.solvent ? { solvent: true } : {}), ...aromaticShareField(catalog, m) };
 }
 
 /**
@@ -404,7 +410,7 @@ async function loaderOf(db: LocalDb, catalog: Catalog, ownerId: string) {
   async function material(materialId: string | null, inside: readonly string[]): Promise<Material> {
     const m = materialId ? catalog.materials.get(materialId) : undefined;
     if (!m) throw new NotInCopy("material", `a formula's material is not in the copy: ${materialId}`);
-    if (m.kind !== "frozen") return engineMaterial(m);
+    if (m.kind !== "frozen") return engineMaterial(m, catalog);
     const known = frozen.get(m.id);
     if (known) return known;
     if (!m.source) throw new Error(`«${m.name}» is a frozen formula without its formula (V3-49)`);
@@ -413,7 +419,7 @@ async function loaderOf(db: LocalDb, catalog: Catalog, ownerId: string) {
     const upTo = source.history.findIndex((c) => c.id === m.source!.eventId) + 1;
     if (upTo === 0) throw new Error(`«${m.name}»: its event is not in its formula`);
     const composition = compose(source, upTo);
-    const made: Material = { ...engineMaterial(m), vector: makeVector(composition.parts.map((p) => ({ material: p.material, amount: p.massUg }))) };
+    const made: Material = { ...engineMaterial(m, catalog), vector: makeVector(composition.parts.map((p) => ({ material: p.material, amount: p.massUg }))) };
     frozen.set(m.id, made);
     return made;
   }
@@ -551,14 +557,9 @@ export async function moveFormula(db: LocalDb, ownerId: string, formulaId: strin
   await ownWorkbench(db, ownerId, workbenchId);
   const all = await loadFormulas(db, ownerId);
   const moving = new Set([formulaId]);
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const f of all) {
-      if (f.parentId && moving.has(f.parentId) && !moving.has(f.id)) {
-        moving.add(f.id);
-        grew = true;
-      }
-    }
+  for (let size = 0; size !== moving.size; ) { // its versions, and theirs, until none is added
+    size = moving.size;
+    for (const f of all) if (f.parentId && moving.has(f.parentId)) moving.add(f.id);
   }
   const stamp = now();
   for (const id of moving) await db.update(local.formulas).set({ workbenchId, updatedAt: stamp }).where(eq(local.formulas.id, id));

@@ -12,6 +12,9 @@ import { drawTwoLines, pixelsOf } from "./render";
 import { usePrinter } from "./usePrinter";
 import "./labels.css";
 
+/** The allergen label of a finished perfume: the bench opens it through this, its one door to Labels. */
+export { AllergenLabelDoor } from "./AllergenLabel";
+
 const t = texts.labels;
 const MAX_COPIES = 20;
 

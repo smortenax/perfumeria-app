@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { comboFieldProps, comboKey, optionId } from "../combobox";
 import type { PickOption } from "../db/material-search";
-import type { CatalogEntry } from "../lib/catalog/catalog";
+import { normalize, type CatalogEntry } from "../lib/catalog/catalog";
 import { indexesOf, materialResults, type MaterialResult } from "../lib/catalog/results";
 import { MaterialResultRow } from "./MaterialResultRow";
+import { isSurePick, namedChip } from "../lib/spoken";
 import "./MaterialPicker.css";
 
 /**
@@ -30,8 +31,22 @@ export function MaterialPicker(props: {
   quietWhenEmpty?: boolean;
   /** The label as the field's accessible name only. */
   hideLabel?: boolean;
+  /**
+   * A name dictated (2026-12-10: «se ponga acetilpiracina en el buscador y te coja la guess más acertada»): it is written in
+   * the field as if typed, and taken only when it is sure (lib/spoken.ts isSurePick); otherwise the list waits for a click.
+   * `n` tells two dictations of the same word apart.
+   */
+  heard?: { readonly text: string; readonly n: number; readonly alone?: string } | null;
+  /** What it starts with written (a line's material, to change it). */
+  initialQuery?: string;
+  autoFocus?: boolean;
+  /** Escape with nothing written, or leaving the field: the caller closes it. */
+  onCancel?: () => void;
+  /** The result said by its place, from 1 («el primero», «el dos»: the plan, 2026-12-10); `n` tells two sayings apart. */
+  choose?: { readonly index: number; readonly n: number } | null;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(props.initialQuery ?? "");
+  const checkHeard = useRef<string | null>(null);
   const [at, setAt] = useState(0);
   /** The chip each plant's or maker's row is on, when moved from where it starts. */
   const [chips, setChips] = useState<Record<string, number>>({});
@@ -49,6 +64,39 @@ export function MaterialPicker(props: {
   const onChip = (r: MaterialResult): MaterialResult => (r.plant ? r.plant.options[chips[r.plant.key] ?? r.plant.at] : r);
   const active = Math.min(at, Math.max(shown.length - 1, 0));
   const pick = (r: MaterialResult) => props.onPick(r.material.key);
+  // A dictated name: written, then taken once its results are drawn, if it is sure.
+  // A second word refines the first (2026-12-11: «que el contexto de la siguiente palabra que diga sea para una de las 3
+  // opciones y no resete el buscador desde cero»): «pachulí» then «Olfatorium». If together they find nothing, the second
+  // word was a new name, and it is searched alone.
+  useEffect(() => {
+    if (!props.heard) return;
+    const { text, alone } = props.heard;
+    const heard = alone === undefined || materialResults(pool, text, { library: "all", limit: 1 }, indexes).length > 0 ? text : alone;
+    setQuery(heard);
+    setAt(0);
+    setChips({});
+    checkHeard.current = heard;
+  }, [props.heard]);
+  useEffect(() => {
+    if (checkHeard.current === null || checkHeard.current !== query) return;
+    checkHeard.current = null;
+    // A row with chips (your versions of one material, a plant's forms) waits until the words name one of them: «láudano»
+    // waits; «láudano Marruecos» or «láudano Maese» takes it (2026-12-11).
+    const chips = shown.length === 1 ? shown[0].plant?.options : undefined;
+    if (chips && chips.length > 1) {
+      const named = namedChip(chips.map((o) => byKey.get(o.material.key)?.search ?? ""), normalize(query));
+      if (named !== null) pick(chips[named]);
+      return;
+    }
+    const entries = shown.map((r) => byKey.get(onChip(r).material.key)).filter((e): e is CatalogEntry => e !== undefined);
+    if (isSurePick(entries, query)) pick(onChip(shown[0]));
+  });
+  // A result said by its number.
+  useEffect(() => {
+    const r = props.choose ? shown[props.choose.index - 1] : undefined;
+    if (r) pick(onChip(r));
+    // Only when a number is said, not when the results change.
+  }, [props.choose]);
   useEffect(() => {
     list.current?.querySelector(`[id="${optionId(listId, active)}"]`)?.scrollIntoView?.({ block: "nearest" });
   }, [active, listId]);
@@ -61,6 +109,8 @@ export function MaterialPicker(props: {
           value={query}
           placeholder={props.placeholder}
           autoComplete="off"
+          autoFocus={props.autoFocus}
+          onBlur={props.onCancel}
           {...comboFieldProps(listId, true, shown.length, active)}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -81,7 +131,7 @@ export function MaterialPicker(props: {
               e.preventDefault();
               setQuery("");
               setAt(0);
-            }
+            } else props.onCancel?.();
           }}
         />
       </label>

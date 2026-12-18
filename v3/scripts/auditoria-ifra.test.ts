@@ -117,7 +117,7 @@ it.skipIf(!OUT)("audit of IFRA, one drop of every material", async () => {
         header: { name: "drop", intention: "", container: null, workBatchUg: null, finalBatchUg: null },
         history: [
           { kind: "add", id: "1", material: DILUENTS.alcohol, massUg: 1_970_000n, fraction: Ratio.ONE, diluent: null },
-          { kind: "add", id: "2", material: engineMaterial(m), massUg: 30_000n, fraction: Ratio.ONE, diluent: null },
+          { kind: "add", id: "2", material: engineMaterial(m, catalog), massUg: 30_000n, fraction: Ratio.ONE, diluent: null },
         ],
       },
       ifra,

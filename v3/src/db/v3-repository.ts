@@ -1,10 +1,11 @@
+import { supplierShop } from "./maese";
 import { engineMaterial } from "./formulas";
 import type { IfraCardState } from "./to-ifra";
 import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { texts as appTexts } from "../i18n/en";
 import type { GlossaryData } from "./useGlossary";
 import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "../lib/catalog/catalog";
-import { searchFieldsOf } from "./material-search";
+import { searchFieldsOf, shadowedByYours } from "./material-search";
 import type { MaterialRepository } from "../lib/catalog/repository";
 import { texts } from "../i18n/bench";
 
@@ -32,7 +33,7 @@ const SCENT_FAMILIES: readonly ScentFamily[] = [...PALETTE.values()]
   .map((f) => ({ name: appTexts.sheet.families[f.family], short: appTexts.sheet.families[f.family], colour: f.light, order: f.order, covers: f.covers }));
 const scentOf = new Map([...PALETTE.keys()].map((k, i) => [k, SCENT_FAMILIES.find((s) => s.name === appTexts.sheet.families[k]) ?? SCENT_FAMILIES[i]]));
 
-export function repositoryOfV3(data: GlossaryData): MaterialRepository {
+export function repositoryOfV3(data: GlossaryData): MaterialRepository & { readonly searchable: readonly CatalogEntry[] } {
   const entries: CatalogEntry[] = [];
   for (const m of data.catalog.materials.values()) {
     // A frozen formula is poured with its vector, which the workbench builds for the ones its bench may use (V3-19, V3-49).
@@ -45,6 +46,8 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository {
       ? {
           ...(dose.min ? { min: dose.min } : {}),
           ...(dose.max ? { max: dose.max } : dose.typical ? { max: dose.typical } : {}),
+          ...(dose.typical && dose.max ? { typical: dose.typical } : {}),
+          basis: dose.basis,
           consensus: dose.authority === "consensus" ? "consenso" : "recomendacion",
           sources: dose.source,
         }
@@ -54,7 +57,8 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository {
     const scent = family ? scentOf.get(family) : undefined;
     const colours = scent ? coloursOf(data.catalog, m) : null;
     entries.push({
-      material: engineMaterial(m),
+      material: engineMaterial(m, data.catalog),
+      supplierShop: supplierShop(m),
       group: m.ownerId !== null ? "own" : m.solvent ? "diluent" : "base",
       code: abbreviation ?? "",
       icon: abbreviation ?? "",
@@ -74,9 +78,12 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository {
     });
   }
   const byKey = new Map(entries.map((e) => [e.material.key, e]));
+  const shadowed = shadowedByYours(data.catalog);
   return {
     version: "v2",
     entries,
+    // What the add bar offers: not a common material you have your own version of; yours stands for it (2026-12-11).
+    searchable: entries.filter((e) => !shadowed.has(e.material.key)),
     search: (query, limit) => searchCatalog(entries, query, limit),
     get: (key) => byKey.get(key),
     ifraData: () => data.ifra,

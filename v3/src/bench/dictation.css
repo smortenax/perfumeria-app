@@ -1,0 +1,65 @@
+/* The dictation at the top of the add bar (2026-12-11): always in the same place. */
+.add-dictation {
+  display: grid;
+  gap: var(--space-4);
+  flex: 1 0 100%;
+}
+.dictate-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+.dictate-bar.on {
+  background: var(--status-blue-bg);
+  border-color: var(--status-blue);
+}
+.dictate-mic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--text-default);
+  color: var(--text-on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.dictate-bar.on .dictate-mic {
+  background: var(--status-red);
+}
+.dictate-text {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.dictate-heard {
+  color: var(--status-blue);
+  font-family: var(--font-figures);
+  font-size: var(--size-text-sm);
+}
+.dictate-steps {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-6);
+}
+.dictate-step {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
+}
+.dictate-step.on {
+  background: var(--text-default);
+  border-color: var(--text-default);
+  color: var(--text-on-accent);
+}
+.dictate-note {
+  margin: 0;
+  color: var(--text-muted);
+}

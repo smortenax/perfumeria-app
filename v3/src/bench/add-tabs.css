@@ -1,0 +1,49 @@
+/* The add area with its plan beside it (V3-125): two tabs down the side. */
+.add-tabs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+}
+.add-tabs-side {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-subtle);
+}
+.add-tabs-side button {
+  display: grid;
+  gap: var(--space-2);
+  text-align: left;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-default);
+  font: inherit;
+  padding: var(--space-10) var(--space-14);
+  cursor: pointer;
+}
+.add-tabs-side button[aria-selected="true"] {
+  border-left-color: var(--text-default);
+  background: var(--surface-base);
+}
+.add-tabs-side small {
+  color: var(--text-muted);
+}
+.add-tabs-panel {
+  min-width: 0;
+  padding: var(--space-8) var(--space-12);
+}
+.add-tabs-panel[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .add-tabs {
+    grid-template-columns: 1fr;
+  }
+  .add-tabs-side {
+    flex-direction: row;
+    border-right: 0;
+  }
+}

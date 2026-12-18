@@ -1,5 +1,5 @@
 import { Ratio } from "../core/arith/ratio";
-import { breakdown, type Composition } from "../core/compose";
+import { aromaticOf, breakdown, type Composition } from "../core/compose";
 import type { Material } from "../core/model/material";
 import { drawn } from "../format/numbers";
 
@@ -33,13 +33,16 @@ export function carriedOf(composition: Composition | null, material: Material): 
     const own = composition.lines.filter((line) => line.material.key === material.key);
     return {
       pureUg: Ratio.sum(own.map((line) => line.massUg.mul(line.fraction))),
-      countedUg: Ratio.sum(own.flatMap(breakdown).filter((part) => !part.material.solvent).map((part) => part.massUg)),
+      countedUg: Ratio.sum(own.flatMap(breakdown).map((part) => aromaticOf(part))),
       base: "aromatic",
       baseUg: composition.aromaticUg,
     };
   }
-  const pureUg = composition.parts.find((part) => part.material.key === material.key)?.massUg ?? Ratio.ZERO;
-  return { pureUg, countedUg: pureUg, base, baseUg: base === "bottle" ? composition.totalUg : composition.aromaticUg };
+  const part = composition.parts.find((p) => p.material.key === material.key);
+  const pureUg = part?.massUg ?? Ratio.ZERO;
+  // A tincture counts its share of aromatic matter (V3-129); a solvent, all of it, on the bottle.
+  const countedUg = part && !material.solvent ? aromaticOf(part) : pureUg;
+  return { pureUg, countedUg, base, baseUg: base === "bottle" ? composition.totalUg : composition.aromaticUg };
 }
 
 /**

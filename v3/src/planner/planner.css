@@ -480,3 +480,228 @@
 .import-plan .import-plan-where input[type="radio"] {
   width: auto;
 }
+
+/* The plan weighed on the scale, with dictation (2026-12-10, the mock-up the user approved). */
+.planner-bench.weighed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.planner-bench.weighed .planner-plan {
+  border-right: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.planner-weighed {
+  display: grid;
+  gap: var(--space-12);
+}
+.planner-dictate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+.planner-dictate.on {
+  background: var(--status-blue-bg);
+  border-color: var(--status-blue);
+}
+.planner-mic {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--text-default);
+  color: var(--text-on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.planner-dictate.on .planner-mic {
+  background: var(--status-red);
+}
+.planner-dictate-text {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.planner-heard-now {
+  color: var(--status-blue);
+  font-family: var(--font-figures);
+  font-size: var(--size-text-sm);
+}
+.planner-steps {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-6);
+}
+.planner-step-chip {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
+}
+.planner-step-chip.on {
+  background: var(--text-default);
+  border-color: var(--text-default);
+  color: var(--text-on-accent);
+}
+.planner-grid {
+  display: grid;
+}
+.planner-grid-head,
+.planner-grid-row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(13rem, 1.3fr) minmax(16rem, 2fr) 9rem 6.5rem 1.5rem;
+  gap: var(--space-12);
+  align-items: center;
+  padding: var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.planner-grid-head {
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.planner-grid-row.listening {
+  background: var(--surface-raised);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 2px var(--text-default);
+}
+.planner-grid-row.new {
+  align-items: start;
+}
+.planner-n {
+  color: var(--text-muted);
+  font-family: var(--font-figures);
+  text-align: right;
+}
+.planner-cell {
+  min-width: 0;
+  border-radius: var(--radius-control);
+}
+.planner-cell.listen {
+  outline: 2px dashed var(--status-blue);
+  outline-offset: 4px;
+}
+.planner-first {
+  grid-column: 3 / -1;
+  font-style: italic;
+  padding-top: var(--space-8);
+}
+.planner-material-cell {
+  display: flex;
+  gap: var(--space-10);
+  align-items: center;
+  min-width: 0;
+}
+.planner-material-cell small {
+  display: block;
+  color: var(--text-muted);
+  font-family: var(--font-figures);
+  font-size: var(--size-text-xs);
+}
+.planner .planner-material-cell select {
+  width: auto;
+  min-height: 0;
+  height: auto;
+  padding: var(--space-1) var(--space-4);
+  font: inherit;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--text-default);
+}
+.planner-dot.coloured {
+  background: var(--dot);
+  flex: none;
+}
+.planner-material {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-default);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted var(--border-control);
+}
+.planner-bottles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+/* A bottle is a small box with its strength (2026-12-10): several fit in a line; what goes with it is below, once. */
+.planner-bottle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-default);
+  font-family: var(--font-figures);
+  font-size: var(--size-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  padding: var(--space-2) var(--space-8);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.planner-bottle small {
+  font-family: var(--font-body);
+  font-size: var(--size-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.planner-bottle.on {
+  background: var(--text-default);
+  border-color: var(--text-default);
+  color: var(--text-on-accent);
+}
+.planner-bottle-detail {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--size-text-xs);
+}
+.planner-tag {
+  background: var(--status-amber-bg);
+  color: var(--status-amber);
+  border-radius: var(--radius-panel);
+  padding: var(--space-1) var(--space-6);
+  font-size: var(--size-text-xs);
+}
+.planner-grid .planner-remove {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--size-text-lg);
+}
+.planner-heard {
+  font-style: italic;
+}
+@media (max-width: 860px) {
+  .planner-grid-head {
+    display: none;
+  }
+  .planner-grid-head,
+  .planner-grid-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  }
+  .planner-grid-row > :nth-child(3),
+  .planner-grid-row > :nth-child(4) {
+    grid-column: 2 / -1;
+  }
+}
+
+/* A plan on its own (V3-125): «Plans /» before its name. */
+.planner-crumb {
+  color: var(--text-muted);
+}

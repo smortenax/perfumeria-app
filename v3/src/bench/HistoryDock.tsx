@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Ratio } from "../core/arith/ratio";
-import type { Line } from "../core/compose";
+import { correctionsOf, type Correction, type Line } from "../core/compose";
 import { formatGrams } from "../core/display";
 import type { Change } from "../core/model/formula";
 import type { MaterialFamily } from "../lib/catalog/catalog";
@@ -18,13 +18,16 @@ const t = texts.history;
 type Add = Extract<Change, { kind: "add" }>;
 
 
-function describe(change: Change, adds: ReadonlyMap<string, Add>): { title: string; sub: string } {
+function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: ReadonlyMap<string, Correction>): { title: string; sub: string } {
   switch (change.kind) {
-    case "add":
+    case "add": {
+      const fix = corrections.get(change.id);
+      const sub = pouredText(Ratio.of(fix?.massUg ?? change.massUg), change.fraction, change.diluent?.name, change.secondDiluent, change.moreDiluents);
       return {
         title: change.material.name,
-        sub: pouredText(Ratio.of(change.massUg), change.fraction, change.diluent?.name, change.secondDiluent, change.moreDiluents),
+        sub: fix?.removed ? t.struck(sub) : fix?.massUg !== undefined ? t.corrected(sub, massText(Ratio.of(change.massUg))) : sub,
       };
+    }
     case "set-mass":
       return { title: adds.get(change.target)?.material.name ?? "?", sub: t.setMass("", massText(Ratio.of(change.massUg))).replace(/^: /, "") };
     case "remove":
@@ -36,9 +39,9 @@ function describe(change: Change, adds: ReadonlyMap<string, Add>): { title: stri
   }
 }
 
-/** What goes under a chip: what was poured, or the mass it was changed to. */
-function amountOf(change: Change): string | null {
-  if (change.kind === "add") return `+${massText(Ratio.of(change.massUg))}`;
+/** What goes under a chip: what was poured (as corrected), or the mass it was changed to. */
+function amountOf(change: Change, corrections: ReadonlyMap<string, Correction>): string | null {
+  if (change.kind === "add") return `+${massText(Ratio.of(corrections.get(change.id)?.massUg ?? change.massUg))}`;
   if (change.kind === "set-mass") return `→ ${massText(Ratio.of(change.massUg))}`;
   return null;
 }
@@ -112,11 +115,14 @@ export function HistoryDock(props: {
 
   const items = useMemo<HistoryItem[]>(() => {
     const adds = new Map(history.filter((c): c is Add => c.kind === "add").map((c) => [c.id, c]));
+    const corrections = correctionsOf(history);
     return history.map((change) => {
-      const info = describe(change, adds);
-      const item: HistoryItem = { id: change.id, kind: change.kind, title: info.title, sub: info.sub, amount: amountOf(change) };
+      const info = describe(change, adds, corrections);
+      const item: HistoryItem = { id: change.id, kind: change.kind, title: info.title, sub: info.sub, amount: amountOf(change, corrections) };
       if (change.kind === "add") {
-        item.warning = weighingWarning(change.massUg)?.kind ?? null;
+        const fix = corrections.get(change.id);
+        if (fix?.removed) item.struck = true;
+        item.warning = fix?.removed ? null : (weighingWarning(fix?.massUg ?? change.massUg)?.kind ?? null);
         item.icon = iconOf?.(change.material.key) ?? { text: initials(change.material.name) };
         const orb = orbOf?.(change.material.key);
         // The bench's orbs are drawn at the chip's size it asks for (orbOf(28)); the size the track offers is not used yet.
@@ -171,26 +177,29 @@ export function ChangeDetail(props: {
 }) {
   const { change } = props;
   const adds = new Map(props.history.filter((c): c is Add => c.kind === "add").map((c) => [c.id, c]));
+  const corrections = correctionsOf(props.history);
   const line = change.kind === "add" ? props.current.get(change.id) : undefined;
-  const warning = change.kind === "add" ? weighingWarning(change.massUg) : null;
-  const info = describe(change, adds);
+  const fix = change.kind === "add" ? corrections.get(change.id) : undefined;
+  // A weighing warning is about the mass it stands at now, as corrected (a 3048 g typo, once fixed, is not one).
+  const warning = change.kind === "add" && !fix?.removed ? weighingWarning(fix?.massUg ?? change.massUg) : null;
+  const info = describe(change, adds, corrections);
   return (
     <div className="change-detail">
       <p className="detail-title">
-        <span className="num muted">{props.index + 1}.</span> <strong>{info.title}</strong> · {info.sub}
+        <span className="num muted">{props.index + 1}.</span> {fix?.removed ? <s>{info.title}</s> : <strong>{info.title}</strong>} · {info.sub}
       </p>
       {change.kind === "add" && line && (
         <p className="small">
           {t.pure(pureText(line.massUg.mul(line.fraction)))}
-          {!line.massUg.eq(Ratio.of(change.massUg)) && ` · ${massText(line.massUg)}`}
+          {!line.massUg.eq(Ratio.of(fix?.massUg ?? change.massUg)) && ` · ${t.nowInBottle(massText(line.massUg))}`}
         </p>
       )}
-      {change.kind === "add" && !line && <p className="small muted">{t.removed}</p>}
+      {change.kind === "add" && fix?.removed && <p className="small muted">{t.removed}</p>}
       {warning && <p className={`small warn-${warning.kind}`}>{warning.text}</p>}
       <div className="detail-actions">
         {change.kind === "add" && line && (
           <>
-            <button type="button" onClick={() => props.onEditMass(change)}>
+            <button type="button" onClick={() => props.onEditMass({ ...change, massUg: fix?.massUg ?? change.massUg })}>
               {t.editMass}
             </button>
             <button type="button" onClick={() => props.onRemove(change)}>

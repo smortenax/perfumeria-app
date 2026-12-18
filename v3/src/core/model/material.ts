@@ -1,3 +1,4 @@
+import { Ratio } from "../arith/ratio";
 import type { Vector } from "./vector";
 
 /**
@@ -28,6 +29,30 @@ export interface Material {
   readonly solvent?: boolean;
   /** Only for kind "formula": what it is made of, flat and exact. */
   readonly vector?: Vector;
+  /**
+   * The part of a unit of it, as you have it, that is aromatic matter, when that is not all of it: a
+   * tincture is mostly the alcohol it was macerated in (V3-102, V3-129). Absent, all of it is. It only
+   * moves the count of the aromatic matter: the bottle still holds the whole mass, and IFRA reads the
+   * material as it is, with its own composition.
+   */
+  readonly aromaticShare?: AromaticShare;
+}
+
+/** An aromatic share with its base (§1.1): an estimate carries its range, never one number alone. */
+export interface AromaticShare {
+  /** The figure the composition counts. */
+  readonly typical: Ratio;
+  /** The ends of what it can be; equal to `typical` when the product says it. */
+  readonly low: Ratio;
+  readonly high: Ratio;
+  /** Where it comes from, in words: the product's sheet, or the estimate and its source. */
+  readonly basis: string;
+}
+
+/** Aromatic matter in a unit of the material, at a reading of its share: none for a diluent. */
+export function aromaticPerUnit(material: Material, at: "typical" | "low" | "high" = "typical"): Ratio {
+  if (material.solvent) return Ratio.ZERO;
+  return material.aromaticShare?.[at] ?? Ratio.ONE;
 }
 
 /**

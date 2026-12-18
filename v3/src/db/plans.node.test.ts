@@ -127,3 +127,33 @@ describe("writing an imported plan at once (V3-100)", () => {
     expect((await loadPlan(db, ME, v2)).map((l) => l.groupName)).toEqual(["Base · Musks"]);
   });
 });
+
+describe("a plan on its own (V3-125)", () => {
+  it("holds its lines; a formula started from it takes a copy, its batch and where it came from", async () => {
+    const { createPlan, deletePlan, loadPlans, startFormula } = await import("./plan-records");
+    const { loadFormulas } = await import("./formulas");
+    const bench = await createWorkbench(db, ME, { name: "Plans" });
+    const plan = await createPlan(db, ME, { name: "Fougère idea" });
+    await setPlanParts(db, ME, plan, BERGAMOT, Ratio.of(3));
+    await replacePlan(db, ME, plan, [{ materialId: HEDIONE, parts: Ratio.of(1), shape: null, groupName: null }], "add");
+    expect((await loadPlan(db, ME, plan)).map((l) => l.materialId)).toEqual([BERGAMOT, HEDIONE]);
+    const f = await startFormula(db, ME, plan, { name: "Fougère 1", workbenchId: bench, batchUg: 1_500_000n });
+    const made = (await loadFormulas(db, ME)).find((x) => x.id === f)!;
+    expect([made.planId, made.workBatchUg]).toEqual([plan, 1_500_000n]);
+    expect((await loadPlan(db, ME, f)).map((l) => l.materialId)).toEqual([BERGAMOT, HEDIONE]);
+    // Its lines are its own: changing the plan does not change them.
+    await setPlanParts(db, ME, plan, BERGAMOT, Ratio.of(5));
+    expect((await loadPlan(db, ME, f))[0].parts.toString()).toBe("3");
+    await deletePlan(db, ME, plan);
+    expect((await loadPlans(db, ME)).some((p) => p.id === plan)).toBe(false);
+    expect(await loadPlan(db, ME, plan)).toEqual([]);
+    expect((await loadFormulas(db, ME)).find((x) => x.id === f)!.planId).toBeNull();
+    expect((await loadPlan(db, ME, f)).length).toBe(2);
+  });
+
+  it("nobody else's plan takes a line", async () => {
+    const { createPlan } = await import("./plan-records");
+    const plan = await createPlan(db, OTHER, { name: "Theirs" });
+    await expect(setPlanParts(db, ME, plan, BERGAMOT, Ratio.of(1))).rejects.toThrow();
+  });
+});

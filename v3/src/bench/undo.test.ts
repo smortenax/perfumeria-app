@@ -3,7 +3,7 @@ import { Ratio } from "../core/arith/ratio";
 import { compose } from "../core/compose";
 import type { Change, Formula } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import { undoOf } from "./undo";
+import { poursAsTheyStand, undoOf } from "./undo";
 
 /** Plan v3, step 8.2: undoing adds the opposite event, and composing it gives back what was before. */
 
@@ -51,12 +51,26 @@ describe("undo adds the opposite of the last change (8.2)", () => {
     expect(parts(applied(once, "u2"))).toEqual([]);
   });
 
-  it("a reweighing, a note, a fraction of a microgram and an empty history are refused, and say why", () => {
+  it("a reweighing, a note, a line taken away before a reweighing and an empty history are refused, and say why", () => {
     expect(undoOf(formula())).toEqual({ refused: "empty" });
     expect(undoOf(formula(pour, { kind: "note", id: "n", text: "x" }))).toEqual({ refused: "note" });
     const reweighed = formula(pour, { kind: "reweigh", id: "w", grossUg: 1_000_700n, tareUg: 1_000_000n });
     expect(undoOf(reweighed)).toEqual({ refused: "reweigh" });
-    expect(undoOf(formula(...reweighed.history, { kind: "remove", id: "r", target: "a1" }))).toMatchObject({ event: { kind: "add" } });
-    expect(undoOf(formula(pour, { kind: "add", id: "a2", material: lin, massUg: 3n, fraction: Ratio.ONE, diluent: null }, { kind: "reweigh", id: "w", grossUg: 1_000_001n, tareUg: 1_000_000n }, { kind: "remove", id: "r", target: "a1" }))).toEqual({ refused: "inexact" });
+    // A correction amends its pour (2026-12-14): the reweighing then weighed the bottle without it,
+    // and pouring it again at the end would not give back what was there.
+    expect(undoOf(formula(...reweighed.history, { kind: "remove", id: "r", target: "a1" }))).toEqual({ refused: "reweighed" });
+    // A new mass goes back to the mass as weighed, never to the fraction a reweighing left.
+    const scaled = formula(pour, { kind: "add", id: "a2", material: lin, massUg: 3n, fraction: Ratio.ONE, diluent: null }, { kind: "reweigh", id: "w", grossUg: 1_000_001n, tareUg: 1_000_000n }, { kind: "set-mass", id: "s", target: "a1", massUg: 2000n });
+    expect(undoOf(scaled)).toEqual({ event: { kind: "set_mass", target: "a1", massUg: 1000n } });
+  });
+});
+
+describe("the pours as they stand (2026-12-14)", () => {
+  it("carry their corrected mass, and leave out those taken away", () => {
+    const second: Change = { ...pour, id: "a2", massUg: 39_000_000n };
+    const history: Change[] = [pour, second, { kind: "set-mass", id: "s", target: "a2", massUg: 39_000n }, { kind: "remove", id: "r", target: "a1" }];
+    expect(poursAsTheyStand(history, 4).map((c) => [c.id, c.massUg])).toEqual([["a2", 39_000n]]);
+    // Before the corrections were made, the pours as they were.
+    expect(poursAsTheyStand(history, 2).map((c) => [c.id, c.massUg])).toEqual([["a1", 1000n], ["a2", 39_000_000n]]);
   });
 });

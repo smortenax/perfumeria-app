@@ -4,10 +4,11 @@ import { closeLocalDatabase, localDatabaseFor } from "./db/local/database";
 import { createFormula, createWorkbench, deleteWorkbench } from "./db/formulas";
 import { copySpecification, createVersion, setHave, setHaveMany } from "./db/materials";
 import { Bench } from "./bench/Bench";
-import { Planner } from "./planner/Planner";
+import { PlanScreen } from "./planner/PlanScreen";
 import { ImportPlan } from "./planner/ImportPlan";
 import { Glossary } from "./glossary/Glossary";
 import { Library } from "./formulation/Library";
+import { createPlan } from "./db/plan-records";
 import { MaterialEditor } from "./glossary/MaterialEditor";
 import { Home } from "./Home";
 import { MaterialSheet } from "./glossary/MaterialSheet";
@@ -100,7 +101,8 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
       )}
     </button>
   );
-  const section = route.view === "home" ? "home" : route.view === "library" ? "library" : route.view === "tasting" || route.view === "strip" ? "tasting" : route.view === "dilutions" || route.view === "bottle" || route.view === "newBottle" ? "dilutions" : route.view === "formula" || route.view === "plan" || (route.view === "importPlan" && route.from === "formula") ? "bench" : route.view === "importPlan" ? "library" : "materials";
+  const ownPlan = route.view === "plan" && (data?.plans.some((p) => p.id === route.id) ?? false);
+  const section = route.view === "home" ? "home" : route.view === "library" || route.view === "plans" || ownPlan || (route.view === "importPlan" && route.from === "plans") ? "library" : route.view === "tasting" || route.view === "strip" ? "tasting" : route.view === "dilutions" || route.view === "bottle" || route.view === "newBottle" ? "dilutions" : route.view === "formula" || route.view === "plan" || (route.view === "importPlan" && route.from === "formula") ? "bench" : route.view === "importPlan" ? "library" : "materials";
   const n = texts.nav;
 
   return (
@@ -187,7 +189,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
               onOpenFormula={(id) => go({ view: "formula", id })}
             />
           </div>
-          <div hidden={route.view !== "library"}>
+          <div hidden={route.view !== "library" && route.view !== "plans"}>
             <Library
               data={data}
               local={local}
@@ -196,6 +198,12 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
               onDeleteBench={(id) => void deleteWorkbench(local.db, local.userId, id).catch(fail)}
               openBench={data.formulas.find((f) => f.id === lastFormula)?.workbenchId}
               onImportPlan={(workbenchId) => go({ view: "importPlan", from: "bench", id: workbenchId })}
+              plans={{
+                show: route.view === "plans",
+                onOpen: (id) => go({ view: "plan", id }),
+                onNew: (name) => void createPlan(local.db, local.userId, { name }).then((id) => go({ view: "plan", id }), fail),
+                onImport: () => go({ view: "importPlan", from: "plans", id: "nuevo" }),
+              }}
               onNew={(workbenchId) =>
                 void createFormula(local.db, local.userId, { name: texts.glossary.newFormulaName, workbenchId }).then((id) => go({ view: "formula", id }), fail)
               }
@@ -278,12 +286,15 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
             </div>
           )}
           {route.view === "plan" && (
-            <Planner
+            <PlanScreen
               data={data}
               local={local}
-              formulaId={route.id}
-              onBack={() => back({ view: "formula", id: route.id })}
+              id={route.id}
+              onBack={(own) => back(own ? { view: "plans" } : { view: "formula", id: route.id })}
               onImport={() => go({ view: "importPlan", from: "formula", id: route.id })}
+              onOpenFormula={(id) => go({ view: "formula", id })}
+              onOpenPlan={(id) => go({ view: "plan", id })}
+              fail={fail}
             />
           )}
           {route.view === "importPlan" && (
@@ -293,8 +304,9 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
               local={local}
               formulaId={route.from === "formula" ? route.id : undefined}
               workbenchId={route.from === "bench" ? route.id : undefined}
+              asPlan={route.from === "plans"}
               onDone={(id) => go({ view: "plan", id }, true)}
-              onCancel={() => back(route.from === "formula" ? { view: "plan", id: route.id } : { view: "library" })}
+              onCancel={() => back(route.from === "formula" ? { view: "plan", id: route.id } : route.from === "plans" ? { view: "plans" } : { view: "library" })}
             />
           )}
           {route.view === "import" && <ImportSheet data={data} local={local} onDone={() => go({ view: "materials" })} onCancel={() => back({ view: "materials" })} />}
@@ -316,14 +328,14 @@ const shapeOf = (r: Route): SkeletonShape =>
   r.view === "home" ? "home" : r.view === "materials" ? "grid" : r.view === "formula" ? "bench" : "list";
 
 type Route =
-  | { readonly view: "home" | "materials" | "library" | "new" | "dilutions" | "shopping" | "import" }
+  | { readonly view: "home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import" }
   | { readonly view: "bottle"; readonly id: string }
   | { readonly view: "newBottle"; readonly materialId: string }
   | { readonly view: "tasting"; readonly tab: TastingTab }
   | { readonly view: "strip"; readonly id: string }
   | { readonly view: "sheet" | "edit" | "formula" | "plan"; readonly id: string }
-  /** «Import a plan» (V3-100): from a formula's planner, or from a bench in Formulation. */
-  | { readonly view: "importPlan"; readonly from: "formula" | "bench"; readonly id: string };
+  /** «Import a plan» (V3-100): from a formula's planner, from a bench in Formulation, or (V3-125) as a new plan. */
+  | { readonly view: "importPlan"; readonly from: "formula" | "bench" | "plans"; readonly id: string };
 
 /** Where the app is lives in the address, so the browser's back works: «#materiales», «#formulacion», «#material/<id>»… */
 function parseRoute(hash: string): Route {
@@ -333,11 +345,12 @@ function parseRoute(hash: string): Route {
   if (f) return { view: "formula", id: f[1] };
   const plan = /^#plan\/([^/]+)$/.exec(hash);
   if (plan) return { view: "plan", id: plan[1] };
-  const importPlan = /^#importar-plan\/(formula|banco)\/([^/]+)$/.exec(hash);
-  if (importPlan) return { view: "importPlan", from: importPlan[1] === "formula" ? "formula" : "bench", id: importPlan[2] };
+  const importPlan = /^#importar-plan\/(formula|banco|planes)\/([^/]+)$/.exec(hash);
+  if (importPlan) return { view: "importPlan", from: importPlan[1] === "formula" ? "formula" : importPlan[1] === "planes" ? "plans" : "bench", id: importPlan[2] };
   if (hash === "#nuevo") return { view: "new" };
   if (hash === "#materiales") return { view: "materials" };
   if (hash === "#formulacion") return { view: "library" };
+  if (hash === "#planes") return { view: "plans" };
   const c = /^#catas(?:\/(cola|catadas|legado))?$/.exec(hash);
   if (c) return { view: "tasting", tab: c[1] ? TASTING_TAB_OF[c[1]] : "session" };
   const bottle = /^#dilucion\/([^/]+)$/.exec(hash);
@@ -351,10 +364,11 @@ function parseRoute(hash: string): Route {
   if (strip) return { view: "strip", id: strip[1] };
   return { view: "home" };
 }
-const HASH: Record<"home" | "materials" | "library" | "new" | "dilutions" | "shopping" | "import", string> = {
+const HASH: Record<"home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import", string> = {
   home: "",
   materials: "#materiales",
   library: "#formulacion",
+  plans: "#planes",
   new: "#nuevo",
   dilutions: "#diluciones",
   shopping: "#compra",
@@ -369,7 +383,7 @@ const hashOf = (r: Route) =>
     : r.view === "plan"
       ? `#plan/${r.id}`
       : r.view === "importPlan"
-        ? `#importar-plan/${r.from === "formula" ? "formula" : "banco"}/${r.id}`
+        ? `#importar-plan/${r.from === "formula" ? "formula" : r.from === "plans" ? "planes" : "banco"}/${r.id}`
       : r.view === "bottle"
       ? `#dilucion/${r.id}`
       : r.view === "newBottle"

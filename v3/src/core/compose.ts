@@ -1,6 +1,6 @@
 import { Ratio } from "./arith/ratio";
-import type { Formula, SecondDiluent } from "./model/formula";
-import type { Material } from "./model/material";
+import type { Change, Formula, SecondDiluent } from "./model/formula";
+import { aromaticPerUnit, type Material } from "./model/material";
 import { makeVector, type Vector } from "./model/vector";
 
 /** A line of the formula as it stands after replaying the history. */
@@ -32,24 +32,83 @@ export interface Composition {
   readonly parts: readonly Part[];
   /** Everything in the bottle. */
   readonly totalUg: Ratio;
-  /** Pure matter that is not a solvent. */
+  /**
+   * The aromatic matter: pure matter that is not a solvent, and of a material that is not all aromatic
+   * matter (a tincture, V3-129), its share of it.
+   */
   readonly aromaticUg: Ratio;
+  /** Where the aromatic matter can fall, when a share in it is an estimate; both equal `aromaticUg` otherwise. */
+  readonly aromaticRangeUg: { readonly low: Ratio; readonly high: Ratio };
+  /** The aromatic matter one entry per substance, largest first: the view of the smell. No solvents. */
+  readonly aromaticParts: readonly Part[];
+}
+
+/** The aromatic matter a part brings (V3-129): the whole of it, a share of a tincture, nothing of a diluent. */
+export function aromaticOf(part: Part, at: "typical" | "low" | "high" = "typical"): Ratio {
+  return part.massUg.mul(aromaticPerUnit(part.material, at));
+}
+
+/**
+ * What the corrections of a history say about each pour, up to a frame: the mass it is now taken
+ * to have been poured with (the last «set-mass» to it), and whether it was taken away.
+ *
+ * A correction amends its pour, where it was poured (the user, 2026-12-14: «lo que se debería hacer
+ * sería editar la entrada en la que se puso el material»): a figure dictated as 3048 g instead of
+ * 3.048 mg was never in the bottle, so a reweighing made after it must not have counted it. Until
+ * then a correction was applied at the end, after any reweighing, which had already scaled
+ * everything against the wrong total.
+ */
+export interface Correction {
+  /** The mass it is now taken to have been poured with, when a «set-mass» changed it. */
+  readonly massUg?: bigint;
+  /** Taken away: it stays in the history, struck through, and counts for nothing. */
+  readonly removed: boolean;
+}
+
+export function correctionsOf(changes: readonly Change[], upTo = changes.length, strict = false): Map<string, Correction> {
+  const history = changes.slice(0, upTo);
+  const poured = new Set(history.filter((c) => c.kind === "add").map((c) => c.id));
+  const out = new Map<string, Correction>();
+  for (const change of history) {
+    if (change.kind !== "set-mass" && change.kind !== "remove") continue;
+    if (!poured.has(change.target)) {
+      // The bench and the history draw what they can; only replaying (strict) says the history is broken.
+      if (!strict) continue;
+      throw new Error(`Change ${change.id} points at a line that does not exist: ${change.target}`);
+    }
+    if (change.kind === "set-mass" && change.massUg <= 0n && !strict) continue;
+    const before = out.get(change.target) ?? { removed: false };
+    if (change.kind === "set-mass") {
+      if (change.massUg <= 0n) throw new RangeError(`Change ${change.id}: a mass must be greater than zero`);
+      out.set(change.target, { ...before, massUg: change.massUg });
+    } else {
+      out.set(change.target, { ...before, removed: true });
+    }
+  }
+  return out;
 }
 
 /**
  * Replays the history up to a frame (all of it by default) and returns the
  * lines as they stand. There is a single source of truth: the history (§3.4).
+ *
+ * The corrections recorded up to that frame amend their pours (`correctionsOf`): a pour enters with
+ * its corrected mass, or not at all when it was taken away, and the reweighings after it scale
+ * what was really there. The corrections stay in the history as frames that change nothing more.
  */
 export function replay(formula: Formula, upTo = formula.history.length): Line[] {
+  const corrections = correctionsOf(formula.history, upTo, true);
   const lines = new Map<string, Line>();
   for (const change of formula.history.slice(0, upTo)) {
     switch (change.kind) {
       case "add": {
         checkAdd(change.material, change.fraction, change.diluent, change.massUg, change.secondDiluent, change.moreDiluents);
+        const correction = corrections.get(change.id);
+        if (correction?.removed) break;
         lines.set(change.id, {
           id: change.id,
           material: change.material,
-          massUg: Ratio.of(change.massUg),
+          massUg: Ratio.of(correction?.massUg ?? change.massUg),
           fraction: change.fraction,
           diluent: change.diluent,
           ...(change.secondDiluent ? { secondDiluent: change.secondDiluent } : {}),
@@ -57,23 +116,10 @@ export function replay(formula: Formula, upTo = formula.history.length): Line[] 
         });
         break;
       }
-      case "set-mass": {
-        const line = lines.get(change.target);
-        if (!line) {
-          throw new Error(`Change ${change.id} edits a line that does not exist: ${change.target}`);
-        }
-        if (change.massUg <= 0n) {
-          throw new RangeError(`Change ${change.id}: a mass must be greater than zero`);
-        }
-        lines.set(line.id, { ...line, massUg: Ratio.of(change.massUg) });
+      case "set-mass":
+      case "remove":
+        // Already applied to their pour, above.
         break;
-      }
-      case "remove": {
-        if (!lines.delete(change.target)) {
-          throw new Error(`Change ${change.id} removes a line that does not exist: ${change.target}`);
-        }
-        break;
-      }
       case "reweigh": {
         // The tare it was weighed with, not today's: a variation in a new vial keeps
         // the reweighings of the old one right (§3.2).
@@ -82,9 +128,8 @@ export function replay(formula: Formula, upTo = formula.history.length): Line[] 
           throw new RangeError(`Change ${change.id}: the gross weight is not above the tare`);
         }
         const current = Ratio.sum([...lines.values()].map((line) => line.massUg));
-        if (current.isZero()) {
-          throw new Error(`Change ${change.id}: there is nothing to reweigh`);
-        }
+        // Every pour before it was taken away afterwards: there is nothing it could have weighed.
+        if (current.isZero()) break;
         // Everything is scaled alike: true for what leaves the vial by use, not for
         // what evaporates, which takes the alcohol and the top notes first (§3.5).
         const factor = remaining.div(current);
@@ -137,8 +182,13 @@ export function compose(formula: Formula, upTo?: number): Composition {
   }
   const parts = [...byKey.values()].sort((a, b) => b.massUg.cmp(a.massUg));
   const totalUg = Ratio.sum(lines.map((line) => line.massUg));
-  const aromaticUg = Ratio.sum(parts.filter((p) => !p.material.solvent).map((p) => p.massUg));
-  return { lines, parts, totalUg, aromaticUg };
+  const aromaticParts = parts
+    .filter((p) => !p.material.solvent)
+    .map((p) => ({ material: p.material, massUg: aromaticOf(p) }))
+    .sort((a, b) => b.massUg.cmp(a.massUg));
+  const aromaticUg = Ratio.sum(aromaticParts.map((p) => p.massUg));
+  const at = (end: "low" | "high") => Ratio.sum(parts.map((p) => aromaticOf(p, end)));
+  return { lines, parts, totalUg, aromaticUg, aromaticRangeUg: { low: at("low"), high: at("high") }, aromaticParts };
 }
 
 /** Freezes the current composition as a material (§2.4, §3.6): exact, flat, diluents included. */

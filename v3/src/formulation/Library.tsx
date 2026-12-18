@@ -14,6 +14,7 @@ import { type EventRow, type Preview, previewsOf, type Sort, SORTS, sortFormulas
 import { useFormulaChecks } from "./useFormulaChecks";
 import { useMacerations } from "./useMacerations";
 import { VersionTree } from "./VersionTree";
+import { Plans } from "./Plans";
 import { macerationState, startMaceration, todayIso } from "../db/macerations";
 import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
@@ -21,9 +22,9 @@ import { PromptDialog } from "../ui/Dialog";
 import { Chip, Pill } from "../ui/Chip";
 
 /** The library's tabs (V3-19): your workbenches, and the general folders of the markers. */
-const TABS = ["benches", "accords", "finished"] as const;
+const TABS = ["benches", "plans", "accords", "finished"] as const;
 type Tab = (typeof TABS)[number];
-const MARKER = { benches: null, accords: "accord", finished: "finished" } as const;
+const MARKER = { benches: null, plans: null, accords: "accord", finished: "finished" } as const;
 
 /**
  * Formulation's library (plan v3, step 8.1; V3-10, V3-19): your workbenches, folded, each with its
@@ -40,6 +41,7 @@ export function Library({
   onDeleteBench,
   onImportPlan,
   openBench,
+  plans,
 }: {
   data: GlossaryData;
   local: LocalDatabase;
@@ -51,6 +53,8 @@ export function Library({
   onDeleteBench: (workbenchId: string) => void;
   /** The bench of the formula last open in the workbench: back from it, that bench is open (audit F-02). */
   openBench?: string;
+  /** The «Plans» tab (V3-125): shown when `show`; a plan opens in the planner. */
+  plans: { readonly show: boolean; readonly onOpen: (id: string) => void; readonly onNew: (name: string) => void; readonly onImport?: () => void };
 }) {
   const t = texts.library;
   // The steps of every formula, live, for what each row says (F1).
@@ -70,6 +74,9 @@ export function Library({
   useEffect(() => {
     if (openBench) setTab("benches");
   }, [openBench]);
+  useEffect(() => {
+    if (plans.show) setTab("plans");
+  }, [plans.show]);
   const [query, setQuery] = useState("");
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -137,6 +144,8 @@ export function Library({
       <div className="tab-panel" role="tabpanel" id="library-panel" aria-labelledby={`library-tab-${tab}`}>
         {tab === "benches" ? (
           <Benches data={data} local={local} previews={previews} query={query} onOpen={onOpen} onNew={onNew} onNewBench={() => setAskingName(true)} onDeleteBench={onDeleteBench} onImportPlan={onImportPlan} openBench={openBench} />
+        ) : tab === "plans" ? (
+          <Plans data={data} local={local} query={query} onOpen={plans.onOpen} onNew={plans.onNew} onImport={plans.onImport} />
         ) : (
           <Formulas data={data} query={query} marker={MARKER[tab]} onOpen={onOpen} />
         )}

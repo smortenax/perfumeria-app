@@ -1,0 +1,5 @@
+id,user_id,material_id,fraction,solvent,made_on,description,label,material_mass_ug,source_dilution_id,archived_at
+2023d6a0-73c1-5de2-8650-c1981e54992f,,e4a8bdb1-7271-55d2-9890-8097f156a769,0.5,,,"Frasco de fábrica; tu lista de frascos (frascos-diluciones.csv, 2026-12-11), BTL-000538.",de fábrica,,,
+24264d8e-3c7f-5e09-8190-7158e8959070,,97ae13bb-789c-5cfe-9674-f2bd8c250894,0.01,,,"Frasco de fábrica; pendiente en tu lista; tu lista de frascos (frascos-diluciones.csv, 2026-12-11), BTL-000073.",de fábrica,,,
+614d5c30-58e6-5556-84a9-8b8a61d327b9,,eb951f65-bfb4-526d-9494-8638bac658b6,0.5,,,"Frasco de fábrica; pendiente en tu lista; tu lista de frascos (frascos-diluciones.csv, 2026-12-11), BTL-000063.",de fábrica,,,
+67e43e54-4c30-529e-a93d-ad7c3bba1828,,f4bdbfa6-5d1c-5b6b-8871-d35f6f5533f2,0.1,,,"Frasco de fábrica; pendiente en tu lista; tu lista de frascos (frascos-diluciones.csv, 2026-12-11), BTL-000076.",de fábrica,,,
