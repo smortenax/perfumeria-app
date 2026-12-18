@@ -165,5 +165,5 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
 1. [x] Script `migracion-v3/abreviaturas/abreviaturas.py` (2026-12-18, PR #158): propone para los 609 con el motivo de cada
    código y marca las dudas (131). Salida: `propuesta-comunes.csv` e `informe.md`, por bloques (moléculas, bases, naturales).
    **Sigue:** la revisas por bloques; lo que corrijas entra en `MANUAL` o `RAIZ_FIJA` del script, no a mano en el CSV.
-2. Tanda con lo aprobado; `aprobar.ts`; publicar.
+2. [x] Tanda 92 con lo aprobado (2026-12-18, el usuario: «Apruebo la tanda 92»): 608 cambios en los 609 comunes; `aprobar.ts`; se publica al fusionar la PR #158.
 3. Llevar el generador al control de altas y al glosario.
