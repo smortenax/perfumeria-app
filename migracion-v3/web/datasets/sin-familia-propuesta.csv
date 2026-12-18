@@ -1,0 +1,121 @@
+id,nombre,tipo,propuesta,como,votos,fuentes_n,terminos,pista_especie,textos
+b41c38bf-2ab7-5e93-b2f5-2814d49bbb57,Cuir 17500 (Synarome),composition,ozonic,"empate, palabra principal (animal/floral/ozonic)",ozonic 1; floral 1; animal 1,1,"Perfumiarz: soapy->ozonic, floral->floral, leathery->animal",,"Perfumiarz: mydlano-kwiatowo-skórzany, retro, szykowny | Perfumiarz: soapy-floral-leathery, retro, chic"
+29456506-21fc-52e3-b7d9-048cd94fb741,Fig Base (PCW),composition,green,una fuente,green 1,1,Perfumiarz: green->green,,"Perfumiarz: liść i owoc figi, zielony, lekko słodki | Perfumiarz: fig leaf and fruit, green, slightly sweet"
+5fdf16ee-32eb-5d24-9b16-116ae94490b2,Frangipani Bold Base (Moellhausen),composition,floral,una fuente,floral 1,1,"Perfumiarz: floral->floral, creamy->transformed, powdery->floral",,"Perfumiarz: sweet-floral, creamy, exotic, powdery nuances | Perfumiarz: słodko-kwiatowy, kremowy, egzotyczny, niuanse pudrowe"
+b7542bba-2644-5db2-b866-237c139fed3d,Hot Milk Bold Base (Moellhausen),composition,gourmand,"empate, palabra principal (fruity/gourmand)",gourmand 1; fruity 1,1,"Perfumiarz: milky->transformed, creamy->transformed, gourmand->gourmand, lactonic->fruity",,"Perfumiarz: milky, creamy, warm, gourmand, lactonic | Perfumiarz: mleczny, słodkawy, miękki,"
+05a65be3-e5d1-5ff6-8c20-f4d27762c404,Jasmin Floraline 99 (Robertet),composition,floral,una fuente,floral 1,1,"Perfumiarz: floral->floral, jasmine->floral, jasmin->floral, creamy->transformed",,"Perfumiarz: white floral, jasmine (jasmin grandiflorum), full, rich, creamy | Perfumiarz: białokwiatowy, jaśminowy (jaśmin grandiflorum), pełny, bogaty, kremowy"
+260541db-b76a-5904-a59f-d19666a57626,Pear Bold Base (Moellhausen),composition,fruity,"empate, palabra principal (fruity/green)",fruity 1; green 1,1,"Perfumiarz: fruity->fruity, juicy->fruity, green->green",,"Perfumiarz: fruity, juicy, sweet, bright, green nuances | Perfumiarz: owocowy, soczysty, słodki, jasny, niuanse zielone"
+e731014c-7001-59ac-a9ae-c2f1c46c8a00,"Acacia decurrens (flowers), essential oil",natural,woody,"empate, palabra principal (floral/green/woody)",woody 1; green 1; floral 1,1,"Hermitage Oils: woody->woody, leafy->green, violet->floral",,"Hermitage Oils: sweet, woody, and vegetative with intensely tenacious leafy violet heart notes"
+cf1fc852-9571-535a-919a-ef6525e808cc,"Agarwood, essential oil",natural,woody,una fuente,woody 1,1,"Aftelier: oud->woody, sandalwood->woody",,"Aftelier: oud lite, with sandalwood backnotes"
+dac2bf29-ce00-5658-beaf-189bac8b0a1f,"Amber, dilution",natural,woody,"empate, palabra principal (animal/woody)",woody 1; animal 1,1,"TGSC: burnt->woody, leather->animal, smoky->woody",,"Hermitage Oils: initially reminiscent of petrol, fresh rubber, cade e.o, birch white e.o | TGSC: burnt leather smoky tar like amber"
+190f168c-43b8-50c5-8f42-512d65eebb99,"Beeswax, tincture",natural,floral,"empate, palabra principal (floral/green/ozonic)",floral 1; green 1; ozonic 1,1,"TGSC: honey->floral, floral->floral, hay->green, waxy->ozonic",,"TGSC: mild honey, sweet, floral, with tenacious middle notes reminiscent of new mown hay with waxy undertones"
+9503aa5b-18a3-56ee-b0ef-0c12cc02d5db,"Ceratonia siliqua (pods, dried), tincture",natural,gourmand,una fuente,gourmand 1,1,TGSC: maple->gourmand,,TGSC: maple
+0f009309-07db-5c3e-bc3a-b8b5cc4656cd,"Ceratonia siliqua (pods, fresh), tincture",natural,gourmand,una fuente,gourmand 1,1,TGSC: maple->gourmand,,TGSC: maple
+5bb7cc3b-6a65-5354-80ee-70cb8e50606c,"Ceratonia siliqua (pods, roasted), tincture",natural,gourmand,una fuente,gourmand 1,1,TGSC: maple->gourmand,,TGSC: maple
+b96474c1-a9db-56e4-bdbf-f99f64446354,"Cinnamosma fragrans (leaf), essential oil",natural,green,mayoria,green 2,2,TGSC: medicinal->green | Aliksir: green->green,,"TGSC: clean, medicinal, Ravintsara-like aroma | Aliksir: Pleasant, green and warm cineol smell"
+aa8f4d4e-fb07-5325-912c-b0c313f58187,"Eucalyptus smithii (leaf), essential oil",natural,green,una fuente,green 1,1,TGSC: aromatic->green,,"TGSC: menthol cool fresh qualities | TGSC: premium, soft, camphorous aromatic depth"
+8a0cc26f-c23c-5fd9-b987-2b1dad8893ec,"Frangipani, absolute",natural,floral,una fuente,floral 1,1,Hermitage Oils: floral->floral,,"Hermitage Oils: sweet, warm, heady, exotic, floral, with full bodied fruit and super charged delicate spice notes"
+0d62a36b-d8fa-57f4-94de-ebcbd4dda095,"Helichrysum gymnocephalum (flower), essential oil",natural,floral,"empate, palabra principal (floral/spicy)",floral 1; spicy 1,1,"TGSC: floral->floral, spicy->spicy",,"TGSC: clean and fresh, some may say with a slightly floral and spicy aroma"
+c4b83e08-9ff0-5eb2-9177-7782c6512479,"Ho Wood, essential oil",natural,floral,mayoria,floral 2; green 1; spicy 1,2,"The Good Scents Company: herbal->green, floral->floral | Hekserij: spicy->spicy, floral->floral","green (Cinnamomum camphora (bark), essential oil); green (Ravintsara, essential oil)","The Good Scents Company: a beautiful high Linalool oil; sweet, herbal, floral aroma | Hekserij: mild, fresh, somewhat spicy floral scent"
+59bcd9c5-e12a-53ee-8805-3b4d2138ea0f,"Hyraceum, tincture",natural,animal,"empate, palabra principal (animal/green/woody)",animal 1; woody 1; green 1,1,"Fraterworks: animalic->animal, phenolic->woody, medicinal->green, musky->animal, leathery->animal",,"Fraterworks: opens with intensely animalic, urinous, and phenolic notes reminiscent of wet barnyard and medicinal tar; musky-leathery heart"
+ad891de6-4a1f-5dab-aad4-0b006a397e55,"Nardostachys jatamansi (root), essential oil",natural,woody,"empate, palabra principal (animal/spicy/woody)",woody 1; spicy 1; animal 1,1,"Fraterworks: woody->woody, spicy->spicy, animalic->animal",,"Fraterworks: heavy, sweet-woody, spicy-animalic character with deep earth, damp forest floor"
+02a5ec6b-2419-50b8-b837-faabab6b3b5e,"Salvia apiana (leaf), tincture",natural,green,una fuente,green 1,1,"Eden Botanicals: cooling->green, camphoraceous->green, rosemary->green",,"Eden Botanicals: Fresh, cooling, somewhat powerful, strongly camphoraceous aroma, with a mild cineolic aroma reminiscent of Rosemary"
+6fcbafea-051e-5956-8030-2c87dc7a7e33,"Turnera diffusa (leaf), tincture",natural,woody,una fuente,woody 1,1,TGSC: earthy->woody,,"TGSC: sweet, earthy, light aroma"
+0df7a786-5996-512d-bb47-f5369bc0b603,"Villous cardamom, tincture",natural,green,mayoria,green 2; spicy 1; woody 1,2,"Ferwer: green->green, cardamom->spicy, smoky->woody | Wikipedia: aromatic->green",,"Ferwer: much more intense and robust than green cardamom, smoky, almost menthol-like note | Wikipedia: strongly aromatic seeds; taste acrid, fresh, slightly bitter"
+390cd356-66a0-5412-ae63-820f3202f80a,"White sage, essential oil",natural,green,una fuente,green 1,1,"Eden Botanicals: cooling->green, camphoraceous->green, rosemary->green",,"Eden Botanicals: Fresh, cooling, somewhat powerful, strongly camphoraceous aroma, with a mild cineolic aroma reminiscent of Rosemary"
+792ffa50-8b3d-5241-b471-1a3b6353bb93,"Wild marjoram, essential oil",natural,green,"empate, palabra principal (green/spicy)",green 1; spicy 1,1,"Fraterworks: camphoraceous->green, eucalyptus->green, spicy->spicy, herbaceous->green, nutmeg->spicy",,"Fraterworks: strong camphoraceous, eucalyptus-like freshness, then warm, spicy-herbaceous heart notes with sweet undertones and a hint of nutmeg-like warmth"
+c05561ad-cd94-5dc7-a50b-afa7c11aa631,"Ylang Ylang II - Organic EO (second distillation), essential oil",natural,floral,"hoja maestra: en disputa: empate floral/green/spicy, desempata la palabra principal (criterio A)",floral 1; spicy 1; gourmand 1,1,"Eden Botanicals: floral->floral, spicy->spicy, balsamic->gourmand, ylang->floral, ylang->floral","floral (Cananga odorata (flower, extra), essential oil); floral (Ylang Ylang I - Organic EO (first distillation), essential oil); floral (Ylang-Ylang Complete (complete), essential oil)","Eden Botanicals: Sweet, very floral, mildly spicy; more pronounced balsamic undertones than Ylang Ylang I"
+49fcbe53-bb6e-535d-959d-b187a1d22542,"Ylang-Ylang III (third distillation), essential oil",natural,floral,"hoja maestra: en disputa: empate floral/green/spicy, desempata la palabra principal (criterio A)",floral 1; woody 1; gourmand 1; fruity 1,1,"Fraterworks: floral->floral, woody->woody, balsamic->gourmand, fruity->fruity","floral (Cananga odorata (flower, extra), essential oil); floral (Ylang Ylang I - Organic EO (first distillation), essential oil); floral (Ylang-Ylang Complete (complete), essential oil)","Fraterworks: Soft, sweet floral, with notable woody and balsamic undertones, less fruity and more grounded than earlier fractions"
+82299084-0cb5-5720-bb43-8b10e15d136b,Avalone,composition,,sin datos,,0,,,"Maese Lab: Metálico, Cítrico, mandarinas verdes, Intenso, aldeidico"
+41a1db79-71d5-5a84-8732-4334c81fb21e,Truffle essence,composition,,sin datos,,0,,,"Maese Lab: sweet, intense and reminiscent of the truffle fruit, deep"
+b4b76187-21a4-5788-b63e-d4726368ccaf,Tocopherol (vitamin E),molecule,,sin datos,,0,,,TGSC: «at 100.00 %. bland» (Odor Strength «none»)
+6174d110-e8a0-54f8-8aca-7b0d4f690d2d,"Agrocybe aegerita (fruit), tincture",natural,,sin datos,,0,,,
+d827166a-16fe-55c2-9e4e-63df299196ff,"Aloe succotrina (resin), tincture",natural,,sin datos,,0,,,
+2f8e0e32-7f3b-587b-9f8e-7ae45cb48781,"Alpinia galanga (rhizome), tincture",natural,,sin datos,,0,,,
+192ff666-a72f-5cc7-88fa-cfd83a117f43,"Alpinia katsumadai (seed), tincture",natural,,sin datos,,0,,,
+1c52c7eb-5deb-5295-8ba4-2479fd03e449,"Amomum verum (seed), tincture",natural,,sin datos,,0,,,
+a3f0a9ff-f958-5b76-b693-cc350fdfcccf,"Angelica polymorpha (root), tincture",natural,,sin datos,,0,,,
+1b8ca2d8-663f-5a19-b870-6733f4e3661a,"Arctium lappa (leaf), tincture",natural,,sin datos,,0,,,TGSC: characteristic
+bc740028-0b66-5111-9902-e41b8341aa3f,"Artemisia maritima (aerial parts), tincture",natural,,sin datos,,0,,,
+ffd8da5b-64e9-56e7-b7bd-9cbda8e26b62,"Boswellia sacra (resin), resinoid",natural,,sin datos,,0,,,
+f5b87b9f-0dbb-5630-aafe-2879968288cd,"Boswellia sacra (resin), tincture",natural,,sin datos,,0,,,
+bc2ccdc5-285f-540f-99ea-f5c645215cb3,"Brassica nigra (leaf), tincture",natural,,sin datos,,0,,,
+d65e1c74-9ba5-5477-be57-503920006edb,"Brassica rapa (root), tincture",natural,,sin datos,,0,,,
+75e0b9f1-a89c-5f76-93a1-ea725993e3a6,"Bursera bipinnata (resin), tincture",natural,,sin datos,,0,,,
+23833dc1-6457-5070-a51d-1bb85a5630b0,"Bursera excelsa (resin), tincture",natural,,sin datos,,0,,,
+30883895-998d-5c26-9a19-735da5497cac,"Bursera jorullense (resin), tincture",natural,,sin datos,,0,,,
+63f7e0e8-c6a0-5dda-bc78-1f632cfeabf5,"Bursera microphylla (resin), tincture",natural,,sin datos,,0,,,
+de73722d-e24e-5daf-8336-fff6c4fa4c31,"Callitris quadrivalvis (cones), tincture",natural,,sin datos,,0,,,
+e21e83cc-4bd6-504f-b25f-ead53c640971,"Callitris quadrivalvis (resin), tincture",natural,,sin datos,,0,,,
+1c7dda42-9644-5e58-a81c-4c5807f94eb8,"Calocedrus decurrens (fruit), tincture",natural,,sin datos,,0,,,
+cc349215-298d-5fcf-abf1-ffcdf4e2f482,"Calocedrus decurrens (resin), tincture",natural,,sin datos,,0,,,
+02963a0f-b65d-5319-b9b4-38686a2a16d2,"Canarium luzonicum (resin), essential oil",natural,,sin datos,,0,,,
+2218ca9d-8b96-5fd0-96f5-3e49463947e5,"Carum carvi (seeds), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Carum carvi (seed), essential oil)",
+5cb0a08f-e83a-5c68-9079-24975e482a75,"Cedrus libani (bark), essential oil",natural,,sin datos,,0,,,
+91c2ddbc-c1e1-5fb0-ac87-515fcb0398da,"Cetraria islandica (aerial parts), tincture",natural,,sin datos,,0,,,
+7dfbe8f0-2e71-5bdd-83de-4cbf1698be30,"Cistus incanus (leaf), tincture",natural,,sin datos,,0,,,
+04e5d181-6eca-53dc-836c-a9c180f705fa,"Citrus trifoliata (fruit), tincture",natural,,sin datos,,0,,,
+9ca0c388-dda2-5f38-b9cb-6c997575bdfd,"Codium tomentosum (seaweed), tincture",natural,,sin datos,,0,,,
+27e84101-53c3-57a0-80e2-3a59efaa0c85,"Commiphora guidotti (resin), tincture",natural,,sin datos,,0,,,
+a5232176-f04f-59eb-a1c0-d2463708ad70,"Commiphora mukul (resin), essential oil",natural,,sin datos,,0,,,
+4fe9416c-469b-537e-8797-d872a504c499,"Cordyceps militaris (fruit), tincture",natural,,sin datos,,0,,,
+e5c2a570-04b0-5d8e-b0ff-64376c3d454c,"Cupressus arizonica (fruit), tincture",natural,,sin datos,,0,,,
+7cb72c8d-54f7-5814-b157-96a3d78ce81f,"Cupressus arizonica (resin), tincture",natural,,sin datos,,0,,,
+bccd3189-70d5-5738-999b-85b24625915f,"Cupressus lusitanica (resin), tincture",natural,,sin datos,,0,,,
+ccf85fd7-4fa8-5a5e-8d04-afdf3c45b723,"Cupressus sempervirens (resin), tincture",natural,,sin datos (solo pista de especie),,0,,"woody (Cypress leaf, essential oil)",
+b47020b9-a2f8-5ee1-b706-1b463f33d930,"Cupressus sempervirens (wood), tincture",natural,,sin datos (solo pista de especie),,0,,"woody (Cypress leaf, essential oil)",
+2bf07cf7-a5bf-512c-a483-eb598b5807a6,"Cymbopogon nardus (herb), essential oil",natural,,sin datos,,0,,,
+bd4d2153-16d0-5eb7-af6c-8af633cec1b3,"Cynara scolymus (flowers and leaves), dilution",natural,,sin datos,,0,,,TGSC: characteristic
+4f55d6e3-6d70-5e27-9169-faa428e629e7,"Cynara scolymus (leaves), absolute",natural,,sin datos,,0,,,
+7d565131-2552-5298-8719-2c418ff08ff8,"Dictyophora indusiata (fruit), tincture",natural,,sin datos,,0,,,
+7591ecca-3b8c-55ad-aaa2-fdbbae9af701,"Foeniculum vulgare (seed), tincture",natural,,sin datos (solo pista de especie),,0,,"spicy (Foeniculum vulgare (whole plant), essential oil); spicy (Sweet fennel seed, essential oil)",
+e75ceeff-995b-55ce-92c1-4e0f562205f8,"Gardenia florida (flowers), absolute",natural,,sin datos,,0,,,
+5e38230c-5cc5-59a7-8646-0f622a29c265,"Gaultheria fragrantissima (leaf), essential oil",natural,,sin datos,,0,,,
+7fd0d3e2-c0ef-5335-91a4-5aad2cd1d118,"Genista tinctoria (flower), absolute",natural,,sin datos,,0,,,
+5b244ae7-5ee4-504b-ad39-2515aa1167a4,"Geranium macrorrhizum (leaf), absolute",natural,,sin datos,,0,,,
+bb62c028-fa97-57a7-aee6-41365df85889,"Ginkgo biloba (fruit), tincture",natural,,sin datos,,0,,,
+f1eae19a-1d43-57ee-9310-1207fe0ee9cb,"Grifola frondosa (fruit), tincture",natural,,sin datos,,0,,,
+e3db1a49-0f05-5f4c-81f7-a32696649e19,"Hamamelis virginiana (leaf), essential oil",natural,,sin datos,,0,,,TGSC: characteristic
+2be27fb4-292b-5725-a595-c39b406c0bf2,"Himanthalia elongata (plant), tincture",natural,,sin datos,,0,,,
+5444bb6a-2f52-557b-b76e-bdaaca516da5,"Ilex paraguariensis (leaf), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Mate, absolute)",
+abc2a6c1-bb21-59f5-ba21-8c679c4ded23,"Inula viscosa (leaves), reduction",natural,,sin datos,,0,,,
+8d613909-c1b1-58f2-8d6c-f3175f48fe56,"Juniperus horizontalis (fruit), tincture",natural,,sin datos,,0,,,
+e46c65cc-f17d-5498-a9f7-b0f286bfa6bf,"Juniperus phoenica (fruit), tincture",natural,,sin datos,,0,,,
+9a45621e-44d2-53f8-97b3-6f3845ba7bc4,"Juniperus thurifera (fruit), tincture",natural,,sin datos,,0,,,
+ee5aaf11-9115-524b-af8a-b6ec56340895,"Laminaria ochroleuca (plant), tincture",natural,,sin datos,,0,,,
+582a25ef-5fc2-5517-a9f0-bb69159095c4,"Lentinus edodes (fruit), tincture",natural,,sin datos,,0,,,
+dfda9d1a-2e3a-55dc-b3de-a271aaea3eef,"Lepidium meyenii (root), tincture",natural,,sin datos,,0,,,
+f6a74461-be76-53a8-a042-4895de59ee3f,"Lonicera periclymenum (flower), absolute",natural,,sin datos,,0,,,
+cafb2238-efac-5b5e-9b50-9d83e10b0750,"Magnolia grandiflora (flower), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Magnolia grandiflora (flower), essential oil)",
+b9cab55c-e955-5fda-8c7f-be293ab8e84a,"Magnolia grandiflora (fruits), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Magnolia grandiflora (flower), essential oil)",
+e2bf979c-4a3c-52d7-a0ac-20d6b2924b04,"Mimosa tenuiflora (bark), tincture",natural,,sin datos,,0,,,
+428a891e-b886-50f1-9930-a8b7382143d0,"Musa sapientum (fruit), tincture",natural,,sin datos,,0,,,
+31e7b5a8-03f8-5e53-85a0-76a1ed28abd2,"Nigella sativa (seed), tincture",natural,,sin datos,,0,,,
+7f72185c-231f-530a-8a7a-ccfd21d5fe58,"Pelargonium capitatum (leaf), essential oil",natural,,sin datos,,0,,,
+01d5447a-5f0c-5eab-836d-09fdf3fa8b70,"Pholiota nameko (fruit), tincture",natural,,sin datos,,0,,,
+285e3994-1a6a-5ca3-8a0f-b7153478dd7d,"Pinus halepensis (bark and resin), tincture",natural,,sin datos,,0,,,
+3f56f60d-187b-5137-bf69-78f997128afe,"Pinus halepensis (resin, aged resin), tincture",natural,,sin datos,,0,,,
+b3e06d45-a91a-5cc3-9df8-a94c9e0747fb,"Pinus halepensis (resin, petrified resin), tincture",natural,,sin datos,,0,,,
+2bd54be7-e595-5bfd-bc94-3af308c9ae55,"Pinus halepensis (resin, pre-ambered resin), tincture",natural,,sin datos,,0,,,
+2ff1f55b-ac52-57b9-a72b-40c8d26267ac,"Pinus halepensis (resin, pre-fossilised resin), tincture",natural,,sin datos,,0,,,
+bf270093-fe89-5299-b3b1-918740bf169a,"Pinus pinea (resin, aged resin), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Pinus pinea (resin), tincture)",
+3cea365f-0501-5c30-9778-c85a5deeab14,"Pinus pinea (resin, pre-ambered resin), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Pinus pinea (resin), tincture)",
+5be560f4-3baa-574c-8585-5d195a9e5cd7,"Pinus pinea (wood), tincture",natural,,sin datos (solo pista de especie),,0,,"green (Pinus pinea (resin), tincture)",
+e2981bd7-13e3-594f-82fb-ff5fc8f6b169,"Pinus sibirica (needles), essential oil",natural,,sin datos,,0,,,
+4b2631c4-723d-58a2-8220-79ae9407306b,"Pleurotus ostreatus (fruit), tincture",natural,,sin datos,,0,,,
+bd908d65-8d2f-56be-8722-b6c98b20f57d,"Porphyra tenera (plant), tincture",natural,,sin datos,,0,,,
+9ee3296f-6a7b-50ec-b10f-2d74e03e7d0f,"Prunus amygdalus (fruit), CO2 extract",natural,,sin datos,,0,,,
+6ffbd0c9-833b-5c66-8afe-4dc062a27776,"Rheum rhabarbarum (root), tincture",natural,,sin datos,,0,,,
+e5c38e4b-97dc-5546-8828-9b4f44343adc,"Sapindus saponaria (fruit), tincture",natural,,sin datos,,0,,,
+0c2e1cd6-029b-5711-b995-de840ab7a261,"Sideritis scardica (flower), dilution",natural,,sin datos,,0,,,
+f8f407e2-1484-59b4-a84d-35aeea8dc5dd,"Sideritis scardica (leaf), absolute",natural,,sin datos,,0,,,
+1ce731a3-ee6a-55c4-8954-b4a2e39e3fd7,"Stevia rebaudiana (leaf), tincture",natural,,sin datos,,0,,,
+a24dc8da-7541-508e-82db-f031e41e9ac8,"Taxodium distichum (fruit), tincture",natural,,sin datos,,0,,,
+11009ce4-12e4-556b-9672-f38de0feb380,"Tetrapleura tetraptera (pods), reduction",natural,,sin datos,,0,,,
+c0ed03a1-8c14-5996-85b7-42ab673472a3,"Thymus hyemalis (aerial parts), essential oil",natural,,sin datos,,0,,,TGSC: somewhat similar to verbena oil
+a1e69d39-73c6-5f37-89e8-23e716252558,"Trigonella foenum (seeds), tincture",natural,,sin datos (solo pista de especie),,0,,"gourmand (Trigonella foenum (seed), absolute)",
+2cff5cb8-69b9-5d83-bf49-4f25ea56fcd9,"Ulva lactuca (plant), tincture",natural,,sin datos,,0,,,
+36156b39-f6d2-5a02-9e72-8a1a08e21099,"Undaria pinnatifida (plant), tincture",natural,,sin datos,,0,,,
+696456b1-6ffc-555c-a17f-8ab5675546d5,"Vitis vinifera (fruits, cava / champagne), essential oil",natural,,sin datos,,0,,,
+23c164bb-303d-5c72-a153-b75c36237deb,"Vitis vinifera (fruits, white wine), essential oil",natural,,sin datos,,0,,,
+9761dde5-b5b0-5b9b-a17a-295d080327e5,"Zanthoxylum piperitum (fruit), tincture",natural,,sin datos,,0,,,
