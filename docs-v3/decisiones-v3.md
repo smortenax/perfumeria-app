@@ -2543,7 +2543,7 @@ que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero q
   revisa Codex (R-060). Propuesta de la sesión, dentro del brief: el arco usa `segmentsOf` de la ficha, así que sin uso
   habitual pero con límite IFRA conocido conserva el tramo rojo de «pasado el límite», como la barra de la ficha.
 
-## V3-135 · El arco de uso, en una escala relativa al uso habitual de cada material (propuesta de la sesión, 2026-12-18; pendiente de elegir)
+## V3-135 · El arco de uso, en una escala relativa al uso habitual de cada material (elegida por el usuario el 2026-12-18 en una tarjeta: «Escala relativa al uso habitual»; el detalle es propuesta de la sesión)
 
 **Literal** (2026-12-18, tras verlo publicado): «no tiene ningún sentido que cada gráfico tenga una barra diferente … en el
 Veraspice es usual utilizarlo hasta el 1 %. Está utilizado al 16 %, pero no parece que esté igual de fuerte que el
