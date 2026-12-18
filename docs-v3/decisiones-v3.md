@@ -2439,3 +2439,26 @@ Cuatro preguntas, con opciones y la recomendación de la sesión; el usuario eli
   tu código del glosario cuando su CAS lleva a uno solo. El usuario: «Las 124 moléculas (Recomendado)». Los naturales no
   (su CAS es solo candidato); los ~380 que quedan piden una regla para generarlas, sin decidir.
 - `term-map-revisar.csv` no se tocó: era opcional y, si no se decía nada, valía la propuesta (seguimiento §3.1).
+
+## V3-132 · Un sistema nuevo de abreviaturas, por el nombre de uso (el usuario, 2026-12-18, de una en una en el hilo; cambia la base de P37/P39 para las abreviaturas)
+
+El usuario: «creo que las abreviaturas de hecho se hacían por el constituyente, no por el material … eso es de cuando antes
+planteábamos el CAS como más importante»; «si la de vainillina es de una manera, la etilvainillina tiene que ser parecida a la
+de vainillina con una E delante»; «buscar una manera inteligente de ir nombrándolas que realmente tenga cierta intuición
+detrás». Planteamiento, auditoría y reglas: `docs-v3/tareas/2026-12-18-abreviaturas.md`.
+
+- **Del nombre de uso**, no del constituyente ni del IUPAC: raíz de 3 letras del nombre comercial o común. El usuario: «Del
+  nombre de uso (Recomendado)».
+- **Se repasan todas:** los comunes, las fichas por dar de alta y todo el glosario de la app. El usuario: «se tienen que
+  repasar todas … la de todos los materiales que hay en el glosario de la app». Las que ya cumplen se conservan.
+- **Los derivados, raíz del padre con punto medio:** Ethyl linalool `E·LNL`, Linalyl acetate `LNL·Ac`. El usuario: «Punto
+  medio: E·LNL (Recomendado)».
+- **Líneas solo de linajes claros** (ambróxidos `AX…`, iononas, jasmonatos, linalol y sus ésteres); lo que solo huele parecido,
+  raíz propia: la familia ya la da el color. El usuario: «Solo linajes claros (Recomendado)».
+- **Naturales: planta (nombre común) + tipo (P40) + parte** si hay varias: `LAV·O`, `PIM·Oh`. El usuario: «Planta + tipo +
+  parte (Recomendado)».
+- **Solo se respetan las siglas asentadas del sector** (IBQ, DPG, DEP, IPM, TEC, MNA…); los códigos de la v1 pasan por la regla.
+  El usuario: «Solo siglas asentadas (Recomendado)».
+- **(Propuesta de la sesión, en el planteamiento)** únicas sin distinguir mayúsculas; dos nombres parecidos conservan la letra
+  que los distingue (Muscone `MSK`, Muscenone `MSN`); largo máximo 6 caracteres con modificadores; una vez dada, no cambia
+  salvo por tanda.

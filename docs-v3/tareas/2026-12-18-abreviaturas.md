@@ -1,6 +1,6 @@
 # Abreviaturas · planteamiento de un sistema nuevo
 
-*Abierto el 2026-12-18 (seguimiento de datasets, §3.1). **Borrador para decidir**: nada de aquí cambia datos. Lo que
+*Abierto el 2026-12-18 (seguimiento de datasets, §3.1). **Sistema decidido (V3-132); falta el generador y la tanda**: nada de aquí cambia datos todavía. Lo que
 dice «propuesta» es de la sesión; lo que se decida entra en `decisiones-v3.md` y se marca aquí.*
 
 ## 1. Por qué
@@ -91,20 +91,26 @@ fuertes de su nombre de uso, sin más intento de línea. Nunca un número suelto
 
 ## 5. Alcance
 
-1. **Los 609 comunes** de la app: los 379 que faltan y las 230 que hay (las que ya cumplen se quedan).
+1. **Los 609 comunes** de la app: los 379 que faltan y las 230 que hay (las que ya cumplen se quedan), y las fichas de la
+   hoja maestra que están por dar de alta.
 2. **El generador**, un script determinista que aplica R1-R9 a cualquier material y explica cada código; lo usa el
    control de altas (tarea F), para que lo que llegue venga ya con su abreviatura.
 3. **El glosario** (4 348 materiales) y la hoja maestra, con el mismo generador, cuando toque.
 
-## 6. Decisiones, en orden
+## 6. Decisiones (el usuario, 2026-12-18, de una en una en el hilo; V3-132)
 
-- [ ] **D1.** ¿La abreviatura sale del nombre de uso (R1) y no del constituyente?
-- [ ] **D2.** ¿Se rehacen también las 230 que hay (incluidas tus 97 de la v1 y las 124 de la tanda 91), quedándose las
-      que ya cumplen?
-- [ ] **D3.** Forma de los modificadores: `E·LNL` (punto medio), `E-LNL` (guion) o `ELNL` (pegado).
-- [ ] **D4.** Líneas (R4): ¿solo linajes claros, o también por efecto (todo lo ambarado con una marca común)?
-- [ ] **D5.** Naturales (R6): ¿raíz de la planta + tipo (+ parte)?
-- [ ] **D6.** ¿Las tuyas que ya funcionan se conservan aunque no sigan la regla? (p. ej., IBQ, DPG.)
+- [x] **D1. La abreviatura sale del nombre de uso** (R1), no del constituyente. El usuario: «Del nombre de uso (Recomendado)».
+- [x] **D2. Se repasan todas:** las 609 comunes, las fichas que aún no están dadas de alta (la hoja maestra) y todo el
+      glosario de la app. El usuario: «se tienen que repasar todas, las de los materiales que hay, las de las fichas de
+      materiales que aún no están dadas de alta, pero que están por venir … la de todos los materiales que hay en el
+      glosario de la app». Las que ya cumplen la regla se conservan.
+- [x] **D3. Los modificadores, con punto medio:** `E·LNL`, `LNL·Ac`. El usuario: «Punto medio: E·LNL (Recomendado)».
+- [x] **D4. Líneas solo de linajes claros** (química o comercial); lo que solo huele parecido lleva su raíz propia. El
+      usuario: «Solo linajes claros (Recomendado)».
+- [x] **D5. Naturales: planta (nombre común) + tipo + parte** si hay varias: `LAV·O`, `PIM·Oh`. El usuario: «Planta + tipo
+      + parte (Recomendado)».
+- [x] **D6. Solo se respetan las siglas asentadas del sector** (IBQ, DPG, DEP, IPM, TEC, MNA…); tus códigos de la v1
+      pasan por la regla como los demás. El usuario: «Solo siglas asentadas (Recomendado)».
 
 ## 7. Después de decidir
 
