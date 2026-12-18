@@ -79,7 +79,7 @@ sesión, pero ninguno escribe en `v3/datos/` sin una tanda aprobada.
 - [x] **Las 8 familias en que la hoja maestra no coincide con la app** *(2026-12-18, PR #157: «Mixto»: tea tree, melisa, opopónaco y ajedrea a la hoja; el resto como la app; tanda 90)* (`maestra/informe.md`, «Disputas»):
       Winter savory, Neroli, Melissa, estragón, angélica, tea tree, opopónaco, ámbar gris en tintura. **(tú)**
 - [x] **Abreviaturas, las tuyas en las moléculas** *(2026-12-18, PR #157: tanda 91, 124 códigos tuyos del glosario de la v1 por CAS; 230 de 609 con abreviatura)*
-- [ ] **Abreviaturas, el resto (379):** naturales (su CAS es solo candidato; en el glosario, 49 con código, 8 repetidos) y lo que no está en el glosario. Hace falta una regla para generarlas. **Decide el usuario.**
+- [x] **Abreviaturas, el resto (379), y un sistema nuevo para todas** *(2026-12-18, PR #158: V3-132, tanda 92; el usuario pidió rehacerlas por el nombre de uso; las 609 comunes con abreviatura del generador `migracion-v3/abreviaturas/abreviaturas.py`, revisado decisión a decisión. Siguen el glosario (4348) y la hoja maestra con el mismo generador, y 6 diluidos que quizá son frascos de otro común)*
 - [ ] **Los 93 comunes sin familia ni datos** (casi todas tinturas de Ferwer y Maese): necesitan una fuente nueva (la ficha de la tienda, TGSC desde el PC). La especie da pista en 14 (`sin-familia-propuesta.csv`, `pista_especie`), que no vota.
 
 ### 3.2 Corregir identidades (CAS y nombres)
@@ -184,7 +184,7 @@ camino hasta SHRPA"». La forma y sus reglas, en `migracion-v3/maestra/informe-f
 | Decisión | Dónde se explica |
 |---|---|
 | Método de fuerza, horas y uso | §3.4; `migracion-v3/web/fuerza/resultados.md` |
-| Regla para las abreviaturas que faltan (379) | §3.1 |
+| ~~Regla para las abreviaturas que faltan (379)~~ (V3-132, tanda 92) | §3.1 |
 | Tandas 20 y 21 (afirmaciones con ★) | §3.4; V3-70 |
 | Techo IFRA del hexil cinámico | §3.2 |
 | Qué fuentes nuevas buscar primero | §3.3 |

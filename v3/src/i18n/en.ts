@@ -163,7 +163,7 @@ export const texts = {
     haveOnly: "Only what I have",
     runningLow: "Running low",
     maese: "Maese",
-    maeseHelp: "From Maese Lab's catalogue",
+    maeseHelp: "Supplied by Maese Lab",
     /** The bar of Materials (V3-94): family, strength, duration, sort; the rest under «More filters». */
     browse: {
       label: "Filters",
