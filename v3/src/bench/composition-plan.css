@@ -14,3 +14,58 @@
   text-align: right;
   font-family: var(--font-figures);
 }
+
+/*
+ * The compact composition with its usage arc (V3-134): the list keeps to a bounded width, so the mg
+ * and the % sit beside the name instead of across the screen, and the arc comes after them, over
+ * the first two rows. The head keeps that width too, so its switch and «By note» end over the
+ * figures. The arc's colours are those of the usual-use strip of the material card (V3-133):
+ * trace, usual use, heavy accent, past the limit; no data, dotted.
+ */
+.composition.compact .composition-head,
+.composition.compact .composition-rows {
+  max-width: calc(var(--space-48) * 11);
+}
+.composition.compact .row {
+  grid-template-columns: var(--space-32) minmax(0, 1fr) auto auto auto;
+}
+.composition.compact .row-bar {
+  grid-column: 2 / 3;
+}
+.usage-arc {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+  display: block;
+  width: var(--space-48);
+  height: var(--space-28);
+}
+.usage-arc svg {
+  display: block;
+}
+.usage-arc .arc-seg.zone-trace {
+  stroke: var(--line);
+}
+.usage-arc .arc-seg.zone-usual {
+  stroke: color-mix(in srgb, var(--blue) 50%, var(--panel));
+}
+.usage-arc .arc-seg.zone-accent {
+  stroke: var(--blue);
+}
+.usage-arc .arc-seg.zone-over {
+  stroke: color-mix(in srgb, var(--red) 70%, var(--panel));
+}
+.usage-arc .arc-seg.zone-nodata {
+  stroke: var(--line-strong);
+  stroke-dasharray: 2 2;
+}
+.usage-arc .arc-typical {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+.usage-arc .arc-needle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.usage-arc.at-over .arc-needle {
+  stroke: var(--red);
+}

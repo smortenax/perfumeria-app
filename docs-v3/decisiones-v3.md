@@ -2538,3 +2538,7 @@ que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero q
 - **Pendiente:** los materiales cuyo IFRA viene por constituyentes (el usuario: «eso ya se mira, se propone ahora cómo hacerlo»).
 - **Lo escribe Codex** (el usuario: «Deja esta tarea pendiente para que la haga Codex … y luego ya la auditaremos»). Brief:
   `tareas/2026-12-18-arco-uso.md`.
+- **Cambio, 2026-12-18 tarde:** el ejecutor de Codex en la nube solo coge tareas de SHRPA y esta es de la app, así que no
+  llegaba. El usuario eligió en una tarjeta «Claude hace el arco; fusiono #127»: lo escribe Claude, con el mismo brief, y lo
+  revisa Codex (R-060). Propuesta de la sesión, dentro del brief: el arco usa `segmentsOf` de la ficha, así que sin uso
+  habitual pero con límite IFRA conocido conserva el tramo rojo de «pasado el límite», como la barra de la ficha.
