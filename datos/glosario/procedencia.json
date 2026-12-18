@@ -14,6 +14,10 @@
       "sha256": "1cfc0036ae4796c20e9a575565eedf8579b7dc03429294b1fdbc3ccfcb64a78a",
       "que_es": "filas del FIG con las abreviaturas del usuario, iteración no final"
     },
+    "datos/glosario/origen/abreviaturas-v3.csv": {
+      "sha256": "24bd4dc2175df9234115b64307120c0a328117c30e004b18b773a76f9d70a919",
+      "que_es": "abreviaturas del sistema de la v3 (V3-132), aprobadas por el usuario"
+    },
     "datos/glosario/origen/nombres-comerciales.csv": {
       "sha256": "e527c9ec7c390c648c41dfd8a5e5621cd7623d40162d418c4b68d1ad8044df17",
       "que_es": "nombres comerciales por CAS, con su fuente y su confianza (P38)"
@@ -79,13 +83,14 @@
       "sha256": "289097c9d76de4430f967158556ff068faa4589175c44b48dd355a5eb93b6368"
     }
   },
-  "generado": "2026-10-02T01:03:20+00:00",
+  "generado": "2026-12-18T04:40:45+00:00",
   "cuentas": {
     "materiales": 4347,
     "del_fig": 3119,
     "solo_de_ifra": 1228,
-    "codigos_del_usuario": 3119,
-    "codigos_generados": 1228,
+    "codigos_del_usuario": 0,
+    "codigos_generados": 0,
+    "codigos_sistema_v3": 4347,
     "por_estado": {
       "prohibido": 121,
       "con-techo": 419,

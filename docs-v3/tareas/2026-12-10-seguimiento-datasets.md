@@ -80,6 +80,7 @@ sesión, pero ninguno escribe en `v3/datos/` sin una tanda aprobada.
       Winter savory, Neroli, Melissa, estragón, angélica, tea tree, opopónaco, ámbar gris en tintura. **(tú)**
 - [x] **Abreviaturas, las tuyas en las moléculas** *(2026-12-18, PR #157: tanda 91, 124 códigos tuyos del glosario de la v1 por CAS; 230 de 609 con abreviatura)*
 - [x] **Abreviaturas, el resto (379), y un sistema nuevo para todas** *(2026-12-18, PR #158: V3-132, tanda 92; el usuario pidió rehacerlas por el nombre de uso; las 609 comunes con abreviatura del generador `migracion-v3/abreviaturas/abreviaturas.py`, revisado decisión a decisión. Siguen el glosario (4348) y la hoja maestra con el mismo generador, y 6 diluidos que quizá son frascos de otro común)*
+- [x] **Abreviaturas del glosario (4347)** *(2026-12-18, PR desde `claude/abreviaturas-glosario`: el mismo generador con `--glosario`, G1-G3; `datos/glosario/origen/abreviaturas-v3.csv`. Siguen la hoja maestra y el control de altas)*
 - [ ] **Los 93 comunes sin familia ni datos** (casi todas tinturas de Ferwer y Maese): necesitan una fuente nueva (la ficha de la tienda, TGSC desde el PC). La especie da pista en 14 (`sin-familia-propuesta.csv`, `pista_especie`), que no vota.
 
 ### 3.2 Corregir identidades (CAS y nombres)
