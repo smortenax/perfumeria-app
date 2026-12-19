@@ -3638,9 +3638,22 @@
   /* The composition and the IFRA in detail, beside the verdict and the charts. */
   .bench-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--size-bench-side);
+    grid-template-columns: minmax(0, 25fr) minmax(0, 45fr) minmax(0, 30fr);
     align-items: start;
     gap: var(--space-gap);
+  }
+
+  .bench-grid > .material-pad {
+    grid-area: 1 / 1;
+  }
+
+  .bench-grid .composition.compact {
+    zoom: var(--bench-composition-scale);
+  }
+
+  .bench-grid .composition.compact :is(.composition-head, .composition-rows) {
+    width: 100%;
+    margin-inline: auto;
   }
 
   .bench-col {
@@ -3662,6 +3675,10 @@
   }
 
   @media (max-width: 1100px) {
+    .bench-grid > .material-pad {
+      grid-area: 2 / 1;
+    }
+
     .bench-grid {
       grid-template-columns: minmax(0, 1fr);
     }

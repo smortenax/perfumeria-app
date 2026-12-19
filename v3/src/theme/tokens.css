@@ -99,5 +99,6 @@
   --size-target: 44px;
   --size-sidebar: 216px;
   --size-sidebar-mini: 64px;
+  --bench-composition-scale: 1.25;
   --size-bench-side: 360px;
 }

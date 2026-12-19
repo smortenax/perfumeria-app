@@ -6,6 +6,7 @@
  * The keys keep the names they had before this module, so that nothing already kept is lost.
  */
 export const STORAGE_KEYS = {
+  benchPins: "perfumeria-v3.bench-pins",
   /** Supabase's session (db/client.ts). */
   session: "perfumeria.sesion",
   /** The formulas and materials opened lately, for Home (recent.ts). */
