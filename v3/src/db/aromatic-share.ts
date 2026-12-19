@@ -1,5 +1,5 @@
 import { Ratio } from "../core/arith/ratio";
-import type { AromaticShare } from "../core/model/material";
+import type { AromaticShare, Material } from "../core/model/material";
 import type { Catalog, CatalogMaterial } from "./catalog";
 import { factoryBottleOf } from "./factory";
 
@@ -54,8 +54,18 @@ export function aromaticShareOf(catalog: Catalog, m: CatalogMaterial): AromaticS
   return share;
 }
 
-/** The field the engine's material carries: a tincture counts only its share as aromatic matter (V3-129). */
-export function aromaticShareField(catalog: Catalog, m: CatalogMaterial): { readonly aromaticShare?: AromaticShare } {
+/**
+ * The fields the engine's material carries (V3-129): a tincture, its share of aromatic matter; a material
+ * that came diluted, its factory bottle, so a pour of it recorded neat is read as poured from that bottle.
+ */
+export function aromaticShareField(catalog: Catalog, m: CatalogMaterial, engine: (m: CatalogMaterial) => Material): Pick<Material, "aromaticShare" | "asHad"> {
   const share = aromaticShareOf(catalog, m);
-  return share ? { aromaticShare: share } : {};
+  if (share) return { aromaticShare: share };
+  const bottle = m.solvent || m.kind === "frozen" ? undefined : factoryBottleOf(catalog, m.id);
+  const diluents = (bottle?.diluents ?? []).map((d) => {
+    const material = catalog.materials.get(d.diluentId);
+    return material ? { material: engine(material), fraction: d.fraction } : null;
+  });
+  if (!bottle || diluents.length === 0 || diluents.some((d) => d === null)) return {};
+  return { asHad: { fraction: bottle.fraction, diluents: diluents as Array<{ material: Material; fraction: typeof bottle.fraction }> } };
 }

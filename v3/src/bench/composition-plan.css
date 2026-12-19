@@ -14,3 +14,162 @@
   text-align: right;
   font-family: var(--font-figures);
 }
+
+/* The switch and «By note», kept together and pushed to the end of the head. */
+.composition-controls {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-8);
+}
+
+/*
+ * The compact composition with its usage arc (V3-134). The list keeps to a bounded width, so the
+ * figures sit beside the name instead of across the screen. The mg, the % and the arc have tracks
+ * of fixed width, the same in every row, so the figures line up down the list; the head ends its
+ * controls where the % ends, leaving the arc's track free. On a narrow card (a container query,
+ * since the bench's column can be narrow on any screen) the name takes its own line, the figures
+ * go under it beside the bar, and the arc under the figures.
+ */
+.composition.compact {
+  container-type: inline-size;
+  --figure-w: calc(var(--space-48) + var(--space-28));
+  --arc-w: var(--space-48);
+}
+.composition.compact .composition-head,
+.composition.compact .composition-rows {
+  max-width: calc(var(--space-48) * 11);
+}
+.composition.compact .composition-controls {
+  padding-right: calc(var(--arc-w) + var(--space-8));
+}
+.composition.compact .row {
+  grid-template-columns: var(--space-32) minmax(0, 1fr) var(--figure-w) var(--figure-w) var(--arc-w);
+}
+/* The name keeps its column whole: its flags go under it, not beside it, in the bounded width. */
+.composition.compact .row-main {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+.composition.compact .row-name {
+  flex: 1 0 100%;
+}
+.composition.compact .row-amount,
+.composition.compact .row-share {
+  grid-row: 1;
+  min-width: 0;
+}
+.composition.compact .row-amount {
+  grid-column: 3;
+}
+.composition.compact .row-share {
+  grid-column: 4;
+}
+.composition.compact .row-bar {
+  grid-column: 2 / 3;
+}
+.usage-arc {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+  display: block;
+  width: var(--arc-w);
+  height: var(--space-28);
+}
+@container (max-width: 460px) {
+  .composition.compact .composition-controls {
+    padding-right: 0;
+  }
+  .composition.compact .row {
+    --figure-w: calc(var(--space-48) + var(--space-16));
+    grid-template-columns: var(--space-32) minmax(0, 1fr) var(--figure-w) var(--figure-w);
+  }
+  .composition.compact .row-main {
+    grid-column: 2 / -1;
+  }
+  .composition.compact .row-amount,
+  .composition.compact .row-share {
+    grid-row: 2;
+  }
+  .composition.compact .row-bar {
+    grid-row: 2;
+    align-self: center;
+  }
+  .composition.compact .row-ifra {
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+  .composition.compact .usage-arc {
+    grid-column: 4;
+    grid-row: 3;
+    justify-self: end;
+  }
+}
+.usage-arc svg {
+  display: block;
+}
+.usage-arc .arc-seg.zone-trace {
+  stroke: var(--line);
+}
+.usage-arc .arc-seg.zone-usual {
+  stroke: color-mix(in srgb, var(--blue) 50%, var(--panel));
+}
+.usage-arc .arc-seg.zone-accent {
+  stroke: var(--blue);
+}
+.usage-arc .arc-seg.zone-over {
+  stroke: color-mix(in srgb, var(--red) 70%, var(--panel));
+}
+/* A limit that may be optimistic (§1.2): amber until it is reached; reached, it stays red. */
+.usage-arc.partial:not(.at-over) .arc-seg.zone-over {
+  stroke: var(--amber);
+}
+.usage-arc .arc-partial {
+  fill: var(--amber);
+}
+.usage-arc .arc-seg.zone-nodata {
+  stroke: var(--line-strong);
+  stroke-dasharray: 2 2;
+}
+.usage-arc .arc-typical {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+.usage-arc .arc-needle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+/* Without a usual use the needle stays neutral, whatever the limit (§1.2). */
+.usage-arc.nodata .arc-needle {
+  stroke: var(--muted);
+}
+.usage-arc.at-over .arc-needle {
+  stroke: var(--red);
+}
+/* A pending line of the plan on a narrow card: its name on a line of its own, the bottle and the mass under it. */
+@container (max-width: 460px) {
+  .composition.compact .row-pending {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-2);
+  }
+  .composition.compact .row-pending .row-name {
+    grid-column: 1 / -1;
+  }
+}
+/* The subtotal of a note ends over the % of its lines, not over their arcs. */
+.composition.compact .note-head {
+  padding-right: calc(var(--space-8) + var(--arc-w) + var(--space-8));
+}
+@container (max-width: 460px) {
+  .composition.compact .note-head {
+    padding-right: var(--space-8);
+  }
+}
+/* On the narrowest cards the IFRA line takes a row of its own, under the figures and the arc. */
+@container (max-width: 360px) {
+  .composition.compact .row-ifra {
+    grid-column: 2 / -1;
+    grid-row: 4;
+    white-space: normal;
+  }
+}

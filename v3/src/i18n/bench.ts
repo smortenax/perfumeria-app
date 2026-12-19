@@ -561,6 +561,21 @@ export const texts = {
   },
 
   composition: {
+    /** The usage arc of each line (V3-134): where the material falls against its usual use, on the aromatic matter. */
+    arc: {
+      zones: { trace: "Trace", usual: "Usual use", accent: "Heavy accent", over: "Past the limit" },
+      noUsage: "No usual-use data",
+      nothing: "no aromatic matter yet",
+      band: (low: string, high: string) => `usual ${low} – ${high}`,
+      bandUpTo: (high: string) => `usual up to ${high}`,
+      limit: (value: string) => `limit ${value}`,
+      limitUnknown: "limit unknown",
+      /** As the material card says it (`materialCard.partialCap`). */
+      partial: "the limit may be optimistic: something could not be checked",
+      converted: "usual use given on the finished product, brought to the concentrate",
+      undeclared: "the source does not say its base: read as the concentrate",
+      unconvertible: "usual use given on the finished product, and this formula has no final batch to convert it",
+    },
     title: "Composition",
     byNote: "By note",
     notes: { top: "Top", heart: "Heart", base: "Base", unknown: "No note stated", diluents: "Diluents" } as Record<string, string>,

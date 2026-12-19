@@ -2417,6 +2417,21 @@ tintura pesada tal cual contaba entera como materia aromática.
 - Se lee del material o del común en que se basa tu versión, al cargar: tus fórmulas de antes se recalculan solas.
 - **Sigue abierto:** una parte propia por tintura (las «cargas» de Maese, la ficha del producto).
 
+**Ampliación (2026-12-15, mismo día).** El usuario: «Sigue teniendo el problema el geranio … Las otras que recuerdo así
+de memoria pues son el cacao, la de... La de ámbar gris también … Las que tenga en mi stock se tienen que ponderar todas.
+Por ejemplo, la del cacao es porque es una dilución en realidad».
+
+- **(Propuesta de la sesión)** Lo que vino diluido y tiene su frasco de fábrica (el cacao y el ámbar gris, al 10 % en
+  etanol) no podía pesarse puro: una adición suya apuntada al 100 % y sin diluyente se lee como hecha desde ese frasco,
+  con su % y su diluyente (`core/compose.ts`, `pouredAsHad`). Arregla las fórmulas anteriores al frasco de fábrica. Una
+  adición apuntada con su frasco no cambia. Esto sí cambia IFRA: el material cuenta lo que de verdad había.
+- **Tus tinturas** (según tu cuenta del 2026-12-11): ambreta, canela, cardamomo verde, cardamomo villoso y tonka, por la
+  estimación del 10 %.
+- **El geranio búlgaro** no tiene frasco de fábrica: su común es el absoluto, que según Maese Lab es sólido. Maese vende
+  también «DILUCION de ABS. Geranio Búlgaro», «Pureza 50% - Diluido 50% en Bioetanol 96º»
+  (https://maeselab.com/dilucion-de-abs-geranio-bulgaro/). Si es ese, se dice en su ficha («Comes diluted»: 50 %, etanol) y
+  sus adiciones de antes se leen así.
+
 
 ## V3-130 · La app traduce las lecturas de SHRPA a lo suyo y guarda las dos formas (pedida por el usuario el 2026-12-16; el cómo es propuesta de la sesión)
 
@@ -2475,6 +2490,9 @@ detrás». Planteamiento, auditoría y reglas: `docs-v3/tareas/2026-12-18-abrevi
   (`JAVol`, `CALon`, `HABid`, y `ROSox` para los óxidos; el usuario: «ojo también a los óxidos»); lo sintético que imita un
   natural, su raíz + `·SY` (`CST·SY`; el usuario: «CST me gusta para Castorio»); raíces vetadas CAS, CTM y CUM (el usuario:
   «Cash suena raro de narices»), y Cashmeran `CSH` («es como Kashmir»).
+- **El glosario (2026-12-18):** el mismo generador después de lo común; terpenos `Tp`, oleorresina `OR`, destilado `D`,
+  goma `G` (el usuario: «Tp, OR, D, G»); procesos en minúscula tras el tipo, `LAV·Or`, `LEM·Odt`, `LEM·O5x` (el usuario:
+  «Sí, así»); variedad u origen tras la raíz y parte tras el tipo, `ORAb·Afl`, `CEDa·O` (el usuario: «Como N1 y D5»).
 - **(Propuesta de la sesión, en el planteamiento)** únicas sin distinguir mayúsculas; dos nombres parecidos conservan la letra
   que los distingue (Muscone `MSK`, Muscenone `MSN`); largo máximo 6 caracteres con modificadores; una vez dada, no cambia
   salvo por tanda.
@@ -2513,3 +2531,44 @@ miligramos de un acorde que de repente me van a mover unos límites, pues estar�
   se pasa al concentrado con los lotes de la fórmula (× producto / materia aromática, en la base de la lectura IFRA); sin
   materia aromática en el frasco no se puede, y se dice. El que no declara su base se dibuja como del concentrado, y se dice.
   De `material_doses.csv`: 371 + 54 filas del concentrado, 34 del producto final, 147 sin declarar.
+
+## V3-134 · La composición, más compacta, con un arco de uso por material (pedida por el usuario el 2026-12-18; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-18): «la barra de composición es muy larga … hay mucho espacio vacío y pues tienes como que hacer
+scroll»; «poner una parte nueva que lo que te diga sea en una forma de rueda … donde cae el uso del material versus su uso
+habitual»; «Solo scrolleando puedes ver si tienes un material muy por encima de lo normal». Sobre la forma: «un círculo …
+pero que tenga los tramos dibujados para saber en qué parte del tramo estás»; «un semicírculo cuadra mejor, porque el
+círculo entero parece que es que tengas que completarlo»; «o incluso un círculo de 120 grados»; «todo es horizontal, como
+que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero que sea información importante». La base:
+«la decisión la tomamos como materia aromática»; y el arco del esbozo: «el gráfico podemos dejar este mismo de momento».
+
+- **La fila, compacta:** nombre y barra de cantidad más corta; mg y % a su lado; el conmutador de vista y «By note» encima de las cifras.
+- **El arco (~140°)**, con los tramos de la barra de uso (V3-133): traza, uso habitual, acento fuerte, pasado el límite (rojo);
+  una aguja donde cae el material, en la misma escala logarítmica. Sin dato de uso, gris punteado.
+- **Base: la materia aromática**, la de la barra de uso; el arco no cambia con el conmutador aromatic / bottle / parts.
+- **Pendiente:** los materiales cuyo IFRA viene por constituyentes (el usuario: «eso ya se mira, se propone ahora cómo hacerlo»).
+- **Lo escribe Codex** (el usuario: «Deja esta tarea pendiente para que la haga Codex … y luego ya la auditaremos»). Brief:
+  `tareas/2026-12-18-arco-uso.md`.
+- **Cambio, 2026-12-18 tarde:** el ejecutor de Codex en la nube solo coge tareas de SHRPA y esta es de la app, así que no
+  llegaba. El usuario eligió en una tarjeta «Claude hace el arco; fusiono #127»: lo escribe Claude, con el mismo brief, y lo
+  revisa Codex (R-060). Propuesta de la sesión, dentro del brief: el arco usa `segmentsOf` de la ficha, así que sin uso
+  habitual pero con límite IFRA conocido conserva el tramo rojo de «pasado el límite», como la barra de la ficha.
+
+## V3-136 · Una botonera de añadir a la izquierda y la composición más grande y centrada (pedida por el usuario el 2026-12-18; plan, sin implementar)
+
+**Literal** (2026-12-18): «hay que hacer como un listado que sean los criterios, y luego ya se irán editando»; «lo de
+composición … 25% más grande»; un «launchpad de añadir cosas a la izquierda»; «lo de ifra en detalle de momento lo vamos a
+dejar así». Sobre las cuatro preguntas: «Vale, sí, me parece bien así». Sobre los botones: «que sean cuadrados … con el mismo
+estilo» que los del historial, «la imagen del material como de fondo con poca opacidad … 30-40% máximo», las abreviaturas
+nuevas arriba y el nombre real abajo, «los tamaños, los ratios … perfecto». Y: «cuando se implemente el app, que se haga así
+y ahora no hace falta gastar recursos en hacer».
+
+- **Disposición:** botonera ~25 % a la izquierda; composición ~45 %, un 25 % más grande y centrada; a la derecha IFRA,
+  resumen y distribución. El detalle de IFRA no cambia.
+- **Criterios (lista abierta):** fijados; en esta fórmula, el último primero; los más usados; frascos recientes.
+- **Botones:** cuadrados y pequeños, de lado la altura de una fila de la composición (unos 6 por fila; el usuario, después: «la gracia es que de que sean botones es que caben muchos más»), estilo del historial, orbe de fondo al 30–40 % como mucho, abreviatura arriba y
+  nombre real debajo. Un toque lo lleva a la barra de añadir con el último frasco usado y el foco en la cantidad.
+- Lo que no está en las frases (orden de los grupos, cuántos por grupo, el toque, el apilado en móvil) es propuesta de la sesión,
+  aceptada por el usuario con «me parece bien así».
+- Plan: `tareas/2026-12-18-banco-botonera.md`. Sin implementar.
+
