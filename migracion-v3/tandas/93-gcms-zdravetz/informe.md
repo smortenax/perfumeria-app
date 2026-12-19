@@ -1,6 +1,6 @@
 # Tanda 93 · GC-MS aproximado de tu geranio búlgaro (zdravetz)
 
-*Generada por `migracion-v3/tanda-93-gcms-zdravetz.ts` sobre lo común de `470c37d`. Reescribe `material_components.csv` (añade 22 filas). Común: se aprueba sin `--cuenta`. Aprobada el 2026-12-19.*
+*Generada por `migracion-v3/tanda-93-gcms-zdravetz.ts` sobre lo común de `470c37d`. Reescribe `material_components.csv` (añade 22 filas). Común: se aprueba sin `--cuenta`. Sin aprobar.*
 
 **Por qué:** el usuario, 2026-12-19: «tener un GSMC aproximado de los materiales que voy a usar va a ser mejor que no tener nada en absoluto … que te diga un aproximado y te diga aproximado, o sea, que se sepa que está aproximado».
 
