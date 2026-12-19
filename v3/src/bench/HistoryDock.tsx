@@ -7,6 +7,7 @@ import type { MaterialFamily } from "../lib/catalog/catalog";
 import { texts } from "../i18n/bench";
 import { familyText } from "../ui/family";
 import { initials, massText, pouredText, pureText, weighingWarning } from "./format";
+import { isCorrection } from "./undo";
 import saved from "../../designboard.composition.json";
 import config from "../../designboard.config";
 import { ComposedScreen, makeLibrary, pickArtboard, setTokenNaming, starterComposition, useComposition } from "../designboard/runtime";
@@ -18,7 +19,8 @@ const t = texts.history;
 type Add = Extract<Change, { kind: "add" }>;
 
 
-function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: ReadonlyMap<string, Correction>): { title: string; sub: string } {
+function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: ReadonlyMap<string, Correction>, steps?: ReadonlyMap<string, Change>): { title: string; sub: string } {
+  const struck = corrections.get(change.id)?.removed ?? false;
   switch (change.kind) {
     case "add": {
       const fix = corrections.get(change.id);
@@ -30,12 +32,21 @@ function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: R
     }
     case "set-mass":
       return { title: adds.get(change.target)?.material.name ?? "?", sub: t.setMass("", massText(Ratio.of(change.massUg))).replace(/^: /, "") };
-    case "remove":
-      return { title: adds.get(change.target)?.material.name ?? "?", sub: t.removeOf("").replace(/^: /, "") };
-    case "reweigh":
-      return { title: texts.menu.reweigh.replace("…", ""), sub: t.reweigh(formatGrams(Ratio.of(change.grossUg), 3)) };
+    case "remove": {
+      const pour = adds.get(change.target);
+      if (pour) return { title: pour.material.name, sub: t.removeOf("").replace(/^: /, "") };
+      // An undo of a step that is not a pour (2026-12-19): a reweighing, a note, a correction, an undo.
+      const step = steps?.get(change.target);
+      const what = step ? describe(step, adds, new Map(), steps).title : "?";
+      return { title: what, sub: t.undoOf("").replace(/^: /, "") };
+    }
+    case "reweigh": {
+      const fix = corrections.get(change.id)?.massUg;
+      const sub = fix !== undefined ? t.reweighCorrected(formatGrams(Ratio.of(fix), 3), formatGrams(Ratio.of(change.grossUg), 3)) : t.reweigh(formatGrams(Ratio.of(change.grossUg), 3));
+      return { title: texts.menu.reweigh.replace("…", ""), sub: struck ? t.struck(sub) : sub };
+    }
     case "note":
-      return { title: t.note, sub: `«${change.text}»` };
+      return { title: t.note, sub: struck ? t.struck(`«${change.text}»`) : `«${change.text}»` };
   }
 }
 
@@ -116,9 +127,12 @@ export function HistoryDock(props: {
   const items = useMemo<HistoryItem[]>(() => {
     const adds = new Map(history.filter((c): c is Add => c.kind === "add").map((c) => [c.id, c]));
     const corrections = correctionsOf(history);
-    return history.map((change) => {
-      const info = describe(change, adds, corrections);
+    const steps = new Map(history.map((c) => [c.id, c]));
+    // A correction changes its step, in place (2026-12-19): it is not a chip of its own.
+    return history.filter((c) => !isCorrection(c)).map((change) => {
+      const info = describe(change, adds, corrections, steps);
       const item: HistoryItem = { id: change.id, kind: change.kind, title: info.title, sub: info.sub, amount: amountOf(change, corrections) };
+      if (change.kind !== "add" && corrections.get(change.id)?.removed) item.struck = true;
       if (change.kind === "add") {
         const fix = corrections.get(change.id);
         if (fix?.removed) item.struck = true;
@@ -134,13 +148,15 @@ export function HistoryDock(props: {
     });
   }, [history, iconOf, orbOf, familyOf]);
 
+  // The dock counts the steps it shows; the bench, every change written (corrections included).
+  const shown = history.flatMap((c, i) => (isCorrection(c) ? [] : [i]));
   const data: HistoryData = {
     items,
-    frame: props.frame,
+    frame: props.frame === null ? null : shown.filter((i) => i < (props.frame as number)).length,
     selectedId: props.selectedId,
     playing: props.playing,
     onSelect: props.onSelect,
-    onFrame: props.onFrame,
+    onFrame: (k) => props.onFrame(k === null ? null : k === 0 ? 0 : (shown[k - 1] ?? history.length - 1) + 1),
     onTogglePlay: props.onTogglePlay,
     labels: LABELS,
   };
@@ -172,17 +188,25 @@ export function ChangeDetail(props: {
   current: ReadonlyMap<string, Line>;
   onEditMass: (line: Add) => void;
   onRemove: (line: Add) => void;
+  /** Takes a step away that is not a pour, or puts back one taken away: strikes it, or what struck it (2026-12-19). */
+  onStrike: (id: string) => void;
+  /** Corrects a reweighing where it was made: what it found was left, as it stands now. */
+  onEditReweigh: (id: string, index: number, leftUg: Ratio) => void;
   onFrame: (frame: number) => void;
   onClose: () => void;
 }) {
   const { change } = props;
   const adds = new Map(props.history.filter((c): c is Add => c.kind === "add").map((c) => [c.id, c]));
   const corrections = correctionsOf(props.history);
+  const steps = new Map(props.history.map((c) => [c.id, c]));
+  const struck = corrections.get(change.id)?.removed ?? false;
+  // What struck it, when nothing struck that in turn: «Put it back» strikes it (2026-12-19).
+  const striker = struck ? [...props.history].reverse().find((c) => c.kind === "remove" && c.target === change.id && !corrections.get(c.id)?.removed) : undefined;
   const line = change.kind === "add" ? props.current.get(change.id) : undefined;
   const fix = change.kind === "add" ? corrections.get(change.id) : undefined;
   // A weighing warning is about the mass it stands at now, as corrected (a 3048 g typo, once fixed, is not one).
   const warning = change.kind === "add" && !fix?.removed ? weighingWarning(fix?.massUg ?? change.massUg) : null;
-  const info = describe(change, adds, corrections);
+  const info = describe(change, adds, corrections, steps);
   return (
     <div className="change-detail">
       <p className="detail-title">
@@ -195,6 +219,7 @@ export function ChangeDetail(props: {
         </p>
       )}
       {change.kind === "add" && fix?.removed && <p className="small muted">{t.removed}</p>}
+      {change.kind !== "add" && struck && <p className="small muted">{t.stepRemoved}</p>}
       {warning && <p className={`small warn-${warning.kind}`}>{warning.text}</p>}
       <div className="detail-actions">
         {change.kind === "add" && line && (
@@ -206,6 +231,21 @@ export function ChangeDetail(props: {
               {t.remove}
             </button>
           </>
+        )}
+        {change.kind === "reweigh" && !struck && (
+          <button type="button" onClick={() => props.onEditReweigh(change.id, props.index, Ratio.of(corrections.get(change.id)?.massUg ?? change.grossUg - change.tareUg))}>
+            {t.editReweigh}
+          </button>
+        )}
+        {(change.kind === "reweigh" || change.kind === "note") && !struck && (
+          <button type="button" onClick={() => props.onStrike(change.id)}>
+            {t.remove}
+          </button>
+        )}
+        {striker && (
+          <button type="button" onClick={() => props.onStrike(striker.id)}>
+            {t.restore}
+          </button>
         )}
         <button type="button" onClick={() => props.onFrame(props.index + 1)}>
           {t.seeHere}

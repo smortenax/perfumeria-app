@@ -1,55 +1,51 @@
-import { correctionsOf, replay } from "../core/compose";
+import { correctionsOf } from "../core/compose";
 import type { Change, Formula } from "../core/model/formula";
 import type { NewEvent } from "../db/formulas";
 
 /**
- * Undo in the v3 (plan 8.2): a history is only added to, so undoing adds the opposite of the last
- * change. A pour is taken away; a new mass goes back to the one before; a line taken away is poured
- * again as it was. A reweighing and a note have no exact opposite: those are refused, and said so.
+ * Undo in the v3 (plan 8.2): a history is only added to, so undoing adds a step that strikes the last
+ * one (compose.ts, `struckOf`). The user, 2026-12-19: «el botón de echar para atrás puede echar para
+ * atrás cualquier paso». Any step goes back: a pour, a new mass, a line taken away, a reweighing, a
+ * «Remove weight», a note. Struck, it stays in the history and counts for nothing, where it was: the
+ * reweighings after a struck pour never weighed it, and a struck reweighing never scaled anything.
  *
- * A correction amends its pour where it was poured (compose.ts, `correctionsOf`), so a new mass goes
- * back to the mass the pour had before, as weighed. A line taken away is poured again at the end:
- * the same thing only while no reweighing came after it, which would have weighed it; with one, it
- * is refused («reweighed»).
+ * Undoing again goes one more step back: the strikes made by undoing are not steps themselves. Redoing
+ * strikes the strike (`redoOf`), and the step is back.
  */
-export type Undo = { readonly event: NewEvent } | { readonly refused: "empty" | "reweigh" | "note" | "missing" | "reweighed" };
+export type Undo = { readonly event: NewEvent; readonly target: string } | { readonly refused: "empty" };
+
+/**
+ * The steps that stand, in their order, the last one on top: what undoing goes back through. A «remove»
+ * of the step on top is an undo and takes it off; one of an older step is a step of its own (a line
+ * taken away); one of an undo puts its step back on top (a redo).
+ */
+export function stepsOf(history: readonly Change[]): string[] {
+  const stack: string[] = [];
+  const undone = new Map<string, string>();
+  for (const c of history) {
+    if (c.kind !== "remove") {
+      stack.push(c.id);
+      continue;
+    }
+    const at = stack.lastIndexOf(c.target);
+    if (at >= 0 && at === stack.length - 1) {
+      stack.pop();
+      undone.set(c.id, c.target);
+    } else if (at >= 0) stack.push(c.id);
+    else if (undone.has(c.target)) stack.push(undone.get(c.target) as string);
+  }
+  return stack;
+}
 
 export function undoOf(formula: Formula): Undo {
-  const n = formula.history.length;
-  const last = formula.history[n - 1];
-  if (!last) return { refused: "empty" };
-  switch (last.kind) {
-    case "add":
-      return { event: { kind: "remove", target: last.id } };
-    case "reweigh":
-      return { refused: "reweigh" };
-    case "note":
-      return { refused: "note" };
-    case "set-mass":
-    case "remove": {
-      const pour = formula.history.find((c): c is Extract<typeof c, { kind: "add" }> => c.kind === "add" && c.id === last.target);
-      if (!pour) return { refused: "missing" };
-      const before = correctionsOf(formula.history, n - 1).get(last.target);
-      if (before?.removed) return { refused: "missing" };
-      const massUg = before?.massUg ?? pour.massUg;
-      if (last.kind === "set-mass") return { event: { kind: "set_mass", target: last.target, massUg } };
-      const at = formula.history.indexOf(pour);
-      if (formula.history.slice(at + 1, n - 1).some((c) => c.kind === "reweigh")) return { refused: "reweighed" };
-      // The line as it stood, for what it was poured with.
-      if (!replay(formula, n - 1).some((line) => line.id === last.target)) return { refused: "missing" };
-      return {
-        event: {
-          kind: "add",
-          materialId: pour.material.key,
-          massUg,
-          fraction: pour.fraction,
-          diluentId: pour.diluent?.key ?? null,
-          ...(pour.secondDiluent ? { secondDiluent: { materialId: pour.secondDiluent.material.key, fraction: pour.secondDiluent.fraction } } : {}),
-          ...(pour.moreDiluents?.length ? { moreDiluents: pour.moreDiluents.map((d) => ({ materialId: d.material.key, fraction: d.fraction })) } : {}),
-        },
-      };
-    }
-  }
+  const steps = stepsOf(formula.history);
+  const top = steps[steps.length - 1];
+  return top === undefined ? { refused: "empty" } : { event: { kind: "remove", target: top }, target: top };
+}
+
+/** Redo: strikes the undo, and its step is back. */
+export function redoOf(undoId: string): NewEvent {
+  return { kind: "remove", target: undoId };
 }
 
 /**
@@ -62,4 +58,33 @@ export function poursAsTheyStand(history: readonly Change[], upTo: number): Extr
     .slice(0, upTo)
     .filter((c): c is Extract<Change, { kind: "add" }> => c.kind === "add" && !fixes.get(c.id)?.removed)
     .map((c) => ({ ...c, massUg: fixes.get(c.id)?.massUg ?? c.massUg }));
+}
+
+/** A correction: a new mass or a «remove». It changes its step; it is not a step of the history to see. */
+export const isCorrection = (c: Change): boolean => c.kind === "set-mass" || c.kind === "remove";
+
+/**
+ * The history as the bench shows it (the user, 2026-12-19: «la propia instancia de la pesada cambie, no
+ * que haya una instancia después que te lo edite»): each correction right after the step it changes, so
+ * any frame that shows the step shows it as corrected. Written, a history is still only added to; this
+ * only moves the corrections, which the engine reads by what they point at, never by where they are.
+ */
+export function inPlace(history: readonly Change[]): Change[] {
+  const ids = new Set(history.map((c) => c.id));
+  const under = new Map<string, Change[]>();
+  for (const c of history) if (isCorrection(c) && "target" in c && ids.has(c.target)) under.set(c.target, [...(under.get(c.target) ?? []), c]);
+  const out: Change[] = [];
+  const put = (c: Change) => {
+    out.push(c);
+    for (const fix of under.get(c.id) ?? []) put(fix);
+  };
+  for (const c of history) if (!isCorrection(c) || !("target" in c) || !ids.has(c.target)) put(c);
+  return out;
+}
+
+/** A frame never stops between a step and its corrections: it takes them with it. */
+export function snapFrame(history: readonly Change[], frame: number): number {
+  let f = frame;
+  while (f > 0 && f < history.length && isCorrection(history[f])) f++;
+  return f;
 }

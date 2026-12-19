@@ -25,7 +25,7 @@ import { continueInNewFormula } from "../db/continue";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
-import { BenchChoiceDialog, ContinueDialog, FormulaPickerDialog, ReweighDialog, RemoveWeightDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
+import { BenchChoiceDialog, ContinueDialog, EditReweighDialog, FormulaPickerDialog, ReweighDialog, RemoveWeightDialog, SaveAsDialog, type SaveAsChoice, UseFormulaDialog } from "./Dialogs";
 import { ConfirmDialog, PromptDialog } from "../ui/Dialog";
 import { dilutionText, weighSummary } from "./format";
 import { NARROW, useMediaQuery } from "./narrow";
@@ -51,7 +51,7 @@ import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
-import { poursAsTheyStand, undoOf } from "./undo";
+import { inPlace, poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
@@ -75,7 +75,7 @@ type Add = Extract<Change, { kind: "add" }>;
 type Dialog =
   | { kind: "mass"; line: Add }
   | { kind: "reweigh" }
-  | { kind: "removeWeight" } | { kind: "continue" }
+  | { kind: "removeWeight" } | { kind: "continue" } | { kind: "editReweigh"; id: string; beforeUg: Ratio; leftUg: Ratio }
   | { kind: "useFormula" }
   | { kind: "note" }
   | { kind: "formulaAsMaterial" }
@@ -199,7 +199,8 @@ export function Bench(props: BenchProps) {
 }
 
 function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly repository: ReturnType<typeof repositoryOfV3> }) {
-  const { formula, repository, local, formulaId } = props;
+  const { formula: asWritten, repository, local, formulaId } = props;
+  const formula = useMemo(() => ({ ...asWritten, history: inPlace(asWritten.history) }), [asWritten]);
   const owner = local.userId;
   const ifra = props.data.ifra;
   /** Exported as the v2's file: a copy outside the app (there is nothing to save). */
@@ -272,7 +273,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const [bottleFor, setBottleFor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [frame, setFrame] = useState<number | null>(null);
+  const [frame, setFrameAt] = useState<number | null>(null);
+  const setFrame = (f: number | null) => setFrameAt(f === null ? null : snapFrame(formula.history, f));
   const [pending, setPending] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   // Using the recipe writes down what you do not have on the shopping list, and says so with Undo (V3-79).
@@ -481,31 +483,22 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     change({ kind: "remove", id: newId(), target: line.id }, null, eventId);
     setRemoved({ eventId, text: texts.bench.removed(line.material.name, formula.header.name || texts.bench.untitled) });
   };
-  /** Undo adds the opposite event; what has none is said (undo.ts). */
+  /** Undo strikes the last step, whatever it is (undo.ts, 2026-12-19); undoing again, the one before. */
   const undo = () => {
-    const u = undoOf(formula);
-    if ("event" in u) {
-      setFrame(null);
-      write(async () => {
-        redoable.current.push(await addEvent(local.db, owner, formulaId, u.event));
-      });
-    } else setError(texts.bench.cannotUndo[u.refused]);
+    const u = undoOf(asWritten);
+    if (!("event" in u)) return setError(texts.bench.cannotUndo[u.refused]);
+    setFrame(null);
+    write(async () => void redoable.current.push(await addEvent(local.db, owner, formulaId, u.event)));
   };
-  /**
-   * Redo: a history is only added to, so redoing is undoing an undo. It is offered while the last
-   * change is an undo made in this session; after redoing, the undo before it is no longer the last
-   * change, so only the last undo can be redone. Any other change ends it.
-   */
+  /** Redo strikes the last undo, while it is the last change and was made in this session. Any other change ends it. */
   const redoable = useRef<string[]>([]);
-  const lastId = formula.history[formula.history.length - 1]?.id;
+  const lastId = asWritten.history[asWritten.history.length - 1]?.id;
   const canRedo = redoable.current.length > 0 && lastId === redoable.current[redoable.current.length - 1];
   const redo = () => {
     if (!canRedo) return;
-    const u = undoOf(formula);
-    if (!("event" in u)) return setError(texts.bench.cannotUndo[u.refused]);
+    const undoId = redoable.current.pop() as string;
     setFrame(null);
-    redoable.current = [];
-    write(() => addEvent(local.db, owner, formulaId, u.event));
+    write(() => addEvent(local.db, owner, formulaId, redoOf(undoId)));
   };
 
   const exportJson = () => downloadText(fileNameFor(formula.header.name), formulaToJson(formula), "json");
@@ -664,8 +657,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
-
-
 
   const selectedIndex = formula.history.findIndex((c) => c.id === selectedId);
   const selected = selectedIndex >= 0 ? formula.history[selectedIndex] : null;
@@ -921,7 +912,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         <Toast
           docked
           message={removed && removed.eventId === lastId ? removed.text : null}
-          onUndo={undo}
+          onUndo={() => removed && change({ kind: "remove", id: newId(), target: removed.eventId })}
           onClose={() => setRemoved(null)}
         />
       </HistoryDock>
@@ -934,6 +925,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           current={view.current}
           onEditMass={(line) => setDialog({ kind: "mass", line })}
           onRemove={removeLine}
+          onStrike={(id) => change({ kind: "remove", id: newId(), target: id })}
+          onEditReweigh={(id, index, leftUg) => setDialog({ kind: "editReweigh", id, beforeUg: compose(formula, index).totalUg, leftUg })}
           onFrame={setFrame}
           onClose={() => setSelectedId(null)}
         />
@@ -994,6 +987,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       {dialog?.kind === "removeWeight" && view.composition && (
         <RemoveWeightDialog totalUg={view.composition.totalUg} onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })} onClose={() => setDialog(null)} />
       )}
+      {dialog?.kind === "editReweigh" && <EditReweighDialog beforeUg={dialog.beforeUg} leftUg={dialog.leftUg} onDone={(massUg) => change({ kind: "set-mass", id: newId(), target: dialog.id, massUg })} onClose={() => setDialog(null)} />}
       {dialog?.kind === "reweigh" && (
         <ReweighDialog tareUg={tare} totalUg={view.composition?.totalUg ?? null} help={texts.dialogs.reweighHelp} onDone={({ grossUg, tareUg }) => change({ kind: "reweigh", id: newId(), grossUg, tareUg })} onClose={() => setDialog(null)} />
       )}

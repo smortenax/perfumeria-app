@@ -107,7 +107,11 @@ describe("a history, read back as the engine's formula (7.2)", () => {
     await expect(add({ kind: "add", materialId: LINALOOL, massUg: MG, fraction: pct("120"), diluentId: DPG })).rejects.toThrow();
     await expect(add({ kind: "add", materialId: THEIRS, massUg: MG, fraction: Ratio.ONE, diluentId: null })).rejects.toThrow();
     await expect(add({ kind: "set_mass", target: pourInG, massUg: MG })).rejects.toThrow();
-    await expect(add({ kind: "remove", target: note })).rejects.toThrow();
+    // A remove strikes any step of its formula (2026-12-19: «echar para atrás cualquier paso»); a new
+    // mass, only a pour or a reweighing; neither one, a step of another formula.
+    await expect(add({ kind: "set_mass", target: note, massUg: MG })).rejects.toThrow();
+    await expect(add({ kind: "remove", target: pourInG })).rejects.toThrow();
+    await expect(add({ kind: "remove", target: note })).resolves.toBeTruthy();
     await expect(add({ kind: "reweigh", grossUg: MG, tareUg: MG })).rejects.toThrow();
     await expect(add({ kind: "note", text: " " })).rejects.toThrow();
     await expect(addEvent(db, SOMEONE, f, { kind: "note", text: "ajena" })).rejects.toThrow();

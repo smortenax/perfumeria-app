@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import { parseMass, UG_PER_G } from "../core/arith/units";
 import type { Composition, Line } from "../core/compose";
-import { formatGrams, formatPercent } from "../core/display";
+import { formatDecimal, formatGrams, formatPercent } from "../core/display";
 import { readReweigh, type Reweigh, type ReweighMode } from "./reweigh";
 import { maxUseWarning, recipe } from "../lib/recipe";
 import { texts } from "../i18n/bench";
@@ -439,6 +439,73 @@ export function RemoveWeightDialog(props: { totalUg: Ratio; onDone: (r: Reweigh)
         <MassInput base="mg" inputRef={input} value={value} onChange={(v) => (setValue(v), setError(null))} />
       </label>
       {left !== null && <p className="help num">{t.after(formatGrams(props.totalUg, 3), formatGrams(Ratio.of(left), 3))}</p>}
+    </Modal>
+  );
+}
+
+/** A mass in mg as it is typed back into a box: up to the µg, without trailing zeros. */
+const mgText = (ug: Ratio) => formatDecimal(ug.div(Ratio.of(1_000n)), 3).replace(/\.?0+$/, "");
+
+/**
+ * Correcting a reweighing or a «Remove weight» where it was made (2026-12-19). The user: «igual que
+ * cuando pongo un material … luego puedo editar cuánta cantidad he puesto … Lo mismo para cuando le doy
+ * al botón de remove weight y lo mismo para cuando haces reweight». What came out or what was left,
+ * either one: the other follows from what was in the bottle just before. It gives back what was left.
+ */
+export function EditReweighDialog(props: { beforeUg: Ratio; leftUg: Ratio; onDone: (leftUg: bigint) => void; onClose: () => void }) {
+  const e = texts.editReweigh;
+  const [out, setOut] = useState(() => mgText(props.beforeUg.sub(props.leftUg)));
+  const [left, setLeft] = useState(() => mgText(props.leftUg));
+  const [error, setError] = useState<string | null>(null);
+  const read = (text: string): bigint | null => {
+    try {
+      return text.trim() === "" ? null : parseMass(text, "mg");
+    } catch {
+      return null;
+    }
+  };
+  const leftUg = read(left);
+  const fits = leftUg !== null && leftUg > 0n && Ratio.of(leftUg).lt(props.beforeUg);
+  return (
+    <Modal
+      title={e.title}
+      error={error}
+      onCancel={props.onClose}
+      onAccept={() => {
+        if (!fits) return setError(e.invalid);
+        props.onDone(leftUg as bigint);
+        props.onClose();
+      }}
+    >
+      <p className="help">{e.intro}</p>
+      <p className="help num">{e.before(formatGrams(props.beforeUg, 3))}</p>
+      <label className="field">
+        <span>{e.out}</span>
+        <MassInput
+          base="mg"
+          value={out}
+          onChange={(v) => {
+            setOut(v);
+            setError(null);
+            const o = read(v);
+            if (o !== null) setLeft(mgText(props.beforeUg.sub(Ratio.of(o))));
+          }}
+        />
+      </label>
+      <label className="field">
+        <span>{e.left}</span>
+        <MassInput
+          base="mg"
+          value={left}
+          onChange={(v) => {
+            setLeft(v);
+            setError(null);
+            const l = read(v);
+            if (l !== null) setOut(mgText(props.beforeUg.sub(Ratio.of(l))));
+          }}
+        />
+      </label>
+      {fits && <p className="help num">{e.after(formatGrams(props.beforeUg, 3), formatGrams(Ratio.of(leftUg as bigint), 3))}</p>}
     </Modal>
   );
 }
