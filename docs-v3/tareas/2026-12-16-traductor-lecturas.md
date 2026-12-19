@@ -1,8 +1,7 @@
 # El traductor de lecturas: de SHRPA a las tablas de la app
 
-*T-9100 (S-RPA), 2026-12-16. Planteamiento: **borrador**, todo lo que no cita al usuario es propuesta de la
-sesión. Depende de T-9099 (la hoja maestra portada a `SHRPA/sources/readings/`): el diseño se escribe ya y se
-cierra con las tablas reales delante (§9).*
+*T-9100 (S-RPA), 2026-12-16. Planteamiento. Todo lo que no cita al usuario es propuesta de la
+sesión. Cerrado el 2026-12-19 con las tablas reales de SHRPA delante (§9).*
 
 ## 1. Lo que pidió el usuario
 
@@ -194,17 +193,59 @@ material_reading_terms id, reading_id, owner_id, position, term_original, term, 
   SHRPA, son otra forma a propósito; generar las dos de un solo modelo no ahorra nada. Se reconsidera si una
   tercera herramienta tuviera que leer las mismas tablas.
 
-## 9. Qué falta para cerrarlo (tras T-9099)
+## 9. Lo que dicen las tablas reales de SHRPA (2026-12-19, `SHRPA@e98998c`)
 
-1. Con `sources/readings/` en `main` de SHRPA: contar los `stage` distintos por fuente y escribir la tabla de
-   momentos; contar las palabras que no están en la tabla de términos.
-2. Revisar con el usuario las 61 filas de `term-map-revisar.csv` y las nuevas.
-3. Migración (opción elegida) + `sync-config.yaml` (lo despliega el usuario en PowerSync).
-4. `migracion-v3/lecturas/traducir.ts`: lee SHRPA en un commit fijo (como `data_version`), escribe la tanda y
-   su informe (sin traducir, candidatos saltados, cambios frente a la tanda anterior). Pruebas con el ejemplo
-   del sándalo de Premiere Peau y la `RD-` de prueba de SHRPA.
-5. La ficha del material: por fuente, sus palabras por tramo, con un conmutador «como lo dice la fuente /
-   como lo dice la app». Diseño visual aparte (Designboard).
+T-9099 dejó en `sources/readings/` las 28 fuentes de la hoja maestra, con 42.815 afirmaciones (contadas en sus
+`claims.csv`), y hay 5 informes `CMP-` en `data/compositions/`. Lo que cambia en el diseño:
+
+**Momentos.** Ninguna de las 42.815 afirmaciones trae `stage` ni `stage_hours_stated`, y ninguna usa el campo
+`evolution`. La única fuente con momentos que se había visto, Premiere Peau, no está portada: su extracción
+(T-9098) está bloqueada a la espera de decidir cómo usarla, porque prohíbe copiar sus fichas (T-9104). Por
+eso:
+
+- La tabla de momentos nace **vacía**, con la regla de §4 (un tramo por momento) y una fila comodín para tus
+  tiras (`user-strip,*,…,stated`). Se rellena con la primera fuente que traiga momentos.
+- Las columnas `tramo*` de `material_readings` existen desde la primera migración, pero hoy quedarían vacías.
+- El campo `tier` (salida, corazón, fondo, de la app, el laboratorio y Perfumiarz) **no es un momento**: es el
+  lugar en la pirámide. No pasa a tramos y sigue en `materials.tier`.
+
+**Palabras.** El campo `odor_descriptor` trae 5.705 filas de 10 fuentes. Con `term-map-propuesta.csv`, 190
+filas (28 palabras) no tienen traducción. Son estas: tenacious (64), rosy (47), white floral (14), iris orris
+(10), skin-like (10), dried fruit (10), tarry (5), ambery (4), powerful (4), dry woody (3), wood (2), y 17 más
+con una fila cada una (cassis, tropical fruity, black pepper, oud agarwood, radiant, lemony, warm spicy,
+grass, pepper, caraway, woody-amber, warm amber, transparent, green pepper, wood-amber, cedar wood,
+mignonette). Casi todas son de PerfuMate (165 filas) y de las casas.
+
+- Las casas (Givaudan, Symrise, dsm-firmenich, Kao, Bedoukian) no tienen filas propias en la tabla de términos.
+  *Propuesta:* una palabra de una fuente sin filas propias toma el descriptor que esa misma palabra tiene en
+  otra fuente, si todas coinciden (`source = *` en la tabla). Las cuentas de arriba ya están hechas así.
+- *Propuesta:* `tenacious`, `powerful`, `radiant` y `transparent` hablan de cuánto huele, no de a qué:
+  `(no vota)`, como *sweet* o *fresh*. Las demás se proponen en la tanda, una a una, para que las apruebes.
+
+**Composiciones.** Los 5 informes (geranio absoluto ×2, geranio búlgaro, osmanto, tabaco) dan
+`fraction_basis` con tres valores (`chromatogram-area`, `mass`, `declared`): son los valores de la columna
+`basis` decidida. La autoridad `batch` de SHRPA es `lot` en la app. Muchos constituyentes vienen sin CAS:
+entran por nombre (`component_name`), como ya admite la tabla.
+
+**Tus tiras.** `data/readings/` (`RD-`) aún no existe. La fuente `strips` trae tus ejes (`user_axis`), tu estado
+(`user_status`) y tus fichas de cata (`tasting_sheet`), sin momentos. Esos ya tienen sitio en la app
+(`lab_axes` y `lab_evaluations`, de tu cuenta) y no pasan por las tablas nuevas. Las `RD-`, cuando existan,
+sí (§7).
+
+**Cómo llega a la app.** Igual que la exportación de SHRPA (su ficha de la app, «Data: who owns what»): añade y
+actualiza, nunca borra; ids UUID v5; la carga siempre la haces tú (S-26). Las tablas nuevas no son columnas de
+SHRPA (`scripts/app-sync/columns.json`): las escribe el traductor de la app, como pide S-39.
+
+## 9 bis. Lo que queda para construirlo
+
+1. Migración: las tres tablas y `material_components.basis`, en las tres copias del esquema (regla R8), y
+   `sync-config.yaml` (lo despliegas tú en PowerSync).
+2. `migracion-v3/lecturas/traducir.ts`: lee SHRPA en un commit fijo (como `data_version`) y escribe la tanda y
+   su informe (sin traducir, candidatos saltados, cambios frente a la tanda anterior). Pruebas con los 5 `CMP-`
+   y con una afirmación de prueba con momento.
+3. La tabla de términos: las 28 palabras de arriba y la regla `source = *`, para que las apruebes en la tanda.
+4. La ficha del material: por fuente, sus palabras (y por tramo cuando haya momentos), con un conmutador
+   «como lo dice la fuente / como lo dice la app». Diseño visual aparte (Designboard).
 
 ## 10. Decisiones (todas tomadas el 2026-12-17)
 
