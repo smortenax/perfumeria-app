@@ -59,3 +59,32 @@ export function poursAsTheyStand(history: readonly Change[], upTo: number): Extr
     .filter((c): c is Extract<Change, { kind: "add" }> => c.kind === "add" && !fixes.get(c.id)?.removed)
     .map((c) => ({ ...c, massUg: fixes.get(c.id)?.massUg ?? c.massUg }));
 }
+
+/** A correction: a new mass or a «remove». It changes its step; it is not a step of the history to see. */
+export const isCorrection = (c: Change): boolean => c.kind === "set-mass" || c.kind === "remove";
+
+/**
+ * The history as the bench shows it (the user, 2026-12-19: «la propia instancia de la pesada cambie, no
+ * que haya una instancia después que te lo edite»): each correction right after the step it changes, so
+ * any frame that shows the step shows it as corrected. Written, a history is still only added to; this
+ * only moves the corrections, which the engine reads by what they point at, never by where they are.
+ */
+export function inPlace(history: readonly Change[]): Change[] {
+  const ids = new Set(history.map((c) => c.id));
+  const under = new Map<string, Change[]>();
+  for (const c of history) if (isCorrection(c) && "target" in c && ids.has(c.target)) under.set(c.target, [...(under.get(c.target) ?? []), c]);
+  const out: Change[] = [];
+  const put = (c: Change) => {
+    out.push(c);
+    for (const fix of under.get(c.id) ?? []) put(fix);
+  };
+  for (const c of history) if (!isCorrection(c) || !("target" in c) || !ids.has(c.target)) put(c);
+  return out;
+}
+
+/** A frame never stops between a step and its corrections: it takes them with it. */
+export function snapFrame(history: readonly Change[], frame: number): number {
+  let f = frame;
+  while (f > 0 && f < history.length && isCorrection(history[f])) f++;
+  return f;
+}
