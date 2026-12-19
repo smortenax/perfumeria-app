@@ -1,4 +1,5 @@
-import { and, eq, inArray, or } from "drizzle-orm";
+import { and, asc, eq, inArray, or } from "drizzle-orm";
+import { struckOf } from "../core/compose";
 import type { Catalog } from "./catalog";
 import * as local from "./local/schema";
 import type { LocalDb } from "./materials";
@@ -33,10 +34,8 @@ export async function formulasUsing(db: LocalDb, catalog: Pick<Catalog, "materia
       ),
     );
   if (pours.length === 0) return [];
-  const removed = await db
-    .select({ target: e.target })
-    .from(e)
-    .where(and(eq(e.ownerId, ownerId), eq(e.kind, "remove"), inArray(e.target, pours.map((p) => p.id))));
-  const gone = new Set(removed.map((r) => r.target));
+  // Every remove of yours, in its order: a remove of a remove puts its step back (2026-12-19).
+  const removes = await db.select({ id: e.id, kind: e.kind, target: e.target }).from(e).where(and(eq(e.ownerId, ownerId), eq(e.kind, "remove"))).orderBy(asc(e.id));
+  const gone = struckOf(removes.map((r) => ({ id: r.id, kind: r.kind ?? "", target: r.target })));
   return [...new Set(pours.filter((p) => !gone.has(p.id)).map((p) => p.formulaId ?? ""))].filter((f) => f);
 }

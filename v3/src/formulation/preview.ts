@@ -1,3 +1,4 @@
+import { struckOf } from "../core/compose";
 import type { FormulaRecord } from "../db/formulas";
 
 /**
@@ -24,7 +25,8 @@ export interface Preview {
 const later = (a: string | null, b: string | null) => (a === null ? b : b === null ? a : a > b ? a : b);
 
 export function previewsOf(formulas: readonly FormulaRecord[], events: readonly EventRow[]): Map<string, Preview> {
-  const removed = new Set(events.filter((e) => e.kind === "remove" && e.target).map((e) => e.target));
+  // Struck in their order (UUID v7): a remove of a remove puts its step back (2026-12-19).
+  const removed = struckOf([...events].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map((e) => ({ id: e.id, kind: e.kind ?? "", target: e.target })));
   const materials = new Map<string, Set<string>>();
   const last = new Map<string, string | null>();
   for (const e of events) {

@@ -414,6 +414,13 @@
       "when": 1796925640090,
       "tag": "20261210180040_plans_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797651360223,
+      "tag": "20261219040000_undo_any_step",
+      "breakpoints": true
     }
   ]
 }

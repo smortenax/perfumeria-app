@@ -45,11 +45,7 @@ export const texts = {
     print: "Print or save as PDF",
     cannotUndo: {
       empty: "Nothing to undo.",
-      reweigh: "A reweighing cannot be undone: what evaporated does not come back. Correct it with a note or a mass.",
-      note: "A note cannot be undone: it stays in the history.",
-      missing: "The line to go back to cannot be found.",
-      reweighed: "A reweighing came after that line, and weighed the bottle without it: pour it again with the add bar if it is still there.",
-    } as Record<"empty" | "reweigh" | "note" | "missing" | "reweighed", string>,
+    } as Record<"empty", string>,
   },
 
   /** The bench's four big figures (audit F-15 L2, V3-93). */
@@ -669,6 +665,15 @@ export const texts = {
     remove: "Remove",
     /** A pour taken away: it stays where it was poured, and counts for nothing (2026-12-14). */
     removed: "Taken away: it stays here, struck through, and is not counted. The reweighings after it are worked out without it.",
+    /** A reweighing, a «Remove weight» or a note taken away (2026-12-19). */
+    stepRemoved: "Taken away: it stays here, struck through, and changes nothing. What came after is worked out without it.",
+    /** Puts back a step that was taken away, by taking away the step that struck it. */
+    restore: "Put it back",
+    editReweigh: "Correct…",
+    /** A reweighing whose result was corrected: what it now says was left, and what was first typed. */
+    reweighCorrected: (left: string, first: string) => `Left: ${left} (corrected; first ${first})`,
+    /** A step that strikes another one that is not a pour: an undo, or a line taken away. */
+    undoOf: (what: string) => `${what}: taken away`,
     /** The pour of a chip taken away, as its tooltip says it. */
     struck: (poured: string) => `Taken away · ${poured}`,
     /** A pour whose mass was changed: as it stands now, and what was first typed. */
@@ -715,6 +720,17 @@ export const texts = {
     after: (before: string, after: string) => `${before} → ${after} in the bottle`,
     tooMuch: "That is all there is, or more: write less than what is in the bottle",
     invalid: "Write how much you took out: more than zero",
+  },
+
+  /** Correcting a reweighing or a «Remove weight» where it was made (2026-12-19). */
+  editReweigh: {
+    title: "Correct this reweighing",
+    intro: "Write what really came out, or what was really left. It is corrected where it was made: what came after is worked out again.",
+    out: "Taken out",
+    left: "Left",
+    before: (g: string) => `In the bottle just before: ${g}`,
+    after: (before: string, after: string) => `${before} → ${after} in the bottle`,
+    invalid: "Write a mass above zero, and less than what was in the bottle just before",
   },
 
   dialogs: {
