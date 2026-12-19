@@ -2561,3 +2561,22 @@ y ahora no hace falta gastar recursos en hacer».
   aceptada por el usuario con «me parece bien así».
 - Plan: `tareas/2026-12-18-banco-botonera.md`. Sin implementar.
 
+
+## V3-137 · Deshacer cualquier paso del banco; corregir retiradas y repesados (2026-12-19)
+
+El usuario, 2026-12-19, tras quitar 178 mg con «Remove weight» en vez de 18: «el botón de deshacer no lo deshace … habría
+que arreglar para que el botón de deshacer de verdad funcionase … también sería una opción que se pudiera editar lo de
+reweight … Lo mismo para cuando le doy al botón de remove weight y lo mismo para cuando haces reweight … Sobre todo que el
+botón de echar para atrás puede echar para atrás cualquier paso». Y: «si hay potencial de que luego se estropee la app …
+prefiero que se pare».
+
+- **Un «remove» tacha cualquier paso anterior de la fórmula** (una adición, un repesado o un «Remove weight», una nota, una
+  corrección u otro «remove»): se queda en el historial, tachado, y no cuenta, en su sitio. Tachar un «remove» devuelve lo
+  que había quitado. Un repesado tachado no escaló nada; lo de después queda como se pesó.
+- **Deshacer tacha el último paso**, sea cual sea; otra vez, el anterior. Rehacer tacha el deshacer. Ya no hay pasos que «no
+  se pueden deshacer». (Propuesta de la sesión: quitar la línea recién añadida cuenta como deshacerla.)
+- **Un repesado o un «Remove weight» se corrige donde se hizo** («Correct…» en su paso del historial): lo que salió o lo que
+  quedó; se guarda como un `set_mass` que apunta al repesado (lo que quedó). Lo de después se recalcula.
+- En el historial, un paso tachado ofrece «Put it back».
+- Base de datos: sin columnas nuevas; una migración deja que `target` apunte a cualquier paso de la misma fórmula (un
+  `set_mass`, solo a una adición o un repesado).

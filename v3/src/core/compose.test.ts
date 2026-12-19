@@ -250,6 +250,42 @@ describe("a correction amends its pour, where it was poured (the user, 2026-12-1
   });
 });
 
+describe("any step can be struck or corrected, where it was made (the user, 2026-12-19)", () => {
+  // «He quitado 178 o algo así … el reweight que eran 18 miligramos»: a «Remove weight» of 178 mg typed
+  // instead of 18, and work after it. Before, a reweighing could be neither undone nor corrected: undo
+  // refused it and a «remove» or a new mass only pointed at a pour.
+  const removeWeight = (leftUg: bigint): Change => ({ kind: "reweigh", id: "w", grossUg: leftUg, tareUg: 0n });
+  const before = [add(A, 300n * MG), add(B, 300n * MG)];
+  const after = add(C, 18n * MG);
+  const parts = (f: Formula) => compose(f).parts.map((p) => [p.material.key, p.massUg.toString()]);
+
+  it("a «Remove weight» corrected to what really came out is as if that had been typed", () => {
+    const f = formula(...before, removeWeight(422n * MG), after, { kind: "set-mass", id: "s", target: "w", massUg: 582n * MG });
+    expect(parts(f)).toEqual(parts(formula(...before, removeWeight(582n * MG), after)));
+    expect(compose(f).totalUg.eq(Ratio.of(600n * MG))).toBe(true);
+  });
+
+  it("a reweighing struck through never scaled anything; what came after stays as it was poured", () => {
+    const f = formula(...before, removeWeight(422n * MG), after, { kind: "remove", id: "x", target: "w" });
+    expect(parts(f)).toEqual(parts(formula(...before, after)));
+  });
+
+  it("striking the strike puts the step back", () => {
+    const f = formula(...before, removeWeight(422n * MG), { kind: "remove", id: "x", target: "w" }, { kind: "remove", id: "y", target: "x" });
+    expect(parts(f)).toEqual(parts(formula(...before, removeWeight(422n * MG))));
+  });
+
+  it("a struck correction gives back the mass before it", () => {
+    const p = add(A, 300n * MG);
+    const f = formula(p, { kind: "set-mass", id: "s1", target: p.id, massUg: 200n * MG }, { kind: "set-mass", id: "s2", target: p.id, massUg: 100n * MG }, { kind: "remove", id: "x", target: "s2" });
+    expect(compose(f).totalUg.eq(Ratio.of(200n * MG))).toBe(true);
+  });
+
+  it("a new mass points only at a pour or a reweighing", () => {
+    expect(() => compose(formula(add(A, G), { kind: "note", id: "n", text: "x" }, { kind: "set-mass", id: "s", target: "n", massUg: G }))).toThrow(/does not exist/);
+  });
+});
+
 describe("compose: a tincture is mostly its alcohol (V3-129)", () => {
   // The user, 2026-12-15: «aunque haya 100 miligramos de tintura de ambreta, de esos 100 miligramos a lo
   // mejor la materia aromática son 30 miligramos o 20 miligramos». Before, a tincture poured as it came
