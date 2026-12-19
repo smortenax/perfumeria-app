@@ -51,7 +51,7 @@ import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
-import { poursAsTheyStand, redoOf, undoOf } from "./undo";
+import { inPlace, poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
@@ -199,7 +199,8 @@ export function Bench(props: BenchProps) {
 }
 
 function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly repository: ReturnType<typeof repositoryOfV3> }) {
-  const { formula, repository, local, formulaId } = props;
+  const { formula: asWritten, repository, local, formulaId } = props;
+  const formula = useMemo(() => ({ ...asWritten, history: inPlace(asWritten.history) }), [asWritten]);
   const owner = local.userId;
   const ifra = props.data.ifra;
   /** Exported as the v2's file: a copy outside the app (there is nothing to save). */
@@ -272,7 +273,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const [bottleFor, setBottleFor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [frame, setFrame] = useState<number | null>(null);
+  const [frame, setFrameAt] = useState<number | null>(null);
+  const setFrame = (f: number | null) => setFrameAt(f === null ? null : snapFrame(formula.history, f));
   const [pending, setPending] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   // Using the recipe writes down what you do not have on the shopping list, and says so with Undo (V3-79).
@@ -482,14 +484,14 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   };
   /** Undo strikes the last step, whatever it is (undo.ts, 2026-12-19); undoing again, the one before. */
   const undo = () => {
-    const u = undoOf(formula);
+    const u = undoOf(asWritten);
     if (!("event" in u)) return setError(texts.bench.cannotUndo[u.refused]);
     setFrame(null);
     write(async () => void redoable.current.push(await addEvent(local.db, owner, formulaId, u.event)));
   };
   /** Redo strikes the last undo, while it is the last change and was made in this session. Any other change ends it. */
   const redoable = useRef<string[]>([]);
-  const lastId = formula.history[formula.history.length - 1]?.id;
+  const lastId = asWritten.history[asWritten.history.length - 1]?.id;
   const canRedo = redoable.current.length > 0 && lastId === redoable.current[redoable.current.length - 1];
   const redo = () => {
     if (!canRedo) return;
@@ -654,8 +656,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
-
-
 
   const selectedIndex = formula.history.findIndex((c) => c.id === selectedId);
   const selected = selectedIndex >= 0 ? formula.history[selectedIndex] : null;

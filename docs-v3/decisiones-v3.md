@@ -2580,3 +2580,9 @@ prefiero que se pare».
 - En el historial, un paso tachado ofrece «Put it back».
 - Base de datos: sin columnas nuevas; una migración deja que `target` apunte a cualquier paso de la misma fórmula (un
   `set_mass`, solo a una adición o un repesado).
+- **La corrección cambia el propio paso, no se añade otro en el historial** (el usuario, 2026-12-19, tras verlo publicado:
+  «lo que tiene que pasar es que … la propia instancia de la pesada cambie, no que haya una instancia después que te lo
+  edite»). El historial ya no muestra las correcciones ni los «remove» como fichas propias: cada uno va justo detrás de su
+  paso, y cualquier momento del historial que enseñe ese paso lo enseña corregido. Lo tachado sigue tachado en su sitio
+  (V3-128). Por debajo, la base sigue solo añadiendo (plan 8.2): así se sincroniza sin conflictos entre dispositivos y
+  queda constancia de lo que se escribió (propuesta de la sesión).

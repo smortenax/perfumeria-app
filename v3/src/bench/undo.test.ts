@@ -3,7 +3,7 @@ import { Ratio } from "../core/arith/ratio";
 import { compose } from "../core/compose";
 import type { Change, Formula } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import { poursAsTheyStand, stepsOf, undoOf } from "./undo";
+import { inPlace, poursAsTheyStand, snapFrame, stepsOf, undoOf } from "./undo";
 
 /** Plan v3, step 8.2: undoing adds the opposite event, and composing it gives back what was before. */
 
@@ -89,5 +89,26 @@ describe("the pours as they stand (2026-12-14)", () => {
     expect(poursAsTheyStand(history, 4).map((c) => [c.id, c.massUg])).toEqual([["a2", 39_000n]]);
     // Before the corrections were made, the pours as they were.
     expect(poursAsTheyStand(history, 2).map((c) => [c.id, c.massUg])).toEqual([["a1", 1000n], ["a2", 39_000_000n]]);
+  });
+});
+
+describe("a correction changes its step in place (the user, 2026-12-19)", () => {
+  // «la propia instancia de la pesada cambie, no que haya una instancia después que te lo edite».
+  const ADD2: Change = { kind: "add", id: "a2", material: lin, massUg: 3000n, fraction: Ratio.ONE, diluent: null };
+  const w: Change = { kind: "reweigh", id: "w", grossUg: 1_002_000n, tareUg: 1_000_000n };
+  const history: Change[] = [pour, w, ADD2, { kind: "set-mass", id: "s", target: "w", massUg: 900n }, { kind: "remove", id: "r", target: "a1" }, { kind: "remove", id: "rr", target: "r" }];
+
+  it("each correction goes right after its step, and the formula comes out the same", () => {
+    expect(inPlace(history).map((c) => c.id)).toEqual(["a1", "r", "rr", "w", "s", "a2"]);
+    expect(parts(formula(...inPlace(history)))).toEqual(parts(formula(...history)));
+  });
+
+  it("a frame takes the corrections of its last step with it", () => {
+    const shown = inPlace(history);
+    expect(snapFrame(shown, 1)).toBe(3);
+    expect(snapFrame(shown, 4)).toBe(5);
+    expect(snapFrame(shown, 0)).toBe(0);
+    // Up to the reweighing, it is already the corrected one: 900 µg left of the pour.
+    expect(compose(formula(...shown), snapFrame(shown, 4)).totalUg.eq(Ratio.of(900n))).toBe(true);
   });
 });
