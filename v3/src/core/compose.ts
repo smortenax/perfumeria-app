@@ -59,31 +59,58 @@ export function aromaticOf(part: Part, at: "typical" | "low" | "high" = "typical
  * everything against the wrong total.
  */
 export interface Correction {
-  /** The mass it is now taken to have been poured with, when a «set-mass» changed it. */
+  /**
+   * The mass it is now taken to have been poured with, when a «set-mass» changed it. Of a reweighing
+   * (2026-12-19), what it found was left: gross less tare, as corrected.
+   */
   readonly massUg?: bigint;
   /** Taken away: it stays in the history, struck through, and counts for nothing. */
   readonly removed: boolean;
 }
 
+/** What a step needs to be told apart from the others: its id, its kind and what it points at. */
+export interface StepRef {
+  readonly id: string;
+  readonly kind: string;
+  readonly target?: string | null;
+}
+
+/**
+ * The steps struck through by a «remove» (2026-12-19). The user: «el botón de echar para atrás puede
+ * echar para atrás cualquier paso». A «remove» strikes any earlier step: a pour, a reweighing (or a
+ * «Remove weight»), a note, a correction or another «remove», which then counts for nothing and gives
+ * back what it took. A step always points back, so reading from the end says which removes stand.
+ */
+export function struckOf(changes: readonly StepRef[], upTo = changes.length): Set<string> {
+  const struck = new Set<string>();
+  for (let i = Math.min(upTo, changes.length) - 1; i >= 0; i--) {
+    const c = changes[i];
+    if (c.kind === "remove" && c.target && !struck.has(c.id)) struck.add(c.target);
+  }
+  return struck;
+}
+
 export function correctionsOf(changes: readonly Change[], upTo = changes.length, strict = false): Map<string, Correction> {
   const history = changes.slice(0, upTo);
-  const poured = new Set(history.filter((c) => c.kind === "add").map((c) => c.id));
+  const kinds = new Map(history.map((c) => [c.id, c.kind]));
+  const struck = struckOf(history);
   const out = new Map<string, Correction>();
+  for (const id of struck) if (kinds.get(id) !== undefined) out.set(id, { removed: true });
   for (const change of history) {
     if (change.kind !== "set-mass" && change.kind !== "remove") continue;
-    if (!poured.has(change.target)) {
+    const target = kinds.get(change.target);
+    const fits = change.kind === "remove" ? target !== undefined : target === "add" || target === "reweigh";
+    if (!fits) {
       // The bench and the history draw what they can; only replaying (strict) says the history is broken.
       if (!strict) continue;
-      throw new Error(`Change ${change.id} points at a line that does not exist: ${change.target}`);
+      throw new Error(`Change ${change.id} points at a step that does not exist: ${change.target}`);
     }
-    if (change.kind === "set-mass" && change.massUg <= 0n && !strict) continue;
-    const before = out.get(change.target) ?? { removed: false };
-    if (change.kind === "set-mass") {
-      if (change.massUg <= 0n) throw new RangeError(`Change ${change.id}: a mass must be greater than zero`);
-      out.set(change.target, { ...before, massUg: change.massUg });
-    } else {
-      out.set(change.target, { ...before, removed: true });
+    if (change.kind === "remove" || struck.has(change.id)) continue;
+    if (change.massUg <= 0n) {
+      if (!strict) continue;
+      throw new RangeError(`Change ${change.id}: a mass must be greater than zero`);
     }
+    out.set(change.target, { ...(out.get(change.target) ?? { removed: false }), massUg: change.massUg });
   }
   return out;
 }
@@ -118,9 +145,12 @@ export function replay(formula: Formula, upTo = formula.history.length): Line[] 
         // Already applied to their pour, above.
         break;
       case "reweigh": {
+        // Struck through (2026-12-19): it was never weighed.
+        const correction = corrections.get(change.id);
+        if (correction?.removed) break;
         // The tare it was weighed with, not today's: a variation in a new vial keeps
-        // the reweighings of the old one right (§3.2).
-        const remaining = Ratio.of(change.grossUg - change.tareUg);
+        // the reweighings of the old one right (§3.2). Corrected, what it is now said was left.
+        const remaining = Ratio.of(correction?.massUg ?? change.grossUg - change.tareUg);
         if (remaining.sign() <= 0) {
           throw new RangeError(`Change ${change.id}: the gross weight is not above the tare`);
         }

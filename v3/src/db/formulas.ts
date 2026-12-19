@@ -304,7 +304,7 @@ export async function addEvent(db: LocalDb, ownerId: string, formulaId: string, 
     case "set_mass":
     case "remove": {
       const [target] = await db.select().from(local.formulaEvents).where(eq(local.formulaEvents.id, event.target));
-      if (!target || target.formulaId !== formulaId || target.kind !== "add") throw new Error("a change points at a pour of the same formula");
+      if (!target || target.formulaId !== formulaId || (event.kind === "set_mass" && target.kind !== "add" && target.kind !== "reweigh")) throw new Error("a change points at a step of the same formula");
       if (event.kind === "set_mass" && event.massUg <= 0n) throw new RangeError("a mass is above 0");
       Object.assign(row, { target: event.target, ...(event.kind === "set_mass" ? { massUg: event.massUg.toString() } : {}) });
       break;

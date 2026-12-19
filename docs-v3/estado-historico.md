@@ -149,3 +149,5 @@
 
 - En desarrollo, PowerSync va por `/powersync` (proxy de Vite): el navegador integrado no deja a un SharedWorker pedir a otro origen. La API REST de Supabase da los `numeric` como número JSON (redondea): las cifras exactas se leen de PowerSync.
 - Mensajes de commit corregidos en el siguiente: 1424463 (30 s, no media hora), cf43779 (176 pruebas, no 179), 01c172f (el estado entró en el commit siguiente), 5bd5120 (10 estándares con prohibición y techos, no 3; en add5908). Además, `docs-v3/` aún cita `docs/a-futuro.md` y el laboratorio; el plan 8.2 aún dice «`seq` siguiente» (manda el UUID v7 de 7.2).
+
+**Diluciones (2026-12-03, PR #125, #129 y #130, en `main`):** primero el material y luego el frasco, con el más cercano propuesto. «Puro» es el material como lo tienes: la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
