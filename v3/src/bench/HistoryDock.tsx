@@ -7,6 +7,7 @@ import type { MaterialFamily } from "../lib/catalog/catalog";
 import { texts } from "../i18n/bench";
 import { familyText } from "../ui/family";
 import { initials, massText, pouredText, pureText, weighingWarning } from "./format";
+import { isCorrection } from "./undo";
 import saved from "../../designboard.composition.json";
 import config from "../../designboard.config";
 import { ComposedScreen, makeLibrary, pickArtboard, setTokenNaming, starterComposition, useComposition } from "../designboard/runtime";
@@ -127,7 +128,8 @@ export function HistoryDock(props: {
     const adds = new Map(history.filter((c): c is Add => c.kind === "add").map((c) => [c.id, c]));
     const corrections = correctionsOf(history);
     const steps = new Map(history.map((c) => [c.id, c]));
-    return history.map((change) => {
+    // A correction changes its step, in place (2026-12-19): it is not a chip of its own.
+    return history.filter((c) => !isCorrection(c)).map((change) => {
       const info = describe(change, adds, corrections, steps);
       const item: HistoryItem = { id: change.id, kind: change.kind, title: info.title, sub: info.sub, amount: amountOf(change, corrections) };
       if (change.kind !== "add" && corrections.get(change.id)?.removed) item.struck = true;
@@ -146,13 +148,15 @@ export function HistoryDock(props: {
     });
   }, [history, iconOf, orbOf, familyOf]);
 
+  // The dock counts the steps it shows; the bench, every change written (corrections included).
+  const shown = history.flatMap((c, i) => (isCorrection(c) ? [] : [i]));
   const data: HistoryData = {
     items,
-    frame: props.frame,
+    frame: props.frame === null ? null : shown.filter((i) => i < (props.frame as number)).length,
     selectedId: props.selectedId,
     playing: props.playing,
     onSelect: props.onSelect,
-    onFrame: props.onFrame,
+    onFrame: (k) => props.onFrame(k === null ? null : k === 0 ? 0 : (shown[k - 1] ?? history.length - 1) + 1),
     onTogglePlay: props.onTogglePlay,
     labels: LABELS,
   };
