@@ -80,10 +80,20 @@ describe("dilution label content", () => {
     expect(noHouse.footer).toBe("Perfumiarz · 4-oxoisophorone");
     expect(dilutionLabel(() => ({ ...oxo, house: "Firmenich (dsm-firmenich), code 974656" }), "oxo", bottle({ madeOn: null })).footer).toBe("Firmenich · 4-oxoisophorone");
   });
+  it("prints the maker and the shop without their notes", () => {
+    const of = (m: Partial<LabelMaterial>) => dilutionLabel(() => ({ name: "Limón", abbreviation: null, cas: null, ...m }), "l", bottle({ madeOn: null })).footer;
+    expect(of({ supplier: "Olfatorium (kit de iniciación)" })).toBe("Olfatorium");
+    expect(of({ house: "Symrise\nSymrise" })).toBe("Symrise");
+    expect(of({ house: "—", supplier: "PCW" })).toBe("PCW");
+  });
   it("splits a name into what identifies it and what describes it", () => {
     const parts = (name: string, supplier: string | null = null) => nameParts({ name, abbreviation: null, cas: null, supplier });
     expect(parts("Petitgrain bigarade, aceite esencial, Perfumiarz", "Perfumiarz")).toEqual({ title: "Petitgrain bigarade", details: ["aceite esencial"] });
-    expect(parts("Lavandula hybrida (flower, lavandin extra), essential oil")).toEqual({ title: "Lavandula hybrida", details: ["flower, lavandin extra", "essential oil"] });
+    expect(parts("Lavandula hybrida (flower, lavandin extra), essential oil")).toEqual({ title: "Lavandula hybrida", details: ["essential oil", "flower, lavandin extra"] });
+    expect(parts("Clary sage essential oil, Perfumiarz", "Perfumiarz")).toEqual({ title: "Clary sage", details: ["essential oil"] });
+    expect(parts("Cedarwood Virginia oil, rectified")).toEqual({ title: "Cedarwood Virginia", details: ["oil", "rectified"] });
+    expect(parts("Absoluto de Tabaco")).toEqual({ title: "Tabaco", details: ["absoluto"] });
+    expect(parts("Meta Cresol 10% (DPG)")).toEqual({ title: "Meta Cresol", details: [] });
     expect(parts("(R)-(+)-pulegone")).toEqual({ title: "(R)-(+)-pulegone", details: [] });
     expect(parts("Terranol")).toEqual({ title: "Terranol", details: [] });
   });
@@ -122,12 +132,27 @@ describe("where a label's text goes (V3-140)", () => {
   it("splits a long name in two lines when that makes it bigger", () => {
     expect(by(place("Dimethyl hydroquinone extra · 1 % in Ethanol", "2026-12-21 · Sigma"), WEIGHTS.name).length).toBe(2);
   });
+  it("puts the % beside a name that leaves a blank, and not under one that fills its line (V3-141)", () => {
+    const right = (big: string) => by(place(big, "2026-12-21 · Firmenich"), WEIGHTS.strength).map((x) => [x.text, x.align]);
+    expect(right("Cedarwood Virginia · 10 % in Ethanol")).toEqual([["10 %", "right"], ["in Ethanol", "right"]]);
+    expect(right("Cade · 10 % in DPG")).toEqual([["10 %", "right"], ["in DPG", "right"]]);
+    expect(right("Tabanon · 10 % in Ethanol")).toEqual([["10 % in Ethanol", "left"]]);
+  });
+  it("breaks a name after a long prefix, never after «de»", () => {
+    const lines = (big: string) => by(place(big, "2026-12-21 · Symrise"), WEIGHTS.name).map((x) => x.text);
+    expect(lines("Gamma-valerolactona · Pure")).toEqual(["Gamma-", "valerolactona"]);
+    expect(lines("Acetato de bencilo · Pure")).toEqual(["Acetato", "de bencilo"]);
+  });
+  it("keeps the kind of product whole and cuts the maker for it", () => {
+    const small = by(place("Olíbano · 10 % in Ethanol", "2026-12-21 · Harrison Joseph · aceite, enebro"), WEIGHTS.small).map((x) => x.text);
+    expect(small[1]).toMatch(/^Harr.*… · aceite$/);
+  });
   it("never spills or overlaps, on any tape; the name and the day are never cut for the technical name", () => {
     const names = ["PADMA", "Oxophorone", "Dimethyl hydroquinone", "Aldehído alfa-hexil cinámico", "Methyl beta-naphthyl ketone"];
     for (const tape of TAPES) for (const name of names) for (const strength of ["Pure", "0.1 % in Ethanol + IPM"]) {
       const width = printDots(tape);
       const { texts } = place(`${name} · ${strength}`, "2026-12-21 · Sigma Aldrich · phenylacetaldehyde dimethyl acetal", tape.id);
-      expect(texts.filter((x) => x.weight === WEIGHTS.name).map((x) => x.text).join(" ")).toBe(name);
+      expect(texts.filter((x) => x.weight === WEIGHTS.name).map((x) => x.text).join(" ").replace("- ", "-")).toBe(name);
       expect(texts.some((x) => x.text === "2026-12-21")).toBe(true);
       const boxes = texts.map((x) => {
         const m = measure(x.text, x.size, x.weight);
