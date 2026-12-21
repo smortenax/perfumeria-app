@@ -29,6 +29,18 @@ export interface LabelContent {
   readonly date: string;
 }
 
+/** What kind of product it is («essential oil», «absoluto»), which goes with the small print, not in the big name (V3-141). */
+const KIND = "essential oil|oil|EO|absolute|resinoid|aceite esencial|aceite|absoluto|resinoide|esencia|tincture|tintura";
+const KIND_LAST = new RegExp(`^(.*?\\S)\\s+(${KIND})$`, "i");
+const KIND_FIRST = new RegExp(`^(${KIND})\\s+(?:de|of)\\s+(\\S.*)$`, "i");
+const KIND_DETAIL = new RegExp(`^(?:${KIND}|extracto|extract|co2 extract)(?:[\\s,]|$)`, "i");
+/** The diluent of the bottle it came in («Meta Cresol 10% (DPG)»): it is not this bottle's, so it is not printed. */
+const FACTORY_DILUENT = /^(?:DPG|IPM|TEC|DEP|PG|BB|ethanol|etanol)$/i;
+/** «Essential Oil» as «essential oil»; «EO» stays. */
+const lower = (kind: string): string => (kind === kind.toUpperCase() ? kind : kind.toLowerCase());
+/** Whether a detail of a name says what kind of product it is («aceite esencial de corteza», «tintura comercial»). */
+export const isKind = (detail: string): boolean => KIND_DETAIL.test(detail);
+
 /** A material's name in parts: what identifies it, and what only describes it («4-oxoisophorone», «aceite esencial»). */
 export interface NameParts {
   readonly title: string;
@@ -39,7 +51,8 @@ export interface NameParts {
  * Splits a material's name for its label (V3-140; the user, 2026-12-21: «el nombre que lo identifica lo más grande
  * posible»). «Oxophorone (4-oxoisophorone), Perfumiarz» is «Oxophorone» and «4-oxoisophorone»: the shop goes, and so
  * does the strength it came at (the user, 2026-12-01: «no es Cinamalva al 50% al 10% de PG, es Cinamalva al 10% de
- * PG»). Brackets that belong to a chemical name, «(R)-(+)-pulegone», stay. The name in the data does not change.
+ * PG»). The kind of product goes first among the details (the user, 2026-12-21: «si es aceite esencial y todas estas
+ * cosas … se pone abajo»). Brackets that belong to a chemical name, «(R)-(+)-pulegone», stay. The name in the data does not change.
  */
 export function nameParts(m: LabelMaterial): NameParts {
   let name = m.name.trim();
@@ -55,11 +68,21 @@ export function nameParts(m: LabelMaterial): NameParts {
     details.push(title.slice(comma + 2).trim());
     title = title.slice(0, comma);
   }
+  const last = KIND_LAST.exec(title.trim());
+  const first = last ? null : KIND_FIRST.exec(title.trim());
+  if (last) {
+    title = last[1];
+    details.unshift(lower(last[2]));
+  } else if (first) {
+    title = first[2][0].toUpperCase() + first[2].slice(1);
+    details.unshift(lower(first[1]));
+  }
+  const shown = details.filter((x) => !FACTORY_DILUENT.test(x)).sort((a, b) => Number(isKind(b)) - Number(isKind(a)));
   const bare = title
     .replace(/\s*\d+(?:[.,]\d+)?\s*%(?:\s+(?:in\s+)?[A-Za-z]{2,4}\b)?/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
-  return { title: bare || title.trim() || name, details };
+  return { title: bare || title.trim() || name, details: shown };
 }
 
 /** The materials' details by title, to tell apart two that would carry the same name. */
@@ -75,8 +98,11 @@ export function sameNames(materials: Iterable<LabelMaterial>): SameNames {
   return map;
 }
 
-/** Who makes it, without its notes («Firmenich (dsm-firmenich), code 974656» → «Firmenich»); if unknown, the shop. */
-const makerOf = (m: LabelMaterial): string => (m.house?.split(/\s+\(|,/)[0].trim() || m.supplier?.trim()) ?? "";
+/** A maker or shop without its notes («Olfatorium (kit de iniciación)», «Firmenich (dsm-firmenich), code 974656»), on one line. */
+const plainName = (x: string | null | undefined): string => x?.trim().split(/\s+\(|,|\s+[—·]\s+|\s*\n/)[0].replace(/^[—-]$/, "").trim() ?? "";
+
+/** Who makes it; if unknown, the shop. */
+const makerOf = (m: LabelMaterial): string => plainName(m.house) || plainName(m.supplier);
 
 /**
  * The label of one bottle of yours (V3-140): its material's name alone, its strength and diluents, and small, the day it
@@ -96,7 +122,7 @@ export function dilutionLabel(materialOf: (id: string) => LabelMaterial | undefi
     code: labelCode("dilution", d.id),
     title: apart ? `${title} ${apart}` : title,
     strength: pure ? "Pure" : diluents ? `${pct} in ${diluents}` : pct,
-    footer: [d.madeOn, material ? makerOf(material) : null, details.filter((x) => x !== apart).join(", ")].filter((x): x is string => !!x).join(" · "),
+    footer: [d.madeOn, material ? makerOf(material) : null, details.filter((x) => x !== apart && x !== makerOf(material!)).join(", ")].filter((x): x is string => !!x).join(" · "),
     date: d.madeOn ?? "",
   };
 }

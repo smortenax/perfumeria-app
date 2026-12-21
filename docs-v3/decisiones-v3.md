@@ -2670,3 +2670,23 @@ Perfumiarz»); todo iba en una línea y la letra bajaba hasta caber (1,5 mm).
   tenían, colocado con estas reglas.
 
 El reparto está en `labels/layout.ts` (`placeLabel`) y el nombre se parte en `labels/content.ts` (`nameParts`).
+
+## V3-141 · En la etiqueta, el porcentaje aprovecha el hueco de la derecha (pedida por el usuario el 2026-12-21)
+
+El usuario, al ver las etiquetas de V3-140: «no puede dejar espacios en blanco como los deja … Si no caben las letras, se tiene que
+poner el porcentaje ahí a la derecha»; «lo del fabricante y el nombre técnico ya y la fecha todo abajo, eso no cambia»; «si es
+aceite esencial y todas estas cosas … se pone abajo»; «si no cabe el nombre entero del fabricante, pues no es tan importante»;
+«el core, que es lo más importante, que es el porcentaje y el nombre, que estén bastante legibles»; «identifica los errores y
+reescribe el sistema de manera que se cubran estos errores».
+
+- **Porcentaje a la derecha** cuando debajo dejaría un hueco: con el nombre en dos líneas, «10 %» junto a la primera e «in Ethanol»
+  junto a la segunda (o todo junto a una segunda línea corta); con un nombre corto («Cade»), uno encima del otro. Si el
+  nombre llena su línea («Tabanon»), va debajo como antes, y crece hasta el 85 % del nombre si hay altura (era el 65 %).
+- **Si la primera línea es corta** («Dimethyl»), el porcentaje crece hasta un poco más que el nombre (115 %). El usuario, al ver la
+  simulación: «el 2% realmente tiene más espacio … yo creo que lo pondría así, un poquito más grande. El resto yo creo que está bien».
+- **La categoría** (aceite esencial, absoluto, resinoide, tintura…) sale del nombre grande y va abajo, entera; antes se corta el
+  fabricante con «…». Dos materiales tuyos con el mismo nombre conservan en grande lo que los distingue, como en V3-140.
+- **Corregido con la simulación** de 373 materiales y 318 frascos (tandas y exportación de SHRPA): el fabricante y la tienda van sin
+  notas («Olfatorium», no «Olfatorium (kit de iniciación)»); una palabra larga se parte tras su prefijo («Gamma-|valerolactona»);
+  ninguna línea acaba en «de»; no se imprime el diluyente del frasco de fábrica («Meta Cresol 10% (DPG)»).
+- **Propuesta de la sesión:** los umbrales (cuándo va a la derecha, tamaños mínimos), en `labels/layout.ts`.
