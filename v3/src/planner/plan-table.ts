@@ -1,5 +1,6 @@
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog, CatalogMaterial } from "../db/catalog";
+import { isOffered } from "../db/material-search";
 import { fold, normalize, search, type SearchIndex } from "../db/search";
 import { defaultStart } from "../db/starting";
 import { gramsToUg, mgToUg } from "../format/mass";
@@ -193,7 +194,7 @@ interface Matched {
 
 export function withVariant<M extends Matched>(match: M, variant: string | null, catalog: Catalog, index: SearchIndex, ownerId: string): M {
   if (!variant || match.status === "invalid") return match;
-  const own = (m: CatalogMaterial) => !m.solvent && m.kind !== "frozen" && (m.ownerId === null || m.ownerId === ownerId);
+  const own = (m: CatalogMaterial) => !m.solvent && isOffered(m) && (m.ownerId === null || m.ownerId === ownerId);
   // Your versions of what was found are candidates too: the variant is what tells them apart.
   const ids = new Set(match.candidates.map((m) => m.id));
   const pool = [...match.candidates, ...[...catalog.materials.values()].filter((m) => own(m) && m.basedOnId !== null && ids.has(m.basedOnId) && !ids.has(m.id))];

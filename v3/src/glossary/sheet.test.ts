@@ -278,3 +278,13 @@ describe("the source under each figure of the head (V3-81)", () => {
     expect(figureSources(material("y4", { ownerId: ME, basedOnId: "r", impact: 6, impactSource: "my bench" }), rated).strength).toBe("my bench");
   });
 });
+
+describe("the glossary leaves out what you archived, unless you ask for it (2026-12-21)", () => {
+  const keep = (archived: boolean) => keepOf({ ...NO_FILTERS, archived }, new Set(), () => "ceiling");
+  const live = { id: "a", kind: "molecule", ownerId: "me", status: null } as unknown as CatalogMaterial;
+  const gone = { id: "b", kind: "molecule", ownerId: "me", status: "archived" } as unknown as CatalogMaterial;
+  it("a repeated material you archived is not listed; «Archived» lists only those", () => {
+    expect([live, gone].filter(keep(false)).map((m) => m.id)).toEqual(["a"]);
+    expect([live, gone].filter(keep(true)).map((m) => m.id)).toEqual(["b"]);
+  });
+});

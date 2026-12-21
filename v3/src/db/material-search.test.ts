@@ -80,6 +80,24 @@ describe("the search of the dilutions is the add bar's", () => {
   });
 });
 
+describe("a material you archived is not offered (2026-12-21)", () => {
+  // The user: «hay algunos que los tengo de alta 2 veces … del te lo tengo 3 veces, y hay uno que tiene la regulación de
+  // IFRA y otros no». Batch 84 archived the repeats; the searches still showed them, and one could pick the copy without IFRA.
+  const benzyl = material("bs", "Benzyl salicylate", { cas: "118-58-1" });
+  const mine = material("my-bs", "Benzyl salicylate", { ownerId: ME, basedOnId: "bs" });
+  const oldOne = material("old-bs", "Benzyl salicylate", { ownerId: ME, status: "archived", cas: "118-58-1" });
+  const oldVersion = material("old-hed", "Hedione", { ownerId: ME, basedOnId: "hed", status: "archived" });
+  const c = catalogOf([benzyl, mine, oldOne, hedione, oldVersion], [], ["bs"]);
+
+  it("once in «My library» and in every picker: yours, not the archived copy", () => {
+    expect(pickOptionsOf(c, inMyBench(c)).map((o) => o.id)).toEqual(["my-bs"]);
+    expect(pickOptionsOf(c, () => true).map((o) => o.id).sort()).toEqual(["hed", "my-bs"]);
+  });
+  it("an archived version does not hide its common material", () => {
+    expect(pickOptionsOf(c, () => true).some((o) => o.id === "hed")).toBe(true);
+  });
+});
+
 describe("what you archived is not offered again (2026-12-21: «que no salgan duplicados»)", () => {
   it("your second Hedione, archived, leaves the list; the other stays", () => {
     const twice = material("my-hed-2", "Hedione", { ownerId: ME, basedOnId: "hed", supplier: "Perfumiarz (muestra)", status: "archived" });

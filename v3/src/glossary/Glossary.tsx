@@ -128,12 +128,8 @@ export function Glossary({
   const byFacet = traitFilters.facets && traitFilters.families.length ? materials.filter((m) => !traitFilters.families.includes(traits(m).family as Family)).length : 0;
   // «Nothing yet» and «no matches» are two states (audit F-08): only the second offers to clear.
   const searching =
-    query.trim() !== "" || filters.kind !== null || filters.ifra !== null || filters.haveOnly || !!filters.runningLow || traitFilters !== NO_TRAIT_FILTERS;
-  const clear = () => {
-    setQuery("");
-    set({ kind: null, ifra: null, haveOnly: false, runningLow: false });
-    setTraitFilters(NO_TRAIT_FILTERS);
-  };
+    query.trim() !== "" || filters.kind !== null || filters.ifra !== null || filters.haveOnly || !!filters.runningLow || !!filters.archived || traitFilters !== NO_TRAIT_FILTERS;
+  const clear = () => (setQuery(""), set({ kind: null, ifra: null, haveOnly: false, runningLow: false, archived: false }), setTraitFilters(NO_TRAIT_FILTERS));
   const markShown = (have: boolean) =>
     void mark(materials.map((m) => m.id), have).then(
       (n) => setMessage(t.marked(n)),
@@ -147,7 +143,7 @@ export function Glossary({
     (filters.haveOnly ? 1 : 0) +
     (filters.kind ? 1 : 0) +
     (filters.ifra ? 1 : 0) +
-    (filters.runningLow ? 1 : 0);
+    (filters.runningLow ? 1 : 0) + (filters.archived ? 1 : 0);
   return (
     <section className={`glossary${moreOpen ? " more-open" : ""}${filtersOpen ? " filters-open" : ""}`}>
       <div className="title-bar">
@@ -238,14 +234,15 @@ export function Glossary({
             haveOnly={filters.haveOnly}
             onHaveOnly={(haveOnly) => set({ haveOnly })}
             byFacet={byFacet}
-            moreOn={(filters.kind ? 1 : 0) + (filters.ifra ? 1 : 0) + (filters.runningLow ? 1 : 0)}
+            moreOn={(filters.kind ? 1 : 0) + (filters.ifra ? 1 : 0) + (filters.runningLow ? 1 : 0) + (filters.archived ? 1 : 0)}
             moreChips={[
               ...(filters.kind ? [{ label: texts.kinds[filters.kind], onRemove: () => set({ kind: null }) }] : []),
               ...(filters.ifra ? [{ label: texts.ifraState[filters.ifra], onRemove: () => set({ ifra: null }) }] : []),
               ...(filters.runningLow ? [{ label: t.runningLow, onRemove: () => set({ runningLow: false }) }] : []),
+              ...(filters.archived ? [{ label: texts.sheet.statuses.archived, onRemove: () => set({ archived: false }) }] : []),
             ]}
             onClearAll={() => {
-              set({ kind: null, ifra: null, haveOnly: false, runningLow: false });
+              set({ kind: null, ifra: null, haveOnly: false, runningLow: false, archived: false });
               setTraitFilters(NO_TRAIT_FILTERS);
             }}
             more={
@@ -266,6 +263,7 @@ export function Glossary({
                   <Pill pressed={!!filters.runningLow} onPress={() => set({ runningLow: !filters.runningLow })}>
                     {t.runningLow}
                   </Pill>
+                  <Pill pressed={!!filters.archived} onPress={() => set({ archived: !filters.archived })}>{texts.sheet.statuses.archived}</Pill>
                 </span>
               </>
             }
