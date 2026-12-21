@@ -37,6 +37,12 @@ export function searchFieldsOf(catalog: Catalog, m: CatalogMaterial): SearchFiel
   };
 }
 
+/**
+ * A material you archived (batch 84, «cortar duplicados»): it stays for the formulas that use it, and is not offered
+ * again in a search (the user, 2026-12-21: «hay algunos que los tengo de alta 2 veces … que no salgan duplicados»).
+ */
+export const isArchived = (m: Pick<CatalogMaterial, "status"> | undefined): boolean => m?.status === "archived";
+
 /** A row of a MaterialPicker: the material's id, its name, what tells it from another of the same name, and its search fields. */
 export interface PickOption extends SearchEntry {
   readonly id: string;
@@ -53,7 +59,7 @@ export function pickOptionsOf(catalog: Catalog, keep: (m: CatalogMaterial) => bo
   const options: PickOption[] = [];
   const shadowed = shadowedByYours(catalog);
   for (const m of catalog.materials.values()) {
-    if (m.kind === "frozen" || shadowed.has(m.id) || !keep(m)) continue;
+    if (m.kind === "frozen" || isArchived(m) || shadowed.has(m.id) || !keep(m)) continue;
     const f = searchFieldsOf(catalog, m);
     const detail = m.ownerId !== null ? (m.supplier ?? m.product ?? undefined) : texts.picker.common;
     options.push({

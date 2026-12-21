@@ -79,3 +79,11 @@ describe("the search of the dilutions is the add bar's", () => {
     expect(ids("hedion")).toEqual(["my-hed"]);
   });
 });
+
+describe("what you archived is not offered again (2026-12-21: «que no salgan duplicados»)", () => {
+  it("your second Hedione, archived, leaves the list; the other stays", () => {
+    const twice = material("my-hed-2", "Hedione", { ownerId: ME, basedOnId: "hed", supplier: "Perfumiarz (muestra)", status: "archived" });
+    const c = catalogOf([hedione, myHedione, twice]);
+    expect(pickOptionsOf(c, inMyBench(c)).map((o) => o.id)).toEqual(["my-hed"]);
+  });
+});
