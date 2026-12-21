@@ -2649,3 +2649,24 @@ ambreta) sin decir que solo una parte es materia aromática, y el material no gu
 fábrica, así que al volver a importarlo contaba entera. Ahora cada material lleva `aromaticShare` (V3-129) y `asHad`
 (V3-112) cuando los tiene, y la línea de la composición de una tintura, `aromaticUg` (13 mg en ese caso). El formato sigue
 siendo el mismo: los campos son opcionales y un archivo anterior se lee igual.
+
+## V3-140 · En la etiqueta, el nombre lo más grande posible (pedida por el usuario el 2026-12-21; la maqueta, aprobada por él ese día)
+
+El usuario: «básicamente tiene que tener el nombre que lo identifica lo más grande posible … el nombre lo más grande, lo otro a
+la mitad»; «ese tamaño es perfecto para que abajo ponga el fabricante y el nombre técnico, abajo, en la esquina derecha, y
+luego a la izquierda ponga el día que se haga la dilución»; «revampear en la creación de etiquetas para que todas se creen con
+estas reglas». Sobre la maqueta: «Sí, exacto, así como en la propuesta es correcto».
+
+**Por qué fallaba:** el nombre de tus versiones lleva el nombre técnico y la tienda («Oxophorone (4-oxoisophorone),
+Perfumiarz»); todo iba en una línea y la letra bajaba hasta caber (1,5 mm).
+
+- **Nombre:** solo el que identifica («Oxophorone»), al mayor tamaño que quepa, en una línea o en dos.
+- **Dilución:** debajo, a la mitad del nombre; hasta el 65 % si un nombre ancho deja altura libre.
+- **Abajo, en pequeño (1,75 mm):** el día a la izquierda; el fabricante (si no se sabe, la tienda) y el nombre técnico a la derecha. Si
+  no cabe, se corta el nombre técnico.
+- **Propuesta de la sesión:** dos materiales tuyos con el mismo nombre conservan en grande lo que los distingue («Olíbano Omán»).
+- **Ya no se imprimen** el CAS ni el peso lleno y la tara (cambia lo del 2026-11-25): los pesos quedan en la nota del frasco.
+- Vale para los frascos, las pruebas de fórmula y la página de prueba. Los lotes ya guardados se imprimen con el texto que
+  tenían, colocado con estas reglas.
+
+El reparto está en `labels/layout.ts` (`placeLabel`) y el nombre se parte en `labels/content.ts` (`nameParts`).

@@ -40,7 +40,7 @@ describe("a batch's print text, kept apart (2026-11-24)", () => {
   });
   it("is the label page's text: «big | small», one a line", () => {
     expect(jobText(job("a"))).toBe("Wool · 10 % in Ethanol | CAS 91079-01-5 · 2026-11-24");
-    expect(linesOf({ code: "", title: "Wool", strength: "10 % in Ethanol", footer: "2026-11-24", cas: "", date: "" })).toEqual({ big: "Wool · 10 % in Ethanol", small: "2026-11-24" });
+    expect(linesOf({ code: "", title: "Wool", strength: "10 % in Ethanol", footer: "2026-11-24", date: "" })).toEqual({ big: "Wool · 10 % in Ethanol", small: "2026-11-24" });
   });
 });
 

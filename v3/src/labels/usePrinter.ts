@@ -3,7 +3,7 @@ import type { PrinterAdapter } from "@thermal-label/marklife-web";
 import { texts } from "../i18n/en";
 import { readStored, writeStored } from "../storage";
 import { tapeOf, type Tape } from "./media";
-import { drawTwoLines, pixelsOf } from "./render";
+import { drawText, pixelsOf } from "./render";
 import type { PrintLine } from "./jobs";
 import { alignTape, connectP15, printRun } from "./printer";
 
@@ -59,7 +59,7 @@ export function usePrinter() {
       setBusy(true);
       setLeft([]);
       stop.current = false;
-      const end = await printRun(to, list.map((x) => () => pixelsOf(drawTwoLines(x.big, x.small, tape).canvas)), tape, flip, {
+      const end = await printRun(to, list.map((x) => () => pixelsOf(drawText(x.big, x.small, tape).canvas)), tape, flip, {
         onLabel: (i) => setStatus(t.printing(i + 1, list.length)),
         stopped: () => stop.current,
       });

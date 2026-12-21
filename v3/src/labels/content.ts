@@ -10,74 +10,95 @@ export interface LabelMaterial {
   readonly name: string;
   readonly abbreviation: string | null;
   readonly cas: string | null;
+  /** The shop it came from, which your versions carry at the end of their name («Oxophorone, Perfumiarz»). */
+  readonly supplier?: string | null;
+  /** Who makes it. */
+  readonly house?: string | null;
 }
 
-/** One label, before it is drawn: its QR code and its three lines (V3-110). */
+/** One label, before it is drawn: its QR code and what it says (V3-110, V3-140). */
 export interface LabelContent {
   readonly code: string;
-  /** The material, by the name you call it («Bergamot», not «Bergamot (FCF)»). */
+  /** Only the name that identifies the material («Oxophorone»), to be read from afar. */
   readonly title: string;
   /** «10 % in DPG», «2 % in Ethanol + DPG», «Pure». */
   readonly strength: string;
-  /**
-   * «2026-11-25 · Full 23.456 g · Tare 12.345 g» when the bottle was weighed full, so it can be
-   * reweighed; otherwise «CAS 8007-75-8 · 2026-11-18». What is unknown is left out, never guessed.
-   */
+  /** «2026-12-21 · Sigma Aldrich · 4-oxoisophorone»: the day, the maker, the technical name. What is unknown is left out, never guessed. */
   readonly footer: string;
-  /** Apart: «8007-75-8» and «2026-11-18», or «» when unknown. */
-  readonly cas: string;
+  /** The day it was made, or «» when unknown. */
   readonly date: string;
 }
 
-/** A bottle weighed full on the bench: the whole bottle and its empty glass, in micrograms. */
-export interface BottleWeights {
-  readonly fullUg: bigint;
-  readonly tareUg: bigint | null;
+/** A material's name in parts: what identifies it, and what only describes it («4-oxoisophorone», «aceite esencial»). */
+export interface NameParts {
+  readonly title: string;
+  readonly details: readonly string[];
 }
 
 /**
- * The label of one bottle of yours (the lab inbox, 2026-11-25: «cada dilución pesada sale con su
- * etiqueta (`MATERIAL · % · disolvente · fecha`, peso lleno y tara)»): material, its strength and
- * diluents big; the day and, when known, the full weight and the tare small, to reweigh it later.
- * Without weights, the small line keeps the CAS.
+ * Splits a material's name for its label (V3-140; the user, 2026-12-21: «el nombre que lo identifica lo más grande
+ * posible»). «Oxophorone (4-oxoisophorone), Perfumiarz» is «Oxophorone» and «4-oxoisophorone»: the shop goes, and so
+ * does the strength it came at (the user, 2026-12-01: «no es Cinamalva al 50% al 10% de PG, es Cinamalva al 10% de
+ * PG»). Brackets that belong to a chemical name, «(R)-(+)-pulegone», stay. The name in the data does not change.
  */
-export function dilutionLabel(
-  materialOf: (id: string) => LabelMaterial | undefined,
-  materialId: string,
-  d: Dilution,
-  weights?: BottleWeights | null,
-): LabelContent {
+export function nameParts(m: LabelMaterial): NameParts {
+  let name = m.name.trim();
+  const shop = m.supplier?.trim();
+  if (shop && name.toLowerCase().endsWith(`, ${shop.toLowerCase()}`)) name = name.slice(0, -shop.length - 2).trim();
+  const details: string[] = [];
+  let title = name.replace(/\s+\(([^()]*)\)(?=[\s,]|$)/g, (_, inside: string) => {
+    if (inside.trim()) details.push(inside.trim());
+    return "";
+  });
+  const comma = title.indexOf(", ");
+  if (comma > 0) {
+    details.push(title.slice(comma + 2).trim());
+    title = title.slice(0, comma);
+  }
+  const bare = title
+    .replace(/\s*\d+(?:[.,]\d+)?\s*%(?:\s+(?:in\s+)?[A-Za-z]{2,4}\b)?/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return { title: bare || title.trim() || name, details };
+}
+
+/** The materials' details by title, to tell apart two that would carry the same name. */
+export type SameNames = ReadonlyMap<string, readonly (readonly string[])[]>;
+
+export function sameNames(materials: Iterable<LabelMaterial>): SameNames {
+  const map = new Map<string, (readonly string[])[]>();
+  for (const m of materials) {
+    const { title, details } = nameParts(m);
+    const key = title.toLowerCase();
+    map.set(key, [...(map.get(key) ?? []), details]);
+  }
+  return map;
+}
+
+/** Who makes it, without its notes («Firmenich (dsm-firmenich), code 974656» → «Firmenich»); if unknown, the shop. */
+const makerOf = (m: LabelMaterial): string => (m.house?.split(/\s+\(|,/)[0].trim() || m.supplier?.trim()) ?? "";
+
+/**
+ * The label of one bottle of yours (V3-140): its material's name alone, its strength and diluents, and small, the day it
+ * was made, the maker and the technical name. Two of your materials with one name («Olíbano (Omán)», «Olíbano
+ * (Boswellia sacra)») keep in the big name the detail that tells them apart (`same`). The full weight and the
+ * tare are not printed: they are kept in the bottle's note.
+ */
+export function dilutionLabel(materialOf: (id: string) => LabelMaterial | undefined, materialId: string, d: Dilution, same?: SameNames): LabelContent {
   const material = materialOf(materialId);
   const diluents = d.diluents.length > 0 ? d.diluents.map((x) => shortName(materialOf(x.diluentId))).join(" + ") : (d.solvent?.trim() ?? "");
   const pct = labelPercent(d.fraction, d.label);
   const pure = diluents === "" && d.fraction.num === d.fraction.den;
+  const { title, details } = material ? nameParts(material) : { title: "—", details: [] };
+  const others = same?.get(title.toLowerCase()) ?? [];
+  const apart = details.find((x) => others.some((o) => !o.includes(x)));
   return {
     code: labelCode("dilution", d.id),
-    title: material ? labelTitle(material) : "—",
+    title: apart ? `${title} ${apart}` : title,
     strength: pure ? "Pure" : diluents ? `${pct} in ${diluents}` : pct,
-    footer: (weights
-      ? [d.madeOn, `Full ${gramsText(weights.fullUg)} g`, weights.tareUg !== null ? `Tare ${gramsText(weights.tareUg)} g` : null]
-      : [material?.cas ? `CAS ${material.cas}` : null, d.madeOn]
-    ).filter((x): x is string => !!x).join(" · "),
-    cas: material?.cas ?? "",
+    footer: [d.madeOn, material ? makerOf(material) : null, details.filter((x) => x !== apart).join(", ")].filter((x): x is string => !!x).join(" · "),
     date: d.madeOn ?? "",
   };
-}
-
-/**
- * The material as a label names it: by the name you call it, without the strength it came at (the user,
- * 2026-12-01: «no es Cinamalva al 50% al 10% de PG, es Cinamalva al 10% de PG, aunque lo haya hecho de un
- * frasco al 50%»). A version named after its factory bottle («Cinnamalva 50% (DPG)», «Hydroxyambran 50%
- * IPM») prints «Cinnamalva»; the label's only % is the bottle's own, of pure matter (`strength`). The name
- * in the data does not change.
- */
-export function labelTitle(m: LabelMaterial): string {
-  const short = shortName(m);
-  const bare = short
-    .replace(/\s*\d+(?:[.,]\d+)?\s*%(?:\s+(?:in\s+)?[A-Za-z]{2,4}\b)?/g, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  return bare || short;
 }
 
 /**
@@ -97,7 +118,7 @@ export function labelPercent(fraction: Ratio, label: string | null): string {
   return `${Number(value.toPrecision(2))} %`;
 }
 
-/** A label's two lines, as the test page proved them on the P15 (2026-11-24): material and strength big, CAS and date small. */
+/** A label as the text kept to print it (jobs.ts): name and strength, then the small print. `placeLabel` takes it apart again. */
 export const linesOf = (l: LabelContent): { big: string; small: string } => ({ big: `${l.title} · ${l.strength}`, small: l.footer });
 
 /** What a test of a formula lends its label: its name, the day it is made, what it weighs and its strength. */

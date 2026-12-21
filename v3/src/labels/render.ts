@@ -1,6 +1,6 @@
 import type { LabelContent } from "./content";
-import { fitText, layoutFor } from "./layout";
-import { printDots, type Tape } from "./media";
+import { fitText, labelText, layoutFor, placeLabel, WEIGHTS } from "./layout";
+import { HEAD_DOTS, printDots, type Tape } from "./media";
 import { qrMatrix } from "./qr";
 
 const FONT = '"Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Segoe UI", sans-serif';
@@ -49,72 +49,35 @@ export function drawLabel(content: LabelContent, tape: Tape, canvas: HTMLCanvasE
 }
 
 /**
- * Blank at each end of a label, where a die-cut gap may wander: 3 mm. With 1.5 mm the first letter of
- * each label came out cut on a real P15 with 12 × 40 mm labels (photo of the user, 2026-11-24).
+ * Draws the text of a label kept as two lines, no QR (`placeLabel` says where each part goes): the name
+ * as big as it fits, its strength at half, the small print at the bottom. The sizes are in dots (8 a millimetre).
  */
-const END = 24;
-const EDGE = 3;
-
-/**
- * Two lines, no QR (the user, 2026-11-24: «nombre y dilución en grande en una línea, cas y fecha más
- * pequeña letra debajo y todo en la misma etiqueta»): the first line as big as the label lets it, the
- * second small, at the bottom. A line that does not fit even at its smallest is cut with «…», never
- * spilled off the label. The returned sizes are in dots (8 a millimetre).
- */
-export function drawTwoLines(
+export function drawText(
   big: string,
   small: string,
   tape: Tape,
   canvas: HTMLCanvasElement = document.createElement("canvas"),
 ): { canvas: HTMLCanvasElement; bigSize: number; smallSize: number; cut: boolean } {
-  const width = printDots(tape);
-  const height = 96;
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = printDots(tape);
+  canvas.height = HEAD_DOTS;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("No 2D canvas in this browser.");
   ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#000";
-  const measure = (weight: number) => (text: string, size: number) => {
+  ctx.textBaseline = "alphabetic";
+  const { texts, cut } = placeLabel(labelText(big, small), canvas.width, canvas.height, (text, size, weight) => {
     ctx.font = `${weight} ${size}px ${FONT}`;
-    return ctx.measureText(text).width;
-  };
-  const room = width - 2 * END;
-  const lower = small ? fitText(small, room, 18, 12, measure(500)) : null;
-  // The big text takes all the height the small line leaves. One line or two (the name, then the
-  // dilution, split at the last « · »): whichever lets the letters be bigger (the user, 2026-11-24:
-  // «la letra del producto quedaría mejor más grande siempre y cuando la longitud del nombre lo permita»).
-  const GAP = 3;
-  const free = height - 2 * EDGE - (lower ? lower.size + GAP : 0);
-  let tops = big ? [fitText(big, room, Math.min(64, free), 12, measure(700))] : [];
-  const at = big.lastIndexOf(" · ");
-  if (tops.length && at > 0) {
-    const each = Math.floor((free - GAP) / 2);
-    const parts = [big.slice(0, at), big.slice(at + 3)];
-    // Both lines at one size, the one the longer allows: a name and its dilution read as one thing.
-    const size = Math.min(...parts.map((x) => fitText(x, room, each, 12, measure(700)).size));
-    // …unless a very long name would drag the dilution down with it (under 2.5 mm): then each its own.
-    const two = parts.map((x) => fitText(x, room, size < 20 ? each : size, 12, measure(700)));
-    // Two lines also when one would be cut: the dilution must never be the part lost to «…».
-    if (size > tops[0].size || tops[0].text !== big) tops = two;
+    const m = ctx.measureText(text);
+    return { width: m.width, up: m.actualBoundingBoxAscent, down: m.actualBoundingBoxDescent };
+  });
+  for (const x of texts) {
+    ctx.font = `${x.weight} ${x.size}px ${FONT}`;
+    ctx.textAlign = x.align;
+    ctx.fillText(x.text, x.x, x.baseline);
   }
-  ctx.textBaseline = "top";
-  // The big lines fill the space above the small one, spread evenly.
-  const used = tops.reduce((sum, x) => sum + x.size, 0);
-  const spare = Math.max(0, free - used);
-  let y = EDGE + (tops.length > 1 ? Math.floor(spare / 3) : Math.floor(spare / 2));
-  for (const x of tops) {
-    ctx.font = `700 ${x.size}px ${FONT}`;
-    ctx.fillText(x.text, END, y);
-    y += x.size + (tops.length > 1 ? Math.floor(spare / 3) : 0);
-  }
-  const top = tops.length ? { size: Math.min(...tops.map((x) => x.size)), text: tops.map((x) => x.text).join(" · ") } : null;
-  if (lower) {
-    ctx.font = `500 ${lower.size}px ${FONT}`;
-    ctx.fillText(lower.text, END, height - EDGE - lower.size);
-  }
-  return { canvas, bigSize: top?.size ?? 0, smallSize: lower?.size ?? 0, cut: (!!top && top.text !== big) || (!!lower && lower.text !== small) };
+  const sizeOf = (weight: number) => texts.find((x) => x.weight === weight)?.size ?? 0;
+  return { canvas, bigSize: sizeOf(WEIGHTS.name), smallSize: sizeOf(WEIGHTS.small), cut };
 }
 
 /**
