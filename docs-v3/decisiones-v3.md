@@ -2586,3 +2586,28 @@ prefiero que se pare».
   paso, y cualquier momento del historial que enseñe ese paso lo enseña corregido. Lo tachado sigue tachado en su sitio
   (V3-128). Por debajo, la base sigue solo añadiendo (plan 8.2): así se sincroniza sin conflictos entre dispositivos y
   queda constancia de lo que se escribió (propuesta de la sesión).
+
+## V3-138 · Plantillas de fórmula: un planteamiento se importa con sus materiales, frascos y cantidades (pedida por el usuario el 2026-12-21; el formato es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-21): «cuando yo planteo una fórmula … que ponga todos los materiales para que yo los vaya
+rellenando. Entonces así la parte de seleccionar el material me la salto, porque aún con el dictado de voz … pierdes tiempo
+cada vez que quieres dar de alta el material»; «que pueda pues importar ese planteamiento con las cantidades y todo … esos
+materiales justos de la plantilla no los tienes que seleccionar a mano, sino se ponen, solo tienes que decir la cantidad»;
+«a lo mejor no hace falta hacer un sistema complejo y simplemente se crea un formato para importarlo … parecido al de las
+diluciones … pero faltaría solo la variante del porcentaje, o sea, de si se utiliza en una botella o en otra»; «solo tenga
+que ir añadiendo los que yo añado por encima, o sea, los que son nuevos … o los que son como tweaks».
+
+- **(Propuesta de la sesión)** No hay pantalla nueva: «Import plan» (V3-100) lee también una **tabla**, pegada desde una
+  hoja, en .csv (con `,` o `;`) o en .xlsx, como «Import planned dilutions». Columnas, en inglés o en español, sin
+  mayúsculas ni acentos: **Material** (obligatoria), **Variante** (proveedor, casa, origen: elige entre tus versiones),
+  **% frasco** (vacío, «puro» o «fábrica»: como lo tienes), **Diluyente** (desempata entre frascos), **mg** o **g** (lo que
+  poner de ese frasco; vacía, se dice en la báscula), **Grupo** y **CAS**. Encima de la cabecera puede haber un título; la
+  tabla acaba en la primera fila vacía.
+- Cada fila busca tu material como el plan (id, CAS, nombre, parecido; tus versiones antes) y, con variante, la que la
+  dice; si ninguna la dice, la línea espera a que elijas. El frasco es el tuyo más cercano al % (por proporción, nunca a
+  más del doble, como al dictar «al diez»); si el diluyente nombrado lo tiene uno, ese. Un % que no se lee o sin frasco
+  cerca no propone nada: la línea espera a que elijas, nunca «puro» en silencio.
+- Se guarda como un **plan pesado** (V3-124): cada línea con su frasco y su masa, partes 0. En el banco, la pestaña Plan
+  (V3-125) da cada paso con su material y su frasco: se teclea lo que marca la báscula y Enter. Lo que se añade por encima
+  va por «Add», y la composición lo cuenta igual.
+- Formato y ejemplo: `docs-v3/tareas/2026-12-21-plantillas.md`.

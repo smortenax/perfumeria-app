@@ -2,6 +2,8 @@
 
 *Lo que `estado.md` dejó al podarse a 30 líneas (2026-12-02). Las entradas, como estaban, la más nueva arriba; no se mantiene al día.*
 
+**Bandeja de mejoras (2026-12-03, PR #126):** `docs-v3/tareas/2026-12-03-mejoras-pendientes.md`: fuerza (dos escalas), familias y abreviaturas, lista maestra de datasets, buscadores, archivar; ocho tareas (A-H) listas para lanzar.
+
 **Alérgenos de la UE de un perfume terminado (V3-122, tanda 83, PR #134, 2026-12-04):** las 81 entradas del Anexo III en la tabla `eu_allergens`; `db/to-allergens.ts` calcula lo que hay que declarar.
 
 **Fórmula «Ylang · base» (tanda 82, PR #132, 2026-12-04):** el vial del fondo, 32 líneas por gotas, cargada en tu cuenta con `cargar-formula.ts`.
