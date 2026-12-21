@@ -187,6 +187,10 @@ export interface NewPlanLine {
   readonly parts: Ratio;
   readonly shape: ShapeId | null;
   readonly groupName: string | null;
+  /** A template line (2026-12-21): what to put of its bottle, in micrograms (null: said at the scale)… */
+  readonly massUg?: bigint | null;
+  /** …and the bottle it is weighed from (null: as you have it). Present only in a weighed line. */
+  readonly dilutionId?: string | null;
 }
 
 /**
@@ -208,7 +212,9 @@ export async function replacePlan(
     seen.add(l.materialId);
     if (l.shape !== null && !isShape(l.shape)) throw new Error(`unknown shape: ${String(l.shape)}`);
     decimal(l.parts);
+    if (l.massUg !== undefined && l.massUg !== null && l.massUg <= 0n) throw new RangeError("a mass is above 0");
   }
+  const weighedOf = (l: NewPlanLine) => (l.dilutionId !== undefined ? { massUg: l.massUg?.toString() ?? null, dilutionId: l.dilutionId } : {});
   const before = await loadPlan(db, ownerId, holderId);
   await db.transaction(async (tx) => {
     const insert = (l: NewPlanLine, position: number) =>
@@ -221,6 +227,7 @@ export async function replacePlan(
         shape: l.shape,
         position,
         groupName: l.groupName,
+        ...weighedOf(l),
         createdAt: stamp(),
         updatedAt: stamp(),
       });
@@ -238,7 +245,7 @@ export async function replacePlan(
       }
       await tx
         .update(local.formulaPlanLines)
-        .set({ parts: decimal(l.parts), ...(l.shape !== null ? { shape: l.shape } : {}), ...(l.groupName !== null ? { groupName: l.groupName } : {}), updatedAt: stamp() })
+        .set({ parts: decimal(l.parts), ...(l.shape !== null ? { shape: l.shape } : {}), ...(l.groupName !== null ? { groupName: l.groupName } : {}), ...weighedOf(l), updatedAt: stamp() })
         .where(eq(local.formulaPlanLines.id, there.id));
     }
   });
