@@ -38,12 +38,18 @@ export function searchFieldsOf(catalog: Catalog, m: CatalogMaterial): SearchFiel
 }
 
 /**
- * Whether a material is offered when you look for one to weigh, dilute or plan: not a frozen formula, not one you
- * archived. The user, 2026-12-21: «hay algunos que los tengo de alta 2 veces … del te lo tengo 3 veces, y hay uno que
- * tiene la regulación de IFRA y otros no»: batch 84 archived the repeated ones, but every search still showed them, so
- * the copy without IFRA could be picked. Archiving does not delete: a formula that used one still finds it by its id.
+ * A material you archived (batch 84, «cortar duplicados»): it stays for the formulas that use it, and is not offered
+ * again in a search (the user, 2026-12-21: «hay algunos que los tengo de alta 2 veces … que no salgan duplicados»).
  */
-export const isOffered = (m: CatalogMaterial): boolean => m.kind !== "frozen" && m.status !== "archived";
+export const isArchived = (m: Pick<CatalogMaterial, "status"> | undefined): boolean => m?.status === "archived";
+
+/**
+ * Whether a material is offered when you look for one to weigh, dilute or plan: not a frozen formula, not one you
+ * archived. Every search reads it: the pickers, «My library», the shadowing of the common ones and the plan import.
+ * Before, the archived copy of a repeated material (one without IFRA, the user: «hay uno que tiene la regulación de
+ * IFRA y otros no») could still be picked.
+ */
+export const isOffered = (m: CatalogMaterial): boolean => m.kind !== "frozen" && !isArchived(m);
 
 /** A row of a MaterialPicker: the material's id, its name, what tells it from another of the same name, and its search fields. */
 export interface PickOption extends SearchEntry {

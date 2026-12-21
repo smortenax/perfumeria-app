@@ -26,6 +26,7 @@ export interface Filters {
 export const NO_FILTERS: Filters = { kind: null, owner: null, haveOnly: false, ifra: null };
 
 export function keepOf(filters: Filters, have: ReadonlySet<string>, ifraOf: (id: string) => IfraState): Keep {
+  // What you archived is not listed (2026-12-21: «que no salgan duplicados»), unless you ask for it with «Archived».
   return (m) =>
     (filters.kind === null || m.kind === filters.kind) &&
     (filters.owner === null || (filters.owner === "own") === (m.ownerId !== null)) &&

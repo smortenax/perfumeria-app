@@ -1,6 +1,6 @@
-# Tanda 97 · Archivar tus materiales repetidos: el segundo geranio búlgaro y el segundo Tocopherol
+# Tanda 98 · Archivar tus materiales repetidos: el segundo geranio búlgaro y el segundo Tocopherol
 
-*Generada por `migracion-v3/tanda-97-archivar-repetidos.ts` (2026-12-21). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=97-archivar-repetidos`.*
+*Generada por `migracion-v3/tanda-98-archivar-repetidos.ts` (2026-12-21). De tu cuenta: se aprueba con `--cuenta` y se carga desde tu PC con `cargar-laboratorio.ts <correo> --nube --tanda=98-archivar-repetidos`.*
 
 **Por qué:** el usuario (orko kill), 2026-12-21 18:47 UTC: «archiva borra todo lo que son duplicados … yo creo que están como instancia de que lo tengo y no sé por qué hay 2 instancias de los materiales. Entonces, todo lo que son duplicados y estas cosas se echa el benzoisalicilate igual, la vitamina E creo que también».
 
