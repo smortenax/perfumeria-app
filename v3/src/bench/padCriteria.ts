@@ -53,18 +53,22 @@ export function padBottle(bottles: readonly BottleChoice[], here?: string, last?
   return bottles.find(b => b.id === here) ?? bottles.find(b => b.id === last) ?? bottles.find(b => b.factory);
 }
 
-// Count active pours, and carry the event ids for matching the visible history frame.
+// Count active pours, and carry the event ids for matching the visible history frame. The pours and the removals come in one
+// plain scan, and a removed pour is left out here: the self-join in SQL had no index (PowerSync's tables are views) and took
+// seconds with a few thousand events, on every write, so each «Add» waited for it (the user, 2026-12-21: «tarda como 40
+// segundos para que se agregue»).
 export const PAD_SQL = `
-  SELECT a.id, a.material_id, a.dilution_id
-  FROM formula_events a
-  LEFT JOIN formula_events r ON r.target = a.id AND r.kind = 'remove' AND r.formula_id = a.formula_id
-  WHERE a.kind = 'add' AND a.owner_id = ? AND a.material_id IS NOT NULL AND r.id IS NULL
-  ORDER BY a.created_at DESC, a.id DESC`;
+  SELECT id, kind, material_id, dilution_id, target
+  FROM formula_events
+  WHERE owner_id = ? AND ((kind = 'add' AND material_id IS NOT NULL) OR kind = 'remove')
+  ORDER BY created_at DESC, id DESC`;
 
-export function padUsage(rows: readonly { id: string; material_id: string; dilution_id: string | null }[]) {
+export function padUsage(rows: readonly { id: string; kind?: string; material_id: string | null; dilution_id: string | null; target?: string | null }[]) {
+  const removed = new Set(rows.flatMap((r) => (r.kind === "remove" && r.target ? [r.target] : [])));
   const counts = new Map<string, number>();
   const bottles = new Map<string, string>();
   for (const row of rows) {
+    if (row.kind === "remove" || !row.material_id || removed.has(row.id)) continue;
     counts.set(row.material_id, (counts.get(row.material_id) ?? 0) + 1);
     if (row.dilution_id) bottles.set(row.id, row.dilution_id);
   }
