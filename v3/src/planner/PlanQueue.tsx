@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Material } from "../core/model/material";
-import { normalize } from "../db/search";
-import { useDictationTarget, type DictationTarget } from "../ui/dictation-slot";
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
 import type { LocalDatabase } from "../db/local/database";
 import { useLastBottles } from "../db/last-bottles";
 import { fixedRatio } from "../format/numbers";
 import { texts } from "../i18n/en";
-import { MassInput } from "../ui/MassInput";
-import { mgToUg } from "../format/mass";
 import { bottleOptions } from "./bottles";
-import { againstPlan, planLinesOf, planQueue, targetFor, type Against, type QueueItem } from "./lines";
+import { againstPlan, planLinesOf, planQueue, type Against, type QueueItem } from "./lines";
 import { usePlan } from "./Planner";
 import "./plan-queue.css";
 
@@ -70,10 +65,13 @@ const mgText = (ug: Ratio) => fixedRatio(ug.div(Ratio.of(1000)), ug.cmp(Ratio.of
 const mg = (ug: Ratio) => `${mgText(ug)} mg`;
 
 /**
- * The plan's steps on the bench (V3-125; the user, 2026-12-10: «una especie de cola… donde se vayan poniendo los materiales
- * automáticamente»): each material in the plan's order with its bottle and what to put, scaled to the formula's batch (what
- * «Make it at» set). The step that comes is open: its bottles, the box for what the scale says and «Add»; about four
- * steps are in view, and the list scrolls to the one that comes. A step can be chosen out of order.
+ * The plan's steps beside the add bar (V3-125; the user, 2026-12-10: «una especie de cola… donde se vayan poniendo los
+ * materiales automáticamente»): each material in the plan's order with its bottle and what to put, scaled to the formula's
+ * batch (what «Make it at» set). It only picks (the user, 2026-12-21: «si le quitas la parte en la que se pesa al plan y el
+ * plan es simplemente el material con la dilución a la izquierda y luego lo de pesado a la derecha de normal … la parte de
+ * scale y de agregar ya funciona porque sería la misma»): the step that comes goes into the add bar by itself, with its
+ * bottle and what to put in grey, and the add bar weighs it, by hand or by voice. When it is poured, the next one comes. A
+ * step can be chosen out of order with a click.
  */
 export function PlanSteps(props: {
   catalog: Catalog;
@@ -82,131 +80,49 @@ export function PlanSteps(props: {
   /** The formula's work batch: the plan is scaled to it; null keeps the plan's amounts. */
   batchUg: bigint | null;
   name: string;
-  /** Pours the material from that bottle (null: as you have it), what the scale said in micrograms. */
-  onPour: (materialId: string, dilutionId: string | null, massUg: bigint) => void;
-  /** For the dictation (2026-12-21): the step's material as the bench has it, and its bottles as the add bar offers them. */
-  materialOf?: (materialId: string) => Material | undefined;
-  bottlesOf?: (materialId: string) => readonly { readonly id: string }[];
+  /** Puts the step in the add bar: the material, its bottle (null: as you have it) and what to put, in mg. */
+  onPick: (materialId: string, dilutionId: string | null, goalMg: string | null) => void;
 }) {
   const items = useMemo(() => planQueue(props.catalog, props.plan, props.batchUg, props.poured), [props.catalog, props.plan, props.batchUg, props.poured]);
   const [chosen, setChosen] = useState<string | null>(null);
   const current = items.find((i) => i.materialId === chosen && !i.done) ?? items.find((i) => !i.done) ?? null;
-  const [bottles, setBottles] = useState<ReadonlyMap<string, string | null>>(new Map());
-  const [mass, setMass] = useState("");
   const open = useRef<HTMLLIElement>(null);
+  const pick = (i: QueueItem) => props.onPick(i.materialId, i.dilutionId, i.targetUg ? mgText(i.targetUg) : null);
+  const onPick = useRef(pick);
+  onPick.current = pick;
+  // The step that comes goes into the add bar once, when it comes: what you search by hand in between stays there.
   useEffect(() => {
     open.current?.scrollIntoView({ block: "nearest" });
-  }, [current?.materialId]);
-  // The dictation above (2026-12-21: «que también pueda … dictar el peso»): the open step is the material, its bottle is
-  // chosen; a weight said is poured from it, and the next step opens. A step's name said opens that step.
-  const dictation = useDictationTarget<DictationTarget<{ readonly id: string }>>("plan");
-  dictation.current = {
-    selected: current ? (props.materialOf?.(current.materialId) ?? null) : null,
-    bottles: current ? (props.bottlesOf?.(current.materialId) ?? []) : [],
-    skipBottle: true,
-    hear(text) {
-      const said = normalize(text).trim();
-      const step = items.find((i) => !i.done && normalize(i.name).includes(said)) ?? items.find((i) => !i.done && said.includes(normalize(i.name)));
-      if (step) setChosen(step.materialId);
-    },
-    chooseResult: () => false,
-    pickBottle(b) {
-      if (current) setBottles((now) => new Map(now).set(current.materialId, b === "neat" ? null : b.id));
-    },
-    pour(ug) {
-      if (!current || ug <= 0n) return;
-      props.onPour(current.materialId, bottleOf(current), ug);
-      setMass("");
-      setChosen(null);
-    },
-    release: () => setChosen(null),
-  };
+    if (current) onPick.current(current);
+  }, [current?.materialId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (items.length === 0) return null;
-  const bottleOf = (i: QueueItem) => (bottles.has(i.materialId) ? bottles.get(i.materialId)! : i.dilutionId);
-  const optionsOf = (i: QueueItem) => bottleOptions(props.catalog, i.materialId);
-  // Another bottle carries the same pure matter: what to put of it is pure ÷ its strength.
-  const targetOf = (i: QueueItem) => {
-    const o = optionsOf(i).find((b) => b.id === bottleOf(i));
-    return i.pureUg && o ? targetFor(i.pureUg, o.fraction) : i.targetUg;
-  };
-  const pour = (i: QueueItem) => {
-    const typed = mass.trim() === "" ? null : mgToUg(mass);
-    const goal = targetOf(i);
-    const ug = typed ?? (goal ? goal.num / goal.den : null);
-    if (ug === null || ug <= 0n) return;
-    props.onPour(i.materialId, bottleOf(i), ug);
-    setMass("");
-    setChosen(null);
-  };
+  const pill = (i: QueueItem) => bottleOptions(props.catalog, i.materialId).find((b) => b.id === i.dilutionId)?.pill ?? "—";
   return (
     <section className="plan-steps" aria-label={t.head(props.name)}>
-      <div className="plan-steps-row plan-steps-headings" aria-hidden="true">
-        <span />
-        <span>{t.head(props.name)}</span>
-        <span>{t.bottle}</span>
-        <span className="num">{t.toPut}</span>
-        <span>{t.scale}</span>
-      </div>
+      <p className="plan-steps-title">
+        <strong>{t.head(props.name)}</strong> <span className="muted small">{t.weighedOf(items.filter((i) => i.done).length, items.length)}</span>
+      </p>
       <ol className="plan-steps-list">
         {items.map((i) => {
           const isOpen = i === current;
-          const options = optionsOf(i);
-          const goal = targetOf(i);
-          const pill = options.find((b) => b.id === bottleOf(i))?.pill ?? "—";
           return (
             <li key={i.materialId} ref={isOpen ? open : undefined} className={`plan-steps-row${isOpen ? " open" : ""}${i.done ? " done" : ""}`}>
               <span className="plan-steps-mark" aria-hidden="true">
                 {i.done ? "✓" : isOpen ? "›" : "○"}
               </span>
-              {isOpen ? (
-                <strong className="plan-steps-name">{i.name}</strong>
-              ) : i.done ? (
-                <span className="plan-steps-name">{i.name}</span>
-              ) : (
-                <button type="button" className="plan-steps-name" title={t.step(i.name)} onClick={() => setChosen(i.materialId)}>
-                  {i.name}
-                </button>
-              )}
-              <span className="plan-steps-bottles">
-                {isOpen ? (
-                  options.map((b) => (
-                    <button
-                      key={b.id ?? `neat-${b.pill}`}
-                      type="button"
-                      className="plan-steps-pill"
-                      aria-pressed={b.id === bottleOf(i)}
-                      title={b.detail}
-                      onClick={() => setBottles((now) => new Map(now).set(i.materialId, b.id))}
-                    >
-                      {b.pill}
-                    </button>
-                  ))
-                ) : (
-                  <span className="plan-steps-pill" aria-pressed="true">
-                    {pill}
-                  </span>
-                )}
-              </span>
-              <span className="num figure">{goal ? mg(goal) : t.noAmount}</span>
-              {isOpen ? (
-                <span className="plan-steps-weigh">
-                  <MassInput
-                    base="mg"
-                    value={mass}
-                    placeholder={goal ? mgText(goal) : undefined}
-                    onChange={setMass}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") pour(i);
-                    }}
-                    aria-label={t.massOf(i.name)}
-                  />
-                  <button type="button" className="plan-steps-add" title={t.addTitle(i.name)} disabled={mass.trim() === "" && goal === null} onClick={() => pour(i)}>
-                    {t.add}
-                  </button>
-                </span>
-              ) : (
-                <span className="muted">{i.done ? t.weighed : "—"}</span>
-              )}
+              <button
+                type="button"
+                className="plan-steps-name"
+                title={t.pick(i.name)}
+                onClick={() => {
+                  setChosen(i.materialId);
+                  pick(i);
+                }}
+              >
+                {i.name}
+              </button>
+              <span className="plan-steps-pill">{pill(i)}</span>
+              <span className="num figure">{i.done ? t.weighed : i.targetUg ? mg(i.targetUg) : t.noAmount}</span>
             </li>
           );
         })}

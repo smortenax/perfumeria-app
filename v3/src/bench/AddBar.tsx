@@ -347,6 +347,7 @@ export function AddBar(props: {
 
   // The bottle made in the pop-up arrives with the next catalog: until then it waits here.
   const pendingBottle = useRef<string | null>(null);
+  const planPick = useRef<string | null>(null); // A plan step put in the bar (2026-12-21): the dictation waits for the scale.
   const newBottleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const id = pendingBottle.current;
@@ -363,6 +364,7 @@ export function AddBar(props: {
       newBottleRef.current?.focus();
     },
     select(material: Material, from) {
+      planPick.current = from ? material.key : null;
       select(material, from?.bottle);
       setGoal(from?.goalMg ?? null);
       quantityRef.current?.focus();
@@ -407,13 +409,10 @@ export function AddBar(props: {
   dictation.current = {
     selected,
     bottles,
+    skipBottle: selected !== null && selected.key === planPick.current,
     hear(text, alone) {
       heardRef.current = { query: text, alone };
-      setSelected(null);
-      setQuery(text);
-      setOpen(true);
-      setHighlight(0);
-      setChips({});
+      setSelected(null); setQuery(text); setOpen(true); setHighlight(0); setChips({});
     },
     chooseResult(index) {
       const r = results[index - 1];
