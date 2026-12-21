@@ -102,7 +102,7 @@ export const texts = {
     stop: "Stop",
     noDictation: "This browser cannot dictate (Chrome can).",
     error: (e: string) => `Dictation stopped: ${e}`,
-    help: "Press to dictate: the material, then its bottle, then what the scale shows; it is added and waits for the next.",
+    help: "Press to dictate: the material, then its bottle, then what the scale shows; it is added and waits for the next. In «Plan», only what the scale shows: the step is added and the next one opens.",
     listening: {
       material: () => "Listening · material",
       bottle: (name: string | null) => `Listening · bottle of ${name ?? "the material"}`,

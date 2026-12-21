@@ -33,7 +33,8 @@ import { newId } from "./state";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { BottlePills } from "./BottlePills";
-import { DictationBar, surePick, type DictationTarget } from "./Dictation";
+import { surePick, type DictationTarget } from "./Dictation";
+import { useDictationTarget } from "../ui/dictation-slot";
 import { shortName } from "../dilution/grid";
 import { LIBRARIES, type Library } from "../lib/catalog/library";
 import { materialResults, type MaterialResult } from "../lib/catalog/results";
@@ -400,9 +401,8 @@ export function AddBar(props: {
     quantityRef.current?.focus();
   };
 
-  // The dictation (2026-12-11): it acts through the bar, as the bar is now.
-  const sessionNames = useMemo(() => props.sessionMaterials.map((m) => m.name), [props.sessionMaterials]);
-  const dictation = useRef<DictationTarget | null>(null);
+  // The dictation (2026-12-11): it acts through the bar, as the bar is now; its bar is above the add area (2026-12-21).
+  const dictation = useDictationTarget<DictationTarget>("add");
   const heardRef = useRef<{ readonly query: string; readonly alone?: string } | null>(null);
   dictation.current = {
     selected,
@@ -587,7 +587,6 @@ export function AddBar(props: {
 
   return (
     <div className="card add-form">
-      <DictationBar target={dictation} entries={props.entries} have={props.have} extraNames={sessionNames} />
       <div className="material">
         {/* No label above it: the field says what it takes (2026-12-10: «los enunciantes… son contextuales»). */}
         <div className="material-row">
