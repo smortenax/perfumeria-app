@@ -1,4 +1,4 @@
-import { type ReactNode, type Ref, useImperativeHandle, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, type Ref, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { Material } from "../core/model/material";
 import { texts } from "../i18n/en";
 import type { CatalogEntry } from "../lib/catalog/catalog";
@@ -9,15 +9,16 @@ import "./add-tabs.css";
 const t = texts.planQueue;
 
 /**
- * The bench's add area with its plan beside it (V3-125, sketch «banco-plan»): two tabs down the side, «Add» (search any
- * material) and «Plan» (its steps, «3 of 5 weighed»). Without a plan there is only the add bar. Both stay mounted, so
- * what you were writing in one is there when you come back. It opens on the plan while something in it is left to weigh.
+ * The bench's add area with its plan beside it (V3-125). The plan is a list that folds, on the left of the add bar (the
+ * user, 2026-12-21: «lo que podría ser el plan es un desplegable a la izquierda de la parte de add … que lo único que
+ * sobreponga sea … la parte de seleccionar el material y la dilución»): its step puts the material and the bottle in the add
+ * bar, and the add bar weighs, as always. Without a plan there is only the add bar.
  *
- * The dictation sits above both, out of the box (the user, 2026-12-21: «desmarcarlo de la parte de añadir … que esté justo
- * encima … para que el dictado pueda tener contexto»; «para la parte de planear, que también pueda … dictar el peso»): it
- * speaks to the tab in view, the add bar or the plan's open step.
+ * The dictation sits above, out of the box (the user, 2026-12-21: «desmarcarlo de la parte de añadir … que esté justo
+ * encima»), and speaks to the add bar: with a plan step in it, it waits for the scale.
  */
 export function AddTabs(props: {
+  /** Kept for the pad that asks to see the add bar: both are always in view now. */
   readonly ref?: Ref<() => void>;
   readonly plan: ReactNode;
   readonly done: number;
@@ -26,51 +27,29 @@ export function AddTabs(props: {
   /** What the dictation expects to hear: your library, and the materials of this session. */
   readonly dictation?: { readonly entries: readonly CatalogEntry[]; readonly have?: ReadonlySet<string>; readonly known: readonly Material[] };
 }) {
-  const pending = props.all > props.done;
-  const [tab, setTab] = useState<"add" | "plan" | null>(null);
-  useEffect(() => {
-    if (tab === null && props.all > 0) setTab(pending ? "plan" : "add");
-    if (tab === "plan" && !pending) setTab("add");
-  }, [tab, pending, props.all]);
-  useImperativeHandle(props.ref, () => () => setTab("add"), []);
+  const [folded, setFolded] = useState(false);
+  useImperativeHandle(props.ref, () => () => undefined, []);
   const add = useRef<DictationTarget | null>(null);
-  const plan = useRef<DictationTarget | null>(null);
-  const slot = useMemo(() => ({ add, plan }), []);
+  const slot = useMemo(() => ({ add }), []);
   const known = props.dictation?.known;
   const extraNames = useMemo(() => (known ?? []).map((m) => m.name), [known]);
-  const shown = props.all === 0 ? "add" : (tab ?? (pending ? "plan" : "add"));
-  const bar = props.dictation && <DictationBar target={shown === "plan" ? plan : add} entries={props.dictation.entries} have={props.dictation.have} extraNames={extraNames} />;
-  if (props.all === 0)
-    return (
-      <DictationSlot.Provider value={slot}>
-        <div className="add-area">
-          {bar}
-          {props.children}
-        </div>
-      </DictationSlot.Provider>
-    );
   return (
     <DictationSlot.Provider value={slot}>
       <div className="add-area">
-        {bar}
-        <div className="add-tabs">
-          <div className="add-tabs-side" role="tablist" aria-orientation="vertical">
-            <button type="button" role="tab" aria-selected={shown === "add"} onClick={() => setTab("add")}>
-              <strong>{t.addTab}</strong>
-              <small>{t.addHelp}</small>
-            </button>
-            <button type="button" role="tab" aria-selected={shown === "plan"} onClick={() => setTab("plan")}>
-              <strong>{t.tab}</strong>
-              <small>{t.weighedOf(props.done, props.all)}</small>
-            </button>
+        {props.dictation && <DictationBar target={add} entries={props.dictation.entries} have={props.dictation.have} extraNames={extraNames} />}
+        {props.all === 0 ? (
+          props.children
+        ) : (
+          <div className={folded ? "add-tabs folded" : "add-tabs"}>
+            <div className="add-tabs-side">
+              <button type="button" className="add-tabs-fold" aria-expanded={!folded} onClick={() => setFolded(!folded)}>
+                <strong>{t.tab}</strong> <small>{t.weighedOf(props.done, props.all)}</small> <span aria-hidden="true">{folded ? "▸" : "◂"}</span>
+              </button>
+              {!folded && props.plan}
+            </div>
+            <div className="add-tabs-panel">{props.children}</div>
           </div>
-          <div className="add-tabs-panel" role="tabpanel" hidden={shown !== "add"}>
-            {props.children}
-          </div>
-          <div className="add-tabs-panel" role="tabpanel" hidden={shown !== "plan"}>
-            {props.plan}
-          </div>
-        </div>
+        )}
       </div>
     </DictationSlot.Provider>
   );

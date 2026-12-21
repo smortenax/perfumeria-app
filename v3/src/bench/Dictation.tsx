@@ -37,9 +37,8 @@ export function surePick(results: readonly MaterialResult[], query: string, byKe
 /**
  * The plan's dictation, in the formula (the user, 2026-12-11: «lo que sí que quiero que se exporte de la prueba a la
  * fórmula es la parte de dictado»): above the add area, always in the same place, so it never pushes the page down, and
- * speaking to the tab in view (2026-12-21): in «Add», material → bottle → what the scale shows, which is added; in «Plan»,
- * the step's material and bottle are already there, so it listens for the scale (or a step's name), adds, and waits for
- * the next step.
+ * speaking to the add bar (2026-12-21): material → bottle → what the scale shows, which is added. A plan step put in the
+ * bar already has its material and bottle, so it listens for the scale, adds, and the next step comes.
  *
  * It expects your words (the user, 2026-12-11: «que esté esperando que yo diga alguna de las palabras … que son
  * básicamente los materiales»): what it hears is brought back to the names of your library (lib/vocabulary.ts), and those
@@ -105,6 +104,10 @@ export function DictationBar(props: {
     if (command) return setField(command === "material" || target.selected ? command : "material");
     setNote(null);
     if (f === "material") {
+      // A plan step in the bar (2026-12-21: «cuando estoy en el plan y estoy en el material, no hace caso»): a weight said is
+      // its weight; a name said looks for another material, as always.
+      const mass = target.skipBottle && target.selected ? spokenMass(text, now.current.unit) : null;
+      if (mass !== null) return pour(target, mass);
       const place = doubt.current !== null ? spokenIndex(text, 10) : null;
       if (place !== null) {
         if (!target.chooseResult(place)) setNote(t.notUnderstood(t.fieldNames.material, text));

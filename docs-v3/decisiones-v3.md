@@ -2620,3 +2620,13 @@ añadir y va encima de las pestañas Add / Plan, y habla con la que está a la v
 `ui/dictation-slot.ts`, donde cada una deja lo que sabe hacer). En **Add**, como antes: material → frasco → peso. En
 **Plan**, el paso abierto ya trae material y frasco: escucha el peso, lo añade y abre el siguiente; decir el nombre de un
 paso lo abre; «frasco» y luego «al diez» cambian el frasco del paso.
+
+**Ajuste (2026-12-21, tras probarlo otra vez; cambia el anterior):** el dictado del paso del plan no cerraba el paso y la
+pesada se repetía. El usuario: «yo creo que el problema está en que la parte de plan tenga unas cosas de pesado … si le
+quitas la parte en la que se pesa al plan y el plan es simplemente el material con la dilución a la izquierda y luego lo de
+pesado a la derecha de normal … la parte de scale y de agregar ya funciona porque sería la misma»; «lo que podría ser el
+plan es un desplegable a la izquierda de la parte de add». Ahora el plan es una lista que se pliega, a la izquierda de la
+barra de añadir, sin báscula propia: el paso que toca pone su material, su frasco y lo que poner (en gris) en la barra, y la
+barra pesa como siempre, a mano o dictado. Al quedar vertido (nueve décimas), entra solo el siguiente; un clic en un paso lo
+pone fuera de orden. El dictado habla solo con la barra; con un paso del plan en ella, un peso dicho se añade directamente
+(propuesta de la sesión).
