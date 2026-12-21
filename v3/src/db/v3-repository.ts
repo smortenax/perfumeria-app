@@ -5,7 +5,7 @@ import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { texts as appTexts } from "../i18n/en";
 import type { GlossaryData } from "./useGlossary";
 import { type CatalogEntry, type IfraState, type ScentFamily, searchCatalog, type UsageData } from "../lib/catalog/catalog";
-import { searchFieldsOf, shadowedByYours } from "./material-search";
+import { isOffered, searchFieldsOf, shadowedByYours } from "./material-search";
 import type { MaterialRepository } from "../lib/catalog/repository";
 import { texts } from "../i18n/bench";
 
@@ -83,7 +83,8 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     version: "v2",
     entries,
     // What the add bar offers: not a common material you have your own version of; yours stands for it (2026-12-11).
-    searchable: entries.filter((e) => !shadowed.has(e.material.key)),
+    // Nor one you archived (2026-12-21): it stays in `entries`, so a formula that used it still shows it.
+    searchable: entries.filter((e) => !shadowed.has(e.material.key) && isOffered(data.catalog.materials.get(e.material.key)!)),
     search: (query, limit) => searchCatalog(entries, query, limit),
     get: (key) => byKey.get(key),
     ifraData: () => data.ifra,

@@ -15,6 +15,11 @@ export interface Filters {
   readonly haveOnly: boolean;
   /** Only your specifications marked «running low» (V3-79). */
   readonly runningLow?: boolean;
+  /**
+   * Only the ones you archived (2026-12-21). Without it they are not listed: archiving is how a repeated material is
+   * taken out (batch 84), and the user saw them still listed. Here they can still be found, to bring one back.
+   */
+  readonly archived?: boolean;
   readonly ifra: IfraState | null;
 }
 
@@ -26,5 +31,6 @@ export function keepOf(filters: Filters, have: ReadonlySet<string>, ifraOf: (id:
     (filters.owner === null || (filters.owner === "own") === (m.ownerId !== null)) &&
     (!filters.haveOnly || have.has(m.id)) &&
     (!filters.runningLow || m.status === "running_low") &&
+    (!!filters.archived === (m.status === "archived")) &&
     (filters.ifra === null || ifraOf(m.id) === filters.ifra);
 }

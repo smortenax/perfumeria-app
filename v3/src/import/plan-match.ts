@@ -1,4 +1,5 @@
 import type { Catalog, CatalogMaterial } from "../db/catalog";
+import { isOffered } from "../db/material-search";
 import { casForm, normalize, search, type SearchIndex } from "../db/search";
 import type { PlanFileLine } from "../planner/plan-json";
 
@@ -19,7 +20,8 @@ export interface PlanMatch {
   readonly by: "id" | "cas" | "name" | "search" | null;
 }
 
-const usable = (m: CatalogMaterial) => !m.solvent && m.kind !== "frozen";
+/** Not a diluent, a frozen formula or one you archived (db/material-search.ts). */
+const usable = (m: CatalogMaterial) => !m.solvent && isOffered(m);
 
 export function matchPlanLine(line: PlanFileLine, catalog: Catalog, index: SearchIndex, ownerId: string): PlanMatch {
   const done = (status: PlanMatchStatus, candidates: CatalogMaterial[], by: PlanMatch["by"]): PlanMatch => ({ line, status, candidates, by });

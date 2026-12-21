@@ -37,6 +37,14 @@ export function searchFieldsOf(catalog: Catalog, m: CatalogMaterial): SearchFiel
   };
 }
 
+/**
+ * Whether a material is offered when you look for one to weigh, dilute or plan: not a frozen formula, not one you
+ * archived. The user, 2026-12-21: «hay algunos que los tengo de alta 2 veces … del te lo tengo 3 veces, y hay uno que
+ * tiene la regulación de IFRA y otros no»: batch 84 archived the repeated ones, but every search still showed them, so
+ * the copy without IFRA could be picked. Archiving does not delete: a formula that used one still finds it by its id.
+ */
+export const isOffered = (m: CatalogMaterial): boolean => m.kind !== "frozen" && m.status !== "archived";
+
 /** A row of a MaterialPicker: the material's id, its name, what tells it from another of the same name, and its search fields. */
 export interface PickOption extends SearchEntry {
   readonly id: string;
@@ -53,7 +61,7 @@ export function pickOptionsOf(catalog: Catalog, keep: (m: CatalogMaterial) => bo
   const options: PickOption[] = [];
   const shadowed = shadowedByYours(catalog);
   for (const m of catalog.materials.values()) {
-    if (m.kind === "frozen" || shadowed.has(m.id) || !keep(m)) continue;
+    if (!isOffered(m) || shadowed.has(m.id) || !keep(m)) continue;
     const f = searchFieldsOf(catalog, m);
     const detail = m.ownerId !== null ? (m.supplier ?? m.product ?? undefined) : texts.picker.common;
     options.push({
@@ -74,7 +82,7 @@ export function pickOptionsOf(catalog: Catalog, keep: (m: CatalogMaterial) => bo
 /** Your versions of a common material that are still in use (not frozen formulas, not archived), by name. */
 export const versionsOf = (catalog: Catalog, commonId: string): CatalogMaterial[] =>
   [...catalog.materials.values()]
-    .filter((m) => m.basedOnId === commonId && m.ownerId !== null && m.kind !== "frozen" && m.status !== "archived")
+    .filter((m) => m.basedOnId === commonId && m.ownerId !== null && isOffered(m))
     .sort((a, b) => a.name.localeCompare(b.name, "es") || (a.supplier ?? "").localeCompare(b.supplier ?? "", "es"));
 
 /**
@@ -85,7 +93,7 @@ export const versionsOf = (catalog: Catalog, commonId: string): CatalogMaterial[
 export function shadowedByYours(catalog: Catalog): ReadonlySet<string> {
   const shadowed = new Set<string>();
   for (const m of catalog.materials.values()) {
-    if (m.basedOnId && m.ownerId !== null && m.kind !== "frozen" && m.status !== "archived") shadowed.add(m.basedOnId);
+    if (m.basedOnId && m.ownerId !== null && isOffered(m)) shadowed.add(m.basedOnId);
   }
   // A common one with bottles of yours of its own (made on it in the app) stays: hiding it would hide them.
   for (const id of shadowed) if ((catalog.dilutions?.get(id) ?? []).some((d) => !d.archivedAt)) shadowed.delete(id);
@@ -96,7 +104,7 @@ export function shadowedByYours(catalog: Catalog): ReadonlySet<string> {
  * What you can dilute and weigh: as «My library» in the add bar (bench/library.ts), your versions and
  * the common materials you marked «I have it»; not the diluents, which are poured, not diluted.
  */
-export const inMyBench = (catalog: Catalog) => (m: CatalogMaterial): boolean => !m.solvent && (m.ownerId !== null || catalog.have.has(m.id));
+export const inMyBench = (catalog: Catalog) => (m: CatalogMaterial): boolean => !m.solvent && isOffered(m) && (m.ownerId !== null || catalog.have.has(m.id));
 
 /**
  * The diluents to pour, one list for every screen (2026-11-26; there were six, almost alike): the common ones first,
