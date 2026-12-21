@@ -42,6 +42,7 @@ export function Library({
   onImportPlan,
   openBench,
   plans,
+  active = true,
 }: {
   data: GlossaryData;
   local: LocalDatabase;
@@ -55,11 +56,14 @@ export function Library({
   openBench?: string;
   /** The «Plans» tab (V3-125): shown when `show`; a plan opens in the planner. */
   plans: { readonly show: boolean; readonly onOpen: (id: string) => void; readonly onNew: (name: string) => void; readonly onImport?: () => void };
+  /** Shown: hidden (the bench open), it reads nothing on each pour, and catches up when shown (2026-12-21). */
+  active?: boolean;
 }) {
   const t = texts.library;
   // The steps of every formula, live, for what each row says (F1).
   const [events, setEvents] = useState<EventRow[]>([]);
   useEffect(() => {
+    if (!active) return;
     const abort = new AbortController();
     local.powerSync.watch(
       "SELECT id, formula_id AS formulaId, kind, material_id AS materialId, target, created_at AS createdAt FROM formula_events",
@@ -68,7 +72,7 @@ export function Library({
       { signal: abort.signal },
     );
     return () => abort.abort();
-  }, [local]);
+  }, [local, active]);
   const previews = useMemo(() => previewsOf(data.formulas, events), [data.formulas, events]);
   const [tab, setTab] = useState<Tab>("benches");
   useEffect(() => {
@@ -143,7 +147,7 @@ export function Library({
       </div>
       <div className="tab-panel" role="tabpanel" id="library-panel" aria-labelledby={`library-tab-${tab}`}>
         {tab === "benches" ? (
-          <Benches data={data} local={local} previews={previews} query={query} onOpen={onOpen} onNew={onNew} onNewBench={() => setAskingName(true)} onDeleteBench={onDeleteBench} onImportPlan={onImportPlan} openBench={openBench} />
+          <Benches data={data} local={local} previews={previews} query={query} onOpen={onOpen} onNew={onNew} onNewBench={() => setAskingName(true)} onDeleteBench={onDeleteBench} onImportPlan={onImportPlan} openBench={openBench} visible={active} />
         ) : tab === "plans" ? (
           <Plans data={data} local={local} query={query} onOpen={plans.onOpen} onNew={plans.onNew} onImport={plans.onImport} />
         ) : (
@@ -170,9 +174,11 @@ function Benches({
   onDeleteBench,
   onImportPlan,
   openBench,
+  visible,
 }: {
   data: GlossaryData;
   local: LocalDatabase;
+  visible: boolean;
   previews: ReadonlyMap<string, Preview>;
   query: string;
   onOpen: (id: string) => void;
@@ -208,7 +214,7 @@ function Benches({
   );
   const all = data.formulas.filter((f) => f.workbenchId === current?.id).length;
   // Each formula of the open bench by families (F2) and its IFRA (F20), as the bench reads them.
-  const checks = useFormulaChecks(local, data, inside.map((f) => f.id));
+  const checks = useFormulaChecks(local, data, inside.map((f) => f.id), visible);
   // What is macerating (V3-83), with its day.
   const macerations = useMacerations(local);
   const macerating = new Map(macerations.map((m) => [m.formulaId, macerationState(m, todayIso()).day]));

@@ -193,6 +193,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
             <Library
               data={data}
               local={local}
+              active={route.view === "library" || route.view === "plans"}
               onOpen={(id) => go({ view: "formula", id })}
               onNewBench={(name) => void createWorkbench(local.db, local.userId, { name }).catch(fail)}
               onDeleteBench={(id) => void deleteWorkbench(local.db, local.userId, id).catch(fail)}

@@ -50,7 +50,8 @@ import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
-import { inPlace, poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
+import { useSent } from "./sent";
+import { poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
@@ -199,7 +200,7 @@ export function Bench(props: BenchProps) {
 
 function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly repository: ReturnType<typeof repositoryOfV3> }) {
   const { formula: asWritten, repository, local, formulaId } = props;
-  const formula = useMemo(() => ({ ...asWritten, history: inPlace(asWritten.history) }), [asWritten]);
+  const { formula, send } = useSent(asWritten);
   const owner = local.userId;
   const ifra = props.data.ifra;
   /** Exported as the v2's file: a copy outside the app (there is nothing to save). */
@@ -469,8 +470,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     setFrame(null);
     setSelectedId(null);
     redoable.current = [];
-    // A pour that is exactly one of your bottles says which (V3-67).
-    write(() => addEvent(local.db, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, eventId));
+    // A pour that is exactly one of your bottles says which (V3-67). It is on the bench at once (sent.ts).
+    write(send({ ...c, id: eventId ?? newId() }, (id) => addEvent(local.db, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, id)));
   };
   /**
    * Taking a line away says so, with Undo (vault pass 2026-10-24, F-03). The toast lasts while that
