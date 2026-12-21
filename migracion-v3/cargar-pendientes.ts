@@ -47,9 +47,7 @@ const PENDING = [
   "88-sin-neat",
   // 89-tu-geranio-bulgaro: out (2026-12-21). Its «I have it» was already in the account, made in the app, and the load stopped there.
   "96-tus-productos-perfumiarz-13-dic", // needs batch 95 (common) published first
-  // 97-archivar-tocoferol: out (2026-12-21). It archives the Tocopherol without a shop (7e7126d0), which holds your
-  // bottle and 4 weighings; batch 98 archived the other one (Maese Lab, empty). It waits for the user to choose which stays.
-  "98-archivar-repetidos", // already loaded from the PC on 2026-12-21: here it reads «ya estaba cargada»
+  "97-archivar-repetidos", // already loaded from the PC on 2026-12-21: here it reads «ya estaba cargada»
 ];
 
 const email = process.argv[2];
