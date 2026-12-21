@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import type { Dilution } from "../db/catalog";
 import { labelCode, parseLabelCode } from "./code";
-import { dilutionLabel, trialLabel, type LabelMaterial } from "./content";
-import { fitText, layoutFor } from "./layout";
-import { tapeOf, TAPES } from "./media";
+import { dilutionLabel, nameParts, sameNames, trialLabel, type LabelMaterial } from "./content";
+import { fitText, labelText, layoutFor, placeLabel, WEIGHTS, type Measure } from "./layout";
+import { printDots, tapeOf, TAPES } from "./media";
 import { qrMatrix } from "./qr";
 
 const ID = "3f2a9c1e-7b4d-4e8a-9f10-2c3d4e5f6a7b";
@@ -47,13 +47,12 @@ const bottle = (over: Partial<Dilution>): Dilution => ({
 const dil = (diluentId: string) => ({ id: diluentId, diluentId, massUg: null, fraction: Ratio.of(9n, 10n) });
 
 describe("dilution label content", () => {
-  it("says material, strength in its diluents, CAS and date", () => {
+  it("says the name alone, its strength in its diluents, and small the day and what describes it", () => {
     expect(dilutionLabel((id) => materials.get(id), "berg", bottle({ diluents: [dil("dpg")] }))).toEqual({
       code: "PF1:D:3F2A9C1E7B4D4E8A9F102C3D4E5F6A7B",
       title: "Bergamot",
       strength: "10 % in DPG",
-      footer: "CAS 8007-75-8 · 2026-11-18",
-      cas: "8007-75-8",
+      footer: "2026-11-18 · FCF",
       date: "2026-11-18",
     });
     expect(dilutionLabel((id) => materials.get(id), "berg", bottle({ diluents: [dil("eth"), dil("dpg")] })).strength).toBe("10 % in Ethanol + DPG");
@@ -71,11 +70,81 @@ describe("dilution label content", () => {
     expect(of("c12").title).toBe("Aldehyde C-12 MNA");
     expect(of("berg").title).toBe("Bergamot");
   });
-  it("with the bottle weighed full, says the day, the full weight and the tare instead of the CAS", () => {
-    const at = (w: Parameters<typeof dilutionLabel>[3]) => dilutionLabel((id) => materials.get(id), "berg", bottle({ diluents: [dil("dpg")] }), w).footer;
-    expect(at({ fullUg: 23_456_000n, tareUg: 12_345_000n })).toBe("2026-11-18 · Full 23.456 g · Tare 12.345 g");
-    expect(at({ fullUg: 23_456_000n, tareUg: null })).toBe("2026-11-18 · Full 23.456 g");
-    expect(at(null)).toBe("CAS 8007-75-8 · 2026-11-18");
+  it("puts the shop out of the name, the maker and the technical name small (V3-140)", () => {
+    const oxo = { name: "Oxophorone (4-oxoisophorone), Perfumiarz", abbreviation: null, cas: null, supplier: "Perfumiarz", house: "Sigma Aldrich" };
+    expect(dilutionLabel((id) => (id === "oxo" ? oxo : materials.get(id)), "oxo", bottle({ diluents: [dil("eth")] }))).toMatchObject({
+      title: "Oxophorone",
+      footer: "2026-11-18 · Sigma Aldrich · 4-oxoisophorone",
+    });
+    const noHouse = dilutionLabel(() => ({ ...oxo, house: null }), "oxo", bottle({ madeOn: null }));
+    expect(noHouse.footer).toBe("Perfumiarz · 4-oxoisophorone");
+    expect(dilutionLabel(() => ({ ...oxo, house: "Firmenich (dsm-firmenich), code 974656" }), "oxo", bottle({ madeOn: null })).footer).toBe("Firmenich · 4-oxoisophorone");
+  });
+  it("splits a name into what identifies it and what describes it", () => {
+    const parts = (name: string, supplier: string | null = null) => nameParts({ name, abbreviation: null, cas: null, supplier });
+    expect(parts("Petitgrain bigarade, aceite esencial, Perfumiarz", "Perfumiarz")).toEqual({ title: "Petitgrain bigarade", details: ["aceite esencial"] });
+    expect(parts("Lavandula hybrida (flower, lavandin extra), essential oil")).toEqual({ title: "Lavandula hybrida", details: ["flower, lavandin extra", "essential oil"] });
+    expect(parts("(R)-(+)-pulegone")).toEqual({ title: "(R)-(+)-pulegone", details: [] });
+    expect(parts("Terranol")).toEqual({ title: "Terranol", details: [] });
+  });
+  it("keeps in the big name what tells apart two of your materials of one name", () => {
+    const oman = { name: "Olíbano (Omán), aceite esencial", abbreviation: null, cas: null };
+    const sacra = { name: "Olíbano (Boswellia sacra), aceite esencial", abbreviation: null, cas: null };
+    const of = (list: LabelMaterial[]) => dilutionLabel(() => oman, "o", bottle({}), sameNames(list));
+    expect(of([oman, sacra])).toMatchObject({ title: "Olíbano Omán", footer: "2026-11-18 · aceite esencial" });
+    expect(of([oman, { ...oman }]).title).toBe("Olíbano");
+  });
+});
+
+describe("where a label's text goes (V3-140)", () => {
+  const measure: Measure = (text, size) => ({ width: text.length * size * 0.55, up: size * 0.72, down: size * 0.2 });
+  const place = (big: string, small: string, tape = "GAP_12X40") => placeLabel(labelText(big, small), printDots(tapeOf(tape)), 96, measure);
+  const by = (p: ReturnType<typeof place>, weight: number) => p.texts.filter((x) => x.weight === weight);
+
+  it("reads the kept lines back in parts, also those kept before", () => {
+    expect(labelText("Oxophorone · 2 % in Ethanol", "2026-12-21 · Sigma Aldrich · 4-oxoisophorone")).toEqual({
+      name: "Oxophorone", strength: "2 % in Ethanol", left: "2026-12-21", maker: "Sigma Aldrich", detail: "4-oxoisophorone",
+    });
+    expect(labelText("Wool · 10 %", "CAS 91079-01-5 · 2026-11-24")).toMatchObject({ left: "2026-11-24", maker: "CAS 91079-01-5" });
+    expect(labelText("Lejía v3", "Test 2026-11-26 · 10.000 g")).toMatchObject({ name: "Lejía v3", strength: "", left: "Test 2026-11-26", maker: "10.000 g" });
+    expect(labelText("Neroli", "")).toEqual({ name: "Neroli", strength: "", left: "", maker: "", detail: "" });
+  });
+  it("gives the name the most room and the strength about half its size", () => {
+    const p = place("Terranol · 2 % in Ethanol", "2026-12-21 · Symrise");
+    const [name] = by(p, WEIGHTS.name);
+    const [strength] = by(p, WEIGHTS.strength);
+    expect(name.size).toBeGreaterThan(40);
+    expect(strength.size / name.size).toBeGreaterThanOrEqual(0.45);
+    expect(strength.size / name.size).toBeLessThanOrEqual(0.66);
+    expect(by(p, WEIGHTS.small).map((x) => [x.text, x.align])).toEqual([["2026-12-21", "left"], ["Symrise", "right"]]);
+    expect(p.cut).toBe(false);
+  });
+  it("splits a long name in two lines when that makes it bigger", () => {
+    expect(by(place("Dimethyl hydroquinone extra · 1 % in Ethanol", "2026-12-21 · Sigma"), WEIGHTS.name).length).toBe(2);
+  });
+  it("never spills or overlaps, on any tape; the name and the day are never cut for the technical name", () => {
+    const names = ["PADMA", "Oxophorone", "Dimethyl hydroquinone", "Aldehído alfa-hexil cinámico", "Methyl beta-naphthyl ketone"];
+    for (const tape of TAPES) for (const name of names) for (const strength of ["Pure", "0.1 % in Ethanol + IPM"]) {
+      const width = printDots(tape);
+      const { texts } = place(`${name} · ${strength}`, "2026-12-21 · Sigma Aldrich · phenylacetaldehyde dimethyl acetal", tape.id);
+      expect(texts.filter((x) => x.weight === WEIGHTS.name).map((x) => x.text).join(" ")).toBe(name);
+      expect(texts.some((x) => x.text === "2026-12-21")).toBe(true);
+      const boxes = texts.map((x) => {
+        const m = measure(x.text, x.size, x.weight);
+        const left = x.align === "left" ? x.x : x.x - m.width;
+        return { left, right: left + m.width, top: x.baseline - m.up, bottom: x.baseline + m.down };
+      });
+      for (const b of boxes) {
+        expect(b.left).toBeGreaterThanOrEqual(23.9);
+        expect(b.right).toBeLessThanOrEqual(width - 23.9);
+        expect(b.top).toBeGreaterThanOrEqual(0);
+        expect(b.bottom).toBeLessThanOrEqual(96);
+      }
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+        const apart = a.right <= b.left || b.right <= a.left || a.bottom <= b.top + 1 || b.bottom <= a.top + 1;
+        expect(apart, `${tape.id} ${name}`).toBe(true);
+      }));
+    }
   });
 });
 

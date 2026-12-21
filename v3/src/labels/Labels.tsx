@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dilution } from "../db/catalog";
+import { inMyBench } from "../db/material-search";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
-import { dilutionLabel, linesOf, type LabelContent } from "./content";
+import { dilutionLabel, linesOf, sameNames, type LabelContent } from "./content";
 import type { tapeOf } from "./media";
-import { drawTwoLines, pixelsOf } from "./render";
+import { drawText, pixelsOf } from "./render";
 import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
 import { usePrinter, type Printer } from "./usePrinter";
 import { hasPrintedLabel, markPrinted, readPrinted } from "./printed";
@@ -43,7 +44,7 @@ type LabelsTab = (typeof TABS)[number];
 
 const drawn = (l: LabelContent, tape: ReturnType<typeof tapeOf>, canvas?: HTMLCanvasElement) => {
   const { big, small } = linesOf(l);
-  return drawTwoLines(big, small, tape, canvas).canvas;
+  return drawText(big, small, tape, canvas).canvas;
 };
 
 /**
@@ -71,19 +72,20 @@ export function Labels({ data, all, printer }: { data: GlossaryData; all: readon
   const tape = p.tape;
 
   const materialOf = (id: string) => data.catalog.materials.get(id);
+  const same = useMemo(() => sameNames([...data.catalog.materials.values()].filter(inMyBench(data.catalog))), [data]);
   const rows = useMemo(() => {
     const name = (id: string) => data.catalog.materials.get(id)?.name ?? "—";
     const q = query.trim().toLowerCase();
     return all
       .filter((x) => !x.d.archivedAt && (!unlabelled || !hasPrintedLabel(x.d, printed)))
-      .map((x) => ({ ...x, label: dilutionLabel(materialOf, x.materialId, x.d) }))
+      .map((x) => ({ ...x, label: dilutionLabel(materialOf, x.materialId, x.d, same) }))
       .filter((x) => !q || `${name(x.materialId)} ${x.label.strength} ${x.label.footer}`.toLowerCase().includes(q))
       .sort((a, b) => a.label.title.localeCompare(b.label.title, "es") || (b.d.madeOn ?? "").localeCompare(a.d.madeOn ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all, data, query, unlabelled, printed]);
   // The batches before «Add & weigh» kept them: from the bottles, one a day (past-batches.ts).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const past = useMemo(() => pastBatches(all, materialOf), [all, data]);
+  const past = useMemo(() => pastBatches(all, materialOf, same), [all, data]);
   const picked = rows.filter((x) => chosen.has(x.d.id));
   const printPicked = async () => {
     const done = await p.print(picked.map((x) => linesOf(x.label)));

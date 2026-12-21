@@ -1,6 +1,7 @@
 # Estado de la v3
 
-*Actualizado el 2026-12-19. Como máximo 30 líneas: qué está hecho y qué sigue. Lo anterior, en `estado-historico.md`.*
+*Actualizado el 2026-12-21. Como máximo 30 líneas: qué está hecho y qué sigue. Lo anterior, en `estado-historico.md`.*
+**Etiquetas con el nombre en grande (V3-140, 2026-12-21, PR desde `claude/etiquetas-nombre-grande`):** nombre al mayor tamaño que quepa, dilución a la mitad, y abajo en pequeño el día y el fabricante con el nombre técnico. Ya no salen el CAS ni los pesos (están en la nota del frasco). **Sigue:** probarla en la P15.
 **Duplicados en los buscadores (2026-12-21):** lo archivado ya no sale en la barra de añadir, los buscadores de material ni el glosario (se queda en las fórmulas). El tocoferol y el geranio repetidos, en la tanda 97 de la PR #177. La 89 sale de `cargar-pendientes.ts`: su «lo tengo» ya estaba.
 **Pedido de Perfumiarz del 13-dic (tandas 95 y 96, 2026-12-21, aprobadas):** 40 materiales comunes nuevos (95, se publican al fusionar) y tus 42 productos con «lo tengo» y 4 frascos de fábrica (96, cargada en tu cuenta el 21-dic). Copian lo que SHRPA dio de alta (PR #145), con sus ids, porque su carga a la app (T-9138) aún no existe. Uso e IFRA, aparte.
 **Cambiar el plan desde el banco (V3-139, 2026-12-21, PR desde `claude/project-thread-cvk88g`):** en la columna del plan, «Import a plan…» y «Remove the plan»; una plantilla puede ir «a añadir sobre lo pesado». El JSON exportado guarda la parte aromática de las tinturas y su frasco de fábrica.
@@ -25,6 +26,5 @@
 **Familias y abreviaturas de lo común (V3-131 y V3-132, tandas 90 a 92, 2026-12-18, PR #157 y #158):** tanda 90, familias de 27 comunes; tanda 91, tus códigos v1 en 124 moléculas; **tanda 92, el sistema nuevo de abreviaturas en las 609 comunes** (por el nombre de uso, líneas visibles: `LINol`, `E·LIN`, `LIN·Ac`, `VAN·T`; generador `migracion-v3/abreviaturas/abreviaturas.py`, reglas en `tareas/2026-12-18-abreviaturas.md`). El glosario (4347) también, con el mismo generador (G1-G3, PR desde `claude/abreviaturas-glosario`; no publica). Sigue: la hoja maestra y el control de altas. Próxima tanda libre: 95.
 
 **La app (en `main` y publicada):** errores, descargas, chips y botones (B6-B9, PR #117); unidades mg ↔ g en toda la app; imprimir la etiqueta de cada frasco al pesarlo; Labels en Materials / Formulas (PR #114); IFRA «con margen» y «justo» (V3-114, PR #112). **Sigue:** C10-C12 (tokens, `:root`, decimales del %) con el assessment de diseño; los conmutadores segmentados y el selector de diluyente (B5); lote 2 del peinado técnico (V3-111).
-
 
 **Arranque local, publicar y otros repos:** ver `estado-historico.md` («Arranque local», «A tener en cuenta») y `guia-git-desde-otro-repo.md`. Fusionar en `main` publica (V3-99); las tandas de cuenta y el `sync-config.yaml` de PowerSync, no.

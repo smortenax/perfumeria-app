@@ -3,7 +3,7 @@ import type { PrinterAdapter } from "@thermal-label/marklife-web";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
 import { tapeOf, TAPES, type Tape } from "./media";
-import { drawTwoLines, pixelsOf } from "./render";
+import { drawText, pixelsOf } from "./render";
 import { canReachPrinter, connectP15, printRun } from "./printer";
 import "./labels.css";
 import { readStored, writeStored } from "../storage";
@@ -57,7 +57,7 @@ export function LabelTest() {
     if (!printer || rows.length === 0) return;
     setBusy(true);
     // One label at a time, each once the one before has come out (printer.ts, printRun).
-    const end = await printRun(printer, rows.map((r) => () => pixelsOf(drawTwoLines(r.big, r.small, tape).canvas)), tape, flip, { onLabel: (i) => setStatus(t.printing(i + 1, rows.length)) });
+    const end = await printRun(printer, rows.map((r) => () => pixelsOf(drawText(r.big, r.small, tape).canvas)), tape, flip, { onLabel: (i) => setStatus(t.printing(i + 1, rows.length)) });
     setBusy(false);
     if (end.why === "lost") setPrinter(null);
     setStatus(end.why === "ok" ? t.printed(rows.length) : end.why === "lost" ? t.lost(end.done, rows.length) : t.failed(end.message ?? ""));
@@ -128,7 +128,7 @@ function TwoLinePreview({ big, small, tape }: { big: string; small: string; tape
     const canvas = ref.current;
     if (!canvas) return;
     const draw = () => {
-      const out = drawTwoLines(big, small, tape, canvas);
+      const out = drawText(big, small, tape, canvas);
       pixelsOf(canvas);
       setSizes({ big: out.bigSize, small: out.smallSize, cut: out.cut });
     };
