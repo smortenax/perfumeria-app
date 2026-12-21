@@ -138,6 +138,14 @@ describe("where a label's text goes (V3-140)", () => {
     expect(right("Cade · 10 % in DPG")).toEqual([["10 %", "right"], ["in DPG", "right"]]);
     expect(right("Tabanon · 10 % in Ethanol")).toEqual([["10 % in Ethanol", "left"]]);
   });
+  it("lets the % grow where a short first line leaves room, and not where it does not", () => {
+    const share = (big: string) => {
+      const p = place(big, "2026-12-21 · Firmenich");
+      return by(p, WEIGHTS.strength)[0].size / by(p, WEIGHTS.name)[0].size;
+    };
+    expect(share("Dimethyl hydroquinone · 2 % in Ethanol")).toBeGreaterThan(1);
+    expect(share("Cedarwood Virginia · 10 % in Ethanol")).toBeLessThan(1);
+  });
   it("breaks a name after a long prefix, never after «de»", () => {
     const lines = (big: string) => by(place(big, "2026-12-21 · Symrise"), WEIGHTS.name).map((x) => x.text);
     expect(lines("Gamma-valerolactona · Pure")).toEqual(["Gamma-", "valerolactona"]);

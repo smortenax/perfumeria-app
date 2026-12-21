@@ -105,6 +105,10 @@ const DETAIL_ROOM = 90;
 /** Beside the name (V3-141): the least share of its size for the %, and the most for the diluents, never smaller than the small print. */
 const BESIDE_MIN_SHARE = 0.65;
 const DILUENT_MAX_SHARE = 0.65;
+/** Beside a short first line («Dimethyl»), the % grows into the room left, up to a touch over the name (the user, 2026-12-21: «un poquito más grande»). */
+const BESIDE_GROWN_SHARE = 1.15;
+/** What stays blank between the two then, so the % does not read as part of the name. */
+const BESIDE_GROWN_GAP = 48;
 /** The same with the % above its diluents, beside a short name in one line, which is much bigger. */
 const STACKED_MIN_SHARE = 0.4;
 const STACKED_DILUENT_SHARE = 0.4;
@@ -207,6 +211,18 @@ function besideName(label: LabelText, room: number, most: number, high: (lines: 
   return best;
 }
 
+/** The same label with the % beside the first of two lines as big as a wide blank there lets it; the name keeps its size. */
+function grown(x: Beside, room: number, most: number, measure: Measure): Beside {
+  const [first, ...rest] = x.right;
+  if (x.lines.length < 2 || first.line !== 0) return x;
+  const free = room - measure(x.lines[0], x.size, WEIGHTS.name).width - BESIDE_GROWN_GAP;
+  for (let s = Math.round(x.size * BESIDE_GROWN_SHARE); s > first.size; s--) {
+    const bigger: Beside = { ...x, strength: s, right: [{ ...first, size: s }, ...rest] };
+    if (measure(first.text, s, WEIGHTS.strength).width <= free && besideHigh(bigger, measure) <= most) return bigger;
+  }
+  return x;
+}
+
 /** The ink above a line's baseline: its own, or that of the strength beside it («gamma-» is lower than «10 %»). */
 const inkAbove = (x: Beside, line: number, measure: Measure): number =>
   Math.max(measure(x.lines[line], x.size, WEIGHTS.name).up, ...x.right.filter((r) => r.text && r.line === line).map((r) => r.lift + measure(r.text, r.size, WEIGHTS.strength).up));
@@ -277,7 +293,7 @@ export function placeLabel(label: LabelText, width: number, height: number, meas
   const beside = besideName(label, room, end - EDGE, high, measure);
   const widest = Math.max(...lines.map((x) => wide(x, size, WEIGHTS.name)), wide(label.strength, strength, WEIGHTS.strength));
   const gain = room - widest > room * BLANK_SHARE ? BESIDE_GAIN.blank : BESIDE_GAIN.filled;
-  const aside = beside && scoreOf(beside) > scoreOf({ size, strength }) * gain ? beside : null;
+  const aside = beside && scoreOf(beside) > scoreOf({ size, strength }) * gain ? grown(beside, room, end - EDGE, measure) : null;
   if (aside) [lines, size] = [aside.lines, aside.size];
 
   const texts: PlacedText[] = [];
