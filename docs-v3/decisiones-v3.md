@@ -2630,3 +2630,22 @@ barra de añadir, sin báscula propia: el paso que toca pone su material, su fra
 barra pesa como siempre, a mano o dictado. Al quedar vertido (nueve décimas), entra solo el siguiente; un clic en un paso lo
 pone fuera de orden. El dictado habla solo con la barra; con un paso del plan en ella, un peso dicho se añade directamente
 (propuesta de la sesión).
+
+## V3-139 · Cambiar el plan desde el banco: importar otro encima, o sobre lo pesado, y quitarlo (pedida por el usuario el 2026-12-21; el cómo es propuesta de la sesión)
+
+El usuario: «que se pueda importar un plan por encima y también que se pueda quitar el plan actual porque no sé por qué se
+bugueó, no te dejaba cambiar una cosa. Que se pueda mover planes, o sea, poner un plan, quitar un plan y todo esto dentro del
+propio esquema en el que estoy, o sea, dentro de la propia parte de formulación».
+
+En la columna del plan del banco hay ahora «Import a plan…» (abre el importador con esta fórmula de destino, que ya podía
+sustituir el plan o añadirle líneas) y «Remove the plan» (con confirmación: se van los pasos del plan, lo pesado queda).
+**Propuesta de la sesión:** al importar una plantilla sobre una fórmula que ya tiene pesadas, una casilla dice que las
+cantidades son «a añadir sobre lo pesado». Como un plan pide un total de materia pura y el banco pone lo que falta, cada
+paso pide lo que la fórmula ya tiene de ese material, en el frasco de la línea, más la cantidad del archivo
+(`onTopOf`, redondeado al µg hacia arriba). Sin la casilla, las cantidades son el total, como hasta ahora.
+
+**El JSON exportado y las tinturas (mismo día):** la composición del JSON daba la masa de una tintura (133 mg de tintura de
+ambreta) sin decir que solo una parte es materia aromática, y el material no guardaba su parte aromática ni su frasco de
+fábrica, así que al volver a importarlo contaba entera. Ahora cada material lleva `aromaticShare` (V3-129) y `asHad`
+(V3-112) cuando los tiene, y la línea de la composición de una tintura, `aromaticUg` (13 mg en ese caso). El formato sigue
+siendo el mismo: los campos son opcionales y un archivo anterior se lee igual.

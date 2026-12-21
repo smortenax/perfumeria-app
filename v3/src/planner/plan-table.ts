@@ -245,3 +245,14 @@ export function proposeBottle(catalog: Catalog, materialId: string, row: Templat
   if (!best) return { dilutionId: undefined, off: true };
   return { dilutionId: best.id, off: best.fraction.cmp(want) !== 0 || (diluentKey !== null && !inDiluent(best.id)) };
 }
+
+/**
+ * A template's amount, to add on top of what the formula already has (2026-12-21, «importar un plan por encima»): a plan
+ * asks for a total of pure matter and the bench puts what is missing, so the step asks for what is there plus the file's
+ * amount, in the line's bottle (rounded up to the µg).
+ */
+export function onTopOf(massUg: bigint, pouredPureUg: Ratio | undefined, fraction: Ratio | null): bigint {
+  if (!pouredPureUg || pouredPureUg.sign() <= 0 || !fraction || fraction.sign() <= 0) return massUg;
+  const more = pouredPureUg.div(fraction);
+  return massUg + more.num / more.den + (more.num % more.den === 0n ? 0n : 1n);
+}

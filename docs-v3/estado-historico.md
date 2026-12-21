@@ -153,3 +153,5 @@
 - Mensajes de commit corregidos en el siguiente: 1424463 (30 s, no media hora), cf43779 (176 pruebas, no 179), 01c172f (el estado entró en el commit siguiente), 5bd5120 (10 estándares con prohibición y techos, no 3; en add5908). Además, `docs-v3/` aún cita `docs/a-futuro.md` y el laboratorio; el plan 8.2 aún dice «`seq` siguiente» (manda el UUID v7 de 7.2).
 
 **Diluciones (2026-12-03, PR #125, #129 y #130, en `main`):** primero el material y luego el frasco, con el más cercano propuesto. «Puro» es el material como lo tienes: la lista de partida empieza por tu frasco de fábrica si vino diluido; tanda 79 (tus frascos de fábrica).
+
+**La paleta es lo que tienes, y se comparte (V3-123, tandas 84 y 85, PR #135, 2026-12-05):** fuera provisionales, disolventes y lo archivado; un HTML con buscador para compartir, que se lee también en el iPhone (PR #136: las filas van escritas en el HTML).

@@ -1,10 +1,12 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { Button } from "../Button";
 import { FailureNote } from "../FailureNote";
-import { createFormula, updateFormula } from "../db/formulas";
+import { createFormula, loadFormula, updateFormula } from "../db/formulas";
 import { createPlan, updatePlan } from "../db/plan-records";
 import type { LocalDatabase } from "../db/local/database";
 import { loadPlan, replacePlan } from "../db/plans";
+import { compose } from "../core/compose";
+import { fractionOf } from "./lines";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { chosenLines, choiceOf, matchPlan } from "../import/plan-match";
@@ -14,7 +16,7 @@ import { mgText } from "../format/mass";
 import { bottleOptions } from "./bottles";
 import { planFromJson, type PlanFile } from "./plan-json";
 import { partsText } from "./parts-text";
-import { proposeBottle, templateFromText, withVariant, type TemplateLine } from "./plan-table";
+import { proposeBottle, onTopOf, templateFromText, withVariant, type TemplateLine } from "./plan-table";
 import "../dilution/dilutions.css";
 import "./planner.css";
 
@@ -89,6 +91,22 @@ export function ImportPlan(props: {
     if (where !== "existing" || !target) return setPlanned(0);
     void loadPlan(local.db, local.userId, target).then((p) => setPlanned(p.length));
   }, [where, target, local]);
+  // What the destination formula has weighed, pure, by material: a template can go on top of it.
+  const [had, setHad] = useState<ReadonlyMap<string, Ratio>>(new Map());
+  const [onTop, setOnTop] = useState(false);
+  const toFormula = where === "existing" && data.formulas.some((f) => f.id === target);
+  useEffect(() => {
+    setHad(new Map());
+    if (!toFormula) return;
+    void loadFormula(local.db, data.catalog, local.userId, target).then(
+      (f) => {
+        const sums = new Map<string, Ratio>();
+        for (const p of compose(f).parts) sums.set(p.material.key, (sums.get(p.material.key) ?? Ratio.ZERO).add(p.massUg));
+        setHad(sums);
+      },
+      () => setHad(new Map()),
+    );
+  }, [toFormula, target, local, data.catalog]);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const ids = { paste: useId(), file: useId(), name: useId(), bench: useId(), which: useId() };
@@ -137,7 +155,9 @@ export function ImportPlan(props: {
           const tl = templateOf(match.line.index);
           if (!tl) return { materialId, parts: match.line.parts!, shape: match.line.shape, groupName: match.line.group };
           // A template line is weighed (V3-124): its parts stay 0 and it counts by what is put of its bottle.
-          return { materialId, parts: Ratio.ZERO, shape: null, groupName: match.line.group, massUg: tl.template.massUg, dilutionId: bottleFor(match.line.index, materialId).dilutionId ?? null };
+          const dilutionId = bottleFor(match.line.index, materialId).dilutionId ?? null;
+          const massUg = onTop && toFormula && tl.template.massUg !== null ? onTopOf(tl.template.massUg, had.get(materialId), fractionOf(data.catalog, materialId, dilutionId)) : tl.template.massUg;
+          return { materialId, parts: Ratio.ZERO, shape: null, groupName: match.line.group, massUg, dilutionId };
         }),
         where === "new" ? "replace" : planned > 0 ? mode : "replace",
       );
@@ -339,6 +359,11 @@ export function ImportPlan(props: {
                       <input type="radio" name="plan-mode" checked={mode === "add"} onChange={() => setMode("add")} /> {t.add} <span className="hint">· {t.addHelp}</span>
                     </label>
                   </div>
+                )}
+                {toFormula && !isJson && had.size > 0 && (
+                  <label className="check">
+                    <input type="checkbox" checked={onTop} onChange={(e) => setOnTop(e.target.checked)} /> {t.onTop} <span className="hint">· {t.onTopHelp(had.size)}</span>
+                  </label>
                 )}
               </>
             )}

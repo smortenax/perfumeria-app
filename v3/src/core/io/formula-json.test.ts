@@ -178,4 +178,24 @@ describe("formula JSON", () => {
     sameComposition(many, read);
     expect(formulaToJson(read)).toBe(text);
   });
+
+  it("keeps a tincture's aromatic share and a factory bottle, and says the aromatic matter in the composition (2026-12-21)", () => {
+    const alcohol: Material = { key: "cas:64-17-5", kind: "base", name: "Alcohol", solvent: true };
+    const share = Ratio.fromDecimal("0.1");
+    const tincture: Material = { key: "own:ambreta", kind: "own", name: "Tintura de ambreta", aromaticShare: { typical: share, low: share, high: share, basis: "receta" } };
+    const factory: Material = { key: "cas:B", kind: "base", name: "B", asHad: { fraction: Ratio.fromDecimal("0.5"), diluents: [{ material: alcohol, fraction: Ratio.fromDecimal("0.5") }] } };
+    const formula: Formula = {
+      header: { name: "T", intention: "", container: null, workBatchUg: null, finalBatchUg: null },
+      history: [
+        { kind: "add", id: "1", material: tincture, massUg: 133000n, fraction: Ratio.ONE, diluent: null },
+        { kind: "add", id: "2", material: factory, massUg: 10000n, fraction: Ratio.ONE, diluent: null },
+      ],
+    };
+    const text = formulaToJson(formula);
+    const doc = JSON.parse(text);
+    expect(doc.composition.find((e: { key: string }) => e.key === "own:ambreta")).toMatchObject({ massUg: "133000", aromaticUg: "13300" });
+    const read = formulaFromJson(text);
+    sameComposition(formula, read);
+    expect(formulaToJson(read)).toBe(text);
+  });
 });

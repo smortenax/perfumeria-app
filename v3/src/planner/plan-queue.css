@@ -52,3 +52,11 @@ button.plan-steps-name {
   font-size: var(--size-text-sm);
   padding: var(--space-1) var(--space-8);
 }
+
+/* Import another plan, or remove it, from the bench (2026-12-21). */
+.plan-steps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  margin: 0 0 var(--space-4);
+}
