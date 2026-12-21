@@ -38,3 +38,13 @@ it("reveals Add before handing focus to its quantity field, without pouring", ()
   expect(steps).toEqual(["add", "quantity"]);
   expect(select).toHaveBeenCalledWith(material("b"), { bottle: "3", goalMg: null });
 });
+
+it("leaves out a pour that was removed, and the removals themselves (2026-12-21: counted in one scan, not a self-join)", () => {
+  const usage = padUsage([
+    { id: "r1", kind: "remove", material_id: null, dilution_id: null, target: "a2" },
+    { id: "a2", kind: "add", material_id: "c", dilution_id: "d2" },
+    { id: "a1", kind: "add", material_id: "b", dilution_id: "d1" },
+  ]);
+  expect(usage.frequent).toEqual(["b"]);
+  expect([...usage.bottles.keys()]).toEqual(["a1"]);
+});
