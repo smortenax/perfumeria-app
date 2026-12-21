@@ -822,8 +822,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       {!narrow && (<>{figures}{weighFold}</>)}
 
-      <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} plan={
-        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
+      <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} dictation={{ entries: repository.searchable, have: props.data.catalog.have, known }} plan={
+        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} materialOf={(id) => entryByKey.get(id)?.material} bottlesOf={(id) => bottlesFor(props.data, id)} />}>
       <AddBar
         ref={addBar}
         entries={repository.searchable}

@@ -1,0 +1,33 @@
+import { createContext, useContext, useRef, type RefObject } from "react";
+import type { Material } from "../core/model/material";
+
+/**
+ * Where the dictation acts (the user, 2026-12-21: «desmarcarlo de la parte de añadir … que esté justo encima … para que el
+ * dictado pueda tener contexto»): one bar above the add area, and two places that listen, the add bar and the plan's
+ * steps. Each fills its own target; the bar speaks to the one in view.
+ */
+export interface DictationTarget<B> {
+  readonly selected: Material | null;
+  readonly bottles: readonly B[];
+  /** The bottle is already chosen (a plan step): after the material comes the scale. */
+  readonly skipBottle?: boolean;
+  /** Writes a name in the search as if typed; the bar takes it when it is sure. `alone`: the last word, if together they find nothing. */
+  hear(text: string, alone?: string): void;
+  /** The result said by its place, from 1; false when there is none there. */
+  chooseResult(index: number): boolean;
+  pickBottle(bottle: B | "neat"): void;
+  /** The mass on the scale: written and added. */
+  pour(massUg: bigint): void;
+  release(): void;
+}
+
+export type DictationPlace = "add" | "plan";
+
+export const DictationSlot = createContext<Readonly<Record<DictationPlace, RefObject<unknown>>> | null>(null);
+
+/** The target a place fills: the slot's, under a dictation bar, or its own (nobody listens to it). */
+export function useDictationTarget<T>(place: DictationPlace): RefObject<T | null> {
+  const slot = useContext(DictationSlot);
+  const own = useRef<T | null>(null);
+  return (slot ? slot[place] : own) as RefObject<T | null>;
+}

@@ -2611,3 +2611,12 @@ que ir añadiendo los que yo añado por encima, o sea, los que son nuevos … o 
   (V3-125) da cada paso con su material y su frasco: se teclea lo que marca la báscula y Enter. Lo que se añade por encima
   va por «Add», y la composición lo cuenta igual.
 - Formato y ejemplo: `docs-v3/tareas/2026-12-21-plantillas.md`.
+
+**Ajuste (2026-12-21, tras probarla):** el usuario: «lo del dictado está como anclado a la parte de añadir … la idea es que
+el dictado también permita, por ejemplo, poner los miligramos dentro del plan … desmarcarlo de la parte de añadir, que sea
+… algo que esté justo encima … fuera del cuadro, encima, y para que el dictado pueda tener contexto»; «el plan me ahorra
+tener que tocar el ordenador para escoger el material y también para escoger la cantidad». El dictado sale de la barra de
+añadir y va encima de las pestañas Add / Plan, y habla con la que está a la vista (propuesta de la sesión: un contexto,
+`ui/dictation-slot.ts`, donde cada una deja lo que sabe hacer). En **Add**, como antes: material → frasco → peso. En
+**Plan**, el paso abierto ya trae material y frasco: escucha el peso, lo añade y abre el siguiente; decir el nombre de un
+paso lo abre; «frasco» y luego «al diez» cambian el frasco del paso.

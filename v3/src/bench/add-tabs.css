@@ -47,3 +47,9 @@
     border-right: 0;
   }
 }
+
+/* The dictation above the add area, out of its box (2026-12-21). */
+.add-area {
+  display: grid;
+  gap: var(--space-8);
+}

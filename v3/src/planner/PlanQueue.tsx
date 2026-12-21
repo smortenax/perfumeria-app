@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Material } from "../core/model/material";
+import { normalize } from "../db/search";
+import { useDictationTarget, type DictationTarget } from "../ui/dictation-slot";
 import { Ratio } from "../core/arith/ratio";
 import type { Catalog } from "../db/catalog";
 import type { LocalDatabase } from "../db/local/database";
@@ -81,6 +84,9 @@ export function PlanSteps(props: {
   name: string;
   /** Pours the material from that bottle (null: as you have it), what the scale said in micrograms. */
   onPour: (materialId: string, dilutionId: string | null, massUg: bigint) => void;
+  /** For the dictation (2026-12-21): the step's material as the bench has it, and its bottles as the add bar offers them. */
+  materialOf?: (materialId: string) => Material | undefined;
+  bottlesOf?: (materialId: string) => readonly { readonly id: string }[];
 }) {
   const items = useMemo(() => planQueue(props.catalog, props.plan, props.batchUg, props.poured), [props.catalog, props.plan, props.batchUg, props.poured]);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -91,6 +97,30 @@ export function PlanSteps(props: {
   useEffect(() => {
     open.current?.scrollIntoView({ block: "nearest" });
   }, [current?.materialId]);
+  // The dictation above (2026-12-21: «que también pueda … dictar el peso»): the open step is the material, its bottle is
+  // chosen; a weight said is poured from it, and the next step opens. A step's name said opens that step.
+  const dictation = useDictationTarget<DictationTarget<{ readonly id: string }>>("plan");
+  dictation.current = {
+    selected: current ? (props.materialOf?.(current.materialId) ?? null) : null,
+    bottles: current ? (props.bottlesOf?.(current.materialId) ?? []) : [],
+    skipBottle: true,
+    hear(text) {
+      const said = normalize(text).trim();
+      const step = items.find((i) => !i.done && normalize(i.name).includes(said)) ?? items.find((i) => !i.done && said.includes(normalize(i.name)));
+      if (step) setChosen(step.materialId);
+    },
+    chooseResult: () => false,
+    pickBottle(b) {
+      if (current) setBottles((now) => new Map(now).set(current.materialId, b === "neat" ? null : b.id));
+    },
+    pour(ug) {
+      if (!current || ug <= 0n) return;
+      props.onPour(current.materialId, bottleOf(current), ug);
+      setMass("");
+      setChosen(null);
+    },
+    release: () => setChosen(null),
+  };
   if (items.length === 0) return null;
   const bottleOf = (i: QueueItem) => (bottles.has(i.materialId) ? bottles.get(i.materialId)! : i.dilutionId);
   const optionsOf = (i: QueueItem) => bottleOptions(props.catalog, i.materialId);
