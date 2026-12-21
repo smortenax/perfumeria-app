@@ -8,6 +8,8 @@ import { texts } from "../i18n/en";
 import { bottleOptions } from "./bottles";
 import { againstPlan, planLinesOf, planQueue, type Against, type QueueItem } from "./lines";
 import { usePlan } from "./Planner";
+import { replacePlan } from "../db/plans";
+import { ConfirmDialog } from "../ui/Dialog";
 import "./plan-queue.css";
 
 const t = texts.planQueue;
@@ -82,7 +84,15 @@ export function PlanSteps(props: {
   name: string;
   /** Puts the step in the add bar: the material, its bottle (null: as you have it) and what to put, in mg. */
   onPick: (materialId: string, dilutionId: string | null, goalMg: string | null) => void;
+  /**
+   * Changing the plan from the bench (the user, 2026-12-21: «importar un plan por encima y también que se pueda quitar el
+   * plan actual … dentro de la propia parte de formulación»): its formula, to remove it, and the import, over it.
+   */
+  formula?: { readonly local: LocalDatabase; readonly id: string; readonly onImport?: () => void };
 }) {
+  const [clearing, setClearing] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const f = props.formula;
   const items = useMemo(() => planQueue(props.catalog, props.plan, props.batchUg, props.poured), [props.catalog, props.plan, props.batchUg, props.poured]);
   const [chosen, setChosen] = useState<string | null>(null);
   const current = items.find((i) => i.materialId === chosen && !i.done) ?? items.find((i) => !i.done) ?? null;
@@ -102,6 +112,29 @@ export function PlanSteps(props: {
       <p className="plan-steps-title">
         <strong>{t.head(props.name)}</strong> <span className="muted small">{t.weighedOf(items.filter((i) => i.done).length, items.length)}</span>
       </p>
+      {f && (
+        <p className="plan-steps-actions">
+          {f.onImport && (
+            <button type="button" className="link" title={t.importOtherTitle} onClick={f.onImport}>
+              {t.importOther}
+            </button>
+          )}
+          <button type="button" className="link" onClick={() => setClearing(true)}>
+            {t.clear}
+          </button>
+        </p>
+      )}
+      {failed && <p className="error small">{failed}</p>}
+      {f && clearing && (
+        <ConfirmDialog
+          title={t.clearTitle}
+          text={t.clearText}
+          danger
+          acceptLabel={t.clear}
+          onConfirm={() => void replacePlan(f.local.db, f.local.userId, f.id, []).then(() => setFailed(null), (e: unknown) => setFailed(t.clearFailed(e instanceof Error ? e.message : String(e))))}
+          onClose={() => setClearing(false)}
+        />
+      )}
       <ol className="plan-steps-list">
         {items.map((i) => {
           const isOpen = i === current;

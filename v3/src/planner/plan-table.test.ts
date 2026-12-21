@@ -3,7 +3,7 @@ import { Ratio } from "../core/arith/ratio";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
 import { indexCatalog } from "../db/search";
 import { matchPlanLine } from "../import/plan-match";
-import { proposeBottle, templateFromRows, templateFromText, withVariant, type TemplateLine } from "./plan-table";
+import { onTopOf, proposeBottle, templateFromRows, templateFromText, withVariant, type TemplateLine } from "./plan-table";
 
 /** A formula template as a table (2026-12-21): materials, variant, bottle and amount, for the bench's plan steps. */
 
@@ -107,5 +107,15 @@ describe("a template line against your materials and bottles", () => {
     expect(proposeBottle(catalog, "tolu", row("10", "DPG"))).toEqual({ dilutionId: "t10", off: true });
     expect(proposeBottle(catalog, "tolu", row("25")).dilutionId).toBeUndefined();
     expect(proposeBottle(catalog, "tolu", { ...row(null), bottle: null }).dilutionId).toBeUndefined();
+  });
+});
+
+describe("a template on top of what is weighed (2026-12-21)", () => {
+  it("asks for what the formula has, in the line's bottle, plus the file's amount", () => {
+    // 50 mg pure already in; the line is 131 mg of a 10 % bottle: 500 mg of that bottle carry the 50, plus 131.
+    expect(onTopOf(131000n, Ratio.of(50000n), Ratio.fromDecimal("0.1"))).toBe(631000n);
+    expect(onTopOf(131000n, Ratio.of(1n), Ratio.fromDecimal("0.3"))).toBe(131004n);
+    expect(onTopOf(131000n, undefined, Ratio.ONE)).toBe(131000n);
+    expect(onTopOf(131000n, Ratio.of(5n), null)).toBe(131000n);
   });
 });

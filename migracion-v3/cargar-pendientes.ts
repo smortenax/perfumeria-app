@@ -46,6 +46,7 @@ const PENDING = [
   "87-tus-dos-laudanos",
   "88-sin-neat",
   "89-tu-geranio-bulgaro",
+  "96-tus-productos-perfumiarz-13-dic", // needs batch 95 (common) published first
 ];
 
 const email = process.argv[2];

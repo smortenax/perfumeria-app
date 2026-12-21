@@ -142,6 +142,9 @@ describe("writing an imported template (2026-12-21)", () => {
       [HEDIONE, null, "bottle-10", "base"],
     ]);
     await expect(replacePlan(db, ME, f, [{ materialId: HEDIONE, parts: Ratio.ZERO, shape: null, groupName: null, massUg: 0n, dilutionId: null }])).rejects.toThrow("above 0");
+    // Removed from the bench (2026-12-21): no line is left, and the formula stays.
+    await replacePlan(db, ME, f, []);
+    expect(await loadPlan(db, ME, f)).toEqual([]);
   });
 });
 

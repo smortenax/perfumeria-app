@@ -111,8 +111,8 @@ interface BenchProps {
   readonly active?: boolean;
   /** A material's sheet, in Materials. */
   readonly onOpenMaterial?: (id: string) => void;
-  /** The formula's profile plan (V3-98). */
-  readonly onPlan?: () => void;
+  /** The formula's profile plan (V3-98), and importing one over it from the bench. */
+  readonly onPlan?: () => void; readonly onImportPlan?: () => void;
 }
 
 /**
@@ -823,7 +823,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       {!narrow && (<>{figures}{weighFold}</>)}
 
       <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} dictation={{ entries: repository.searchable, have: props.data.catalog.have, known }} plan={
-        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPick={(id, bottleId, goalMg) => { const m = entryByKey.get(id)?.material; if (m) addBar.current?.select(m, { bottle: bottleId, goalMg }); }} />}>
+        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPick={(id, bottleId, goalMg) => { const m = entryByKey.get(id)?.material; if (m) addBar.current?.select(m, { bottle: bottleId, goalMg }); }} formula={{ local, id: formulaId, onImport: props.onImportPlan }} />}>
       <AddBar
         ref={addBar}
         entries={repository.searchable}

@@ -283,6 +283,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
                 onOpen={(id) => go({ view: "formula", id }, true)}
                 onOpenMaterial={(id) => go({ view: "sheet", id })}
                 onPlan={() => go({ view: "plan", id: lastFormula })}
+                onImportPlan={() => go({ view: "importPlan", from: "formula", id: lastFormula })}
               />
             </div>
           )}
