@@ -276,15 +276,12 @@ export const texts = {
     now: "now",
     withPour: "with what you type",
     typical: (value: string) => `Typical: ${value} of the aromatic matter`,
-    limitShort: "limit",
+    limitUsed: (pct: string) => `${pct} of its limit`,
     limitAt: (share: string, substance: string) =>
       `Limit: ${share} of the aromatic matter, where ${substance} reaches its ceiling counting what the other materials bring (IFRA or the manufacturer's cap)`,
     noLimit: "No IFRA ceiling or manufacturer's cap limits this material in this formula",
     limitUnknown: "The limit is unknown: this material cannot be checked against IFRA, so it never counts as free",
     limitUnknownShort: "limit unknown",
-    poursOf: (pct: string) => `Of this bottle (${pct}):`,
-    poursUsual: (low: string | null, high: string) => (low === null ? `usual up to ${high}` : `usual ${low}–${high}`),
-    poursLimit: (mass: string) => `limit at ${mass}`,
     basisNote: {
       concentrate: null,
       none: null,
@@ -303,6 +300,29 @@ export const texts = {
     atWorstShort: "at worst",
     noValue: "—",
     noData: "no data",
+  },
+
+  /** The bar of the usual use as a ruler: mg over it, shares under it (V3-142). */
+  ruler: {
+    zones: { trace: "trace", usual: "usual", accent: "accent", over: "over" },
+    points: { trace: "a perceptible trace", usualFrom: "the start of the usual use", usualTo: "the end of the usual use", accent: "a strong accent", limit: "the limit" },
+    point: (name: string, pour: string, share: string, estimated: boolean) => `${name}: ${pour} of this bottle, ${share} of the aromatic matter${estimated ? " (estimated)" : ""}`,
+    underDrop: "< 1 drop",
+    tickUnderDrop: (mass: string) => `${mass}: less than a drop`,
+    passed: "passed",
+    noMass: "—",
+    noUsage: "no usual use recorded",
+    noUsageHint: "No usual use recorded for this material: only its limit can be shown",
+    estimated: "≈ estimated from the figure the source gives",
+    nothingYet: "The mg appear once the formula holds aromatic matter",
+    dilute: (drop: string, point: string, to: string) => `A drop is about ${drop}, so the weights in italics cannot be poured: for ${point}, dilute to ${to} or less`,
+    min: "min",
+    minHelp: "A perceptible trace: a quarter of the start of the usual use, in mg of this bottle",
+    max: "max",
+    maxHelp: "90 % of what the limit allows with the rest of the formula, in mg of this bottle",
+    noLimit: "no limit",
+    limitUnknown: "limit unknown",
+    noRoom: "no room",
   },
 
   /** «Explain» (plan 8.6): what was said only on hover, a press away. */

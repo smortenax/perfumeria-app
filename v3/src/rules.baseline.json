@@ -34,7 +34,7 @@
     "bench/Dialogs.tsx": 1,
     "bench/HistoryDock.tsx": 1,
     "bench/IfraBox.tsx": 2,
-    "bench/MaterialCard.tsx": 7,
+    "bench/MaterialCard.tsx": 1,
     "dilution/AddWeigh.tsx": 1,
     "export/PrintGlossary.tsx": 1,
     "families/FamilyBar.tsx": 1,

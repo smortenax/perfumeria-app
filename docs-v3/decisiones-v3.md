@@ -2690,3 +2690,39 @@ reescribe el sistema de manera que se cubran estos errores».
   notas («Olfatorium», no «Olfatorium (kit de iniciación)»); una palabra larga se parte tras su prefijo («Gamma-|valerolactona»);
   ninguna línea acaba en «de»; no se imprime el diluyente del frasco de fábrica («Meta Cresol 10% (DPG)»).
 - **Propuesta de la sesión:** los umbrales (cuándo va a la derecha, tamaños mínimos), en `labels/layout.ts`.
+
+## V3-142 · La barra de uso, como una regla: mg arriba, porcentajes abajo y una línea que se mueve (pedida por el usuario el 2026-12-23; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-23, 00:32): «la misma barra, pero que tenga información tanto arriba como abajo en el mismo sitio»; «Por
+arriba, a lo mejor te dice cuánto tienes que poner en miligramos del material que tienes en la dilución a la que está seleccionada
+para cada punto. Y eso cambiará por material y luego también cambiará por la dilución con la que trabajes y por la dilución de
+todo el frasco general»; «por abajo te pone lo que te pone hasta ahora»; «una línea vertical, que es la que se mueve, que eso es lo
+que tú estás poniendo»; «tiene que ser una regla inteligente … ¿será lineal? … ¿A qué se deberán los espacios? ¿Por qué se ponen
+las líneas?». Parte de su documento «Propuesta de cambio en la app — ruler de potencia con cantidades». Cambia el dibujo de V3-133,
+no sus tramos.
+
+- **Por qué logarítmica:** una dosis cuenta por veces, no por sumas (de 1 a 2 mg es el mismo paso que de 10 a 20). En lineal, la
+  traza y el uso habitual de un material potente caerían en el mismo píxel.
+- **Por qué cada línea está donde está:** no son divisiones de la barra. Cada una es un peso redondo del frasco en la mano (1, 2, 5,
+  10, 20, 50 mg…), en el punto al que ese peso lleva el material contando su dilución y lo que ya hay en la fórmula. Se juntan
+  cuando el material empieza a dominar, porque cada mg más mueve menos su porcentaje. Las largas son las fronteras de los tramos,
+  con sus mg exactos. Sustituyen a los «midpoints» de la propuesta.
+- **La barra muestra solo el tramo útil** de cada material: desde la mitad de la traza hasta el doble del último punto. No
+  cambia mientras tecleas el peso: solo se mueve la línea.
+- **Puntos** (sus factores): traza = mínimo habitual / 4; acento fuerte desde el máximo × 3. Con solo un valor típico *m*: *m*/3 a
+  *m*×3 y traza *m*/30. Con solo «hasta x» (120 comunes de 257), **propuesta de la sesión**: x se lee como el extremo alto
+  de esa misma escala, así que x/9 y traza x/90. Lo que calcula la app lleva «≈» y nunca se guarda como dato. El arco de la
+  composición (V3-134) usa los mismos extremos.
+- **Nunca menos de una gota:** etanol 20 mg, los demás diluyentes 30, resinoides puros 40; un líquido puro, 30 (propuesta de la
+  sesión: su documento no lo dice). Lo que no llega sale en cursiva, con la dilución que lo arregla.
+- **Junto a «Add»:** mín (la traza) y máx (el 90 % de lo que deja el límite).
+- **El límite sigue siendo el de V3-133**: IFRA con el resto de la fórmula y los topes del fabricante. El máximo que alguien cita no es
+  un límite («Marca, no límite», 2026-12-18), así que su IBQ puro a 2,2 % sale «heavy accent»; sale en rojo si el 0,3 % del
+  proveedor se carga como tope del fabricante. Los dos casos están en las pruebas.
+- **De varias fuentes, una fija:** la que declara su base (concentrado antes que producto final), luego un consenso, luego la que da los
+  dos extremos. Antes valía la primera que devolvía la copia. Cambia la cifra dibujada de hasta 80 de los 257 comunes con uso.
+- **La ficha pasa a todo el ancho** bajo la fila de añadir (la barra no cabía en la columna del material); en el móvil sigue justo bajo
+  el material (V3-73).
+- **Fuera de esta decisión:** sugerir cantidades frente a los demás materiales (punto 5 de su propuesta, experimental).
+
+El cálculo está en `bench/ruler.ts`; el dibujo, en `bench/UsageRuler.tsx`.

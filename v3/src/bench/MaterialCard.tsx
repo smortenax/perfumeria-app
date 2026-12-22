@@ -13,11 +13,14 @@ import { FamilyIcon } from "../ui/FamilyIcon";
 import { ProvenanceButton } from "./Provenance";
 import { carriedOf, usagePosition } from "./material-card";
 import type { MaterialIfra, NearCeiling, Preview, UsageBand, Zone, ZoneBounds } from "./usage-bar";
-import { aromaticOfUnit, boundsOf, pourFor, zoneOf } from "./usage-bar";
-import { drawn } from "../format/numbers";
+import { boundsOf, NEAR_CEILING, zoneOf } from "./usage-bar";
+import { limitUsed, rulerOf, type Drop, type Ruler } from "./ruler";
+import { UsageRuler } from "./UsageRuler";
+import { drawn, percent } from "../format/numbers";
 import { Chip } from "../ui/Chip";
 
 const t = texts.materialCard;
+const rulerT = texts.ruler;
 const search = texts.addBar;
 
 /**
@@ -180,12 +183,11 @@ export function segmentsOf(bounds: ZoneBounds): Segment[] {
 }
 
 /**
- * «Uso habitual», by zones (V3-133): a strip from 0,001 % to 100 % of the aromatic matter, on a
- * log scale, cut into a trace, the usual use, a heavy accent and past the limit. Above it, in
- * large, where what is being typed leaves the material (or where it stands, with nothing typed)
- * and the zone; under it, how many mg of the bottle in hand each zone takes. A heavy accent is
- * not an error; reaching the limit is. The limit is IFRA's with the rest of the formula, the
- * manufacturers' caps included; the use ceiling is only a mark (the user, 2026-12-18).
+ * «Uso habitual», by zones (V3-133), as one bar read from both sides (V3-142): over it, the mg of
+ * the bottle in hand; under it, the share of the aromatic matter; and one upright line, what is being
+ * typed. Above, in large, where that leaves the material and the zone. A heavy accent is not an error;
+ * reaching the limit is. The limit is IFRA's with the rest of the formula, the manufacturers' caps
+ * included; the use ceiling is said in the explanation, never as a limit (the user, 2026-12-18).
  */
 function UsageBox(props: {
   band: UsageBand | undefined;
@@ -196,15 +198,16 @@ function UsageBox(props: {
   /** The same, only when it carries something: a zero has no place on the strip. */
   holdsMark: Ratio | null;
   draft: Preview | null;
-  /** The mg of each zone in the bottle in hand; null when they cannot be worked out. */
-  pours: { readonly toMin: Ratio | null; readonly toMax: Ratio | null; readonly toLimit: Ratio | null; readonly fraction: Ratio } | null;
+  /** The bar of the bottle in hand (V3-142); null for a solvent. */
+  ruler: Ruler | null;
+  /** How much of its limit the material takes, 1 at the limit; null without one. */
+  used: Ratio | null;
   substanceName: (key: string) => string;
 }) {
-  const { band, bounds, ifra, holds, draft, pours } = props;
+  const { band, bounds, ifra, holds, draft, ruler } = props;
   const typing = draft !== null && draft.massUg > 0n;
   const shown = typing ? draft.share : holds;
   const zone = shown === null ? null : zoneOf(shown, bounds);
-  const segments = segmentsOf(bounds);
   const pct = (x: Ratio) => formatPercent(x, 3);
   const bandTitle = band?.max
     ? t.bandTitle(band.min ? pct(band.min) : null, pct(band.max), band.fuente, band.recommendation === true)
@@ -216,29 +219,16 @@ function UsageBox(props: {
       : bounds.limit === null
         ? t.noLimit
         : t.limitAt(pct(bounds.limit), props.substanceName((draft?.limit.kind === "at" ? draft.limit.limitedBy : ifra?.status === "ok" ? ifra.aggregate?.limitedBy : "") ?? ""));
-  const holdsAt = placeOf(props.holdsMark);
-  const draftAt = typing ? placeOf(draft.share) : null;
-  const frontier = (share: Ratio | null, label: string, kind: string) => {
-    const at = placeOf(share);
-    return at === null || share === null ? null : { at, text: `${label} ${formatPercent(share, 2)}`, kind };
-  };
-  const frontiers = [
-    frontier(bounds.min, "", "min"),
-    frontier(bounds.max, "", "max"),
-    frontier(bounds.limit, t.limitShort, "limit"),
-  ].filter((f): f is { at: number; text: string; kind: string } => f !== null);
-  // The maximum is written ending at its frontier and the limit starting at its own, so the two do not
-  // overlap; the minimum gives way when it is too close to the maximum.
-  const labels = frontiers.filter((f) => f.kind !== "min" || !frontiers.some((g) => g.kind === "max" && g.at - f.at < 0.12));
-  const mg = (ug: Ratio | null) => (ug === null ? "—" : formatMilligrams(ug));
-  const poursText = pours
-    ? [
-        bounds.max !== null && pours.toMax !== null
-          ? t.poursUsual(bounds.min !== null && pours.toMin?.sign() ? mg(pours.toMin) : null, mg(pours.toMax))
-          : null,
-        bounds.limit !== null && pours.toLimit !== null ? t.poursLimit(mg(pours.toLimit)) : null,
-      ].filter(Boolean)
-    : [];
+  // With a constituent near its ceiling, its own bar below says how near: one figure, not two.
+  const used = typing && draft.near.length > 0 ? null : props.used;
+  const facts = [
+    used && t.limitUsed(formatPercent(used, 0)),
+    !bounds.limitKnown && t.limitUnknownShort,
+    bounds.max === null && rulerT.noUsageHint,
+    (band?.estimated && bounds.max !== null) && rulerT.estimated,
+    draft && !ruler?.ticks.length && ruler && rulerT.nothingYet,
+    ruler?.dilute && ruler.drop && rulerT.dilute(formatMilligrams(ruler.drop.ug), rulerT.points[ruler.dilute.point], percent(ruler.dilute.to, 4)),
+  ].filter(Boolean);
   const headline = shown === null ? t.noValue : formatPercent(shown, shown.lt(Ratio.of(1, 100)) ? 3 : 2);
   const label = [t.usage, headline, zone ? t.zones[zone] : t.zoneNoData, bandTitle ?? t.noData, limitText].join(". ");
   const explain = useExplain(texts.explain.usage, [
@@ -262,35 +252,13 @@ function UsageBox(props: {
           <span className="mc-box-note">{typing ? t.withPour : t.now}</span>
         </span>
       </span>
-      <span className="usage-strip zoned" role="img" aria-label={label}>
-        {segments.map((s) => (
-          <span key={s.zone} className={`usage-seg zone-${s.zone}`} style={{ left: `${s.from * 100}%`, width: `${(s.to - s.from) * 100}%` }} title={s.zone === "nodata" ? t.zoneNoData : t.zones[s.zone]} />
-        ))}
-        {bounds.typical && placeOf(bounds.typical) !== null && (
-          <span className="usage-typical" style={{ left: `${(placeOf(bounds.typical) as number) * 100}%` }} title={t.typical(pct(bounds.typical))} />
-        )}
-        {bounds.ceiling && placeOf(bounds.ceiling) !== null && (
-          <span className="usage-ceiling" style={{ left: `${(placeOf(bounds.ceiling) as number) * 100}%` }} title={band?.ceiling ? t.ceilingTitle(pct(band.ceiling.value), band.ceiling.fuente) : undefined} />
-        )}
-        {holdsAt !== null && <span className="usage-mark" style={{ left: `${holdsAt * 100}%` }} title={holds ? t.holds(pct(holds)) : undefined} />}
-        {draftAt !== null && draft?.share && (
-          <span className={`usage-mark draft zone-${zone ?? "nodata"}`} style={{ left: `${draftAt * 100}%` }} title={t.draftTitle(pct(draft.share))} />
-        )}
-      </span>
-      <span className="usage-frontiers" aria-hidden="true">
-        {labels.map((f) => (
-          <span key={f.kind} className={`usage-frontier ${f.kind}`} style={{ left: `${f.at * 100}%` }}>
-            {f.text}
-          </span>
-        ))}
-        {!bounds.limitKnown && <span className="usage-frontier limit unknown">{t.limitUnknownShort}</span>}
-      </span>
+      {ruler && <UsageRuler ruler={ruler} bounds={bounds} holds={props.holdsMark} share={typing ? draft.share : props.holdsMark} typing={typing} label={label} />}
       <span className="usage-facts">
-        {poursText.length > 0 && pours && (
-          <span className="usage-pours">
-            {t.poursOf(formatPercent(pours.fraction, 2))} {poursText.join(" · ")}
+        {facts.map((fact) => (
+          <span key={String(fact)} className={fact === facts[0] && used && !used.lt(NEAR_CEILING) ? (used.lt(Ratio.ONE) ? "usage-near-limit" : "usage-past-limit") : undefined}>
+            {fact}
           </span>
-        )}
+        ))}
         {basisNote && <span className="usage-basis">{basisNote}</span>}
       </span>
       {typing && draft.near.length > 0 && <NearList near={draft.near} />}
@@ -355,6 +323,8 @@ export function MaterialCard(props: {
   draft?: Preview | null;
   /** What a share of the finished product is of the aromatic matter (`productPerAromatic`, V3-133). */
   productFactor?: Ratio | null;
+  /** The drop of the bottle in hand (`dropOf`, V3-142): no less than that is proposed. */
+  drop?: Drop | null;
   /** IFRA data, for the names of the substances. */
   data: IfraData;
   /** Opens its sheet in Materials (the launcher, 2026-10-15); without it, no link. */
@@ -384,19 +354,10 @@ export function MaterialCard(props: {
   const holds = carried.base === "aromatic" && !carried.baseUg.isZero() ? carried.countedUg.div(carried.baseUg) : null;
   const holdsMark = holds?.sign() ? holds : null; // nothing carried has no place on a log strip
   const { draft } = props;
-  // The frontiers of the zones (V3-133), and the mg of the bottle in hand that reach each one.
+  // The frontiers of the zones (V3-133), and the bar that measures them in mg of the bottle in hand (V3-142).
   const bounds = boundsOf(props.band, props.ifra ?? null, props.productFactor ?? null, draft?.limit);
-  const q = aromaticOfUnit(material);
-  const aromaticUg = props.composition?.aromaticUg ?? Ratio.ZERO;
-  const pours =
-    draft && q !== null && !material.solvent
-      ? {
-          toMin: bounds.min && pourFor(bounds.min, q, carried, aromaticUg, draft.fraction),
-          toMax: bounds.max && pourFor(bounds.max, q, carried, aromaticUg, draft.fraction),
-          toLimit: draft.limit.kind === "at" ? draft.limit.bottleUg : null,
-          fraction: draft.fraction,
-        }
-      : null;
+  const ruler = rulerOf({ material, composition: props.composition, band: props.band, bounds, draft: draft ?? null, drop: props.drop ?? null });
+  const used = limitUsed(props.composition, material, props.ifra ?? null, draft ?? null);
   const substanceName = (key: string) => props.data.substances.get(key)?.name ?? key;
   return (
     <div className={frame} aria-live="polite">
@@ -422,7 +383,7 @@ export function MaterialCard(props: {
         </span>
       </div>
       <MarginBox ifra={props.ifra ?? null} />
-      <UsageBox band={props.band} bounds={bounds} ifra={props.ifra ?? null} holds={holds} holdsMark={holdsMark} draft={draft ?? null} pours={pours} substanceName={substanceName} />
+      <UsageBox band={props.band} bounds={bounds} ifra={props.ifra ?? null} holds={holds} holdsMark={holdsMark} draft={draft ?? null} ruler={ruler} used={used} substanceName={substanceName} />
     </div>
   );
 }

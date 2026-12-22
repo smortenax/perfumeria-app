@@ -35,17 +35,31 @@ export interface UsageBand {
   readonly fuente: string;
   readonly recommendation?: boolean;
   readonly ceiling?: { readonly value: Ratio; readonly fuente: string | undefined };
+  /** The ends the source does not give, worked out by the app (V3-142): never shown as the source's. */
+  readonly estimated?: { readonly min?: true; readonly max?: true };
   /** What its percentages are of (V3-133); missing is the concentrate. */
   readonly basis?: "concentrate" | "finished_product" | "undeclared";
+}
+
+/**
+ * The ends of the usual use (V3-142), on the user's scale (2026-12-22): with only a typical figure
+ * `m`, from m/3 to m×3; with only «up to x», read as the high end of that same scale, from x/9.
+ * With only a minimum there is no band.
+ */
+function endsOfUsage({ min, typical, max }: UsageData): Pick<UsageBand, "min" | "max" | "estimated"> {
+  const high = max ?? typical?.mul(Ratio.of(3));
+  const top = high?.gt(Ratio.ONE) ? Ratio.ONE : high;
+  const low = min ?? (typical ? typical.div(Ratio.of(3)) : max?.div(Ratio.of(9)));
+  const estimated = { ...(!min && low ? { min: true as const } : {}), ...(!max && top ? { max: true as const } : {}) };
+  return { ...(low ? { min: low } : {}), ...(top ? { max: top } : {}), ...(estimated.min || estimated.max ? { estimated } : {}) };
 }
 
 /** The band of a catalog entry, or undefined when its usual use is a gap (§1.2). */
 export function bandOf(usage: UsageData | undefined): UsageBand | undefined {
   return usage
     ? {
-        ...(usage.min ? { min: usage.min } : {}),
+        ...endsOfUsage(usage),
         ...(usage.typical ? { typical: usage.typical } : {}),
-        ...(usage.max ? { max: usage.max } : {}),
         ...(usage.basis ? { basis: usage.basis } : {}),
         fuente: usage.sources,
         recommendation: usage.consensus === "recomendacion",

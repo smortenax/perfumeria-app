@@ -48,6 +48,8 @@ import { specificationKeys } from "./ifra-explain";
 import { fileNameFor } from "./io";
 import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
+import { dropOf, formOf } from "./ruler";
+import { AddRange, type PourReading } from "./UsageRuler";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
 import { useSent } from "./sent";
@@ -345,6 +347,10 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     }
     // The key stands for the draft; the formula and the report for the rest.
   }, [draftKey, formula, view, frame, ifraBase, ifra]);
+  const reading: PourReading = {
+    material: cardMaterial, composition: view.composition, ifra: cardIfra, draft: preview, band: bandOf(repository.entries.find((e) => e.material.key === cardMaterial?.key)?.usage),
+    productFactor: view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null, drop: draft && dropOf(draft, formOf(props.data.catalog, draft.material.key)),
+  };
   const warning = preview ? draftWarnings(preview).join(". ") || null : null;
 
   const byKey = useMemo(() => new Map(repository.entries.map((e) => [e.material.key, e.material])), [repository]);
@@ -846,15 +852,11 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           flushTyped();
           setBottleFor(key);
         }}
+        range={<AddRange {...reading} />}
         insight={
           <MaterialCard
-            inline
-            material={cardMaterial}
+            inline {...reading}
             entry={cardMaterial ? entryByKey.get(cardMaterial.key) : undefined}
-            composition={view.composition}
-            ifra={cardIfra}
-            band={bandOf(cardMaterial ? entryByKey.get(cardMaterial.key)?.usage : undefined)}
-            draft={preview} productFactor={view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null}
             data={ifra}
             onOpenSheet={cardMaterial && props.onOpenMaterial && entryByKey.has(cardMaterial.key) ? () => props.onOpenMaterial!(cardMaterial.key) : undefined}
           />

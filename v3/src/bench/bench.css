@@ -1396,12 +1396,15 @@
      limit is red. Without a usual use, hatched grey: no data (§1.2). */
   .usage-now {
     display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: baseline;
     gap: var(--space-4);
     min-width: 0;
   }
 
   .usage-share {
+    white-space: nowrap;
     font-size: var(--text-lg);
     line-height: 20px;
     color: var(--ink);
@@ -1435,104 +1438,6 @@
     color: var(--red);
     background: var(--red-bg);
     font-weight: 600;
-  }
-
-  .usage-strip.zoned {
-    height: 14px;
-    border: 0;
-    overflow: visible;
-  }
-
-  .usage-seg {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-  }
-
-  .usage-seg:first-child {
-    border-radius: var(--radius-panel) 0 0 var(--radius-panel);
-  }
-
-  .usage-seg:last-of-type {
-    border-top-right-radius: var(--radius-panel);
-    border-bottom-right-radius: var(--radius-panel);
-  }
-
-  .usage-seg.zone-trace {
-    background: var(--line);
-  }
-
-  .usage-seg.zone-usual {
-    background: color-mix(in srgb, var(--blue) 50%, var(--panel));
-  }
-
-  .usage-seg.zone-accent {
-    background: var(--blue);
-  }
-
-  .usage-seg.zone-over {
-    background: color-mix(in srgb, var(--red) 70%, var(--panel));
-  }
-
-  .usage-seg.zone-nodata {
-    background: repeating-linear-gradient(135deg, var(--line) 0 4px, transparent 4px 8px);
-    outline: 1px dashed var(--line-strong);
-  }
-
-  .usage-typical {
-    position: absolute;
-    top: 3px;
-    bottom: 3px;
-    width: 1px;
-    background: var(--panel);
-  }
-
-  .usage-strip.zoned .usage-mark {
-    top: -4px;
-    height: 22px;
-  }
-
-  .usage-strip.zoned .usage-mark.draft {
-    width: 7px;
-    margin-left: 0;
-    transform: translateX(-50%);
-    background: var(--panel);
-    border: 2px solid var(--ink);
-  }
-
-  .usage-strip.zoned .usage-mark.draft.zone-over {
-    border-color: var(--red);
-  }
-
-  .usage-frontiers {
-    position: relative;
-    height: 15px;
-    font-size: var(--text-xs);
-    line-height: 15px;
-    color: var(--muted);
-  }
-
-  .usage-frontier {
-    position: absolute;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-
-  .usage-frontier.max {
-    transform: translateX(-100%);
-    padding-right: var(--space-2);
-  }
-
-  .usage-frontier.limit {
-    transform: none;
-    padding-left: var(--space-2);
-    color: var(--red);
-  }
-
-  .usage-frontier.limit.unknown {
-    right: 0;
-    transform: none;
-    color: var(--muted);
   }
 
   .usage-facts {
@@ -3627,7 +3532,8 @@
   }
 
   .material-card.insight .mc-box.usage {
-    flex: 1 1 100%;
+    flex: 8 1 340px;
+    max-width: 100%;
   }
 
   /* With its explanation open, the margin takes the card's whole width, so the text has room. */
