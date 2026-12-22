@@ -1264,7 +1264,7 @@ Y, a las opciones de la 3, la 5, la 6 y la 10 (con la recomendación de la sesi�
 **Lectura** (de la sesión):
 
 - **Plan 9.1 y 9.2:** Supabase en la nube (`qizruaizjyvwbitpreoq`, «perfu-app»), con las migraciones subidas y los datos cargados (lo común y tu cuenta); PowerSync Cloud conectado con `powersync_role`, «Use Supabase Auth» y las reglas de `powersync/sync-config.yaml`.
-- **El alojamiento (el plan no fijaba uno): Cloudflare**, propuesta de la sesión: sirve `dist/` como archivos estáticos (`v3/wrangler.jsonc`), en `https://perfumeria-v3.perfumeria-v3.workers.dev`. Se publica con `npm run build` y `npx wrangler deploy`.
+- **El alojamiento (el plan no fijaba uno): Cloudflare**, propuesta de la sesión: sirve `dist/` como archivos estáticos (`v3/wrangler.jsonc`), en `https://perfumeria-v3.srpa.workers.dev` (hasta el 2026-12-22, `perfumeria-v3.perfumeria-v3.workers.dev`: el usuario cambió el subdominio de su cuenta de Cloudflare). Se publica con `npm run build` y `npx wrangler deploy`.
 - **La configuración de la versión publicada** va en `v3/.env.production.local`, fuera de Git (solo valores públicos).
 
 ## V3-70 · El sistema de datos de los materiales se rediseña: glosario (identidad y producto), tu frasco aparte e IFRA fuera del material (decidida por el usuario el 2026-10-21; los detalles, en iteración)
