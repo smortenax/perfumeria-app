@@ -149,10 +149,8 @@ function endsOf(band: UsageBand | undefined, bounds: ZoneBounds): { trace: Ratio
   const trace =
     band.estimated?.min !== true
       ? (bounds.min?.div(Ratio.of(4)) ?? null)
-      : bounds.typical !== null
-        ? bounds.typical.div(Ratio.of(30))
-        : bounds.max.div(Ratio.of(90));
-  // With the high end estimated from a typical figure, the accent starts at it: no point of its own.
+      : (bounds.typical?.div(Ratio.of(30)) ?? bounds.min?.div(Ratio.of(10)) ?? null);
+  // With the high end estimated, the accent starts at it: no point of its own.
   const accent = band.estimated?.max === true ? null : bounds.max.mul(Ratio.of(3));
   return { trace, accent: accent !== null && accent.lt(Ratio.ONE) ? accent : null };
 }

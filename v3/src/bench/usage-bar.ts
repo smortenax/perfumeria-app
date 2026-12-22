@@ -43,14 +43,17 @@ export interface UsageBand {
 
 /**
  * The ends of the usual use (V3-142), on the user's scale (2026-12-22): with only a typical figure
- * `m`, from m/3 to m×3; with only «up to x», read as the high end of that same scale, from x/9.
+ * `m`, from m/3 to m×3. With only «up to x», x is the most one is told to use, not the usual high
+ * end: its typical figure is taken as x/10, the median of the 94 materials that have both (2026-12-23).
  * With only a minimum there is no band.
  */
 function endsOfUsage({ min, typical, max }: UsageData): Pick<UsageBand, "min" | "max" | "estimated"> {
-  const high = max ?? typical?.mul(Ratio.of(3));
+  const upTo = max !== undefined && min === undefined && typical === undefined;
+  const middle = upTo ? max.div(Ratio.of(10)) : typical;
+  const high = (upTo ? undefined : max) ?? middle?.mul(Ratio.of(3));
   const top = high?.gt(Ratio.ONE) ? Ratio.ONE : high;
-  const low = min ?? (typical ? typical.div(Ratio.of(3)) : max?.div(Ratio.of(9)));
-  const estimated = { ...(!min && low ? { min: true as const } : {}), ...(!max && top ? { max: true as const } : {}) };
+  const low = min ?? middle?.div(Ratio.of(3));
+  const estimated = { ...(!min && low ? { min: true as const } : {}), ...((upTo || !max) && top ? { max: true as const } : {}) };
   return { ...(low ? { min: low } : {}), ...(top ? { max: top } : {}), ...(estimated.min || estimated.max ? { estimated } : {}) };
 }
 
@@ -63,7 +66,11 @@ export function bandOf(usage: UsageData | undefined): UsageBand | undefined {
         ...(usage.basis ? { basis: usage.basis } : {}),
         fuente: usage.sources,
         recommendation: usage.consensus === "recomendacion",
-        ...(usage.ceiling ? { ceiling: { value: usage.ceiling, fuente: usage.ceilingSource } } : {}),
+        ...(usage.ceiling
+          ? { ceiling: { value: usage.ceiling, fuente: usage.ceilingSource } }
+          : usage.max && !usage.min && !usage.typical
+            ? { ceiling: { value: usage.max, fuente: usage.sources } }
+            : {}),
       }
     : undefined;
 }

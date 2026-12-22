@@ -34,6 +34,16 @@ const SCENT_FAMILIES: readonly ScentFamily[] = [...PALETTE.values()]
   .map((f) => ({ name: appTexts.sheet.families[f.family], short: appTexts.sheet.families[f.family], colour: f.light, order: f.order, covers: f.covers }));
 const scentOf = new Map([...PALETTE.keys()].map((k, i) => [k, SCENT_FAMILIES.find((s) => s.name === appTexts.sheet.families[k]) ?? SCENT_FAMILIES[i]]));
 
+/**
+ * Fraterworks' statistics («web: Fraterworks», read off its pages) give the least and the most ever
+ * seen in a formula, up to 54 % for Polysantol: what someone did once, not a usual range. Only the
+ * median counts as use; with no median, the maximum stays as an «up to».
+ */
+function withoutExtremes(d: Dose): Dose {
+  if (!/^web: Fraterworks/i.test(d.source)) return d;
+  return d.typical ? { ...d, min: null, max: null } : { ...d, min: null };
+}
+
 const DOSE_BASIS_ORDER: Record<DoseBasis, number> = { concentrate: 0, finished_product: 1, undeclared: 2 };
 
 /**
@@ -60,7 +70,7 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     const base = m.basedOnId ? data.catalog.materials.get(m.basedOnId) : undefined;
     // What it is found by: the same fields as every MaterialPicker (db/material-search.ts).
     const { abbreviation, cas, aliases, search, folded } = searchFieldsOf(data.catalog, m);
-    const dose = doseToShow(m.doses) ?? doseToShow(base?.doses ?? []);
+    const dose = doseToShow(m.doses.map(withoutExtremes)) ?? doseToShow((base?.doses ?? []).map(withoutExtremes));
     const usage: UsageData | undefined = dose
       ? {
           ...(dose.min ? { min: dose.min } : {}),

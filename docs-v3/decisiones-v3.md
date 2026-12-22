@@ -2710,8 +2710,8 @@ no sus tramos.
 - **La barra muestra solo el tramo útil** de cada material: desde la mitad de la traza hasta el doble del último punto. No
   cambia mientras tecleas el peso: solo se mueve la línea.
 - **Puntos** (sus factores): traza = mínimo habitual / 4; acento fuerte desde el máximo × 3. Con solo un valor típico *m*: *m*/3 a
-  *m*×3 y traza *m*/30. Con solo «hasta x» (120 comunes de 257), **propuesta de la sesión**: x se lee como el extremo alto
-  de esa misma escala, así que x/9 y traza x/90. Lo que calcula la app lleva «≈» y nunca se guarda como dato. El arco de la
+  *m*×3 y traza *m*/30. Con solo «hasta x» (120 comunes de 257), **propuesta de la sesión**: x es un techo, no el
+  uso alto; se toma *m* = x/10, la mediana de los 94 materiales que tienen típico y techo de TGSC (la mitad central va de x/19 a x/5). Lo que calcula la app lleva «≈» y nunca se guarda como dato. El arco de la
   composición (V3-134) usa los mismos extremos.
 - **Nunca menos de una gota:** etanol 20 mg, los demás diluyentes 30, resinoides puros 40; un líquido puro, 30 (propuesta de la
   sesión: su documento no lo dice). Lo que no llega sale en cursiva, con la dilución que lo arregla.
@@ -2720,7 +2720,9 @@ no sus tramos.
   un límite («Marca, no límite», 2026-12-18), así que su IBQ puro a 2,2 % sale «heavy accent»; sale en rojo si el 0,3 % del
   proveedor se carga como tope del fabricante. Los dos casos están en las pruebas.
 - **De varias fuentes, una fija:** la que declara su base (concentrado antes que producto final), luego un consenso, luego la que da los
-  dos extremos. Antes valía la primera que devolvía la copia. Cambia la cifra dibujada de hasta 80 de los 257 comunes con uso.
+  dos extremos. Antes valía la primera que devolvía la copia. Solo por esta regla cambia la cifra elegida en unos 80 de los 257 comunes con uso.
+- **Lo observado no es un rango:** las estadísticas de Fraterworks («web: Fraterworks») traen el mínimo y el máximo vistos en alguna fórmula
+  (Polysantol, 54,2 %). De ellas solo cuenta la mediana; sin mediana, el máximo queda como «hasta».
 - **La ficha pasa a todo el ancho** bajo la fila de añadir (la barra no cabía en la columna del material); en el móvil sigue justo bajo
   el material (V3-73).
 - **Fuera de esta decisión:** sugerir cantidades frente a los demás materiales (punto 5 de su propuesta, experimental).

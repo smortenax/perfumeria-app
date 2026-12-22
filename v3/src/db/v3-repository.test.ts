@@ -7,6 +7,7 @@ import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, 
 import type { GlossaryData } from "./useGlossary";
 import { parseCsvRecords } from "../lib/csv";
 import { makerIndex } from "../lib/catalog/plants";
+import { Ratio } from "../core/arith/ratio";
 import { DILUENT_NAMES, repositoryOfV3, searchEntriesOf, v3IdOf } from "./v3-repository";
 import { materialResults } from "../lib/catalog/results";
 
@@ -65,6 +66,14 @@ describe("the v3's catalog in the bar (8.2)", () => {
     // Inherited from its common: what the version does not say.
     expect(repository.get("my-hed")?.code).toBe("MDJ");
     expect(repository.get("my-hed")?.cas).toBe("24851-98-7");
+  });
+
+  it("Fraterworks' observed extremes are not a usual range: its median counts, or its maximum as an «up to» (V3-142)", () => {
+    const dec = Ratio.fromDecimal;
+    const seen = { min: dec("0.0001"), max: dec("0.542"), basis: "concentrate" as const, authority: "literature" as const, source: "web: Fraterworks, https://fraterworks.com", disputed: false, notes: null };
+    const usageOf = (typical: Ratio | null) => repositoryOfV3(dataOf([material("poly", "Polysantol", { doses: [{ id: "d", typical, ...seen }] })])).get("poly")?.usage;
+    expect([usageOf(dec("0.006"))?.min, usageOf(dec("0.006"))?.max, usageOf(dec("0.006"))?.typical?.eq(dec("0.006"))]).toEqual([undefined, undefined, true]);
+    expect([usageOf(null)?.min, usageOf(null)?.max?.eq(dec("0.542"))]).toEqual([undefined, true]);
   });
 
   it("a frozen formula is not an entry: the bench pours it with its vector, built for the ones its bench may use (V3-19, V3-49)", () => {

@@ -151,13 +151,18 @@ describe("min, max and the share of the limit", () => {
 describe("the ends a source does not give", () => {
   const band = (u: Partial<UsageData>) => bandOf({ consensus: "consenso", sources: "test", ...u })!;
   const ends = (u: Partial<UsageData>) => [band(u).min && drawn(band(u).min!, 6), band(u).max && drawn(band(u).max!, 6), band(u).estimated];
-  it("only a typical figure: a third and three times; only «up to»: a ninth; both ends: as given", () => {
+  it("only a typical figure: a third and three times; only «up to x»: around x/10; both ends: as given", () => {
     expect(ends({ typical: dec("0.003") })).toEqual([0.001, 0.009, { min: true, max: true }]);
-    expect(ends({ max: dec("0.009") })).toEqual([0.001, 0.009, { min: true }]);
+    expect(ends({ max: dec("0.03") })).toEqual([0.001, 0.009, { min: true, max: true }]);
+    expect(drawn(band({ max: dec("0.03") }).ceiling!.value, 6)).toBe(0.03);
     expect(ends({ min: dec("0.001"), max: dec("0.01") })).toEqual([0.001, 0.01, undefined]);
   });
   it("the trace of a typical figure is a thirtieth of it, and its accent starts at the high end", () => {
     const { ruler } = read(0, "0.05", { usage: { typical: dec("0.003"), consensus: "consenso", sources: "test" } });
+    expect(ruler.points.map((p) => [p.kind, drawn(p.share, 6)])).toEqual([["trace", 0.0001], ["usualFrom", 0.001], ["usualTo", 0.009]]);
+  });
+  it("«up to x» has no accent of its own past x, and its trace is that of its typical figure", () => {
+    const { ruler } = read(0, "0.05", { usage: { max: dec("0.03"), consensus: "recomendacion", sources: "test" } });
     expect(ruler.points.map((p) => [p.kind, drawn(p.share, 6)])).toEqual([["trace", 0.0001], ["usualFrom", 0.001], ["usualTo", 0.009]]);
   });
   it("of several sources, the one that says its base, and a consensus before a single source", () => {
