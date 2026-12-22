@@ -313,7 +313,7 @@ export const texts = {
     noMass: "—",
     noUsage: "no usual use recorded",
     noUsageHint: "No usual use recorded for this material: only its limit can be shown",
-    estimated: "≈ estimated from the figure the source gives",
+    estimated: "≈ estimated, not stated by a source",
     nothingYet: "The mg appear once the formula holds aromatic matter",
     dilute: (drop: string, point: string, to: string) => `A drop is about ${drop}, so the weights in italics cannot be poured: for ${point}, dilute to ${to} or less`,
     min: "min",

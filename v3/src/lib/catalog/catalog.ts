@@ -79,6 +79,8 @@ export interface UsageData {
    */
   readonly basis?: "concentrate" | "finished_product" | "undeclared";
   readonly consensus: "consenso" | "recomendacion" | "techo";
+  /** Its ends were estimated by whoever audited it, not stated by a source (V3-142): drawn with «≈». */
+  readonly estimate?: boolean;
   readonly sources: string;
   /** Where the ceiling comes from, when there is one. */
   readonly ceilingSource?: string;

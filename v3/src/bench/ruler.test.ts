@@ -156,6 +156,7 @@ describe("the ends a source does not give", () => {
     expect(ends({ max: dec("0.03") })).toEqual([0.001, 0.009, { min: true, max: true }]);
     expect(drawn(band({ max: dec("0.03") }).ceiling!.value, 6)).toBe(0.03);
     expect(ends({ min: dec("0.001"), max: dec("0.01") })).toEqual([0.001, 0.01, undefined]);
+    expect(ends({ min: dec("0.001"), max: dec("0.01"), estimate: true })).toEqual([0.001, 0.01, { min: true, max: true }]);
   });
   it("the trace of a typical figure is a thirtieth of it, and its accent starts at the high end", () => {
     const { ruler } = read(0, "0.05", { usage: { typical: dec("0.003"), consensus: "consenso", sources: "test" } });

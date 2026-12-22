@@ -2721,6 +2721,7 @@ no sus tramos.
   proveedor se carga como tope del fabricante. Los dos casos están en las pruebas.
 - **De varias fuentes, una fija:** la que declara su base (concentrado antes que producto final), luego un consenso, luego la que da los
   dos extremos. Antes valía la primera que devolvía la copia. Solo por esta regla cambia la cifra elegida en unos 80 de los 257 comunes con uso.
+- **Una fila cuya nota empieza por «ESTIMATE»** (rango decidido en la auditoría, sin fuente que lo diga) también lleva «≈».
 - **Lo observado no es un rango:** las estadísticas de Fraterworks («web: Fraterworks») traen el mínimo y el máximo vistos en alguna fórmula
   (Polysantol, 54,2 %). De ellas solo cuenta la mediana; sin mediana, el máximo queda como «hasta».
 - **La ficha pasa a todo el ancho** bajo la fila de añadir (la barra no cabía en la columna del material); en el móvil sigue justo bajo
