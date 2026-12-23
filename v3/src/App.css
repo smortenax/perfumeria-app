@@ -978,6 +978,26 @@ form.add label {
   }
 }
 
+/* A new version of the app is ready (V3-146): above the page, out of the way of the add bar and the toasts. */
+.new-version {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: calc(var(--space-12) + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: var(--space-10) var(--space-14);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-large);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text) 18%, transparent);
+}
+
 /* What just happened, with Undo (Toast.tsx; vault pass 2026-10-24, F-03): ink, as the mockup the user picked. */
 .toast-region {
   position: fixed;
