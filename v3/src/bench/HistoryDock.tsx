@@ -19,7 +19,7 @@ const t = texts.history;
 type Add = Extract<Change, { kind: "add" }>;
 
 
-function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: ReadonlyMap<string, Correction>, steps?: ReadonlyMap<string, Change>): { title: string; sub: string } {
+function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: ReadonlyMap<string, Correction>, steps?: ReadonlyMap<string, Change>, to?: string): { title: string; sub: string } {
   const struck = corrections.get(change.id)?.removed ?? false;
   switch (change.kind) {
     case "add": {
@@ -42,6 +42,11 @@ function describe(change: Change, adds: ReadonlyMap<string, Add>, corrections: R
     }
     case "reweigh": {
       const fix = corrections.get(change.id)?.massUg;
+      // What was poured from here into another formula (V3-147).
+      if (to !== undefined) {
+        const left = t.leftHere(formatGrams(Ratio.of(fix ?? change.grossUg - change.tareUg), 3));
+        return { title: t.pouredInto(to), sub: struck ? t.struck(left) : left };
+      }
       const sub = fix !== undefined ? t.reweighCorrected(formatGrams(Ratio.of(fix), 3), formatGrams(Ratio.of(change.grossUg), 3)) : t.reweigh(formatGrams(Ratio.of(change.grossUg), 3));
       return { title: texts.menu.reweigh.replace("…", ""), sub: struck ? t.struck(sub) : sub };
     }
@@ -109,6 +114,8 @@ export function HistoryDock(props: {
   frame: number | null;
   selectedId: string | null;
   playing: boolean;
+  /** The steps that are one end of a transfer, with the formula at the other end (V3-147). */
+  transfers?: ReadonlyMap<string, string>;
   onSelect: (id: string | null) => void;
   onFrame: (frame: number | null) => void;
   onTogglePlay: () => void;
@@ -130,7 +137,7 @@ export function HistoryDock(props: {
     const steps = new Map(history.map((c) => [c.id, c]));
     // A correction changes its step, in place (2026-12-19): it is not a chip of its own.
     return history.filter((c) => !isCorrection(c)).map((change) => {
-      const info = describe(change, adds, corrections, steps);
+      const info = describe(change, adds, corrections, steps, props.transfers?.get(change.id));
       const item: HistoryItem = { id: change.id, kind: change.kind, title: info.title, sub: info.sub, amount: amountOf(change, corrections) };
       if (change.kind !== "add" && corrections.get(change.id)?.removed) item.struck = true;
       if (change.kind === "add") {
@@ -146,7 +153,7 @@ export function HistoryDock(props: {
       }
       return item;
     });
-  }, [history, iconOf, orbOf, familyOf]);
+  }, [history, iconOf, orbOf, familyOf, props.transfers]);
 
   // The dock counts the steps it shows; the bench, every change written (corrections included).
   const shown = history.flatMap((c, i) => (isCorrection(c) ? [] : [i]));
@@ -186,6 +193,7 @@ export function ChangeDetail(props: {
   index: number;
   history: readonly Change[];
   current: ReadonlyMap<string, Line>;
+  transfers?: ReadonlyMap<string, string>;
   onEditMass: (line: Add) => void;
   onRemove: (line: Add) => void;
   /** Takes a step away that is not a pour, or puts back one taken away: strikes it, or what struck it (2026-12-19). */
@@ -206,7 +214,7 @@ export function ChangeDetail(props: {
   const fix = change.kind === "add" ? corrections.get(change.id) : undefined;
   // A weighing warning is about the mass it stands at now, as corrected (a 3048 g typo, once fixed, is not one).
   const warning = change.kind === "add" && !fix?.removed ? weighingWarning(fix?.massUg ?? change.massUg) : null;
-  const info = describe(change, adds, corrections, steps);
+  const info = describe(change, adds, corrections, steps, props.transfers?.get(change.id));
   return (
     <div className="change-detail">
       <p className="detail-title">
@@ -220,6 +228,7 @@ export function ChangeDetail(props: {
       )}
       {change.kind === "add" && fix?.removed && <p className="small muted">{t.removed}</p>}
       {change.kind !== "add" && struck && <p className="small muted">{t.stepRemoved}</p>}
+      {change.kind === "add" && props.transfers?.has(change.id) && <p className="small muted">{t.outOf(props.transfers.get(change.id) as string)}</p>}
       {warning && <p className={`small warn-${warning.kind}`}>{warning.text}</p>}
       <div className="detail-actions">
         {change.kind === "add" && line && (

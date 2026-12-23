@@ -7,7 +7,7 @@ import { checkIfra, type IfraBase, type IfraReport } from "../core/ifra";
 import { formulaToJson as toJsonWith } from "../core/io/formula-json";
 import type { Change, Formula, FormulaHeader } from "../core/model/formula";
 import type { Material } from "../core/model/material";
-import { addEvent, copyFormula, deleteFormula, freezeFormula, FormulaInUse, type FormulaMarker, type FormulaRecord, loadFormula, loadFormulas, loadFrozen, moveFormula, NotInCopy, renameWorkbench, updateFormula, usableFrozen, usesOfFormula } from "../db/formulas";
+import { copyFormula, deleteFormula, freezeFormula, FormulaInUse, type FormulaMarker, type FormulaRecord, loadFormula, loadFormulas, loadFrozen, moveFormula, NotInCopy, renameWorkbench, updateFormula, usableFrozen, usesOfFormula } from "../db/formulas";
 import type { LocalDatabase } from "../db/local/database";
 import { createMaterial } from "../db/materials";
 import type { GlossaryData } from "../db/useGlossary";
@@ -21,6 +21,8 @@ import { EvaporationCard } from "./EvaporationCard";
 import { AgainstPlanCard, PlanSteps, usePlanOnBench } from "../planner/AgainstPlanCard";
 import { AddTabs, MaterialPad } from "./AddTabs";
 import { continueInNewFormula } from "../db/continue";
+import { addStep, transfersOf } from "../db/take-out";
+import { useTakeOut } from "./TakeOut";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
@@ -134,7 +136,7 @@ export function Bench(props: BenchProps) {
     [local],
   );
   // The formula, read from the copy, again whenever its data changes (an event, its header, a sync).
-  const [loaded, setLoaded] = useState<{ formula: Formula; record: FormulaRecord; frozen: readonly Material[]; uses: Uses } | null>(null);
+  const [loaded, setLoaded] = useState<{ formula: Formula; record: FormulaRecord; frozen: readonly Material[]; uses: Uses; transfers: ReadonlyMap<string, string> } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   // What the copy does not hold yet (the formula, or a material of its pours) may still come: the
   // glossary is read apart from the formula, and after a sync one can be ahead of the other. It is
@@ -153,8 +155,9 @@ export function Bench(props: BenchProps) {
         if (!record) throw new NotInCopy("formula", "not one of your formulas");
         const { materials } = await loadFrozen(local.db, data.catalog, local.userId, usableFrozen(data.catalog, records, local.userId, formulaId));
         const uses = await usesOfFormula(local.db, data.catalog, local.userId, formulaId);
+        const transfers = await transfersOf(local.db, local.userId, formula.history, new Map(records.map((r) => [r.id, r.name])));
         if (!live) return;
-        setLoaded({ formula, record, frozen: materials, uses });
+        setLoaded({ formula, record, frozen: materials, uses, transfers });
         setMissing(null);
       })
       .catch((e: unknown) => {
@@ -195,16 +198,16 @@ export function Bench(props: BenchProps) {
   }
   return (
     <div className="bench-root">
-      <BenchScreen key={formulaId} {...props} formula={loaded.formula} record={loaded.record} frozen={loaded.frozen} uses={loaded.uses} repository={repository} />
+      <BenchScreen key={formulaId} {...props} formula={loaded.formula} record={loaded.record} frozen={loaded.frozen} uses={loaded.uses} transfers={loaded.transfers} repository={repository} />
     </div>
   );
 }
 
-function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly repository: ReturnType<typeof repositoryOfV3> }) {
+function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly transfers: ReadonlyMap<string, string>; readonly repository: ReturnType<typeof repositoryOfV3> }) {
   const { formula: asWritten, repository, local, formulaId } = props;
   const { formula, send } = useSent(asWritten);
   const owner = local.userId;
-  const ifra = props.data.ifra;
+  const { ifra, catalog } = props.data;
   /** Exported as the v2's file: a copy outside the app (there is nothing to save). */
   const formulaToJson = (f: Formula) => toJsonWith(f, { ifraAmendment: repository.source.amendment });
   const [session, setSession] = useState<Material[]>([]);
@@ -265,7 +268,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   // The material the card under the add bar shows: the last one chosen, kept after adding it (P57).
   const [cardMaterial, setCardMaterial] = useState<Material | null>(null);
   // What the add bar is writing, read (P57): IFRA is checked on it while it is typed; nothing is added.
-  const [draft, setDraft] = useState<Pour | null>(null);
+  const [draft, setDraft] = useState<Pour | null>(null); const takeOut = useTakeOut(props.data, local, draft);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // Reopening no longer asks to weigh (V3-57): «Repesar…» is in the menu, for when you used some.
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -450,7 +453,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     if (Object.keys(changes).length > 0) write(() => updateFormula(local.db, owner, formulaId, changes));
   };
   /** Every change is an event, written at once (plan 8.2). */
-  const change = (c: Change, dilutionId?: string | null, eventId?: string) => {
+  const change = (c: Change, dilutionId?: string | null, eventId?: string, from?: string | null) => {
     setNotice(null);
     setRemoved(null);
     setPlaying(false);
@@ -458,7 +461,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     setSelectedId(null);
     redoable.current = [];
     // A pour that is exactly one of your bottles says which (V3-67). It is on the bench at once (sent.ts).
-    write(send({ ...c, id: eventId ?? newId() }, (id) => addEvent(local.db, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, id)));
+    write(send({ ...c, id: eventId ?? newId() }, (id) => addStep(local.db, catalog, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, id, from)));
   };
   /**
    * Taking a line away says so, with Undo (vault pass 2026-10-24, F-03). The toast lasts while that
@@ -475,7 +478,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     const u = undoOf(asWritten);
     if (!("event" in u)) return setError(texts.bench.cannotUndo[u.refused]);
     setFrame(null);
-    write(async () => void redoable.current.push(await addEvent(local.db, owner, formulaId, u.event)));
+    write(async () => void redoable.current.push(await addStep(local.db, catalog, owner, formulaId, u.event)));
   };
   /** Redo strikes the last undo, while it is the last change and was made in this session. Any other change ends it. */
   const redoable = useRef<string[]>([]);
@@ -485,7 +488,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     if (!canRedo) return;
     const undoId = redoable.current.pop() as string;
     setFrame(null);
-    write(() => addEvent(local.db, owner, formulaId, redoOf(undoId)));
+    write(() => addStep(local.db, catalog, owner, formulaId, redoOf(undoId)));
   };
 
   const exportJson = () => downloadText(fileNameFor(formula.header.name), formulaToJson(formula), "json");
@@ -817,7 +820,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         sessionMaterials={known}
         have={props.data.catalog.have}
         maese={maese}
-        onAdd={change}
+        onAdd={(c, dilutionId) => change(c, dilutionId, undefined, takeOut.from(c))}
         bottles={(key) => bottlesFor(props.data, key)}
         lastBottle={(key) => lastBottles.get(key)}
         onSelect={setCardMaterial}
@@ -834,13 +837,12 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           setBottleFor(key);
         }}
         range={<AddRange {...reading} />}
-        insight={
-          <MaterialCard
+        insight={<>{takeOut.view}<MaterialCard
             inline {...reading} bottle={{ composition: view.composition, ifra: cardIfra }}
             entry={cardMaterial ? entryByKey.get(cardMaterial.key) : undefined}
             data={ifra}
             onOpenSheet={cardMaterial && props.onOpenMaterial && entryByKey.has(cardMaterial.key) ? () => props.onOpenMaterial!(cardMaterial.key) : undefined}
-          />
+          /></>
         }
       />
       </AddTabs>
@@ -881,7 +883,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       </div>
 
       <HistoryDock
-        history={formula.history}
+        history={formula.history} transfers={props.transfers}
         frame={frame}
         selectedId={selectedId}
         playing={playing}
@@ -904,7 +906,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         <ChangeDetail
           change={selected}
           index={selectedIndex}
-          history={formula.history}
+          history={formula.history} transfers={props.transfers}
           current={view.current}
           onEditMass={(line) => setDialog({ kind: "mass", line })}
           onRemove={removeLine}
