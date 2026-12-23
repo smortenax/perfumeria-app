@@ -89,16 +89,18 @@ const headerKey = (h: string): TemplateColumn | null => {
 const num = (x: string) => x.trim().replace(/\s/g, "").replace(",", ".").replace(/(%|mg|g)$/i, "");
 
 /** The bottle a row asks for: as you have it (empty, «puro», «neat», «fábrica», 100 %), or a strength. */
-export type TemplateBottle = { readonly kind: "asHad" } | { readonly kind: "percent"; readonly fraction: Ratio; readonly text: string };
+export type TemplateBottle = { readonly kind: "asHad"; /** The row says it is pure, not only «as you have it». */ readonly pure?: true } | { readonly kind: "percent"; readonly fraction: Ratio; readonly text: string };
 
-const AS_HAD = ["", "puro", "pura", "neat", "pure", "fabrica", "de fabrica", "factory", "tal cual", "como lo tengo", "100"];
+const AS_HAD = ["", "fabrica", "de fabrica", "factory", "tal cual", "como lo tengo"];
+const PURE = ["puro", "pura", "neat", "pure", "100"];
 
 function bottleOf(text: string): TemplateBottle | null {
   const t = normalize(text).trim();
-  if (AS_HAD.includes(t) || AS_HAD.includes(num(t))) return { kind: "asHad" };
+  if (AS_HAD.includes(t)) return { kind: "asHad" };
+  if (PURE.includes(t) || PURE.includes(num(t))) return { kind: "asHad", pure: true };
   const f = percentToFraction(num(t));
   if (!f || f.sign() <= 0) return null;
-  return f.cmp(Ratio.ONE) >= 0 ? { kind: "asHad" } : { kind: "percent", fraction: f, text: num(t) };
+  return f.cmp(Ratio.ONE) >= 0 ? { kind: "asHad", pure: true } : { kind: "percent", fraction: f, text: num(t) };
 }
 
 /** A template row, beyond what a plan line says: what to put and from which bottle. */
@@ -215,6 +217,8 @@ export interface ProposedBottle {
   readonly dilutionId: string | null | undefined;
   /** The proposed bottle has another % than the row's, or another diluent. */
   readonly off: boolean;
+  /** The row says pure and the bottle proposed is the diluted one the material came in: the import says so. */
+  readonly notPure?: true;
 }
 
 /**
@@ -225,7 +229,10 @@ export interface ProposedBottle {
 export function proposeBottle(catalog: Catalog, materialId: string, row: TemplateRow): ProposedBottle {
   // A % that is not read proposes nothing: the line waits for you to pick its bottle, never «neat» in silence.
   if (!row.bottle) return { dilutionId: undefined, off: true };
-  if (row.bottle.kind === "asHad") return { dilutionId: defaultStart(catalog, materialId), off: false };
+  if (row.bottle.kind === "asHad") {
+    const dilutionId = defaultStart(catalog, materialId);
+    return row.bottle.pure && dilutionId !== null ? { dilutionId, off: true, notPure: true } : { dilutionId, off: false };
+  }
   const want = row.bottle.fraction;
   const options = bottleOptions(catalog, materialId).filter((o) => o.id !== null);
   const diluentKey = row.diluent ? fold(row.diluent) : null;

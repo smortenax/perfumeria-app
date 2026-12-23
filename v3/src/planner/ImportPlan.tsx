@@ -16,7 +16,7 @@ import { mgText } from "../format/mass";
 import { bottleOptions } from "./bottles";
 import { planFromJson, type PlanFile } from "./plan-json";
 import { partsText } from "./parts-text";
-import { proposeBottle, onTopOf, templateFromText, withVariant, type TemplateLine } from "./plan-table";
+import { proposeBottle, onTopOf, templateFromText, withVariant, type ProposedBottle, type TemplateLine } from "./plan-table";
 import "../dilution/dilutions.css";
 import "./planner.css";
 
@@ -69,7 +69,7 @@ export function ImportPlan(props: {
   const [bottles, setBottles] = useState<ReadonlyMap<number, string | null>>(new Map());
   const { lines: picked, repeated } = chosenLines(matches, chosen);
   /** A template line's bottle: yours if you picked one for this material, else the proposed one (undefined: none near). */
-  const bottleFor = (index: number, materialId: string) => {
+  const bottleFor = (index: number, materialId: string): ProposedBottle => {
     const tl = templateOf(index);
     if (!tl) return { dilutionId: undefined, off: false };
     const pick = bottles.get(index);
@@ -289,6 +289,7 @@ export function ImportPlan(props: {
                           )}
                           {value && bottle?.dilutionId === undefined && pct && <span className="hint import-problem"> {t.noBottle(pct)}</span>}
                           {value && bottle?.dilutionId !== undefined && bottle.off && !bottles.has(m.line.index) && pct && <span className="hint"> {t.bottleOff(pct)}</span>}
+                          {value && bottle?.notPure && <span className="hint import-problem"> {t.notPure}</span>}
                         </td>
                       )}
                     </tr>

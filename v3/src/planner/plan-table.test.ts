@@ -108,6 +108,18 @@ describe("a template line against your materials and bottles", () => {
     expect(proposeBottle(catalog, "tolu", row("25")).dilutionId).toBeUndefined();
     expect(proposeBottle(catalog, "tolu", { ...row(null), bottle: null }).dilutionId).toBeUndefined();
   });
+
+  it("a row that says pure tells when the material's own bottle came diluted (2026-12-23, Sandalmysore)", () => {
+    const read = templateFromText("Material,% frasco,mg\nTolu balsam,puro,5\nTolu balsam,,5\nTolu balsam,100,5\n");
+    if (!read.ok) throw new Error(read.problem);
+    const [pure, asHad, hundred] = read.plan.lines.map((l) => l.template);
+    const factory = { ...catalog, dilutions: new Map([["tolu", [bottle("f50", Ratio.of(1, 2), "2026-11-01", "dpg", "de fábrica, al 50 %")]]]) } as unknown as Catalog;
+    expect(proposeBottle(factory, "tolu", pure)).toEqual({ dilutionId: "f50", off: true, notPure: true });
+    expect(proposeBottle(factory, "tolu", hundred).notPure).toBe(true);
+    expect(proposeBottle(factory, "tolu", asHad)).toEqual({ dilutionId: "f50", off: false });
+    // It came neat: pure is what it takes, and there is nothing to say.
+    expect(proposeBottle(catalog, "tolu", pure)).toEqual({ dilutionId: null, off: false });
+  });
 });
 
 describe("a template on top of what is weighed (2026-12-21)", () => {

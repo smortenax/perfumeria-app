@@ -2745,3 +2745,12 @@ El usuario, 2026-12-23, con el plan de tres absolutos cargado y el frasco vacío
 - **Si un paso no se sabe** (un plan en gotas, un frasco que ya no está), no se suma a medias: la barra mide como antes, contra el frasco.
 
 El cálculo está en `bench/plan-rest.ts` y `bench/usePourReading.ts`.
+
+## V3-145 · Un plan que pide «puro» avisa si va a poner un frasco diluido (2026-12-23)
+
+El usuario, 2026-12-23, con la base de sándalo importada: «Necesito que se ponga el sándalo misore puro». Lo que sigue es propuesta de la sesión.
+
+- **Por qué:** «puro» se leía como «tal como lo tengo». Su Sandalmysore al 50 % en DPG lleva «de fábrica» en la nota, así que la app lo daba
+  por comprado diluido, no ofrecía el puro y ponía ese frasco sin decirlo. Según SHRPA (BTL-000413) lo compró puro.
+- **Qué cambia:** la importación lo dice en la línea, con cómo arreglarlo (quitar «fábrica» de la nota del frasco). El frasco propuesto es el mismo.
+- **Qué no cambia:** una fila vacía o «de fábrica» sigue siendo «tal como lo tengo», sin aviso. La nota del frasco la corrige el usuario: es de su cuenta.
