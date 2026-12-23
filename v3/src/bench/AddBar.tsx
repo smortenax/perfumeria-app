@@ -61,7 +61,6 @@ type Result =
   /** What was typed cannot be a material: a CAS that is not in the glossary (P56). */
   | { kind: "note"; text: string };
 
-
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
  * quantity, dilution, add, star. Library and formula controls stay beside the field
@@ -112,6 +111,7 @@ export function AddBar(props: {
   warning?: string | null;
   /** What the formula carries of the chosen material, its margin and its usual use: under the material (V3-73). */
   insight?: ReactNode;
+  range?: ReactNode; // Beside «Add»: the least and the most of this bottle (V3-142).
   /** The material's orb, as everywhere else in the app (V3-73); without one, its icon. */
   orbOf?: (key: string) => ReactNode;
   /** The bottle you weighed last of a material (db/last-bottles.ts): the bar starts from it. */
@@ -711,9 +711,6 @@ export function AddBar(props: {
             </ul>
           </div>
         )}
-        {/* Under the material, live while the amount is typed: what the formula carries of it, its IFRA
-            margin and its usual use (V3-73: «debajo del selector de materiales… incluso en el móvil»). */}
-        {props.insight}
       </div>
 
       <BottlePills
@@ -870,13 +867,14 @@ export function AddBar(props: {
           }}
         />
       </div>
-
-
       <div className="add-go">
         <button type="button" className="add-btn" onClick={() => add()}>
           {t.add}
         </button>
+        {props.range}
       </div>
+      {/* The whole width under the row, for the ruler (V3-142); on a phone, right under the material (V3-73). */}
+      {props.insight && <div className="add-insight">{props.insight}</div>}
       {error ? <FailureNote message={error} compact /> : props.warning && <span className="add-error add-warning" role="status">{props.warning}</span>}
     </div>
   );

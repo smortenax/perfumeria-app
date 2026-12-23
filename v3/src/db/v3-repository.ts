@@ -1,5 +1,6 @@
 import { supplierShop } from "./maese";
 import { engineMaterial } from "./formulas";
+import type { Dose, DoseBasis } from "./catalog";
 import type { IfraCardState } from "./to-ifra";
 import { coloursOf, familyOf, PALETTE } from "../families/palette";
 import { texts as appTexts } from "../i18n/en";
@@ -33,6 +34,34 @@ const SCENT_FAMILIES: readonly ScentFamily[] = [...PALETTE.values()]
   .map((f) => ({ name: appTexts.sheet.families[f.family], short: appTexts.sheet.families[f.family], colour: f.light, order: f.order, covers: f.covers }));
 const scentOf = new Map([...PALETTE.keys()].map((k, i) => [k, SCENT_FAMILIES.find((s) => s.name === appTexts.sheet.families[k]) ?? SCENT_FAMILIES[i]]));
 
+/**
+ * Fraterworks' statistics («web: Fraterworks», read off its pages) give the least and the most ever
+ * seen in a formula, up to 54 % for Polysantol: what someone did once, not a usual range. Only the
+ * median counts as use; with no median, the maximum stays as an «up to».
+ */
+function withoutExtremes(d: Dose): Dose {
+  if (!/^web: Fraterworks/i.test(d.source)) return d;
+  return d.typical ? { ...d, min: null, max: null } : { ...d, min: null };
+}
+
+const DOSE_BASIS_ORDER: Record<DoseBasis, number> = { concentrate: 0, finished_product: 1, undeclared: 2 };
+
+/**
+ * The dose the bench draws when several sources give one (V3-142): the one that says its base, the
+ * concentrate first; then a consensus over a single source; then the one that says more (two ends, a
+ * typical figure, only «up to»). A tie goes to the id, so the same material always shows the same one.
+ */
+export function doseToShow(doses: readonly Dose[]): Dose | undefined {
+  const rank = (d: Dose) => [DOSE_BASIS_ORDER[d.basis], d.authority === "consensus" ? 0 : 1, d.min && d.max ? 0 : d.typical ? 1 : d.max ? 2 : 3];
+  return doses
+    .filter((d) => d.min || d.max || d.typical)
+    .sort((a, b) => {
+      const [x, y] = [rank(a), rank(b)];
+      const i = x.findIndex((v, at) => v !== y[at]);
+      return i >= 0 ? x[i] - y[i] : a.id < b.id ? -1 : 1;
+    })[0];
+}
+
 export function repositoryOfV3(data: GlossaryData): MaterialRepository & { readonly searchable: readonly CatalogEntry[] } {
   const entries: CatalogEntry[] = [];
   for (const m of data.catalog.materials.values()) {
@@ -41,13 +70,14 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     const base = m.basedOnId ? data.catalog.materials.get(m.basedOnId) : undefined;
     // What it is found by: the same fields as every MaterialPicker (db/material-search.ts).
     const { abbreviation, cas, aliases, search, folded } = searchFieldsOf(data.catalog, m);
-    const dose = [...m.doses, ...(base?.doses ?? [])].find((d) => d.min || d.max || d.typical);
+    const dose = doseToShow(m.doses.map(withoutExtremes)) ?? doseToShow((base?.doses ?? []).map(withoutExtremes));
     const usage: UsageData | undefined = dose
       ? {
           ...(dose.min ? { min: dose.min } : {}),
-          ...(dose.max ? { max: dose.max } : dose.typical ? { max: dose.typical } : {}),
-          ...(dose.typical && dose.max ? { typical: dose.typical } : {}),
+          ...(dose.max ? { max: dose.max } : {}),
+          ...(dose.typical ? { typical: dose.typical } : {}),
           basis: dose.basis,
+          ...(/^ESTIMATE\b/.test(dose.notes ?? "") ? { estimate: true } : {}),
           consensus: dose.authority === "consensus" ? "consenso" : "recomendacion",
           sources: dose.source,
         }

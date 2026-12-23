@@ -35,21 +35,42 @@ export interface UsageBand {
   readonly fuente: string;
   readonly recommendation?: boolean;
   readonly ceiling?: { readonly value: Ratio; readonly fuente: string | undefined };
+  /** The ends the source does not give, worked out by the app (V3-142): never shown as the source's. */
+  readonly estimated?: { readonly min?: true; readonly max?: true };
   /** What its percentages are of (V3-133); missing is the concentrate. */
   readonly basis?: "concentrate" | "finished_product" | "undeclared";
+}
+
+/**
+ * The ends of the usual use (V3-142), on the user's scale (2026-12-22): with only a typical figure
+ * `m`, from m/3 to m×3. With only «up to x», x is the most one is told to use, not the usual high
+ * end: its typical figure is taken as x/10, the median of the 94 materials that have both (2026-12-23).
+ * With only a minimum there is no band.
+ */
+function endsOfUsage({ min, typical, max, estimate }: UsageData): Pick<UsageBand, "min" | "max" | "estimated"> {
+  const upTo = max !== undefined && min === undefined && typical === undefined;
+  const middle = upTo ? max.div(Ratio.of(10)) : typical;
+  const high = (upTo ? undefined : max) ?? middle?.mul(Ratio.of(3));
+  const top = high?.gt(Ratio.ONE) ? Ratio.ONE : high;
+  const low = min ?? middle?.div(Ratio.of(3));
+  const estimated = { ...((estimate || !min) && low ? { min: true as const } : {}), ...((estimate || upTo || !max) && top ? { max: true as const } : {}) };
+  return { ...(low ? { min: low } : {}), ...(top ? { max: top } : {}), ...(estimated.min || estimated.max ? { estimated } : {}) };
 }
 
 /** The band of a catalog entry, or undefined when its usual use is a gap (§1.2). */
 export function bandOf(usage: UsageData | undefined): UsageBand | undefined {
   return usage
     ? {
-        ...(usage.min ? { min: usage.min } : {}),
+        ...endsOfUsage(usage),
         ...(usage.typical ? { typical: usage.typical } : {}),
-        ...(usage.max ? { max: usage.max } : {}),
         ...(usage.basis ? { basis: usage.basis } : {}),
         fuente: usage.sources,
         recommendation: usage.consensus === "recomendacion",
-        ...(usage.ceiling ? { ceiling: { value: usage.ceiling, fuente: usage.ceilingSource } } : {}),
+        ...(usage.ceiling
+          ? { ceiling: { value: usage.ceiling, fuente: usage.ceilingSource } }
+          : usage.max && !usage.min && !usage.typical
+            ? { ceiling: { value: usage.max, fuente: usage.sources } }
+            : {}),
       }
     : undefined;
 }
