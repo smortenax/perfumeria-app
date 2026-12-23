@@ -9,14 +9,11 @@ import { compose } from "../core/compose";
 import { fractionOf } from "./lines";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
-import { chosenLines, choiceOf, matchPlan } from "../import/plan-match";
 import { Ratio } from "../core/arith/ratio";
-import { readXlsxRows } from "../lib/xlsx";
-import { mgText } from "../format/mass";
-import { bottleOptions } from "./bottles";
-import { planFromJson, type PlanFile } from "./plan-json";
-import { partsText } from "./parts-text";
-import { proposeBottle, onTopOf, templateFromText, withVariant, type TemplateLine } from "./plan-table";
+import type { PlanFile } from "./plan-json";
+import { isPlanJson, NO_PICKS, type Picks, planFileName, planFileText, planLines, readPlan, readyLines, reviewPlan } from "./plan-review";
+import { onTopOf } from "./plan-table";
+import { PlanReviewTable } from "./PlanReviewTable";
 import "../dilution/dilutions.css";
 import "./planner.css";
 
@@ -46,38 +43,13 @@ export function ImportPlan(props: {
   const { data, local } = props;
   const [text, setText] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
-  // A JSON object is a plan file; anything else is read as a template table.
-  const isJson = text.trim().startsWith("{");
-  const read = useMemo(() => {
-    if (!text.trim()) return null;
-    if (isJson) return planFromJson(text);
-    const r = templateFromText(text, fileName);
-    return r.ok ? r : { ok: false as const, problem: r.problem, table: true };
-  }, [text, isJson, fileName]);
+  const isJson = isPlanJson(text);
+  const read = useMemo(() => (text.trim() ? readPlan(text, fileName) : null), [text, fileName]);
   const plan: PlanFile | null = read?.ok ? read.plan : null;
-  const templateOf = (index: number): TemplateLine | undefined => (isJson ? undefined : (plan?.lines[index - 1] as TemplateLine | undefined));
-  const matches = useMemo(
-    () =>
-      plan
-        ? matchPlan(plan.lines, data.catalog, data.index, local.userId).map((m) =>
-            "template" in m.line ? withVariant(m, (m.line as TemplateLine).template.variant, data.catalog, data.index, local.userId) : m,
-          )
-        : [],
-    [plan, data, local.userId],
-  );
-  const [chosen, setChosen] = useState<ReadonlyMap<number, string | null>>(new Map());
-  const [bottles, setBottles] = useState<ReadonlyMap<number, string | null>>(new Map());
-  const { lines: picked, repeated } = chosenLines(matches, chosen);
-  /** A template line's bottle: yours if you picked one for this material, else the proposed one (undefined: none near). */
-  const bottleFor = (index: number, materialId: string) => {
-    const tl = templateOf(index);
-    if (!tl) return { dilutionId: undefined, off: false };
-    const pick = bottles.get(index);
-    if (pick !== undefined && bottleOptions(data.catalog, materialId).some((o) => o.id === pick)) return { dilutionId: pick, off: false };
-    return proposeBottle(data.catalog, materialId, tl.template);
-  };
-  // A template line without a bottle waits: it is shown, and not imported until you pick one.
-  const lines = isJson ? picked : picked.filter((l) => bottleFor(l.match.line.index, l.materialId).dilutionId !== undefined);
+  const matches = useMemo(() => (plan ? reviewPlan(plan, data.catalog, data.index, local.userId) : []), [plan, data, local.userId]);
+  const [chosen, setChosen] = useState<Picks>(NO_PICKS);
+  const [bottles, setBottles] = useState<Picks>(NO_PICKS);
+  const { lines, repeated } = readyLines(data.catalog, matches, chosen, bottles);
 
   const here = props.formulaId ? data.formulas.find((f) => f.id === props.formulaId) : undefined;
   const herePlan = props.formulaId ? data.plans.find((p) => p.id === props.formulaId) : undefined;
@@ -123,10 +95,7 @@ export function ImportPlan(props: {
   const open = (file: File | undefined) => {
     if (!file) return;
     setFileProblem(false);
-    const xlsx = /\.xlsx$/i.test(file.name) || file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-    const reading = xlsx ? file.arrayBuffer().then(readXlsxRows).then((rows) => rows.map((r) => r.map((c) => c.replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n")) : file.text();
-    const base = file.name.replace(/\.(plan\.json|json|xlsx|csv|tsv|txt)$/i, "");
-    reading.then((x) => load(x, base), () => setFileProblem(true));
+    planFileText(file).then((x) => load(x, planFileName(file.name)), () => setFileProblem(true));
   };
   const newName = name ?? plan?.name ?? "";
   const ready = plan !== null && lines.length > 0 && !saving && (where === "new" ? newName.trim() !== "" && (props.asPlan || bench !== "") : target !== "");
@@ -151,14 +120,9 @@ export function ImportPlan(props: {
         local.db,
         local.userId,
         id,
-        lines.map(({ materialId, match }) => {
-          const tl = templateOf(match.line.index);
-          if (!tl) return { materialId, parts: match.line.parts!, shape: match.line.shape, groupName: match.line.group };
-          // A template line is weighed (V3-124): its parts stay 0 and it counts by what is put of its bottle.
-          const dilutionId = bottleFor(match.line.index, materialId).dilutionId ?? null;
-          const massUg = onTop && toFormula && tl.template.massUg !== null ? onTopOf(tl.template.massUg, had.get(materialId), fractionOf(data.catalog, materialId, dilutionId)) : tl.template.massUg;
-          return { materialId, parts: Ratio.ZERO, shape: null, groupName: match.line.group, massUg, dilutionId };
-        }),
+        planLines(data.catalog, lines, bottles, (massUg, materialId, dilutionId) =>
+          onTop && toFormula ? onTopOf(massUg, had.get(materialId), fractionOf(data.catalog, materialId, dilutionId)) : massUg,
+        ),
         where === "new" ? "replace" : planned > 0 ? mode : "replace",
       );
       props.onDone(id);
@@ -166,10 +130,6 @@ export function ImportPlan(props: {
       setFailure(t.failed(e instanceof Error ? e.message : String(e)));
       setSaving(false);
     }
-  };
-  const label = (id: string) => {
-    const m = data.catalog.materials.get(id);
-    return m ? `${m.name}${m.cas ? ` · ${m.cas}` : ""} · ${m.ownerId === null ? t.common : t.yours}` : "—";
   };
   const benchName = (id: string) => data.workbenches.find((w) => w.id === id)?.name ?? "";
 
@@ -218,85 +178,15 @@ export function ImportPlan(props: {
           <p className="hint" role="status">
             {t.count(plan.lines.length, lines.length)}
           </p>
-          <div className="import-plan-table">
-            <table className="import-list">
-              <thead>
-                <tr>
-                  <th scope="col">{t.line}</th>
-                  <th scope="col">{t.fileSays}</th>
-                  <th scope="col" className="num">
-                    {isJson ? t.parts : t.amount}
-                  </th>
-                  <th scope="col">{t.found}</th>
-                  {!isJson && <th scope="col">{t.bottle}</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {matches.map((m) => {
-                  const value = choiceOf(m, chosen);
-                  const tl = templateOf(m.line.index);
-                  const bottle = value && tl ? bottleFor(m.line.index, value) : null;
-                  const off = value === null || repeated.includes(m.line.index) || bottle?.dilutionId === undefined && tl !== undefined;
-                  const pct = tl?.template.bottle?.kind === "percent" ? tl.template.bottle.text : "";
-                  return (
-                    <tr key={m.line.index} className={off ? "import-off" : undefined}>
-                      <td className="num">{m.line.index}</td>
-                      <td>
-                        <strong>{m.line.material || "—"}</strong>
-                        <span className="hint">
-                          {" "}
-                          {[tl?.template.variant, pct ? `${pct} %` : null, tl?.template.diluent, m.line.cas, m.line.group, m.line.shape ? `${t.shape}: ${texts.planner.shapes[m.line.shape]}` : null]
-                            .filter((x) => x)
-                            .join(" · ")}
-                        </span>
-                        {m.line.problem && <span className="hint import-problem"> · {t.problem[m.line.problem]}</span>}
-                        {tl?.templateProblem && <span className="hint import-problem"> · {t.templateProblem[tl.templateProblem]}</span>}
-                      </td>
-                      <td className="num">{tl ? (tl.template.massUg !== null ? `${mgText(tl.template.massUg)} mg` : t.noAmount) : m.line.parts ? partsText(m.line.parts) : "—"}</td>
-                      <td>
-                        <span className={`status-chip import-${m.status === "invalid" ? "missing" : m.status}`}>{t.status[m.status]}</span>
-                        {m.by && <span className="hint"> {t.by[m.by]}</span>}
-                        {m.candidates.length > 0 && (
-                          <select
-                            aria-label={`${t.found}, ${t.line.toLowerCase()} ${m.line.index}`}
-                            value={value ?? ""}
-                            onChange={(e) => setChosen(new Map(chosen).set(m.line.index, e.target.value || null))}
-                          >
-                            <option value="">{t.skip}</option>
-                            {m.candidates.map((c) => (
-                              <option key={c.id} value={c.id}>
-                                {label(c.id)}
-                              </option>
-                            ))}
-                          </select>
-                        )}
-                      </td>
-                      {tl && (
-                        <td>
-                          {value && (
-                            <select
-                              aria-label={t.pickBottle(m.line.material)}
-                              value={bottle?.dilutionId === undefined ? "" : (bottle.dilutionId ?? "neat")}
-                              onChange={(e) => setBottles(new Map(bottles).set(m.line.index, e.target.value === "neat" ? null : e.target.value || null))}
-                            >
-                              {bottle?.dilutionId === undefined && <option value="">—</option>}
-                              {bottleOptions(data.catalog, value).map((o) => (
-                                <option key={o.id ?? `neat-${o.pill}`} value={o.id ?? "neat"}>
-                                  {[o.pill, o.detail].filter((x) => x).join(" · ")}
-                                </option>
-                              ))}
-                            </select>
-                          )}
-                          {value && bottle?.dilutionId === undefined && pct && <span className="hint import-problem"> {t.noBottle(pct)}</span>}
-                          {value && bottle?.dilutionId !== undefined && bottle.off && !bottles.has(m.line.index) && pct && <span className="hint"> {t.bottleOff(pct)}</span>}
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <PlanReviewTable
+            catalog={data.catalog}
+            matches={matches}
+            repeated={repeated}
+            chosen={chosen}
+            bottles={bottles}
+            onChoose={(line, id) => setChosen(new Map(chosen).set(line, id))}
+            onBottle={(line, id) => setBottles(new Map(bottles).set(line, id))}
+          />
           {repeated.length > 0 && <p className="hint import-problem">{t.repeated(repeated.join(", "))}</p>}
           {matches.some((m) => m.status === "missing") && <p className="hint">{t.missingNote}</p>}
           {!isJson && <p className="hint">{t.templateNote}</p>}

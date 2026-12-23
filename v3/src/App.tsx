@@ -6,6 +6,7 @@ import { copySpecification, createVersion, setHave, setHaveMany } from "./db/mat
 import { Bench } from "./bench/Bench";
 import { PlanScreen } from "./planner/PlanScreen";
 import { ImportPlan } from "./planner/ImportPlan";
+import { ImportPlans } from "./planner/ImportPlans";
 import { Glossary } from "./glossary/Glossary";
 import { Library } from "./formulation/Library";
 import { createPlan } from "./db/plan-records";
@@ -102,7 +103,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
     </button>
   );
   const ownPlan = route.view === "plan" && (data?.plans.some((p) => p.id === route.id) ?? false);
-  const section = route.view === "home" ? "home" : route.view === "library" || route.view === "plans" || ownPlan || (route.view === "importPlan" && route.from === "plans") ? "library" : route.view === "tasting" || route.view === "strip" ? "tasting" : route.view === "dilutions" || route.view === "bottle" || route.view === "newBottle" ? "dilutions" : route.view === "formula" || route.view === "plan" || (route.view === "importPlan" && route.from === "formula") ? "bench" : route.view === "importPlan" ? "library" : "materials";
+  const section = route.view === "home" ? "home" : route.view === "library" || route.view === "plans" || route.view === "importPlans" || ownPlan || (route.view === "importPlan" && route.from === "plans") ? "library" : route.view === "tasting" || route.view === "strip" ? "tasting" : route.view === "dilutions" || route.view === "bottle" || route.view === "newBottle" ? "dilutions" : route.view === "formula" || route.view === "plan" || (route.view === "importPlan" && route.from === "formula") ? "bench" : route.view === "importPlan" ? "library" : "materials";
   const n = texts.nav;
 
   return (
@@ -199,6 +200,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
               onDeleteBench={(id) => void deleteWorkbench(local.db, local.userId, id).catch(fail)}
               openBench={data.formulas.find((f) => f.id === lastFormula)?.workbenchId}
               onImportPlan={(workbenchId) => go({ view: "importPlan", from: "bench", id: workbenchId })}
+              onImportPlans={() => go({ view: "importPlans" })}
               plans={{
                 show: route.view === "plans",
                 onOpen: (id) => go({ view: "plan", id }),
@@ -311,6 +313,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
               onCancel={() => back(route.from === "formula" ? { view: "plan", id: route.id } : route.from === "plans" ? { view: "plans" } : { view: "library" })}
             />
           )}
+          {route.view === "importPlans" && <ImportPlans data={data} local={local} onOpen={(id) => go({ view: "formula", id })} onClose={() => back({ view: "library" })} />}
           {route.view === "import" && <ImportSheet data={data} local={local} onDone={() => go({ view: "materials" })} onCancel={() => back({ view: "materials" })} />}
           {route.view === "shopping" && <ShoppingList data={data} local={local} onOpenMaterial={(id) => go({ view: "sheet", id })} />}
           {route.view === "new" && <NewMaterial local={local} onCreated={(id) => go({ view: "edit", id }, true)} onCancel={() => back({ view: "materials" })} />}
@@ -330,7 +333,7 @@ const shapeOf = (r: Route): SkeletonShape =>
   r.view === "home" ? "home" : r.view === "materials" ? "grid" : r.view === "formula" ? "bench" : "list";
 
 type Route =
-  | { readonly view: "home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import" }
+  | { readonly view: "home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import" | "importPlans" }
   | { readonly view: "bottle"; readonly id: string }
   | { readonly view: "newBottle"; readonly materialId: string }
   | { readonly view: "tasting"; readonly tab: TastingTab }
@@ -361,12 +364,13 @@ function parseRoute(hash: string): Route {
   if (newBottle) return { view: "newBottle", materialId: newBottle[1] ?? "" };
   if (hash === "#diluciones") return { view: "dilutions" };
   if (hash === "#compra") return { view: "shopping" };
+  if (hash === "#importar-planes") return { view: "importPlans" };
   if (hash === "#importar") return { view: "import" };
   const strip = /^#cata\/([^/]+)$/.exec(hash);
   if (strip) return { view: "strip", id: strip[1] };
   return { view: "home" };
 }
-const HASH: Record<"home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import", string> = {
+const HASH: Record<"home" | "materials" | "library" | "plans" | "new" | "dilutions" | "shopping" | "import" | "importPlans", string> = {
   home: "",
   materials: "#materiales",
   library: "#formulacion",
@@ -375,6 +379,7 @@ const HASH: Record<"home" | "materials" | "library" | "plans" | "new" | "dilutio
   dilutions: "#diluciones",
   shopping: "#compra",
   import: "#importar",
+  importPlans: "#importar-planes",
 };
 /** «Catas» in the address: its tabs, and one tasting (the user, 2026-10-19: a material links to it). */
 const TASTING_TAB_OF: Record<string, TastingTab> = { cola: "queue", catadas: "history", legado: "legacy" };

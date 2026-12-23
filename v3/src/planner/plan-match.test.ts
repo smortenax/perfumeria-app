@@ -1,8 +1,8 @@
-import zaraFile from "../planner/fixtures/zara-ide-pisos-v4.plan.json?raw";
+import zaraFile from "./fixtures/zara-ide-pisos-v4.plan.json?raw";
 import { describe, expect, it } from "vitest";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
 import { indexCatalog } from "../db/search";
-import { planFromJson, type PlanFileLine } from "../planner/plan-json";
+import { planFromJson, type PlanFileLine } from "./plan-json";
 import { chosenLines, matchPlan, matchPlanLine } from "./plan-match";
 
 /** Each line of an imported plan against the glossary (V3-100), with the real cases of Zara IDE v4. */
