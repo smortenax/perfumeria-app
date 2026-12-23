@@ -202,6 +202,7 @@ function UsageBox(props: {
   ruler: Ruler | null;
   /** How much of its limit the material takes, 1 at the limit; null without one. */
   used: Ratio | null;
+  withPlan: boolean;
   substanceName: (key: string) => string;
 }) {
   const { band, bounds, ifra, holds, draft, ruler } = props;
@@ -222,6 +223,7 @@ function UsageBox(props: {
   // With a constituent near its ceiling, its own bar below says how near: one figure, not two.
   const used = typing && draft.near.length > 0 ? null : props.used;
   const facts = [
+    props.withPlan && rulerT.withPlan,
     used && t.limitUsed(formatPercent(used, 0)),
     !bounds.limitKnown && t.limitUnknownShort,
     bounds.max === null && rulerT.noUsageHint,
@@ -255,7 +257,7 @@ function UsageBox(props: {
       {ruler && <UsageRuler ruler={ruler} bounds={bounds} holds={props.holdsMark} share={typing ? draft.share : props.holdsMark} typing={typing} label={label} />}
       <span className="usage-facts">
         {facts.map((fact) => (
-          <span key={String(fact)} className={fact === facts[0] && used && !used.lt(NEAR_CEILING) ? (used.lt(Ratio.ONE) ? "usage-near-limit" : "usage-past-limit") : undefined}>
+          <span key={String(fact)} className={used && fact === t.limitUsed(formatPercent(used, 0)) && !used.lt(NEAR_CEILING) ? (used.lt(Ratio.ONE) ? "usage-near-limit" : "usage-past-limit") : undefined}>
             {fact}
           </span>
         ))}
@@ -334,6 +336,9 @@ export function MaterialCard(props: {
    * identity, only what the formula carries, the margin and the usual use, live while typing.
    */
   inline?: boolean;
+  /** `composition`, `ifra` and `draft` count the rest of the plan as poured (V3-144); `bottle` is what is there now. */
+  withPlan?: boolean;
+  bottle?: { readonly composition: Composition | null; readonly ifra: MaterialIfra | null };
 }) {
   const { material } = props;
   const frame = props.inline ? "material-card insight" : "card material-card";
@@ -344,14 +349,16 @@ export function MaterialCard(props: {
       </div>
     );
   }
-  const carried = carriedOf(props.composition, material);
+  const now = props.bottle ?? { composition: props.composition, ifra: props.ifra ?? null };
+  const carried = carriedOf(now.composition, material);
   // Nothing carried is a known zero, said plainly: «0 mg», «0 %», not «0 ppm» of the trace format.
   const mass = carried.pureUg.isZero() ? formatMilligrams(Ratio.ZERO) : amountText(carried.pureUg);
   const share = carried.countedUg.isZero()
     ? { text: formatPercent(Ratio.ZERO, 0), exact: formatPercent(Ratio.ZERO, 0) }
     : shareText(carried.countedUg, carried.baseUg);
   // Where the formula stands on the strip: of the aromatic matter only, which is the strip's base.
-  const holds = carried.base === "aromatic" && !carried.baseUg.isZero() ? carried.countedUg.div(carried.baseUg) : null;
+  const onBar = carriedOf(props.composition, material);
+  const holds = onBar.base === "aromatic" && !onBar.baseUg.isZero() ? onBar.countedUg.div(onBar.baseUg) : null;
   const holdsMark = holds?.sign() ? holds : null; // nothing carried has no place on a log strip
   const { draft } = props;
   // The frontiers of the zones (V3-133), and the bar that measures them in mg of the bottle in hand (V3-142).
@@ -382,8 +389,8 @@ export function MaterialCard(props: {
           {carried.base === "aromatic" ? t.ofAromatic(share.text) : t.ofBottle(share.text)}
         </span>
       </div>
-      <MarginBox ifra={props.ifra ?? null} />
-      <UsageBox band={props.band} bounds={bounds} ifra={props.ifra ?? null} holds={holds} holdsMark={holdsMark} draft={draft ?? null} ruler={ruler} used={used} substanceName={substanceName} />
+      <MarginBox ifra={now.ifra} />
+      <UsageBox band={props.band} bounds={bounds} ifra={props.ifra ?? null} holds={holds} holdsMark={holdsMark} draft={draft ?? null} ruler={ruler} used={used} withPlan={props.withPlan === true} substanceName={substanceName} />
     </div>
   );
 }

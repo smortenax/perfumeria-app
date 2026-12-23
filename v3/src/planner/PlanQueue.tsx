@@ -31,6 +31,8 @@ export function usePlanOnBench(
   readonly lastBottles: ReadonlyMap<string, string>;
   /** What the plan still has to weigh (V3-125), for the composition's grey lines: its bottle and what to put. */
   readonly pending: readonly PendingLine[];
+  /** The same, in figures: what the usual-use bar counts as poured (V3-144). */
+  readonly rest: readonly { readonly materialId: string; readonly dilutionId: string | null; readonly massUg: Ratio | null }[];
 } {
   const plan = usePlan(local, formulaId);
   const poured = useMemo(() => new Map(weighed.filter((w) => w.massUg.sign() > 0).map((w) => [w.key, w.massUg] as const)), [weighed]);
@@ -50,7 +52,8 @@ export function usePlanOnBench(
         .map((i) => ({ key: i.materialId, name: i.name, bottle: bottleOptions(catalog, i.materialId).find((b) => b.id === i.dilutionId)?.pill ?? "—", toPut: i.targetUg ? mg(i.targetUg) : null })),
     [catalog, queue],
   );
-  return { plan, against, poured, done, lastBottles: useLastBottles(local), pending };
+  const rest = useMemo(() => queue.filter((i) => !i.done).map((i) => ({ materialId: i.materialId, dilutionId: i.dilutionId, massUg: i.targetUg })), [queue]);
+  return { plan, against, poured, done, lastBottles: useLastBottles(local), pending, rest };
 }
 
 /** A plan line not weighed yet, as the composition shows it in grey (V3-125). */

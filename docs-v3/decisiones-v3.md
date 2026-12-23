@@ -2731,3 +2731,17 @@ no sus tramos.
 - **Fuera de esta decisión:** sugerir cantidades frente a los demás materiales (punto 5 de su propuesta, experimental).
 
 El cálculo está en `bench/ruler.ts`; el dibujo, en `bench/UsageRuler.tsx`.
+
+## V3-144 · Con un plan, la barra de uso cuenta el resto del plan (2026-12-23)
+
+El usuario, 2026-12-23, con el plan de tres absolutos cargado y el frasco vacío: «soy yo o falta la update de la regla=?», y después
+«aun no estoy mezclando quiero primero asegurar que esto funciona en condiciones». Lo que sigue es propuesta de la sesión.
+
+- **Por qué:** el uso habitual es una parte de la fórmula acabada. Con el frasco vacío, cualquier cosa es el 100 % y la barra no puede dar mg;
+  a medias, los da para una fórmula que no va a quedar así.
+- **Qué cuenta:** lo que hay en el frasco más los pasos del plan sin pesar, cada uno desde su frasco, salvo el material en la mano. De ahí salen
+  los mg, los porcentajes, el límite y «min» y «max». La ficha lo dice: «Worked out with the rest of the plan poured».
+- **Qué no cambia:** «In the formula», el margen de IFRA y los avisos siguen siendo los del frasco como está. Nada se escribe en la fórmula.
+- **Si un paso no se sabe** (un plan en gotas, un frasco que ya no está), no se suma a medias: la barra mide como antes, contra el frasco.
+
+El cálculo está en `bench/plan-rest.ts` y `bench/usePourReading.ts`.
