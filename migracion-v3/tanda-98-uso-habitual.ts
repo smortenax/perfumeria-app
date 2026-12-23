@@ -14,11 +14,11 @@
  *   node migracion-v3/tanda-98-uso-habitual.ts
  */
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseCsvRecords } from "../src/data/csv.ts";
 import { asCells, type Cell, mdCell, writeTable } from "./lib/csv.ts";
-import { uuidFor } from "./lib/ids.ts";
+import { pct, usageRows } from "./lib/uso-habitual.ts";
 
 const BASE = process.env.BASE ?? "1688d78";
 const OUT = "migracion-v3/tandas/98-uso-habitual";
@@ -30,35 +30,8 @@ const text = show("v3/datos/material_doses.csv");
 const header = text.slice(0, text.indexOf("\n")).split(",");
 const existing = parseCsvRecords(text) as Rec[];
 const common = new Map((parseCsvRecords(show("v3/datos/materials.csv")) as Rec[]).filter((m) => !m.owner_id).map((m) => [String(m.id), String(m.name)]));
-const delivered = parseCsvRecords(readFileSync(IN, "utf8").replace(/^\uFEFF/, "")) as Rec[];
 
-const figure = (v: Cell) => (v === null || v === "" ? "" : String(Number(v)));
-const figures = (r: Rec) => [r.material_id, figure(r.min), figure(r.typical), figure(r.max), r.basis].join("|");
-const page = (source: Cell) => decodeURI(/https?:\/\/[^\s,»]+/.exec(String(source))?.[0] ?? "").replace(/[:;.]+$/, "");
-const pct = (v: Cell) => (v === null || v === "" ? "—" : `${(Number(v) * 100).toLocaleString("es-ES", { maximumSignificantDigits: 4 })} %`);
-const alreadyRead = new Set(existing.filter((r) => page(r.source)).map((r) => `${figures(r)}|${page(r.source)}`));
-
-const added: Rec[] = [];
-const leftOut: string[] = [];
-for (const d of delivered) {
-  const id = String(d.material_id);
-  const name = common.get(id);
-  const said = `${mdCell(name ?? String(d.aux_name))} | ${pct(d.min)} · ${pct(d.typical)} · ${pct(d.max)} | ${mdCell(String(d.source))}`;
-  for (const k of ["min", "typical", "max"]) {
-    if (d[k] !== null && d[k] !== "" && !/^\d+(\.\d+)?$/.test(String(d[k]))) throw new Error(`${d.aux_name}: ${k} = ${d[k]}`);
-  }
-  if (!name) {
-    leftOut.push(`| ${said} | no es un material común de la app |`);
-    continue;
-  }
-  if (d.authority === "consensus" && !(d.min && d.max)) throw new Error(`${name}: el rango aprobado no tiene los dos extremos`);
-  if (d.authority !== "consensus" && page(d.source) && alreadyRead.has(`${figures(d)}|${page(d.source)}`)) {
-    leftOut.push(`| ${said} | ya estaba, de la misma página |`);
-    continue;
-  }
-  const key = d.authority === "consensus" ? `usage-consensus:${id}` : `usage-reading:${figures(d)}|${d.source}`;
-  added.push({ ...Object.fromEntries(header.map((c) => [c, d[c] || null])), id: uuidFor(key), owner_id: null, notes: String(d.notes ?? "").trim() || null });
-}
+const { added, leftOut } = usageRows(IN, header, existing, common);
 const ids = new Set([...existing, ...added].map((r) => r.id));
 if (ids.size !== existing.length + added.length) throw new Error("Hay ids repetidos");
 const ranges = added.filter((r) => r.authority === "consensus");
