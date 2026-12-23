@@ -1403,7 +1403,7 @@ export const texts = {
     pickBottle: (name: string) => `Which bottle of «${name}» it is weighed from`,
     noBottle: (pct: string) => `no bottle of yours near ${pct} %: pick one`,
     bottleOff: (pct: string) => `the table says ${pct} %: this is your closest`,
-    notPure: "the table says pure, but your bottle is marked as bought diluted. If you have it pure, take «factory» or «fábrica» out of that bottle's note, in Dilutions",
+    notPure: "the table says pure, but your bottle is marked as bought diluted. If you also bought it pure, open the material, «Make another from this», and say that one in the table by its name or its shop (Variant)",
     templateProblem: {
       bottle: "its % is not read: pick the bottle",
       mass: "its amount is not read: you say it at the scale",
