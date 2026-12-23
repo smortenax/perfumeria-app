@@ -96,6 +96,7 @@ export function PlanReviewTable(props: {
                     )}
                     {value && bottle?.dilutionId === undefined && pct && <span className="hint import-problem"> {t.noBottle(pct)}</span>}
                     {value && bottle?.dilutionId !== undefined && bottle.off && !bottles.has(m.line.index) && pct && <span className="hint"> {t.bottleOff(pct)}</span>}
+                    {value && bottle?.notPure && <span className="hint import-problem"> {t.notPure}</span>}
                   </td>
                 )}
               </tr>

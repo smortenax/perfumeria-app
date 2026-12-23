@@ -2747,3 +2747,27 @@ espacio / carpeta o lo que sea donde ponga varios bancos». En la tarjeta «¿Qu
   importa, y se dice cuántas antes de confirmar. Si un plan falla, los demás siguen y ese se puede repetir.
 - **⋯ en cada fórmula de la lista:** moverla a otro banco (con sus versiones) o borrarla, preguntando antes.
 - **Después del 24, sin hacer:** las carpetas de bancos, con mover bancos entre ellas. Piden un dato nuevo en `workbenches`.
+
+## V3-144 · Con un plan, la barra de uso cuenta el resto del plan (2026-12-23)
+
+El usuario, 2026-12-23, con el plan de tres absolutos cargado y el frasco vacío: «soy yo o falta la update de la regla=?», y después
+«aun no estoy mezclando quiero primero asegurar que esto funciona en condiciones». Lo que sigue es propuesta de la sesión.
+
+- **Por qué:** el uso habitual es una parte de la fórmula acabada. Con el frasco vacío, cualquier cosa es el 100 % y la barra no puede dar mg;
+  a medias, los da para una fórmula que no va a quedar así.
+- **Qué cuenta:** lo que hay en el frasco más los pasos del plan sin pesar, cada uno desde su frasco, salvo el material en la mano. De ahí salen
+  los mg, los porcentajes, el límite y «min» y «max». La ficha lo dice: «Worked out with the rest of the plan poured».
+- **Qué no cambia:** «In the formula», el margen de IFRA y los avisos siguen siendo los del frasco como está. Nada se escribe en la fórmula.
+- **Si un paso no se sabe** (un plan en gotas, un frasco que ya no está), no se suma a medias: la barra mide como antes, contra el frasco.
+
+El cálculo está en `bench/plan-rest.ts` y `bench/usePourReading.ts`.
+
+## V3-145 · Un plan que pide «puro» avisa si va a poner un frasco diluido (2026-12-23)
+
+El usuario, 2026-12-23, con la base de sándalo importada: «Necesito que se ponga el sándalo misore puro». Lo que sigue es propuesta de la sesión.
+
+- **Por qué:** «puro» se leía como «tal como lo tengo». Su Sandalmysore al 50 % en DPG lleva «de fábrica» en la nota, así que la app ponía
+  ese frasco sin decirlo. La nota es correcta: el usuario, el mismo día: «el del 50% dpg esta de fabrica y esta bien […] pero el del 50%
+  etanol se hizo a partir de sandal mysore puro de maese lab necesito que me lo des de alta en la app». Son dos compras, y la app tenía una.
+- **Qué cambia:** la importación lo dice en la línea, con cómo arreglarlo: lo comprado puro es otra ficha del material («Make another from this»), y la tabla lo nombra por su nombre o por su tienda (Variante). El frasco propuesto es el mismo.
+- **Qué no cambia:** una fila vacía o «de fábrica» sigue siendo «tal como lo tengo», sin aviso. La segunda ficha la crea el usuario: es de su cuenta.
