@@ -2771,3 +2771,23 @@ El usuario, 2026-12-23, con la base de sándalo importada: «Necesito que se pon
   etanol se hizo a partir de sandal mysore puro de maese lab necesito que me lo des de alta en la app». Son dos compras, y la app tenía una.
 - **Qué cambia:** la importación lo dice en la línea, con cómo arreglarlo: lo comprado puro es otra ficha del material («Make another from this»), y la tabla lo nombra por su nombre o por su tienda (Variante). El frasco propuesto es el mismo.
 - **Qué no cambia:** una fila vacía o «de fábrica» sigue siendo «tal como lo tengo», sin aviso. La segunda ficha la crea el usuario: es de su cuenta.
+
+## V3-147 · Al usar una fórmula como acorde, quitar lo vertido de su frasco (pedida por el usuario el 2026-12-23; el cómo es propuesta de la sesión)
+
+**Literal** (orko kill, 2026-12-23): «cuando utilizo algo como acorde, que tenga la opción de a lo mejor con un toggle o algo así, de
+restarlo de la receta, porque así si hago migraciones de este estilo, a la vez que lo sumo en un sitio, se quita en el frasco madre
+[…] si quiero trasvasar cosas de una receta a otra y que las dos estén en orden».
+
+- **«Take it out of «…»»**, un interruptor bajo la barra de añadir cuando lo elegido es una fórmula. Dice cuánto hay en su frasco y cuánto
+  quedará. Empieza apagado en cada pesada, porque cambia otra fórmula.
+- **En la madre** es el paso de «Remove weight» (V3-125): baja cada línea en su proporción. Si el acorde se vierte diluido, sale solo su
+  parte: el diluyente no estaba en ese frasco.
+- **Las dos siguen a la par:** deshacer, rehacer, corregir la masa o quitar la pesada hace lo mismo en la madre. Al revés no: lo que se
+  corrige en la madre no cambia la receta donde se vertió. Un repesado a mano posterior en la madre manda: es lo que dijo la báscula.
+- **No se puede vaciar del todo:** el motor pide que quede algo. Si se pide todo o más, o si la madre está bloqueada, la barra lo dice y la
+  pesada entra sin restar.
+- **En los dos historiales** se ve el otro extremo: «Into «…»» en la madre y «Taken out of «…»» en la pesada.
+- **Sin datos nuevos ni migración:** los dos pasos se reconocen porque sus ids solo difieren en el último bit. Una copia o versión lleva ids
+  nuevos, así que no mueve la madre. Borrar la fórmula de destino tampoco devuelve nada.
+
+El cálculo está en `db/take-out.ts`; el interruptor, en `bench/TakeOut.tsx`.

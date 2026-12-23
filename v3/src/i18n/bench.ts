@@ -692,6 +692,10 @@ export const texts = {
     /** Puts back a step that was taken away, by taking away the step that struck it. */
     restore: "Put it back",
     editReweigh: "Correct…",
+    /** The two ends of a transfer (V3-147): in the mother, and in the formula it was poured into. */
+    pouredInto: (name: string) => `Into «${name}»`,
+    leftHere: (grams: string) => `Left here: ${grams}`,
+    outOf: (name: string) => `Taken out of «${name}»: changing or removing it here changes it there too.`,
     /** A reweighing whose result was corrected: what it now says was left, and what was first typed. */
     reweighCorrected: (left: string, first: string) => `Left: ${left} (corrected; first ${first})`,
     /** A step that strikes another one that is not a pour: an undo, or a line taken away. */
@@ -742,6 +746,16 @@ export const texts = {
     after: (before: string, after: string) => `${before} → ${after} in the bottle`,
     tooMuch: "That is all there is, or more: write less than what is in the bottle",
     invalid: "Write how much you took out: more than zero",
+  },
+
+  /** A formula poured as a material, taken out of its own bottle at the same time (V3-147). */
+  takeOut: {
+    label: (name: string) => `Take it out of «${name}»`,
+    help: "What you pour here comes out of that formula's bottle too: its lines go down by their share. Undoing the pour gives it back.",
+    holds: (g: string) => `${g} in its bottle`,
+    after: (before: string, after: string) => `${before} → ${after} in its bottle`,
+    short: (g: string) => `Only ${g} in its bottle: something has to stay, so this pour will not be taken out`,
+    locked: "It is locked: unlock it to take this out",
   },
 
   /** Correcting a reweighing or a «Remove weight» where it was made (2026-12-19). */

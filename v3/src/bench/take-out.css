@@ -1,0 +1,16 @@
+/* The switch that takes a pour out of the formula it comes from (V3-147), over the usual-use ruler. */
+.take-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  padding-bottom: var(--space-8);
+}
+.take-out-says {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.take-out-says.short {
+  color: var(--text-default);
+  font-weight: 700;
+}
