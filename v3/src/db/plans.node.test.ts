@@ -5,9 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
-import { copyFormula, createFormula, createWorkbench } from "./formulas";
+import { copyFormula, createFormula, createWorkbench, loadFormulas } from "./formulas";
 import { AppSchema, tables } from "./local/schema";
 import type { LocalDb } from "./materials";
+import { importFormula } from "./plan-records";
 import { loadPlan, removePlanLine, replacePlan, setPlanParts, setPlanShape } from "./plans";
 
 /** The plan of a formula (V3-98), on the copy without network. */
@@ -175,5 +176,17 @@ describe("a plan on its own (V3-125)", () => {
     const { createPlan } = await import("./plan-records");
     const plan = await createPlan(db, OTHER, { name: "Theirs" });
     await expect(setPlanParts(db, ME, plan, BERGAMOT, Ratio.of(1))).rejects.toThrow();
+  });
+});
+
+describe("«Import plans»: each plan a formula of its bench", () => {
+  const line = (materialId: string) => ({ materialId, parts: Ratio.ZERO, shape: null, groupName: null, massUg: 99_000n, dilutionId: null });
+
+  it("makes the formula with its weighed lines, and leaves nothing behind when they cannot be written", async () => {
+    const bench = await createWorkbench(db, ME, { name: "Ana" });
+    const id = await importFormula(db, ME, { name: "ana-6ml-v2", workbenchId: bench, notes: "n", lines: [line(BERGAMOT), line(HEDIONE)] });
+    expect((await loadPlan(db, ME, id)).map((l) => [l.materialId, l.massUg])).toEqual([[BERGAMOT, 99_000n], [HEDIONE, 99_000n]]);
+    await expect(importFormula(db, ME, { name: "twice", workbenchId: bench, notes: "", lines: [line(BERGAMOT), line(BERGAMOT)] })).rejects.toThrow("twice");
+    expect((await loadFormulas(db, ME)).filter((f) => f.workbenchId === bench).map((f) => f.name)).toEqual(["ana-6ml-v2"]);
   });
 });

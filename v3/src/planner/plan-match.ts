@@ -1,6 +1,6 @@
 import type { Catalog, CatalogMaterial } from "../db/catalog";
 import { casForm, normalize, search, type SearchIndex } from "../db/search";
-import type { PlanFileLine } from "../planner/plan-json";
+import type { PlanFileLine } from "./plan-json";
 
 /**
  * Each line of an imported plan against the glossary (V3-100): by its materialId, then its CAS, then

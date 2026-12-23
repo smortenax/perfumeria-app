@@ -2,7 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { addEvent, createFormula, type NewEvent } from "./formulas";
 import * as local from "./local/schema";
 import type { LocalDb } from "./materials";
-import { copyPlan } from "./plans";
+import { copyPlan, type NewPlanLine, replacePlan } from "./plans";
 
 /**
  * Your plans on their own (V3-125, the user, 2026-12-10: «el plan en cierta manera debería ir antes de la fórmula… del plan
@@ -78,6 +78,25 @@ export async function planFromFormula(db: LocalDb, ownerId: string, formulaId: s
   if (!f) throw new Error("not one of your formulas");
   const id = await createPlan(db, ownerId, { name, workbenchId: f.workbenchId });
   await copyPlan(db, ownerId, formulaId, id);
+  return id;
+}
+
+/**
+ * An imported plan as a new formula of a workbench, with its lines («Import plans», 2026-12-23). If its lines cannot be
+ * written the formula is taken away again, so trying once more leaves no empty copy behind.
+ */
+export async function importFormula(
+  db: LocalDb,
+  ownerId: string,
+  input: { readonly name: string; readonly workbenchId: string; readonly notes: string; readonly lines: readonly NewPlanLine[] },
+): Promise<string> {
+  const id = await createFormula(db, ownerId, { name: input.name, workbenchId: input.workbenchId, notes: input.notes });
+  try {
+    await replacePlan(db, ownerId, id, input.lines);
+  } catch (e) {
+    await db.delete(local.formulas).where(and(eq(local.formulas.id, id), eq(local.formulas.ownerId, ownerId)));
+    throw e;
+  }
   return id;
 }
 

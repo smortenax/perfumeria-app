@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
 import { indexCatalog } from "../db/search";
-import { matchPlanLine } from "../import/plan-match";
+import { matchPlanLine } from "./plan-match";
 import { onTopOf, proposeBottle, templateFromRows, templateFromText, withVariant, type TemplateLine } from "./plan-table";
 
 /** A formula template as a table (2026-12-21): materials, variant, bottle and amount, for the bench's plan steps. */

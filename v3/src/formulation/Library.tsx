@@ -20,6 +20,7 @@ import { EmptyState } from "../EmptyState";
 import { Button } from "../Button";
 import { PromptDialog } from "../ui/Dialog";
 import { Chip, Pill } from "../ui/Chip";
+import { FormulaActions } from "./FormulaActions";
 
 /** The library's tabs (V3-19): your workbenches, and the general folders of the markers. */
 const TABS = ["benches", "plans", "accords", "finished"] as const;
@@ -40,6 +41,7 @@ export function Library({
   onNewBench,
   onDeleteBench,
   onImportPlan,
+  onImportPlans,
   openBench,
   plans,
   active = true,
@@ -50,6 +52,8 @@ export function Library({
   onNew: (workbenchId: string) => void;
   /** «Import plan» into a new formula of this bench (V3-100). */
   onImportPlan?: (workbenchId: string) => void;
+  /** «Import plans»: several files, each to its own bench (2026-12-23). */
+  onImportPlans: () => void;
   onNewBench: (name: string) => void;
   onDeleteBench: (workbenchId: string) => void;
   /** The bench of the formula last open in the workbench: back from it, that bench is open (audit F-02). */
@@ -115,6 +119,9 @@ export function Library({
           {/* Secondary: the main action of this view is «New formula» (V3-92); a new bench is seldom. */}
           <Button variant="secondary" onClick={() => setAskingName(true)}>
             {t.newBench}
+          </Button>
+          <Button variant="secondary" onClick={onImportPlans}>
+            {texts.importPlans.button}
           </Button>
         </span>
       </div>
@@ -196,6 +203,8 @@ function Benches({
   }, [openBench]);
   // The formula pointed at, in the rows or in the version tree (V3-77): both light up together.
   const [active, setActive] = useState<string | null>(null);
+  // The formula being moved or deleted from its row.
+  const [acting, setActing] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>("versions");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const words = normalize(query).split(/\s+/).filter((w) => w);
@@ -235,8 +244,10 @@ function Benches({
     for (let p = f.parentId; p && d < 8; d++) p = data.formulas.find((x) => x.id === p)?.parentId ?? null;
     return d;
   };
+  const actingOn = data.formulas.find((f) => f.id === acting);
   return (
     <div className="split">
+      {actingOn && <FormulaActions data={data} local={local} formula={actingOn} onClose={() => setActing(null)} />}
       <nav className="bench-list" aria-label={texts.library.tabs.benches}>
         {benches.map((b) => {
           const n = data.formulas.filter((f) => f.workbenchId === b.id).length;
@@ -354,6 +365,9 @@ function Benches({
                       </svg>
                     </button>
                   )}
+                  <button type="button" className="tool row-actions" title={l.actionsOf(f.name)} aria-label={l.actionsOf(f.name)} onClick={() => setActing(f.id)}>
+                    <span aria-hidden="true">⋯</span>
+                  </button>
                 </li>
               );
             })}

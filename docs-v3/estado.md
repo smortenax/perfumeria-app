@@ -27,4 +27,5 @@
 
 **La app (en `main` y publicada):** errores, descargas, chips y botones (B6-B9, PR #117); unidades mg ↔ g en toda la app; imprimir la etiqueta de cada frasco al pesarlo; Labels en Materials / Formulas (PR #114); IFRA «con margen» y «justo» (V3-114, PR #112). **Sigue:** C10-C12 (tokens, `:root`, decimales del %) con el assessment de diseño; los conmutadores segmentados y el selector de diluyente (B5); lote 2 del peinado técnico (V3-111).
 
+**Importar varios planes a la vez (V3-143, 2026-12-23, PR desde `claude/project-thread-o4ts92`):** «Import plans» en Formulation: cada archivo, a su propio banco, propuesto por su nombre. Y ⋯ en cada fórmula de la lista para moverla o borrarla. Sin migraciones. **Sigue:** las carpetas de bancos, después del 24 (maqueta en V3-143).
 **Arranque local, publicar y otros repos:** ver `estado-historico.md` («Arranque local», «A tener en cuenta») y `guia-git-desde-otro-repo.md`. Fusionar en `main` publica (V3-99); las tandas de cuenta y el `sync-config.yaml` de PowerSync, no.

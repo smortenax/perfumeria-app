@@ -2732,6 +2732,22 @@ no sus tramos.
 
 El cálculo está en `bench/ruler.ts`; el dibujo, en `bench/UsageRuler.tsx`.
 
+## V3-143 · Importar varios planes, cada uno a su banco; mover y borrar fórmulas desde la lista (pedida por el usuario el 2026-12-23; el cómo es propuesta de la sesión)
+
+**Literal** (orko kill, 2026-12-23): «que se pueda importar el plan dentro de un banco y que pueda importar el plan dentro de un
+banco, importar otro plan dentro de otro banco y así sin tener como que luego entrar dentro del plan»; «que pueda borrar una
+fórmula desde el propio sitio donde veo los bancos, que pueda mover bancos de un lado a otro»; «poder crear una especie de
+espacio / carpeta o lo que sea donde ponga varios bancos». En la tarjeta «¿Qué preparo para hoy y qué dejo para después del
+24?» eligió **«Hoy importar, luego carpetas»**. Maqueta: https://claude.ai/artifact/5qw1866geFqbgzjud7DQed
+
+- **«Import plans»**, en la cabecera de Formulation: se sueltan varios archivos (los mismos formatos de V3-100 y V3-138) y cada
+  uno es una fórmula nueva con su plan, en su banco. El banco se propone por el nombre del archivo hasta la versión o el tamaño
+  («ana-6ml-v2» → «Ana»): el tuyo si solo uno encaja, si no uno nuevo. Un prefijo opcional («Navidad · ») deja juntos los nuevos.
+- Cada archivo se revisa como en «Import plan» (la misma tabla, `PlanReviewTable`). Una línea sin material o sin frasco no se
+  importa, y se dice cuántas antes de confirmar. Si un plan falla, los demás siguen y ese se puede repetir.
+- **⋯ en cada fórmula de la lista:** moverla a otro banco (con sus versiones) o borrarla, preguntando antes.
+- **Después del 24, sin hacer:** las carpetas de bancos, con mover bancos entre ellas. Piden un dato nuevo en `workbenches`.
+
 ## V3-144 · Con un plan, la barra de uso cuenta el resto del plan (2026-12-23)
 
 El usuario, 2026-12-23, con el plan de tres absolutos cargado y el frasco vacío: «soy yo o falta la update de la regla=?», y después

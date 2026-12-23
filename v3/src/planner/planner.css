@@ -457,6 +457,41 @@
 .import-plan .import-problem {
   color: var(--status-amber);
 }
+/* «Import plans»: a card per file, its bench and its name in fields that wrap on a phone. */
+.import-files {
+  display: grid;
+  gap: var(--space-12);
+  margin: var(--space-16) 0;
+  padding: 0;
+  list-style: none;
+}
+.import-files > li {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+}
+.import-file-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  overflow-wrap: anywhere;
+}
+.import-file-head .buttons {
+  display: flex;
+  gap: var(--space-8);
+  margin-left: auto;
+}
+.import-file-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  align-items: end;
+  gap: var(--space-8) var(--space-12);
+}
 .import-plan-where {
   display: grid;
   gap: var(--space-8);

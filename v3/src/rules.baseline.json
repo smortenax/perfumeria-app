@@ -110,9 +110,7 @@
     "formulation/Library.tsx -> glossary/Glossary",
     "glossary/Glossary.tsx -> export/PrintGlossary",
     "glossary/Glossary.tsx -> export/tables",
-    "import/plan-match.ts -> planner/plan-json",
     "labels/content.ts -> dilution/grid",
-    "planner/ImportPlan.tsx -> import/plan-match",
     "tasting/Tasting.tsx -> dilution/Dilutions"
   ],
   "R5 common -> screen": [
