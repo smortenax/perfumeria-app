@@ -62,6 +62,13 @@ export function doseToShow(doses: readonly Dose[]): Dose | undefined {
     })[0];
 }
 
+/** Your version's own dose first; but if all it says is «up to», the audited range of its common (V3-142). */
+export function doseOfVersion(own: readonly Dose[], common: readonly Dose[]): Dose | undefined {
+  const [mine, general] = [doseToShow(own.map(withoutExtremes)), doseToShow(common.map(withoutExtremes))];
+  if (!mine) return general;
+  return !mine.min && !mine.typical && general?.authority === "consensus" ? general : mine;
+}
+
 export function repositoryOfV3(data: GlossaryData): MaterialRepository & { readonly searchable: readonly CatalogEntry[] } {
   const entries: CatalogEntry[] = [];
   for (const m of data.catalog.materials.values()) {
@@ -70,7 +77,7 @@ export function repositoryOfV3(data: GlossaryData): MaterialRepository & { reado
     const base = m.basedOnId ? data.catalog.materials.get(m.basedOnId) : undefined;
     // What it is found by: the same fields as every MaterialPicker (db/material-search.ts).
     const { abbreviation, cas, aliases, search, folded } = searchFieldsOf(data.catalog, m);
-    const dose = doseToShow(m.doses.map(withoutExtremes)) ?? doseToShow((base?.doses ?? []).map(withoutExtremes));
+    const dose = doseOfVersion(m.doses, base?.doses ?? []);
     const usage: UsageData | undefined = dose
       ? {
           ...(dose.min ? { min: dose.min } : {}),
