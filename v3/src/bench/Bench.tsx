@@ -48,13 +48,13 @@ import { specificationKeys } from "./ifra-explain";
 import { fileNameFor } from "./io";
 import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
-import { dropOf, formOf } from "./ruler";
-import { AddRange, type PourReading } from "./UsageRuler";
+import { AddRange } from "./UsageRuler";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
 import { useSent } from "./sent";
 import { poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
-import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
+import type { Pour } from "./usage-bar";
+import { usePourReading } from "./usePourReading";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
 import { MaterialOrb } from "../ui/orb/MaterialOrb";
@@ -328,31 +328,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     }
   }, [formula, frame, view, ifraBase, ifra]);
 
-  const cardIfra = useMemo(() => {
-    if (!cardMaterial || !view.composition || !view.report) return null;
-    try {
-      return ifraOfMaterial(formula, ifra, view.composition, view.report, cardMaterial, frame ?? undefined, ifraBase);
-    } catch {
-      return null;
-    }
-  }, [formula, frame, view, cardMaterial, ifraBase, ifra]);
-
-  const draftKey = pourKey(draft);
-  const preview = useMemo(() => {
-    if (!draft || !view.report || frame !== null) return null;
-    try {
-      return previewPour(formula, ifra, view.report, draft, ifraBase);
-    } catch {
-      return null;
-    }
-    // The key stands for the draft; the formula and the report for the rest.
-  }, [draftKey, formula, view, frame, ifraBase, ifra]);
-  const reading: PourReading = {
-    material: cardMaterial, composition: view.composition, ifra: cardIfra, draft: preview, band: bandOf(repository.entries.find((e) => e.material.key === cardMaterial?.key)?.usage),
-    productFactor: view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null, drop: draft && dropOf(draft, formOf(props.data.catalog, draft.material.key)),
-  };
-  const warning = preview ? draftWarnings(preview).join(". ") || null : null;
-
   const byKey = useMemo(() => new Map(repository.entries.map((e) => [e.material.key, e.material])), [repository]);
   const specifications = useMemo(() => specificationKeys(repository.details, (key) => repository.get(key)?.material.name), [repository]);
   const assumptions = useMemo(() => assumptionsOf(formula, (key) => repository.get(key)), [formula, repository]);
@@ -407,7 +382,13 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     });
   // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
   const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
-  const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
+  const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh, rest } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
+  const { cardIfra, preview, reading } = usePourReading({
+    formula, data: ifra, composition: view.composition, report: view.report, base: ifraBase, frame, draft, rest,
+    material: cardMaterial, entry: cardMaterial ? entryByKey.get(cardMaterial.key) : undefined, catalog: props.data.catalog,
+    materialOf: (id) => entryByKey.get(id)?.material, bottlesOf: (id) => bottlesFor(props.data, id),
+  });
+  const warning = preview ? draftWarnings(preview).join(". ") || null : null;
   // What comes from Maese Lab's catalogue, marked in the bar's results (2026-11-14).
   const maese = useMemo(() => maeseKeys(props.data.catalog.materials.values()), [props.data.catalog]);
   const chemical = useMemo(() => new Map(repository.entries.filter((e) => e.tradeName).map((e) => [e.material.key, e.chemicalName])), [repository]);
@@ -855,7 +836,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         range={<AddRange {...reading} />}
         insight={
           <MaterialCard
-            inline {...reading}
+            inline {...reading} bottle={{ composition: view.composition, ifra: cardIfra }}
             entry={cardMaterial ? entryByKey.get(cardMaterial.key) : undefined}
             data={ifra}
             onOpenSheet={cardMaterial && props.onOpenMaterial && entryByKey.has(cardMaterial.key) ? () => props.onOpenMaterial!(cardMaterial.key) : undefined}

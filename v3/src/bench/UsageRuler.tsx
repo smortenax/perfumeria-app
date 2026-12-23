@@ -11,7 +11,7 @@ import { boundsOf, type MaterialIfra, type Preview, type UsageBand, type Zone, t
 
 const t = texts.ruler;
 const place = (at: number, wide = 0) => ({ "--at": `${at * 100}%`, "--wide": `${wide * 100}%` }) as CSSProperties;
-const mg = (ug: Ratio) => formatMilligrams(ug, ug.lt(Ratio.of(10_000)) ? 1 : 0);
+const mg = (ug: Ratio) => formatMilligrams(ug, ug.lt(Ratio.of(100)) ? 2 : ug.lt(Ratio.of(10_000)) ? 1 : 0);
 const pct = (share: Ratio) => percent(share, share.lt(Ratio.of(1, 1000)) ? 3 : share.lt(Ratio.of(1, 10)) ? 2 : 1);
 /** The px of a label of the row: its characters in the figures' font, and the air after it. */
 const labelPx = (text: string) => text.length * 7.4 + 8;
@@ -128,6 +128,8 @@ export interface PourReading {
   readonly draft: Preview | null;
   readonly productFactor: Ratio | null;
   readonly drop: Drop | null;
+  /** Read against the formula with the rest of its plan in it (V3-144), not the bottle as it is. */
+  readonly withPlan?: boolean;
 }
 
 export function readRuler(r: PourReading): Ruler | null {
@@ -149,7 +151,7 @@ export function AddRange(props: PourReading) {
       <span title={t.minHelp}>
         {t.min} <span className="num">{range.min.kind === "unknown" ? t.noMass : rangeText(range.min)}</span>
       </span>
-      <span title={t.maxHelp}>
+      <span title={props.withPlan ? t.maxHelpPlan : t.maxHelp}>
         {t.max} <span className="num">{max}</span>
       </span>
     </span>
