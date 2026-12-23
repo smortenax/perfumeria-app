@@ -20,6 +20,7 @@ import { LoadError, Loading, type SkeletonShape } from "./ScreenState";
 import { SignIn } from "./SignIn";
 import { SyncStatus } from "./SyncStatus";
 import { FailureNote } from "./FailureNote";
+import { NewVersionNote } from "./NewVersionNote";
 import { Dilutions, MaterialDilutions } from "./dilution/Dilutions";
 import { ShoppingList } from "./shopping/ShoppingList";
 import { ImportSheet } from "./import/ImportSheet";
@@ -320,6 +321,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
         </>
       )}
       <FailureNote message={failure} onClose={() => setFailure(null)} floating />
+      <NewVersionNote />
       <details className="data-status">
         <summary>{texts.status.title}</summary>
         <SyncStatus local={local} />

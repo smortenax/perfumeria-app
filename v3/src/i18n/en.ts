@@ -16,6 +16,12 @@ export const texts = {
     signedInAs: (email: string) => `Signed in as ${email}`,
     dismiss: "Close",
     undo: "Undo",
+    /** A newer version is already in this browser (V3-146). */
+    newVersion: {
+      ready: "There is a new version of the app. Finish what you are typing, then load it.",
+      load: "Load it",
+      later: "Later",
+    },
   },
   /** The buttons of every dialog (ui/Dialog.tsx). */
   dialog: { cancel: "Cancel", accept: "OK" },

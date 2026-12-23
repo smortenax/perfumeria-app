@@ -2771,3 +2771,16 @@ El usuario, 2026-12-23, con la base de sándalo importada: «Necesito que se pon
   etanol se hizo a partir de sandal mysore puro de maese lab necesito que me lo des de alta en la app». Son dos compras, y la app tenía una.
 - **Qué cambia:** la importación lo dice en la línea, con cómo arreglarlo: lo comprado puro es otra ficha del material («Make another from this»), y la tabla lo nombra por su nombre o por su tienda (Variante). El frasco propuesto es el mismo.
 - **Qué no cambia:** una fila vacía o «de fábrica» sigue siendo «tal como lo tengo», sin aviso. La segunda ficha la crea el usuario: es de su cuenta.
+
+## V3-146 · La app avisa cuando hay una versión nueva (2026-12-23)
+
+El usuario, 2026-12-23: «esto no ha cambiado nada» y «lo que pasa es que yo estaba entrando en la web antigua». El aviso es propuesta de la sesión.
+
+- **Qué pasó:** el 22-dic cambió el subdominio de Cloudflare. Desde la #182 todo se publica en `https://perfumeria-v3.srpa.workers.dev`; en la
+  dirección anterior ya no hay servidor, y la copia sin conexión del navegador seguía abriendo la versión del 21-dic, sin decir nada.
+- **Qué cambia:** la app mira si hay una versión nueva al volver a ella y cada 30 minutos, y cuando ya está en el navegador lo dice, con «Load it» y
+  «Later». La página sigue sin recargarse sola: podría haber algo a medio escribir.
+- **Qué no arregla:** una copia guardada en la dirección anterior no se entera, porque allí no hay de dónde bajar nada. Si la dirección vuelve a
+  cambiar, se le dice al usuario ese día y se quitan el favorito y el icono antiguos.
+
+El código está en `new-version.ts` y `NewVersionNote.tsx`.
