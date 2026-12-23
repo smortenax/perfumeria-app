@@ -1,6 +1,10 @@
 import { roundedNumber } from "../format/numbers";
 /** The interface's texts, in English, the app's one standard language (V3-71; CLAUDE.md: the interface reads them from here). */
 export const texts = {
+  shortcuts: {
+    pinned: "Pinned", formula: "In this formula", frequent: "Most used", recent: "Recently made",
+    more: "More", less: "Less", pin: "Pin", unpin: "Unpin", hint: "Select a material in Add to pin it here.",
+  },
   app: {
     name: "Perfumery",
     version: "v3",
@@ -1338,6 +1342,12 @@ export const texts = {
     step: (name: string) => `Weigh ${name} now`,
     massOf: (name: string) => `What the scale says of ${name}`,
     weighed: "weighed",
+    importOther: "Import a plan…",
+    importOtherTitle: "Import a plan over this one, or on top of what is weighed",
+    clear: "Remove the plan",
+    clearTitle: "Remove this formula's plan?",
+    clearText: "The plan's steps go; what is weighed stays as it is.",
+    clearFailed: (why: string) => `The plan was not removed: ${why}`,
   },
   familyBar: {
     label: (words: string) => `Families of the aromatic matter: ${words}`,
@@ -1379,9 +1389,25 @@ export const texts = {
     button: "Import plan",
     export: "Export plan",
     exportEmpty: "Nothing planned yet: there is nothing to export.",
-    hint: "Open a plan file (perfumeria/plan/1) or paste its text. Each line is matched with a material by its id, then its CAS, then its name; nothing is saved until you confirm.",
-    paste: "The plan, as text",
-    file: "Open a .plan.json",
+    hint: "Open a plan file (perfumeria/plan/1) or a template table, or paste its text. A template has one row per material: Material, and if you want Variant (supplier, house, origin), % (the bottle: empty or «neat» is as you have it), Diluent, mg or g, Group; in English or Spanish, from a sheet, .csv or .xlsx. Each line is matched with a material by its id, then its CAS, then its name, and a template's with its bottle; nothing is saved until you confirm.",
+    paste: "The plan or the template, as text",
+    file: "Open a .plan.json, .xlsx or .csv",
+    unreadable: "This file is not read: it is not an .xlsx or a text table.",
+    tableRefused: {
+      "no-material": "This table has no column «Material»: it is not read.",
+      "no-lines": "The table has no rows under its header.",
+    } as Record<string, string>,
+    amount: "To put",
+    bottle: "Bottle",
+    noAmount: "at the scale",
+    pickBottle: (name: string) => `Which bottle of «${name}» it is weighed from`,
+    noBottle: (pct: string) => `no bottle of yours near ${pct} %: pick one`,
+    bottleOff: (pct: string) => `the table says ${pct} %: this is your closest`,
+    templateProblem: {
+      bottle: "its % is not read: pick the bottle",
+      mass: "its amount is not read: you say it at the scale",
+    } as Record<string, string>,
+    templateNote: "On the bench, each material of the template is a step of the «Plan» tab with its bottle chosen: you only say what the scale shows. What you add on top goes through «Add».",
     drop: "or drop the file here",
     refused: {
       "not-json": "This is not a plan file: it does not read as JSON.",
@@ -1423,6 +1449,8 @@ export const texts = {
     replaceHelp: "the plan becomes the file's lines",
     add: "Add to the plan",
     addHelp: "the new materials go at the end; those already there take the file's parts",
+    onTop: "The amounts are to add on top of what is weighed",
+    onTopHelp: (n: number) => `this formula has ${n} materials weighed: each step asks for what it has plus the file's amount`,
     confirm: "Import",
     saving: "Importing…",
     cancel: "Cancel",

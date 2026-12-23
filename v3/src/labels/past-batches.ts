@@ -1,6 +1,6 @@
 import type { Dilution } from "../db/catalog";
 import { isFactoryBottle } from "../db/factory";
-import { dilutionLabel, linesOf, type LabelMaterial } from "./content";
+import { dilutionLabel, linesOf, type LabelMaterial, type SameNames } from "./content";
 import type { PrintLine } from "./jobs";
 
 /**
@@ -40,6 +40,7 @@ export function isoOf(stamp: string | null | undefined): string | null {
 export function pastBatches(
   bottles: readonly { readonly materialId: string; readonly d: Dilution }[],
   materialOf: (id: string) => LabelMaterial | undefined,
+  same?: SameNames,
   before: string = KEPT_FROM,
 ): PastBatch[] {
   type Item = { id: string; day: string | null; title: string; lines: PrintLine };
@@ -47,7 +48,7 @@ export function pastBatches(
   for (const x of bottles) {
     if (x.d.archivedAt || isFactoryBottle(x.d)) continue;
     if (x.d.madeOn && x.d.madeOn >= before) continue;
-    const label = dilutionLabel(materialOf, x.materialId, x.d);
+    const label = dilutionLabel(materialOf, x.materialId, x.d, same);
     const saved = isoOf(x.d.createdAt);
     const minute = saved ? `${saved.slice(0, 16)}:00.000Z` : null;
     const key = minute ? `saved ${minute}` : `made ${x.d.madeOn ?? ""}`;

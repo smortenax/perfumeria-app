@@ -8,7 +8,7 @@ import { saveJob, type PrintLine } from "./jobs";
 import type { Tape } from "./media";
 import { canReachPrinter } from "./printer";
 import { PrinterButtons, PrinterStatus, TapeControls } from "./PrinterControls";
-import { drawTwoLines, pixelsOf } from "./render";
+import { drawText, pixelsOf } from "./render";
 import { usePrinter } from "./usePrinter";
 import "./labels.css";
 
@@ -110,7 +110,7 @@ export function TrialPreview({ big, small, tape }: { big: string; small: string;
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const draw = () => pixelsOf(drawTwoLines(big, small, tape, canvas).canvas);
+    const draw = () => pixelsOf(drawText(big, small, tape, canvas).canvas);
     draw();
     // The font may arrive after the first drawing: draw again once it has.
     void document.fonts?.ready.then(draw);

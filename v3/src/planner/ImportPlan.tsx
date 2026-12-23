@@ -1,15 +1,22 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { Button } from "../Button";
 import { FailureNote } from "../FailureNote";
-import { createFormula, updateFormula } from "../db/formulas";
+import { createFormula, loadFormula, updateFormula } from "../db/formulas";
 import { createPlan, updatePlan } from "../db/plan-records";
 import type { LocalDatabase } from "../db/local/database";
 import { loadPlan, replacePlan } from "../db/plans";
+import { compose } from "../core/compose";
+import { fractionOf } from "./lines";
 import type { GlossaryData } from "../db/useGlossary";
 import { texts } from "../i18n/en";
 import { chosenLines, choiceOf, matchPlan } from "../import/plan-match";
-import { planFromJson } from "./plan-json";
+import { Ratio } from "../core/arith/ratio";
+import { readXlsxRows } from "../lib/xlsx";
+import { mgText } from "../format/mass";
+import { bottleOptions } from "./bottles";
+import { planFromJson, type PlanFile } from "./plan-json";
 import { partsText } from "./parts-text";
+import { proposeBottle, onTopOf, templateFromText, withVariant, type TemplateLine } from "./plan-table";
 import "../dilution/dilutions.css";
 import "./planner.css";
 
@@ -20,6 +27,9 @@ const t = texts.importPlan;
  * line shows what the file says and the material it found (by id, CAS or name), and you choose where it
  * goes: a new formula with the plan's name, or one of yours, replacing its plan or adding to it. Only
  * «Import» writes, all at once.
+ *
+ * A template table (2026-12-21, planner/plan-table.ts) comes in the same way: each row also finds its bottle among yours
+ * and keeps what to put, so it becomes a weighed plan whose steps the bench offers with material and bottle chosen.
  */
 export function ImportPlan(props: {
   data: GlossaryData;
@@ -35,11 +45,39 @@ export function ImportPlan(props: {
 }) {
   const { data, local } = props;
   const [text, setText] = useState("");
-  const read = useMemo(() => (text.trim() ? planFromJson(text) : null), [text]);
-  const plan = read?.ok ? read.plan : null;
-  const matches = useMemo(() => (plan ? matchPlan(plan.lines, data.catalog, data.index, local.userId) : []), [plan, data, local.userId]);
+  const [fileName, setFileName] = useState<string | null>(null);
+  // A JSON object is a plan file; anything else is read as a template table.
+  const isJson = text.trim().startsWith("{");
+  const read = useMemo(() => {
+    if (!text.trim()) return null;
+    if (isJson) return planFromJson(text);
+    const r = templateFromText(text, fileName);
+    return r.ok ? r : { ok: false as const, problem: r.problem, table: true };
+  }, [text, isJson, fileName]);
+  const plan: PlanFile | null = read?.ok ? read.plan : null;
+  const templateOf = (index: number): TemplateLine | undefined => (isJson ? undefined : (plan?.lines[index - 1] as TemplateLine | undefined));
+  const matches = useMemo(
+    () =>
+      plan
+        ? matchPlan(plan.lines, data.catalog, data.index, local.userId).map((m) =>
+            "template" in m.line ? withVariant(m, (m.line as TemplateLine).template.variant, data.catalog, data.index, local.userId) : m,
+          )
+        : [],
+    [plan, data, local.userId],
+  );
   const [chosen, setChosen] = useState<ReadonlyMap<number, string | null>>(new Map());
-  const { lines, repeated } = chosenLines(matches, chosen);
+  const [bottles, setBottles] = useState<ReadonlyMap<number, string | null>>(new Map());
+  const { lines: picked, repeated } = chosenLines(matches, chosen);
+  /** A template line's bottle: yours if you picked one for this material, else the proposed one (undefined: none near). */
+  const bottleFor = (index: number, materialId: string) => {
+    const tl = templateOf(index);
+    if (!tl) return { dilutionId: undefined, off: false };
+    const pick = bottles.get(index);
+    if (pick !== undefined && bottleOptions(data.catalog, materialId).some((o) => o.id === pick)) return { dilutionId: pick, off: false };
+    return proposeBottle(data.catalog, materialId, tl.template);
+  };
+  // A template line without a bottle waits: it is shown, and not imported until you pick one.
+  const lines = isJson ? picked : picked.filter((l) => bottleFor(l.match.line.index, l.materialId).dilutionId !== undefined);
 
   const here = props.formulaId ? data.formulas.find((f) => f.id === props.formulaId) : undefined;
   const herePlan = props.formulaId ? data.plans.find((p) => p.id === props.formulaId) : undefined;
@@ -53,14 +91,42 @@ export function ImportPlan(props: {
     if (where !== "existing" || !target) return setPlanned(0);
     void loadPlan(local.db, local.userId, target).then((p) => setPlanned(p.length));
   }, [where, target, local]);
+  // What the destination formula has weighed, pure, by material: a template can go on top of it.
+  const [had, setHad] = useState<ReadonlyMap<string, Ratio>>(new Map());
+  const [onTop, setOnTop] = useState(false);
+  const toFormula = where === "existing" && data.formulas.some((f) => f.id === target);
+  useEffect(() => {
+    setHad(new Map());
+    if (!toFormula) return;
+    void loadFormula(local.db, data.catalog, local.userId, target).then(
+      (f) => {
+        const sums = new Map<string, Ratio>();
+        for (const p of compose(f).parts) sums.set(p.material.key, (sums.get(p.material.key) ?? Ratio.ZERO).add(p.massUg));
+        setHad(sums);
+      },
+      () => setHad(new Map()),
+    );
+  }, [toFormula, target, local, data.catalog]);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const ids = { paste: useId(), file: useId(), name: useId(), bench: useId(), which: useId() };
 
-  const load = (next: string) => {
+  const load = (next: string, file: string | null = null) => {
     setText(next);
+    setFileName(file);
     setChosen(new Map());
+    setBottles(new Map());
     setName(null);
+  };
+  const [fileProblem, setFileProblem] = useState(false);
+  // An .xlsx is read here and shown as the table pasted, with tabs, as in «Import planned dilutions».
+  const open = (file: File | undefined) => {
+    if (!file) return;
+    setFileProblem(false);
+    const xlsx = /\.xlsx$/i.test(file.name) || file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const reading = xlsx ? file.arrayBuffer().then(readXlsxRows).then((rows) => rows.map((r) => r.map((c) => c.replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n")) : file.text();
+    const base = file.name.replace(/\.(plan\.json|json|xlsx|csv|tsv|txt)$/i, "");
+    reading.then((x) => load(x, base), () => setFileProblem(true));
   };
   const newName = name ?? plan?.name ?? "";
   const ready = plan !== null && lines.length > 0 && !saving && (where === "new" ? newName.trim() !== "" && (props.asPlan || bench !== "") : target !== "");
@@ -85,7 +151,14 @@ export function ImportPlan(props: {
         local.db,
         local.userId,
         id,
-        lines.map(({ materialId, match }) => ({ materialId, parts: match.line.parts!, shape: match.line.shape, groupName: match.line.group })),
+        lines.map(({ materialId, match }) => {
+          const tl = templateOf(match.line.index);
+          if (!tl) return { materialId, parts: match.line.parts!, shape: match.line.shape, groupName: match.line.group };
+          // A template line is weighed (V3-124): its parts stay 0 and it counts by what is put of its bottle.
+          const dilutionId = bottleFor(match.line.index, materialId).dilutionId ?? null;
+          const massUg = onTop && toFormula && tl.template.massUg !== null ? onTopOf(tl.template.massUg, had.get(materialId), fractionOf(data.catalog, materialId, dilutionId)) : tl.template.massUg;
+          return { materialId, parts: Ratio.ZERO, shape: null, groupName: match.line.group, massUg, dilutionId };
+        }),
         where === "new" ? "replace" : planned > 0 ? mode : "replace",
       );
       props.onDone(id);
@@ -106,7 +179,7 @@ export function ImportPlan(props: {
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
-        void e.dataTransfer.files[0]?.text().then(load);
+        open(e.dataTransfer.files[0]);
       }}
     >
       <div className="title-bar">
@@ -121,13 +194,21 @@ export function ImportPlan(props: {
       <label className="field" htmlFor={ids.file}>
         {t.file} <span className="hint">{t.drop}</span>
       </label>
-      <input id={ids.file} type="file" accept=".json,application/json" onChange={(e) => void e.target.files?.[0]?.text().then(load)} />
+      <input
+        id={ids.file}
+        type="file"
+        accept=".json,.xlsx,.csv,.tsv,.txt,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        onChange={(e) => open(e.target.files?.[0])}
+      />
       <label className="field" htmlFor={ids.paste}>
         {t.paste}
       </label>
       <textarea id={ids.paste} rows={4} value={text} onChange={(e) => load(e.target.value)} spellCheck={false} />
 
-      <FailureNote message={read && !read.ok && (read.problem === "unknown-format" ? t.unknownFormat(read.format ?? "") : t.refused[read.problem])} />
+      <FailureNote message={fileProblem ? t.unreadable : null} />
+      <FailureNote
+        message={read && !read.ok && ("table" in read ? t.tableRefused[read.problem] : read.problem === "unknown-format" ? t.unknownFormat(read.format ?? "") : t.refused[read.problem])}
+      />
 
       {plan && (
         <>
@@ -144,15 +225,19 @@ export function ImportPlan(props: {
                   <th scope="col">{t.line}</th>
                   <th scope="col">{t.fileSays}</th>
                   <th scope="col" className="num">
-                    {t.parts}
+                    {isJson ? t.parts : t.amount}
                   </th>
                   <th scope="col">{t.found}</th>
+                  {!isJson && <th scope="col">{t.bottle}</th>}
                 </tr>
               </thead>
               <tbody>
                 {matches.map((m) => {
                   const value = choiceOf(m, chosen);
-                  const off = value === null || repeated.includes(m.line.index);
+                  const tl = templateOf(m.line.index);
+                  const bottle = value && tl ? bottleFor(m.line.index, value) : null;
+                  const off = value === null || repeated.includes(m.line.index) || bottle?.dilutionId === undefined && tl !== undefined;
+                  const pct = tl?.template.bottle?.kind === "percent" ? tl.template.bottle.text : "";
                   return (
                     <tr key={m.line.index} className={off ? "import-off" : undefined}>
                       <td className="num">{m.line.index}</td>
@@ -160,11 +245,14 @@ export function ImportPlan(props: {
                         <strong>{m.line.material || "—"}</strong>
                         <span className="hint">
                           {" "}
-                          {[m.line.cas, m.line.group, m.line.shape ? `${t.shape}: ${texts.planner.shapes[m.line.shape]}` : null].filter((x) => x).join(" · ")}
+                          {[tl?.template.variant, pct ? `${pct} %` : null, tl?.template.diluent, m.line.cas, m.line.group, m.line.shape ? `${t.shape}: ${texts.planner.shapes[m.line.shape]}` : null]
+                            .filter((x) => x)
+                            .join(" · ")}
                         </span>
                         {m.line.problem && <span className="hint import-problem"> · {t.problem[m.line.problem]}</span>}
+                        {tl?.templateProblem && <span className="hint import-problem"> · {t.templateProblem[tl.templateProblem]}</span>}
                       </td>
-                      <td className="num">{m.line.parts ? partsText(m.line.parts) : "—"}</td>
+                      <td className="num">{tl ? (tl.template.massUg !== null ? `${mgText(tl.template.massUg)} mg` : t.noAmount) : m.line.parts ? partsText(m.line.parts) : "—"}</td>
                       <td>
                         <span className={`status-chip import-${m.status === "invalid" ? "missing" : m.status}`}>{t.status[m.status]}</span>
                         {m.by && <span className="hint"> {t.by[m.by]}</span>}
@@ -183,6 +271,26 @@ export function ImportPlan(props: {
                           </select>
                         )}
                       </td>
+                      {tl && (
+                        <td>
+                          {value && (
+                            <select
+                              aria-label={t.pickBottle(m.line.material)}
+                              value={bottle?.dilutionId === undefined ? "" : (bottle.dilutionId ?? "neat")}
+                              onChange={(e) => setBottles(new Map(bottles).set(m.line.index, e.target.value === "neat" ? null : e.target.value || null))}
+                            >
+                              {bottle?.dilutionId === undefined && <option value="">—</option>}
+                              {bottleOptions(data.catalog, value).map((o) => (
+                                <option key={o.id ?? `neat-${o.pill}`} value={o.id ?? "neat"}>
+                                  {[o.pill, o.detail].filter((x) => x).join(" · ")}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                          {value && bottle?.dilutionId === undefined && pct && <span className="hint import-problem"> {t.noBottle(pct)}</span>}
+                          {value && bottle?.dilutionId !== undefined && bottle.off && !bottles.has(m.line.index) && pct && <span className="hint"> {t.bottleOff(pct)}</span>}
+                        </td>
+                      )}
                     </tr>
                   );
                 })}
@@ -191,6 +299,7 @@ export function ImportPlan(props: {
           </div>
           {repeated.length > 0 && <p className="hint import-problem">{t.repeated(repeated.join(", "))}</p>}
           {matches.some((m) => m.status === "missing") && <p className="hint">{t.missingNote}</p>}
+          {!isJson && <p className="hint">{t.templateNote}</p>}
 
           <fieldset className="import-plan-where">
             <legend>{t.destination}</legend>
@@ -250,6 +359,11 @@ export function ImportPlan(props: {
                       <input type="radio" name="plan-mode" checked={mode === "add"} onChange={() => setMode("add")} /> {t.add} <span className="hint">· {t.addHelp}</span>
                     </label>
                   </div>
+                )}
+                {toFormula && !isJson && had.size > 0 && (
+                  <label className="check">
+                    <input type="checkbox" checked={onTop} onChange={(e) => setOnTop(e.target.checked)} /> {t.onTop} <span className="hint">· {t.onTopHelp(had.size)}</span>
+                  </label>
                 )}
               </>
             )}

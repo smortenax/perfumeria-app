@@ -26,14 +26,15 @@ import {
   type DiluentId,
   type MaterialPrefs,
 } from "./prefs";
-import { proposedWeighing } from "./assumptions";
+import { defaultPour, padBottle } from "./padCriteria";
 import { dilutionText, initials } from "./format";
 import { MaterialChip } from "../ui/FamilyIcon";
 import { newId } from "./state";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { BottlePills } from "./BottlePills";
-import { DictationBar, surePick, type DictationTarget } from "./Dictation";
+import { surePick, type DictationTarget } from "./Dictation";
+import { useDictationTarget } from "../ui/dictation-slot";
 import { shortName } from "../dilution/grid";
 import { LIBRARIES, type Library } from "../lib/catalog/library";
 import { materialResults, type MaterialResult } from "../lib/catalog/results";
@@ -59,7 +60,6 @@ type Result =
   | { kind: "formula"; id: string; name: string; place: string }
   /** What was typed cannot be a material: a CAS that is not in the glossary (P56). */
   | { kind: "note"; text: string };
-
 
 /**
  * The add bar (§4), as in the sketch (boceto 4), left to right: material,
@@ -111,6 +111,7 @@ export function AddBar(props: {
   warning?: string | null;
   /** What the formula carries of the chosen material, its margin and its usual use: under the material (V3-73). */
   insight?: ReactNode;
+  range?: ReactNode; // Beside «Add»: the least and the most of this bottle (V3-142).
   /** The material's orb, as everywhere else in the app (V3-73); without one, its icon. */
   orbOf?: (key: string) => ReactNode;
   /** The bottle you weighed last of a material (db/last-bottles.ts): the bar starts from it. */
@@ -293,8 +294,8 @@ export function AddBar(props: {
   /** What a row stands for now: a plant's row, the option its chip is on. */
   const onChip = (r: Result): Result => (r.kind === "material" && r.plant ? r.plant.options[chips[r.plant.key] ?? r.plant.at] : r);
 
-  const select = (material: Material) => {
-    const p = prefsOf(material.key);
+  const select = (material: Material, preferred?: string | null) => {
+    const { prefs: p, weighing, percent: proposed } = defaultPour(material, entryOf.get(material.key));
     setGoal(null);
     setSelected(material);
     setQuery(material.name);
@@ -303,10 +304,8 @@ export function AddBar(props: {
     setError(null);
     setPrefs(p);
     // What the user chose last wins; without it, the product says what it is weighed at (D12), and the bar says it assumed it.
-    const weighing = proposedWeighing(entryOf.get(material.key), material.solvent, p.last !== undefined);
     setAssumed(weighing ?? null);
     // A solvent goes pure; so does a formula the first time, since it already carries its diluent (§3.6).
-    const proposed = material.solvent ? "100" : (weighing?.percent ?? p.last?.percent ?? (material.kind === "formula" ? "100" : percentOptions(p)[0]));
     setPercent(proposed);
     setLastPercent(isPure(proposed) ? (percentOptions(p).find((x) => !isPure(x)) ?? "10") : proposed);
     setDiluent(weighing?.diluent || (p.last?.diluent ?? diluentOptions(p)[0]));
@@ -316,7 +315,10 @@ export function AddBar(props: {
     setExtras([]);
     // The bottle you weighed last of it, while you have it (2026-12-10); if none, what came made pours from its factory bottle (V3-112).
     const mine = props.bottles?.(material.key) ?? [];
-    useBottle(mine.find((b) => b.id === props.lastBottle?.(material.key)) ?? mine.find((b) => b.factory) ?? null);
+    const last = props.lastBottle?.(material.key);
+    useBottle(padBottle(mine, preferred ?? undefined, last) ?? null);
+    // Only the popup waits for a new bottle. A direct selection keeps focus on quantity.
+    pendingBottle.current = null;
     setOtherOpen(null);
     props.onSelect?.(material);
   };
@@ -345,6 +347,7 @@ export function AddBar(props: {
 
   // The bottle made in the pop-up arrives with the next catalog: until then it waits here.
   const pendingBottle = useRef<string | null>(null);
+  const planPick = useRef<string | null>(null); // A plan step put in the bar (2026-12-21): the dictation waits for the scale.
   const newBottleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const id = pendingBottle.current;
@@ -361,8 +364,8 @@ export function AddBar(props: {
       newBottleRef.current?.focus();
     },
     select(material: Material, from) {
-      select(material);
-      if (from?.bottle) pendingBottle.current = from.bottle;
+      planPick.current = from ? material.key : null;
+      select(material, from?.bottle);
       setGoal(from?.goalMg ?? null);
       quantityRef.current?.focus();
     },
@@ -400,20 +403,16 @@ export function AddBar(props: {
     quantityRef.current?.focus();
   };
 
-  // The dictation (2026-12-11): it acts through the bar, as the bar is now.
-  const sessionNames = useMemo(() => props.sessionMaterials.map((m) => m.name), [props.sessionMaterials]);
-  const dictation = useRef<DictationTarget | null>(null);
+  // The dictation (2026-12-11): it acts through the bar, as the bar is now; its bar is above the add area (2026-12-21).
+  const dictation = useDictationTarget<DictationTarget>("add");
   const heardRef = useRef<{ readonly query: string; readonly alone?: string } | null>(null);
   dictation.current = {
     selected,
     bottles,
+    skipBottle: selected !== null && selected.key === planPick.current,
     hear(text, alone) {
       heardRef.current = { query: text, alone };
-      setSelected(null);
-      setQuery(text);
-      setOpen(true);
-      setHighlight(0);
-      setChips({});
+      setSelected(null); setQuery(text); setOpen(true); setHighlight(0); setChips({});
     },
     chooseResult(index) {
       const r = results[index - 1];
@@ -587,7 +586,6 @@ export function AddBar(props: {
 
   return (
     <div className="card add-form">
-      <DictationBar target={dictation} entries={props.entries} have={props.have} extraNames={sessionNames} />
       <div className="material">
         {/* No label above it: the field says what it takes (2026-12-10: «los enunciantes… son contextuales»). */}
         <div className="material-row">
@@ -713,9 +711,6 @@ export function AddBar(props: {
             </ul>
           </div>
         )}
-        {/* Under the material, live while the amount is typed: what the formula carries of it, its IFRA
-            margin and its usual use (V3-73: «debajo del selector de materiales… incluso en el móvil»). */}
-        {props.insight}
       </div>
 
       <BottlePills
@@ -872,13 +867,14 @@ export function AddBar(props: {
           }}
         />
       </div>
-
-
       <div className="add-go">
         <button type="button" className="add-btn" onClick={() => add()}>
           {t.add}
         </button>
+        {props.range}
       </div>
+      {/* The whole width under the row, for the ruler (V3-142); on a phone, right under the material (V3-73). */}
+      {props.insight && <div className="add-insight">{props.insight}</div>}
       {error ? <FailureNote message={error} compact /> : props.warning && <span className="add-error add-warning" role="status">{props.warning}</span>}
     </div>
   );

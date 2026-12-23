@@ -45,7 +45,8 @@ const PENDING = [
   "86-tus-frascos-exactos",
   "87-tus-dos-laudanos",
   "88-sin-neat",
-  "89-tu-geranio-bulgaro",
+  // 89-tu-geranio-bulgaro: out (2026-12-21). Its «I have it» was already in the account, made in the app, and the load stopped there.
+  "96-tus-productos-perfumiarz-13-dic", // needs batch 95 (common) published first
 ];
 
 const email = process.argv[2];

@@ -193,6 +193,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
             <Library
               data={data}
               local={local}
+              active={route.view === "library" || route.view === "plans"}
               onOpen={(id) => go({ view: "formula", id })}
               onNewBench={(name) => void createWorkbench(local.db, local.userId, { name }).catch(fail)}
               onDeleteBench={(id) => void deleteWorkbench(local.db, local.userId, id).catch(fail)}
@@ -282,6 +283,7 @@ function Start({ user, onSignedOut }: { user: SignedInUser; onSignedOut: () => v
                 onOpen={(id) => go({ view: "formula", id }, true)}
                 onOpenMaterial={(id) => go({ view: "sheet", id })}
                 onPlan={() => go({ view: "plan", id: lastFormula })}
+                onImportPlan={() => go({ view: "importPlan", from: "formula", id: lastFormula })}
               />
             </div>
           )}

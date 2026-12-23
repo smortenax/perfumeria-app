@@ -1,0 +1,54 @@
+.bench-root .material-pad {
+  --pad-side: calc(var(--space-40) * var(--bench-composition-scale));
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  font-size: var(--size-text-sm);
+  overflow-wrap: anywhere;
+}
+.material-pad .pad-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+.material-pad .pad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--pad-side));
+  gap: var(--space-4);
+}
+.material-pad .pad-key {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: var(--pad-side);
+  padding: var(--space-1);
+  border: var(--space-1) solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text-default);
+  font-size: var(--size-text-lg);
+  line-height: 1.1;
+}
+.material-pad .pad-key:hover {
+  border-color: var(--accent-default);
+}
+.pad-key .pad-orb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  z-index: -1;
+  opacity: 0.35;
+  transform: scale(1.35);
+}
+.pad-key strong, .pad-caption span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pad-key .pad-caption {
+  font-size: var(--size-text-xs);
+  line-height: 1.15;
+}

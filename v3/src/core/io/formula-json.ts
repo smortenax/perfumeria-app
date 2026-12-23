@@ -1,5 +1,5 @@
 import { Ratio } from "../arith/ratio";
-import { compose } from "../compose";
+import { aromaticOf, compose } from "../compose";
 import { formatPercent } from "../display";
 import type { Change, Formula, FormulaHeader } from "../model/formula";
 import type { Material, MaterialKind } from "../model/material";
@@ -32,6 +32,10 @@ interface MaterialDoc {
   solvent?: true;
   /** For kind "formula": [component key, exact proportion]. */
   vector?: Array<[string, string]>;
+  /** A tincture's aromatic share (V3-129), exact: without it, a reader counts the whole tincture as aromatic. */
+  aromaticShare?: { typical: string; low: string; high: string; basis: string };
+  /** How it came, from its factory bottle (V3-112): its fraction and [diluent key, fraction]. */
+  asHad?: { fraction: string; diluents: Array<[string, string]> };
 }
 
 type ChangeDoc =
@@ -65,6 +69,13 @@ export function formulaToJson(formula: Formula, meta: FormulaMeta = {}): string 
       }
       if (material.solvent) {
         doc.solvent = true;
+      }
+      if (material.aromaticShare) {
+        const a = material.aromaticShare;
+        doc.aromaticShare = { typical: a.typical.toString(), low: a.low.toString(), high: a.high.toString(), basis: a.basis };
+      }
+      if (material.asHad) {
+        doc.asHad = { fraction: material.asHad.fraction.toString(), diluents: material.asHad.diluents.map((d) => [register(d.material), d.fraction.toString()]) };
       }
       if (material.vector) {
         doc.vector = material.vector.components.map((c) => [register(c.material), c.proportion.toString()]);
@@ -106,6 +117,8 @@ export function formulaToJson(formula: Formula, meta: FormulaMeta = {}): string 
     key: part.material.key,
     massUg: part.massUg.toString(),
     ofBottle: formatPercent(part.massUg.div(current.totalUg)),
+    // Of a tincture, the part that is aromatic matter (2026-12-21: the ambrette tincture read as 133 mg aromatic, not 13).
+    ...(part.material.aromaticShare && !part.material.solvent ? { aromaticUg: aromaticOf(part).toString() } : {}),
   }));
 
   const h = formula.header;
@@ -160,6 +173,19 @@ export function formulaFromJson(text: string): Formula {
       name: entry.name,
       ...(entry.cas ? { cas: entry.cas } : {}),
       ...(entry.solvent ? { solvent: true } : {}),
+      ...(entry.aromaticShare
+        ? {
+            aromaticShare: {
+              typical: Ratio.parse(entry.aromaticShare.typical),
+              low: Ratio.parse(entry.aromaticShare.low),
+              high: Ratio.parse(entry.aromaticShare.high),
+              basis: entry.aromaticShare.basis,
+            },
+          }
+        : {}),
+      ...(entry.asHad
+        ? { asHad: { fraction: Ratio.parse(entry.asHad.fraction), diluents: entry.asHad.diluents.map(([k, f]) => ({ material: material(k), fraction: Ratio.parse(f) })) } }
+        : {}),
     };
     if (entry.kind === "formula") {
       const components: VectorComponent[] = (entry.vector ?? []).map(([k, p]) => ({

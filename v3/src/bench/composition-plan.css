@@ -30,7 +30,7 @@
  * of fixed width, the same in every row, so the figures line up down the list; the head ends its
  * controls where the % ends, leaving the arc's track free. On a narrow card (a container query,
  * since the bench's column can be narrow on any screen) the name takes its own line, the figures
- * go under it beside the bar, and the arc under the figures.
+ * go under it beside the bar, and the arc beside the name.
  */
 .composition.compact {
   container-type: inline-size;
@@ -68,6 +68,7 @@
 }
 .composition.compact .row-bar {
   grid-column: 2 / 3;
+  margin-block: 0;
 }
 .usage-arc {
   grid-column: 5;
@@ -76,7 +77,13 @@
   width: var(--arc-w);
   height: var(--space-28);
 }
-@container (max-width: 460px) {
+@container (min-width: 351px) and (max-width: 460px) {
+  .composition.compact .row {
+    column-gap: var(--space-4);
+    padding-inline: var(--space-2);
+  }
+}
+@container (max-width: 350px) {
   .composition.compact .composition-controls {
     padding-right: 0;
   }
@@ -85,7 +92,7 @@
     grid-template-columns: var(--space-32) minmax(0, 1fr) var(--figure-w) var(--figure-w);
   }
   .composition.compact .row-main {
-    grid-column: 2 / -1;
+    grid-column: 2 / 4;
   }
   .composition.compact .row-amount,
   .composition.compact .row-share {
@@ -95,13 +102,9 @@
     grid-row: 2;
     align-self: center;
   }
-  .composition.compact .row-ifra {
-    grid-column: 2 / 4;
-    grid-row: 3;
-  }
   .composition.compact .usage-arc {
     grid-column: 4;
-    grid-row: 3;
+    grid-row: 1;
     justify-self: end;
   }
 }
@@ -166,10 +169,10 @@
   }
 }
 /* On the narrowest cards the IFRA line takes a row of its own, under the figures and the arc. */
-@container (max-width: 360px) {
+@container (max-width: 350px) {
   .composition.compact .row-ifra {
     grid-column: 2 / -1;
-    grid-row: 4;
+    grid-row: 3;
     white-space: normal;
   }
 }

@@ -1,0 +1,154 @@
+/*
+ * One bar read from both sides (V3-142): over it, mg of the bottle in hand; under it, shares of the
+ * aromatic matter; across both, the line of what is being typed, the only thing that moves.
+ */
+.ruler {
+  position: relative;
+  display: block;
+  margin: var(--space-4) var(--space-20) 0;
+  font-size: var(--text-xs);
+  line-height: 1rem;
+}
+.ruler-row {
+  position: relative;
+  display: block;
+  height: 1rem;
+}
+.ruler-label {
+  position: absolute;
+  left: var(--at);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-figures);
+  font-weight: 600;
+  color: var(--text-default);
+}
+.ruler-label.round {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+/* Less than a drop: said, never proposed. */
+.ruler-label.under {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.ruler-label.limit {
+  color: var(--status-red);
+}
+.ruler-ticks {
+  position: relative;
+  display: block;
+  height: 0.5rem;
+}
+.ruler-tick {
+  position: absolute;
+  left: var(--at);
+  bottom: 0;
+  width: 1px;
+  height: 0.25rem;
+  background: var(--border-control);
+}
+.ruler-tick.under {
+  opacity: 0.4;
+}
+.ruler-tick.frontier {
+  width: 2px;
+  height: 0.5rem;
+  transform: translateX(-50%);
+  background: var(--text-default);
+}
+.ruler-tick.frontier.limit {
+  background: var(--status-red);
+}
+.ruler-bar {
+  position: relative;
+  display: block;
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+}
+.ruler-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: var(--wide);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ruler-zone.zone-trace {
+  background: var(--border-subtle);
+}
+.ruler-zone.zone-usual {
+  background: color-mix(in srgb, var(--status-blue) 40%, var(--surface-raised));
+}
+.ruler-zone.zone-accent {
+  color: var(--surface-raised);
+  background: var(--status-blue);
+}
+.ruler-zone.zone-over {
+  color: var(--surface-raised);
+  background: var(--status-red);
+}
+.ruler-zone.zone-nodata {
+  background: repeating-linear-gradient(135deg, var(--border-subtle) 0 var(--space-4), transparent var(--space-4) var(--space-8));
+}
+.ruler-now,
+.ruler-held {
+  position: absolute;
+  left: var(--at);
+  top: 1rem;
+  bottom: 1rem;
+  width: 1px;
+  background: var(--text-muted);
+}
+.ruler-now {
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--text-default);
+  outline: 1px solid var(--surface-raised);
+  transition: left 120ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruler-now {
+    transition: none;
+  }
+}
+
+/* The share of the limit, amber from 95 % of it and red at it. */
+.usage-near-limit {
+  color: var(--status-amber);
+}
+.usage-past-limit {
+  color: var(--status-red);
+}
+
+/* The card of the material takes the whole width under the row, so the ruler has room; on a phone it goes right under the material. */
+.add-insight {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+@media (max-width: 40rem) {
+  .add-insight {
+    order: 1;
+  }
+  :has(> .add-insight) > :not(:first-child, .add-insight) {
+    order: 2;
+  }
+}
+
+/* The least and the most of the bottle in hand, under «Add». */
+.add-range {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.add-range .num {
+  color: var(--text-default);
+}

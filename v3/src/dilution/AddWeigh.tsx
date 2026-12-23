@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Ratio } from "../core/arith/ratio";
 import type { Dilution } from "../db/catalog";
 import { createBottle, createUnweighedBottle } from "../db/dilutions";
-import { dilutionLabel, linesOf } from "../labels/content";
+import { dilutionLabel, linesOf, sameNames } from "../labels/content";
 import { saveJob, type PrintLine } from "../labels/jobs";
 import type { LocalDatabase } from "../db/local/database";
 import { coloursOf } from "../families/palette";
@@ -109,6 +109,7 @@ export function AddWeigh({
   const diluents = useMemo(() => diluentsOf(data.catalog), [data]);
   // The same list and search as «My library» in the add bar (2026-11-26): your versions and what you marked «I have it».
   const materials = useMemo(() => pickOptionsOf(data.catalog, inMyBench(data.catalog)), [data]);
+  const same = useMemo(() => sameNames([...data.catalog.materials.values()].filter(inMyBench(data.catalog))), [data]);
   const bottleById = useMemo(() => new Map([...data.catalog.dilutions.values()].flat().map((d) => [d.id, d])), [data]);
   const [menu, setMenu] = useState<string | null>(null);
   // The draft keeps its weights in mg (weigh.v2); the boxes show them in the app's unit (ui/MassInput.tsx).
@@ -134,13 +135,12 @@ export function AddWeigh({
   const change = (key: string, update: (row: WeighRow) => WeighRow) => setRows((list) => list.map((r) => (r.key === key ? update(r) : r)));
   const setDiluent = (key: string, i: number, patch: Partial<WeighDiluent>) => change(key, (r) => ({ ...r, diluents: r.diluents.map((d, j) => (j === i ? { ...d, ...patch } : d)) }));
 
-  // A row's label, from the figures the bottle keeps (or will keep): with the full weight (and tare), to reweigh it.
+  // A row's label, from the figures the bottle keeps (or will keep). Its full weight and tare go to its note (weigh.ts, describeRow), not to the label (V3-140).
   const lineOf = (row: WeighRow, state: RowState): PrintLine | null => {
     const shares = state.real ?? state.aimed;
     if (!shares) return null;
     const d = { id: "", fraction: shares.fraction, solvent: null, madeOn, description: null, label: labelOf(row.target), materialMassUg: null, sourceDilutionId: null, archivedAt: null, diluents: shares.diluents.map((x) => ({ id: "", diluentId: x.diluentId, massUg: x.massUg, fraction: x.fraction })) };
-    const { grossUg, tareUg } = bottleCheck(row);
-    return linesOf(dilutionLabel((id) => data.catalog.materials.get(id), row.materialId, d, grossUg !== null ? { fullUg: grossUg, tareUg } : null));
+    return linesOf(dilutionLabel((id) => data.catalog.materials.get(id), row.materialId, d, same));
   };
   const printRow = async (row: WeighRow, state: RowState) => {
     const line = lineOf(row, state);

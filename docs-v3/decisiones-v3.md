@@ -2597,3 +2597,146 @@ prefiero que se pare».
   paso, y cualquier momento del historial que enseñe ese paso lo enseña corregido. Lo tachado sigue tachado en su sitio
   (V3-128). Por debajo, la base sigue solo añadiendo (plan 8.2): así se sincroniza sin conflictos entre dispositivos y
   queda constancia de lo que se escribió (propuesta de la sesión).
+
+## V3-138 · Plantillas de fórmula: un planteamiento se importa con sus materiales, frascos y cantidades (pedida por el usuario el 2026-12-21; el formato es propuesta de la sesión)
+
+**Literal del usuario** (2026-12-21): «cuando yo planteo una fórmula … que ponga todos los materiales para que yo los vaya
+rellenando. Entonces así la parte de seleccionar el material me la salto, porque aún con el dictado de voz … pierdes tiempo
+cada vez que quieres dar de alta el material»; «que pueda pues importar ese planteamiento con las cantidades y todo … esos
+materiales justos de la plantilla no los tienes que seleccionar a mano, sino se ponen, solo tienes que decir la cantidad»;
+«a lo mejor no hace falta hacer un sistema complejo y simplemente se crea un formato para importarlo … parecido al de las
+diluciones … pero faltaría solo la variante del porcentaje, o sea, de si se utiliza en una botella o en otra»; «solo tenga
+que ir añadiendo los que yo añado por encima, o sea, los que son nuevos … o los que son como tweaks».
+
+- **(Propuesta de la sesión)** No hay pantalla nueva: «Import plan» (V3-100) lee también una **tabla**, pegada desde una
+  hoja, en .csv (con `,` o `;`) o en .xlsx, como «Import planned dilutions». Columnas, en inglés o en español, sin
+  mayúsculas ni acentos: **Material** (obligatoria), **Variante** (proveedor, casa, origen: elige entre tus versiones),
+  **% frasco** (vacío, «puro» o «fábrica»: como lo tienes), **Diluyente** (desempata entre frascos), **mg** o **g** (lo que
+  poner de ese frasco; vacía, se dice en la báscula), **Grupo** y **CAS**. Encima de la cabecera puede haber un título; la
+  tabla acaba en la primera fila vacía.
+- Cada fila busca tu material como el plan (id, CAS, nombre, parecido; tus versiones antes) y, con variante, la que la
+  dice; si ninguna la dice, la línea espera a que elijas. El frasco es el tuyo más cercano al % (por proporción, nunca a
+  más del doble, como al dictar «al diez»); si el diluyente nombrado lo tiene uno, ese. Un % que no se lee o sin frasco
+  cerca no propone nada: la línea espera a que elijas, nunca «puro» en silencio.
+- Se guarda como un **plan pesado** (V3-124): cada línea con su frasco y su masa, partes 0. En el banco, la pestaña Plan
+  (V3-125) da cada paso con su material y su frasco: se teclea lo que marca la báscula y Enter. Lo que se añade por encima
+  va por «Add», y la composición lo cuenta igual.
+- Formato y ejemplo: `docs-v3/tareas/2026-12-21-plantillas.md`.
+
+**Ajuste (2026-12-21, tras probarla):** el usuario: «lo del dictado está como anclado a la parte de añadir … la idea es que
+el dictado también permita, por ejemplo, poner los miligramos dentro del plan … desmarcarlo de la parte de añadir, que sea
+… algo que esté justo encima … fuera del cuadro, encima, y para que el dictado pueda tener contexto»; «el plan me ahorra
+tener que tocar el ordenador para escoger el material y también para escoger la cantidad». El dictado sale de la barra de
+añadir y va encima de las pestañas Add / Plan, y habla con la que está a la vista (propuesta de la sesión: un contexto,
+`ui/dictation-slot.ts`, donde cada una deja lo que sabe hacer). En **Add**, como antes: material → frasco → peso. En
+**Plan**, el paso abierto ya trae material y frasco: escucha el peso, lo añade y abre el siguiente; decir el nombre de un
+paso lo abre; «frasco» y luego «al diez» cambian el frasco del paso.
+
+**Ajuste (2026-12-21, tras probarlo otra vez; cambia el anterior):** el dictado del paso del plan no cerraba el paso y la
+pesada se repetía. El usuario: «yo creo que el problema está en que la parte de plan tenga unas cosas de pesado … si le
+quitas la parte en la que se pesa al plan y el plan es simplemente el material con la dilución a la izquierda y luego lo de
+pesado a la derecha de normal … la parte de scale y de agregar ya funciona porque sería la misma»; «lo que podría ser el
+plan es un desplegable a la izquierda de la parte de add». Ahora el plan es una lista que se pliega, a la izquierda de la
+barra de añadir, sin báscula propia: el paso que toca pone su material, su frasco y lo que poner (en gris) en la barra, y la
+barra pesa como siempre, a mano o dictado. Al quedar vertido (nueve décimas), entra solo el siguiente; un clic en un paso lo
+pone fuera de orden. El dictado habla solo con la barra; con un paso del plan en ella, un peso dicho se añade directamente
+(propuesta de la sesión).
+
+## V3-139 · Cambiar el plan desde el banco: importar otro encima, o sobre lo pesado, y quitarlo (pedida por el usuario el 2026-12-21; el cómo es propuesta de la sesión)
+
+El usuario: «que se pueda importar un plan por encima y también que se pueda quitar el plan actual porque no sé por qué se
+bugueó, no te dejaba cambiar una cosa. Que se pueda mover planes, o sea, poner un plan, quitar un plan y todo esto dentro del
+propio esquema en el que estoy, o sea, dentro de la propia parte de formulación».
+
+En la columna del plan del banco hay ahora «Import a plan…» (abre el importador con esta fórmula de destino, que ya podía
+sustituir el plan o añadirle líneas) y «Remove the plan» (con confirmación: se van los pasos del plan, lo pesado queda).
+**Propuesta de la sesión:** al importar una plantilla sobre una fórmula que ya tiene pesadas, una casilla dice que las
+cantidades son «a añadir sobre lo pesado». Como un plan pide un total de materia pura y el banco pone lo que falta, cada
+paso pide lo que la fórmula ya tiene de ese material, en el frasco de la línea, más la cantidad del archivo
+(`onTopOf`, redondeado al µg hacia arriba). Sin la casilla, las cantidades son el total, como hasta ahora.
+
+**El JSON exportado y las tinturas (mismo día):** la composición del JSON daba la masa de una tintura (133 mg de tintura de
+ambreta) sin decir que solo una parte es materia aromática, y el material no guardaba su parte aromática ni su frasco de
+fábrica, así que al volver a importarlo contaba entera. Ahora cada material lleva `aromaticShare` (V3-129) y `asHad`
+(V3-112) cuando los tiene, y la línea de la composición de una tintura, `aromaticUg` (13 mg en ese caso). El formato sigue
+siendo el mismo: los campos son opcionales y un archivo anterior se lee igual.
+
+## V3-140 · En la etiqueta, el nombre lo más grande posible (pedida por el usuario el 2026-12-21; la maqueta, aprobada por él ese día)
+
+El usuario: «básicamente tiene que tener el nombre que lo identifica lo más grande posible … el nombre lo más grande, lo otro a
+la mitad»; «ese tamaño es perfecto para que abajo ponga el fabricante y el nombre técnico, abajo, en la esquina derecha, y
+luego a la izquierda ponga el día que se haga la dilución»; «revampear en la creación de etiquetas para que todas se creen con
+estas reglas». Sobre la maqueta: «Sí, exacto, así como en la propuesta es correcto».
+
+**Por qué fallaba:** el nombre de tus versiones lleva el nombre técnico y la tienda («Oxophorone (4-oxoisophorone),
+Perfumiarz»); todo iba en una línea y la letra bajaba hasta caber (1,5 mm).
+
+- **Nombre:** solo el que identifica («Oxophorone»), al mayor tamaño que quepa, en una línea o en dos.
+- **Dilución:** debajo, a la mitad del nombre; hasta el 65 % si un nombre ancho deja altura libre.
+- **Abajo, en pequeño (1,75 mm):** el día a la izquierda; el fabricante (si no se sabe, la tienda) y el nombre técnico a la derecha. Si
+  no cabe, se corta el nombre técnico.
+- **Propuesta de la sesión:** dos materiales tuyos con el mismo nombre conservan en grande lo que los distingue («Olíbano Omán»).
+- **Ya no se imprimen** el CAS ni el peso lleno y la tara (cambia lo del 2026-11-25): los pesos quedan en la nota del frasco.
+- Vale para los frascos, las pruebas de fórmula y la página de prueba. Los lotes ya guardados se imprimen con el texto que
+  tenían, colocado con estas reglas.
+
+El reparto está en `labels/layout.ts` (`placeLabel`) y el nombre se parte en `labels/content.ts` (`nameParts`).
+
+## V3-141 · En la etiqueta, el porcentaje aprovecha el hueco de la derecha (pedida por el usuario el 2026-12-21)
+
+El usuario, al ver las etiquetas de V3-140: «no puede dejar espacios en blanco como los deja … Si no caben las letras, se tiene que
+poner el porcentaje ahí a la derecha»; «lo del fabricante y el nombre técnico ya y la fecha todo abajo, eso no cambia»; «si es
+aceite esencial y todas estas cosas … se pone abajo»; «si no cabe el nombre entero del fabricante, pues no es tan importante»;
+«el core, que es lo más importante, que es el porcentaje y el nombre, que estén bastante legibles»; «identifica los errores y
+reescribe el sistema de manera que se cubran estos errores».
+
+- **Porcentaje a la derecha** cuando debajo dejaría un hueco: con el nombre en dos líneas, «10 %» junto a la primera e «in Ethanol»
+  junto a la segunda (o todo junto a una segunda línea corta); con un nombre corto («Cade»), uno encima del otro. Si el
+  nombre llena su línea («Tabanon»), va debajo como antes, y crece hasta el 85 % del nombre si hay altura (era el 65 %).
+- **Si la primera línea es corta** («Dimethyl»), el porcentaje crece hasta un poco más que el nombre (115 %). El usuario, al ver la
+  simulación: «el 2% realmente tiene más espacio … yo creo que lo pondría así, un poquito más grande. El resto yo creo que está bien».
+- **La categoría** (aceite esencial, absoluto, resinoide, tintura…) sale del nombre grande y va abajo, entera; antes se corta el
+  fabricante con «…». Dos materiales tuyos con el mismo nombre conservan en grande lo que los distingue, como en V3-140.
+- **Corregido con la simulación** de 373 materiales y 318 frascos (tandas y exportación de SHRPA): el fabricante y la tienda van sin
+  notas («Olfatorium», no «Olfatorium (kit de iniciación)»); una palabra larga se parte tras su prefijo («Gamma-|valerolactona»);
+  ninguna línea acaba en «de»; no se imprime el diluyente del frasco de fábrica («Meta Cresol 10% (DPG)»).
+- **Propuesta de la sesión:** los umbrales (cuándo va a la derecha, tamaños mínimos), en `labels/layout.ts`.
+
+## V3-142 · La barra de uso, como una regla: mg arriba, porcentajes abajo y una línea que se mueve (pedida por el usuario el 2026-12-23; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-23, 00:32): «la misma barra, pero que tenga información tanto arriba como abajo en el mismo sitio»; «Por
+arriba, a lo mejor te dice cuánto tienes que poner en miligramos del material que tienes en la dilución a la que está seleccionada
+para cada punto. Y eso cambiará por material y luego también cambiará por la dilución con la que trabajes y por la dilución de
+todo el frasco general»; «por abajo te pone lo que te pone hasta ahora»; «una línea vertical, que es la que se mueve, que eso es lo
+que tú estás poniendo»; «tiene que ser una regla inteligente … ¿será lineal? … ¿A qué se deberán los espacios? ¿Por qué se ponen
+las líneas?». Parte de su documento «Propuesta de cambio en la app — ruler de potencia con cantidades». Cambia el dibujo de V3-133,
+no sus tramos.
+
+- **Por qué logarítmica:** una dosis cuenta por veces, no por sumas (de 1 a 2 mg es el mismo paso que de 10 a 20). En lineal, la
+  traza y el uso habitual de un material potente caerían en el mismo píxel.
+- **Por qué cada línea está donde está:** no son divisiones de la barra. Cada una es un peso redondo del frasco en la mano (1, 2, 5,
+  10, 20, 50 mg…), en el punto al que ese peso lleva el material contando su dilución y lo que ya hay en la fórmula. Se juntan
+  cuando el material empieza a dominar, porque cada mg más mueve menos su porcentaje. Las largas son las fronteras de los tramos,
+  con sus mg exactos. Sustituyen a los «midpoints» de la propuesta.
+- **La barra muestra solo el tramo útil** de cada material: desde la mitad de la traza hasta el doble del último punto. No
+  cambia mientras tecleas el peso: solo se mueve la línea.
+- **Puntos** (sus factores): traza = mínimo habitual / 4; acento fuerte desde el máximo × 3. Con solo un valor típico *m*: *m*/3 a
+  *m*×3 y traza *m*/30. Con solo «hasta x» (120 comunes de 257), **propuesta de la sesión**: x es un techo, no el
+  uso alto; se toma *m* = x/10, la mediana de los 94 materiales que tienen típico y techo de TGSC (la mitad central va de x/19 a x/5). Lo que calcula la app lleva «≈» y nunca se guarda como dato. El arco de la
+  composición (V3-134) usa los mismos extremos.
+- **Nunca menos de una gota:** etanol 20 mg, los demás diluyentes 30, resinoides puros 40; un líquido puro, 30 (propuesta de la
+  sesión: su documento no lo dice). Lo que no llega sale en cursiva, con la dilución que lo arregla.
+- **Junto a «Add»:** mín (la traza) y máx (el 90 % de lo que deja el límite).
+- **El límite sigue siendo el de V3-133**: IFRA con el resto de la fórmula y los topes del fabricante. El máximo que alguien cita no es
+  un límite («Marca, no límite», 2026-12-18), así que su IBQ puro a 2,2 % sale «heavy accent»; sale en rojo si el 0,3 % del
+  proveedor se carga como tope del fabricante. Los dos casos están en las pruebas.
+- **De varias fuentes, una fija:** la que declara su base (concentrado antes que producto final), luego un consenso, luego la que da los
+  dos extremos. Antes valía la primera que devolvía la copia. Solo por esta regla cambia la cifra elegida en unos 80 de los 257 comunes con uso.
+- **Una fila cuya nota empieza por «ESTIMATE»** (rango decidido en la auditoría, sin fuente que lo diga) también lleva «≈».
+- **Lo observado no es un rango:** las estadísticas de Fraterworks («web: Fraterworks») traen el mínimo y el máximo vistos en alguna fórmula
+  (Polysantol, 54,2 %). De ellas solo cuenta la mediana; sin mediana, el máximo queda como «hasta».
+- **La ficha pasa a todo el ancho** bajo la fila de añadir (la barra no cabía en la columna del material); en el móvil sigue justo bajo
+  el material (V3-73).
+- **Fuera de esta decisión:** sugerir cantidades frente a los demás materiales (punto 5 de su propuesta, experimental).
+
+El cálculo está en `bench/ruler.ts`; el dibujo, en `bench/UsageRuler.tsx`.

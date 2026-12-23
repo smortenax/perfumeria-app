@@ -19,8 +19,7 @@ import { BottleFrame } from "./Bottle";
 import { OdourMapPlaceholder, RepartoCard } from "./Charts";
 import { EvaporationCard } from "./EvaporationCard";
 import { AgainstPlanCard, PlanSteps, usePlanOnBench } from "../planner/AgainstPlanCard";
-import { AddTabs } from "./AddTabs";
-import { pourOf } from "./plan-pour";
+import { AddTabs, MaterialPad } from "./AddTabs";
 import { continueInNewFormula } from "../db/continue";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
@@ -49,9 +48,12 @@ import { specificationKeys } from "./ifra-explain";
 import { fileNameFor } from "./io";
 import { downloadText } from "../lib/download";
 import { draftWarnings, MaterialCard } from "./MaterialCard";
+import { dropOf, formOf } from "./ruler";
+import { AddRange, type PourReading } from "./UsageRuler";
 import { bottlesFor } from "./bottles";
 import { eventOf, headerChanges } from "./events";
-import { inPlace, poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
+import { useSent } from "./sent";
+import { poursAsTheyStand, redoOf, snapFrame, undoOf } from "./undo";
 import { bandOf, ifraOfMaterial, pourKey, previewPour, productPerAromatic, type Pour } from "./usage-bar";
 import { repositoryOfV3, v3IdOf } from "../db/v3-repository";
 import { orbLookOf, orbScalesOf, seedOf } from "../ui/orb/fromCatalog";
@@ -111,8 +113,8 @@ interface BenchProps {
   readonly active?: boolean;
   /** A material's sheet, in Materials. */
   readonly onOpenMaterial?: (id: string) => void;
-  /** The formula's profile plan (V3-98). */
-  readonly onPlan?: () => void;
+  /** The formula's profile plan (V3-98), and importing one over it from the bench. */
+  readonly onPlan?: () => void; readonly onImportPlan?: () => void;
 }
 
 /**
@@ -200,7 +202,7 @@ export function Bench(props: BenchProps) {
 
 function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly record: FormulaRecord; readonly frozen: readonly Material[]; readonly uses: Uses; readonly repository: ReturnType<typeof repositoryOfV3> }) {
   const { formula: asWritten, repository, local, formulaId } = props;
-  const formula = useMemo(() => ({ ...asWritten, history: inPlace(asWritten.history) }), [asWritten]);
+  const { formula, send } = useSent(asWritten);
   const owner = local.userId;
   const ifra = props.data.ifra;
   /** Exported as the v2's file: a copy outside the app (there is nothing to save). */
@@ -279,6 +281,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   const [notice, setNotice] = useState<string | null>(null);
   // Using the recipe writes down what you do not have on the shopping list, and says so with Undo (V3-79).
   const [shoppingNote, setShoppingNote] = useState<{ text: string; ids: string[] } | null>(null);
+  const showAdd = useRef<() => void>(null);
   const addBar = useRef<AddBarHandle>(null);
   const narrow = useMediaQuery(NARROW);
   const [weighOpen, setWeighOpen] = useState(false);
@@ -344,6 +347,10 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     }
     // The key stands for the draft; the formula and the report for the rest.
   }, [draftKey, formula, view, frame, ifraBase, ifra]);
+  const reading: PourReading = {
+    material: cardMaterial, composition: view.composition, ifra: cardIfra, draft: preview, band: bandOf(repository.entries.find((e) => e.material.key === cardMaterial?.key)?.usage),
+    productFactor: view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null, drop: draft && dropOf(draft, formOf(props.data.catalog, draft.material.key)),
+  };
   const warning = preview ? draftWarnings(preview).join(". ") || null : null;
 
   const byKey = useMemo(() => new Map(repository.entries.map((e) => [e.material.key, e.material])), [repository]);
@@ -469,8 +476,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     setFrame(null);
     setSelectedId(null);
     redoable.current = [];
-    // A pour that is exactly one of your bottles says which (V3-67).
-    write(() => addEvent(local.db, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, eventId));
+    // A pour that is exactly one of your bottles says which (V3-67). It is on the bench at once (sent.ts).
+    write(send({ ...c, id: eventId ?? newId() }, (id) => addEvent(local.db, owner, formulaId, { ...eventOf(c, v3IdOf(props.data)), ...(dilutionId && c.kind === "add" ? { dilutionId } : {}) }, id)));
   };
   /**
    * Taking a line away says so, with Undo (vault pass 2026-10-24, F-03). The toast lasts while that
@@ -702,9 +709,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
   return (
     <div className="bench">
-      {/* The bench as one page that scrolls (V3-73): the head, the bottle and its grams, the add bar
-          with what the chosen material carries under it, the composition beside the charts, and the
-          history docked at the bottom. */}
+      {/* The history stays docked at the bottom. */}
       <header className="formula-head">
         <button
           type="button"
@@ -823,8 +828,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       {!narrow && (<>{figures}{weighFold}</>)}
 
-      <AddTabs all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} plan={
-        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPour={(id, bottleId, ug) => { const m = entryByKey.get(id)?.material; const c = m ? pourOf(m, ug, bottlesFor(props.data, id).find((b) => b.id === bottleId) ?? null, bottleId) : null; if (c) change(c, bottleId); }} />}>
+      <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} dictation={{ entries: repository.searchable, have: props.data.catalog.have, known }} plan={
+        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPick={(id, bottleId, goalMg) => { const m = entryByKey.get(id)?.material; if (m) addBar.current?.select(m, { bottle: bottleId, goalMg }); }} formula={{ local, id: formulaId, onImport: props.onImportPlan }} />}>
       <AddBar
         ref={addBar}
         entries={repository.searchable}
@@ -847,15 +852,11 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           flushTyped();
           setBottleFor(key);
         }}
+        range={<AddRange {...reading} />}
         insight={
           <MaterialCard
-            inline
-            material={cardMaterial}
+            inline {...reading}
             entry={cardMaterial ? entryByKey.get(cardMaterial.key) : undefined}
-            composition={view.composition}
-            ifra={cardIfra}
-            band={bandOf(cardMaterial ? entryByKey.get(cardMaterial.key)?.usage : undefined)}
-            draft={preview} productFactor={view.composition ? productPerAromatic(view.report, view.composition.aromaticUg, ifraBase) : null}
             data={ifra}
             onOpenSheet={cardMaterial && props.onOpenMaterial && entryByKey.has(cardMaterial.key) ? () => props.onOpenMaterial!(cardMaterial.key) : undefined}
           />
@@ -866,6 +867,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       <FailureNote message={view.error && `${texts.bench.computeError}: ${view.error}`} />
 
       <div className="bench-grid">
+        <MaterialPad local={local} data={props.data} adds={adds} entries={entryByKey}
+          known={known} orbOf={orbOf(50)} selected={cardMaterial} last={lastBottles} bar={addBar} showAdd={showAdd} />
         <div className="bench-col">
           <CompositionCard
             composition={view.composition}
@@ -886,7 +889,6 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           />
           <IfraPanel report={view.report} empty={empty} {...(ifraBase ? { base: ifraBase } : {})} onBase={setChosenBase} specifications={specifications} assumptions={assumptions} />
         </div>
-        {/* The side holds the verdict and the charts only (V3-73), with room for the odour map. */}
         <aside className="side">
           <IfraSummary report={view.report} empty={empty} {...(ifraBase ? { base: ifraBase } : {})} />
           <SummaryCard summary={summary} />

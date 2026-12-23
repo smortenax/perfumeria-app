@@ -128,6 +128,26 @@ describe("writing an imported plan at once (V3-100)", () => {
   });
 });
 
+describe("writing an imported template (2026-12-21)", () => {
+  it("each line keeps its bottle and what to put, so the bench offers it chosen; a line without amount waits for the scale", async () => {
+    const bench = await createWorkbench(db, ME, { name: "Template" });
+    const f = await createFormula(db, ME, { name: "Prueba", workbenchId: bench });
+    await replacePlan(db, ME, f, [
+      { materialId: BERGAMOT, parts: Ratio.ZERO, shape: null, groupName: null, massUg: 120_500n, dilutionId: null },
+      { materialId: HEDIONE, parts: Ratio.ZERO, shape: null, groupName: "base", massUg: null, dilutionId: "bottle-10" },
+    ]);
+    const plan = await loadPlan(db, ME, f);
+    expect(plan.map((l) => [l.materialId, l.massUg, l.dilutionId, l.groupName])).toEqual([
+      [BERGAMOT, 120_500n, null, null],
+      [HEDIONE, null, "bottle-10", "base"],
+    ]);
+    await expect(replacePlan(db, ME, f, [{ materialId: HEDIONE, parts: Ratio.ZERO, shape: null, groupName: null, massUg: 0n, dilutionId: null }])).rejects.toThrow("above 0");
+    // Removed from the bench (2026-12-21): no line is left, and the formula stays.
+    await replacePlan(db, ME, f, []);
+    expect(await loadPlan(db, ME, f)).toEqual([]);
+  });
+});
+
 describe("a plan on its own (V3-125)", () => {
   it("holds its lines; a formula started from it takes a copy, its batch and where it came from", async () => {
     const { createPlan, deletePlan, loadPlans, startFormula } = await import("./plan-records");
