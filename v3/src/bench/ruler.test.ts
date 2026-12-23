@@ -5,7 +5,7 @@ import { checkIfra, type IfraData } from "../core/ifra";
 import type { Change, Formula } from "../core/model/formula";
 import { DILUENTS, type Material } from "../core/model/material";
 import type { Dose } from "../db/catalog";
-import { doseToShow } from "../db/v3-repository";
+import { doseOfVersion, doseToShow } from "../db/v3-repository";
 import type { UsageData } from "../lib/catalog/catalog";
 import { drawn } from "../format/numbers";
 import { dropOf, fitting, limitUsed, placeOn, rangeOf, rulerOf, type PointKind } from "./ruler";
@@ -172,5 +172,13 @@ describe("the ends a source does not give", () => {
     expect(doseToShow(all)?.id).toBe("c");
     expect(doseToShow(all.slice(0, 2))?.id).toBe("b");
     expect(doseToShow([])).toBeUndefined();
+  });
+  it("your version's own figure first, unless it only says «up to» and its common has an audited range", () => {
+    const dose = (id: string, extra: Partial<Dose>): Dose => ({ id, min: null, typical: null, max: dec("0.2"), basis: "concentrate", authority: "literature", source: "s", disputed: false, notes: null, ...extra });
+    const audited = dose("audited", { min: dec("0.001"), authority: "consensus" });
+    expect(doseOfVersion([dose("mine", {})], [audited])?.id).toBe("audited");
+    expect(doseOfVersion([dose("mine", { typical: dec("0.02") })], [audited])?.id).toBe("mine");
+    expect(doseOfVersion([dose("mine", {})], [dose("reading", { min: dec("0.001") })])?.id).toBe("mine");
+    expect(doseOfVersion([], [audited])?.id).toBe("audited");
   });
 });
