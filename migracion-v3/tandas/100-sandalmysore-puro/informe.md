@@ -7,7 +7,7 @@
 | Ficha | Antes | Ahora |
 |---|---|---|
 | **Sandalmysore Core** (Olfatorium) | 50 % en DPG de fábrica, 10 % en DPG y 50 % en etanol | 50 % en DPG de fábrica y 10 % en DPG |
-| **Sandalmysore Core (Maese Lab)**, nueva | no estaba | puro («neat») y el 50 % en etanol del 26-oct (49,7771 %; 7,034 g + 7,097 g) |
+| **Sandalmysore Core (Maese Lab)** | la que se creó en la app el 23-dic, sin tienda ni frascos | puro («neat») y el 50 % en etanol del 26-oct (49,7771 %; 7,034 g + 7,097 g) |
 
 - **Tus fórmulas no cambian.** Las que usaron el 50 % en etanol siguen apuntando a la fila antigua del frasco, que queda archivada: se ve en ellas, pero no se ofrece para pesar.
 - **IFRA, familia y uso:** los del Sandalmysore Core común, igual que tu otra ficha.

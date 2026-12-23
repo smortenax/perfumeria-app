@@ -1,2 +1,6 @@
 table,id,column,before,after
 lab_dilutions,76e8ddec-797a-5f13-969d-7358170a1558,archived_at,,2026-12-23T04:00:00+00:00
+materials,b46c8ff0-f5b7-418c-b2ec-9d4ffc9696df,name,Sandalmysore Core,Sandalmysore Core (Maese Lab)
+materials,b46c8ff0-f5b7-418c-b2ec-9d4ffc9696df,supplier,,Maese Lab
+materials,b46c8ff0-f5b7-418c-b2ec-9d4ffc9696df,product,,Sandal Mysore Core
+materials,b46c8ff0-f5b7-418c-b2ec-9d4ffc9696df,product_url,,https://maeselab.com/sandal-mysore-core/
