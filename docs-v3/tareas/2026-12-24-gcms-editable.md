@@ -146,7 +146,8 @@ fuente completa se escribe una sola vez.
 En el móvil, a 375 px: [captura](2026-12-24-gcms-editable-capturas/4-de-tu-lote-375.png).
 
 *Son maquetas con los colores y letras de la app (`v3/src/theme/tokens.css`). Las cifras del lote y las
-ajustadas son de ejemplo: no hay un GC-MS real de ese frasco.*
+ajustadas son de ejemplo: no hay un GC-MS real de ese frasco. El CAS del ar-curcumeno, 644-30-4, está por
+contrastar (PubChem no respondía).*
 
 ## 6. Lo que hay que decidir
 
