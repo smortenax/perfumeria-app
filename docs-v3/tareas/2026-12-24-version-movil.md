@@ -2,6 +2,8 @@
 
 *Informe del 2026-12-24 (investigación 11 de la lista). No cambia código ni datos. Parte de `docs/a-futuro.md`, parte 4 («Móvil, Android e iOS, con la misma base»).*
 
+> **Decidido por el usuario el 2026-12-24,** en la tarjeta «¿Qué camino sigue la app de perfumes en el móvil?»: **«Web instalable, con arreglos»** («Sin tienda ni cuota. Las etiquetas del iPhone se imprimen luego en el PC y se dicta con el teclado.»). Es la opción A. Los arreglos van en otra tarea; falta su número V3-n, que se pone al hacerlos.
+
 ## En corto
 
 **Recomiendo quedarse con la web instalable que ya tienes y no usar Tauri.** Tu móvil es un iPhone (P22, `docs/interrogatorio.md`). Los datos y las fórmulas funcionan sin red. Lo que falla en el iPhone son dos cosas: **la P15 no imprime** y **el dictado no es de fiar con la app instalada**. Las dos tienen salida sin pasar por una tienda de apps.
@@ -95,9 +97,9 @@ El `src-tauri/` de la raíz es de la v2 y solo tiene configurada una ventana de 
 
 ## 7 · Lo que tienes que decidir
 
-1. **El camino: A, B, C o D.** Recomiendo A. Dejarlo abierto no bloquea nada: la web ya funciona.
-2. **Solo si eliges A: ¿la cola de etiquetas entra en la base sincronizada?** Recomiendo que sí, en una tabla aparte de fórmulas y materiales. Sin ella, el iPhone no puede dejar etiquetas pendientes para el PC.
-3. **Cuándo.** V3-68 dejó «el banco en el movil mas adelante». Recomiendo hacer ahora solo la prueba y los arreglos pequeños.
+1. **El camino:** decidido, A (arriba).
+2. **Dónde vive la cola de etiquetas.** La opción elegida la incluye; falta decir dónde se guarda. Recomiendo una tabla sincronizada, aparte de fórmulas y materiales, por lo que pediste el 24 de noviembre.
+3. **Cuándo.** V3-68 dejó «el banco en el movil mas adelante». Recomiendo empezar por la prueba y los arreglos pequeños, y dejar la cola para después.
 
 ## 8 · Fuentes y hasta dónde llegan
 
