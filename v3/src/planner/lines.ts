@@ -159,5 +159,22 @@ export function planQueue(catalog: Catalog, rows: readonly PlanRow[], batchUg: b
   });
 }
 
+/**
+ * The step that comes (V3-148; the user, 2026-12-24: «una vez hecho una adición del material, aunque no sea la adición
+ * exacta, me manda el material siguiente»). `session`: the materials poured since the bench opened, oldest first. From the
+ * last of them that is in the plan, down; at the end, the ones skipped above. One poured in this session is not asked for
+ * again, short or not: a click in the list brings it back. Before any pour, the first with nothing of it in, so a formula
+ * opened again half done does not start over at a short one; if all have something (a plan made in its own bottle), the
+ * first not done. null when nothing comes.
+ */
+export function nextStep(items: readonly QueueItem[], session: readonly string[], poured: ReadonlyMap<string, Ratio>): QueueItem | null {
+  const visited = new Set(session);
+  const open = (i: QueueItem) => !i.done && !visited.has(i.materialId);
+  const last = session.filter((id) => items.some((i) => i.materialId === id)).pop();
+  if (last === undefined) return items.find((i) => open(i) && !(poured.get(i.materialId)?.sign() ?? 0)) ?? items.find(open) ?? null;
+  const at = items.findIndex((i) => i.materialId === last);
+  return items.slice(at + 1).find(open) ?? items.slice(0, at).find(open) ?? null;
+}
+
 /** What to put of another bottle to carry the same pure matter: pure ÷ its fraction. */
 export const targetFor = (pureUg: Ratio, fraction: Ratio): Ratio => pureUg.div(fraction);

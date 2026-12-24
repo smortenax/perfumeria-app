@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import type { Material } from "../core/model/material";
-import { chooseFromPad, formulaBottles, padBottle, padGroups, padUsage } from "./padCriteria";
+import { chooseFromPad, formulaBottles, padBottle, padGroups, padUsage, startingBottle } from "./padCriteria";
 
 const material = (key: string): Material => ({ key, name: key, kind: "base" });
 const adds = ["a", "b", "c", "b"].map((key, index) => ({ id: String(index), material: material(key) }));
@@ -47,4 +47,16 @@ it("leaves out a pour that was removed, and the removals themselves (2026-12-21:
   ]);
   expect(usage.frequent).toEqual(["b"]);
   expect([...usage.bottles.keys()]).toEqual(["a1"]);
+});
+
+it("starts from the plan's bottle before the last one, and without a plan from the last, as always (V3-148)", () => {
+  const mine = [bottle("b10"), bottle("b1")];
+  const factory = [bottle("made", true), ...mine];
+  expect(startingBottle(mine, "b1", undefined, "b10")).toMatchObject({ bottle: { id: "b1" }, neat: false, missing: false });
+  expect(startingBottle(mine, undefined, undefined, "b10")).toMatchObject({ bottle: { id: "b10" }, missing: false });
+  // Planned as you have it: neat, not the last bottle; what came made, from its factory bottle.
+  expect(startingBottle(mine, null, undefined, "b10")).toEqual({ bottle: null, neat: true, missing: false });
+  expect(startingBottle(factory, null, undefined, "b10")).toMatchObject({ bottle: { id: "made" }, neat: false });
+  // The plan's bottle is gone: the usual one, and it says so.
+  expect(startingBottle(mine, "archived", undefined, "b10")).toMatchObject({ bottle: { id: "b10" }, missing: true });
 });

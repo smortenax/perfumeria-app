@@ -53,6 +53,24 @@ export function padBottle(bottles: readonly BottleChoice[], here?: string, last?
   return bottles.find(b => b.id === here) ?? bottles.find(b => b.id === last) ?? bottles.find(b => b.factory);
 }
 
+/**
+ * What the bar pours a material from when it is chosen (V3-148; the user, 2026-12-24: with a plan, «que se me ponga la
+ * dirección planeada y si un caso yo lo cambio»). `planned` is the plan's bottle: an id; null, as you have it (its factory
+ * bottle, or neat); undefined, the plan says nothing and the last bottle rules, as always. `missing`: the plan's bottle is
+ * not among yours any more, so what is put is not the plan's, and the bar says so.
+ */
+export function startingBottle(bottles: readonly BottleChoice[], planned: string | null | undefined, here?: string, last?: string):
+  { readonly bottle: BottleChoice | null; readonly neat: boolean; readonly missing: boolean } {
+  const usual = padBottle(bottles, here, last) ?? null;
+  if (planned === undefined) return { bottle: usual, neat: false, missing: false };
+  if (planned === null) {
+    const factory = bottles.find(b => b.factory) ?? null;
+    return { bottle: factory, neat: factory === null, missing: false };
+  }
+  const bottle = bottles.find(b => b.id === planned);
+  return { bottle: bottle ?? usual, neat: false, missing: !bottle };
+}
+
 // Count active pours, and carry the event ids for matching the visible history frame. The pours and the removals come in one
 // plain scan, and a removed pour is left out here: the self-join in SQL had no index (PowerSync's tables are views) and took
 // seconds with a few thousand events, on every write, so each «Add» waited for it (the user, 2026-12-21: «tarda como 40

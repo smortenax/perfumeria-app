@@ -382,7 +382,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     });
   // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
   const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
-  const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh, rest } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, props.record.workBatchUg);
+  const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh, rest, planned, session: poursNow } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, view.current, props.record.workBatchUg);
   const { cardIfra, preview, reading } = usePourReading({
     formula, data: ifra, composition: view.composition, report: view.report, base: ifraBase, frame, draft, rest,
     material: cardMaterial, entry: cardMaterial ? entryByKey.get(cardMaterial.key) : undefined, catalog: props.data.catalog,
@@ -810,7 +810,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
       {!narrow && (<>{figures}{weighFold}</>)}
 
       <AddTabs ref={showAdd} all={plan.length} done={plan.filter((r) => stepsDone.has(r.materialId)).length} dictation={{ entries: repository.searchable, have: props.data.catalog.have, known }} plan={
-        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPick={(id, bottleId, goalMg) => { const m = entryByKey.get(id)?.material; if (m) addBar.current?.select(m, { bottle: bottleId, goalMg }); }} formula={{ local, id: formulaId, onImport: props.onImportPlan }} />}>
+        <PlanSteps catalog={props.data.catalog} plan={plan} poured={poured} session={poursNow} batchUg={props.record.workBatchUg} name={props.data.plans.find((p) => p.id === props.record.planId)?.name ?? ""} onPick={(id, bottleId, goalMg) => { const m = entryByKey.get(id)?.material; if (m) addBar.current?.select(m, { bottle: bottleId, goalMg }); }} formula={{ local, id: formulaId, onImport: props.onImportPlan }} />}>
       <AddBar
         ref={addBar}
         entries={repository.searchable}
@@ -819,7 +819,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
         maese={maese}
         onAdd={change}
         bottles={(key) => bottlesFor(props.data, key)}
-        lastBottle={(key) => lastBottles.get(key)}
+        lastBottle={(key) => lastBottles.get(key)} planned={(key) => planned.get(key)}
         onSelect={setCardMaterial}
         onDraft={setDraft}
         warning={warning}
@@ -849,7 +849,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
 
       <div className="bench-grid">
         <MaterialPad local={local} data={props.data} adds={adds} entries={entryByKey}
-          known={known} orbOf={orbOf(50)} selected={cardMaterial} last={lastBottles} bar={addBar} showAdd={showAdd} />
+          known={known} orbOf={orbOf(50)} selected={cardMaterial} last={lastBottles} planned={planned} bar={addBar} showAdd={showAdd} />
         <div className="bench-col">
           <CompositionCard
             composition={view.composition}

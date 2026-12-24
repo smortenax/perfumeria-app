@@ -4,9 +4,10 @@ import type { Catalog } from "../db/catalog";
 import type { LocalDatabase } from "../db/local/database";
 import { useLastBottles } from "../db/last-bottles";
 import { fixedRatio } from "../format/numbers";
+import type { PlannedPour } from "../lib/planned-pour";
 import { texts } from "../i18n/en";
 import { bottleOptions } from "./bottles";
-import { againstPlan, planLinesOf, planQueue, type Against, type QueueItem } from "./lines";
+import { againstPlan, isWeighedPlan, nextStep, planLinesOf, planQueue, type Against, type QueueItem } from "./lines";
 import { usePlan } from "./Planner";
 import { replacePlan } from "../db/plans";
 import { ConfirmDialog } from "../ui/Dialog";
@@ -14,12 +15,32 @@ import "./plan-queue.css";
 
 const t = texts.planQueue;
 
+/** The pours made since the bench opened, or since the plan changed, oldest first. */
+export interface SessionPours {
+  readonly materials: readonly string[];
+  /** The last one, to know when another comes. */
+  readonly last: string | null;
+}
+
+/** The pours of the formula that were not there when it was opened with this plan; one undone is not among them. */
+function useSessionPours(plan: ReturnType<typeof usePlan>, lines: ReadonlyMap<string, { readonly material: { readonly key: string } }>): SessionPours {
+  const key = plan.map((r) => `${r.id}:${r.massUg}:${r.dilutionId}`).join();
+  const [start, setStart] = useState(() => ({ key, ids: new Set(lines.keys()) }));
+  if (start.key !== key) setStart({ key, ids: new Set(lines.keys()) });
+  return useMemo(() => {
+    const now = [...lines].filter(([id]) => !start.ids.has(id));
+    return { materials: now.map(([, l]) => l.material.key), last: now[now.length - 1]?.[0] ?? null };
+  }, [lines, start]);
+}
+
 /** What the bench shows of its plan: weighed against it (V3-98), and its queue. */
 export function usePlanOnBench(
   local: LocalDatabase,
   formulaId: string,
   catalog: Catalog,
   weighed: readonly { readonly key: string; readonly name: string; readonly massUg: Ratio; readonly solvent: boolean }[],
+  /** The formula's pours as they stand, in order, by their id. */
+  lines: ReadonlyMap<string, { readonly material: { readonly key: string } }>,
   batchUg: bigint | null = null,
 ): {
   readonly plan: ReturnType<typeof usePlan>;
@@ -33,6 +54,9 @@ export function usePlanOnBench(
   readonly pending: readonly PendingLine[];
   /** The same, in figures: what the usual-use bar counts as poured (V3-144). */
   readonly rest: readonly { readonly materialId: string; readonly dilutionId: string | null; readonly massUg: Ratio | null }[];
+  /** What the plan says of each of its materials, however it is chosen in the bench (V3-148). */
+  readonly planned: ReadonlyMap<string, PlannedPour>;
+  readonly session: SessionPours;
 } {
   const plan = usePlan(local, formulaId);
   const poured = useMemo(() => new Map(weighed.filter((w) => w.massUg.sign() > 0).map((w) => [w.key, w.massUg] as const)), [weighed]);
@@ -53,7 +77,13 @@ export function usePlanOnBench(
     [catalog, queue],
   );
   const rest = useMemo(() => queue.filter((i) => !i.done).map((i) => ({ materialId: i.materialId, dilutionId: i.dilutionId, massUg: i.targetUg })), [queue]);
-  return { plan, against, poured, done, lastBottles: useLastBottles(local), pending, rest };
+  const planned = useMemo(() => {
+    // In drops, a line without a bottle says nothing of where it is poured from.
+    const none = isWeighedPlan(plan) ? null : undefined;
+    return new Map(queue.map((i): [string, PlannedPour] => [i.materialId, { bottle: i.dilutionId ?? none, goalMg: goalOf(i) }]));
+  }, [plan, queue]);
+  const session = useSessionPours(plan, lines);
+  return { plan, against, poured, done, lastBottles: useLastBottles(local), pending, rest, planned, session };
 }
 
 /** A plan line not weighed yet, as the composition shows it in grey (V3-125). */
@@ -68,6 +98,8 @@ export interface PendingLine {
 /** A mass in mg, to the milligram the scale shows: rounded only here. */
 const mgText = (ug: Ratio) => fixedRatio(ug.div(Ratio.of(1000)), ug.cmp(Ratio.of(10_000)) < 0 ? 1 : 0);
 const mg = (ug: Ratio) => `${mgText(ug)} mg`;
+/** What is left to put of a step, for the add bar's box; null when it is done or the plan does not say. */
+const goalOf = (i: QueueItem) => (i.targetUg && !i.done ? mgText(i.targetUg) : null);
 
 /**
  * The plan's steps beside the add bar (V3-125; the user, 2026-12-10: «una especie de cola… donde se vayan poniendo los
@@ -75,13 +107,14 @@ const mg = (ug: Ratio) => `${mgText(ug)} mg`;
  * batch (what «Make it at» set). It only picks (the user, 2026-12-21: «si le quitas la parte en la que se pesa al plan y el
  * plan es simplemente el material con la dilución a la izquierda y luego lo de pesado a la derecha de normal … la parte de
  * scale y de agregar ya funciona porque sería la misma»): the step that comes goes into the add bar by itself, with its
- * bottle and what to put in grey, and the add bar weighs it, by hand or by voice. When it is poured, the next one comes. A
- * step can be chosen out of order with a click.
+ * bottle and what to put in grey, and the add bar weighs it, by hand or by voice. When it is poured, exact or not, the next
+ * one down comes (V3-148, nextStep). A step can be chosen out of order with a click.
  */
 export function PlanSteps(props: {
   catalog: Catalog;
   plan: ReturnType<typeof usePlan>;
   poured: ReadonlyMap<string, Ratio>;
+  session: SessionPours;
   /** The formula's work batch: the plan is scaled to it; null keeps the plan's amounts. */
   batchUg: bigint | null;
   name: string;
@@ -97,17 +130,20 @@ export function PlanSteps(props: {
   const [failed, setFailed] = useState<string | null>(null);
   const f = props.formula;
   const items = useMemo(() => planQueue(props.catalog, props.plan, props.batchUg, props.poured), [props.catalog, props.plan, props.batchUg, props.poured]);
-  const [chosen, setChosen] = useState<string | null>(null);
-  const current = items.find((i) => i.materialId === chosen && !i.done) ?? items.find((i) => !i.done) ?? null;
+  // The step clicked, until something is poured: then the next one comes from there.
+  const { materials, last } = props.session;
+  const [chosen, setChosen] = useState<{ readonly id: string; readonly after: string | null } | null>(null);
+  const clicked = chosen && chosen.after === last ? items.find((i) => i.materialId === chosen.id && !i.done) : undefined;
+  const current = clicked ?? nextStep(items, materials, props.poured);
   const open = useRef<HTMLLIElement>(null);
-  const pick = (i: QueueItem) => props.onPick(i.materialId, i.dilutionId, i.targetUg ? mgText(i.targetUg) : null);
+  const pick = (i: QueueItem) => props.onPick(i.materialId, i.dilutionId, goalOf(i));
   const onPick = useRef(pick);
   onPick.current = pick;
-  // The step that comes goes into the add bar once, when it comes: what you search by hand in between stays there.
+  // The step that comes goes into the add bar once, when it comes and after each pour, which empties the bar: what you search by hand in between stays there.
   useEffect(() => {
     open.current?.scrollIntoView({ block: "nearest" });
     if (current) onPick.current(current);
-  }, [current?.materialId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [current?.materialId, last]); // eslint-disable-line react-hooks/exhaustive-deps
   if (items.length === 0) return null;
   const pill = (i: QueueItem) => bottleOptions(props.catalog, i.materialId).find((b) => b.id === i.dilutionId)?.pill ?? "—";
   return (
@@ -151,7 +187,7 @@ export function PlanSteps(props: {
                 className="plan-steps-name"
                 title={t.pick(i.name)}
                 onClick={() => {
-                  setChosen(i.materialId);
+                  setChosen({ id: i.materialId, after: last });
                   pick(i);
                 }}
               >
