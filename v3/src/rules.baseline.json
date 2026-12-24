@@ -12,7 +12,7 @@
     "export/PrintGlossary.tsx": 1,
     "families/palette.ts": 1,
     "i18n/en.ts": 1,
-    "labels/render.ts": 4,
+    "labels/render.ts": 2,
     "ui/orb/MaterialOrb.tsx": 1,
     "ui/orb/orbParams.ts": 1,
     "ui/orb/orbRenderer.ts": 5
@@ -43,7 +43,6 @@
     "glossary/Glossary.tsx": 1,
     "glossary/MaterialFilters.tsx": 1,
     "glossary/SheetHero.tsx": 5,
-    "labels/LabelTest.tsx": 1,
     "planner/Planner.tsx": 2,
     "ScreenState.tsx": 1,
     "tasting/Tasting.tsx": 1,

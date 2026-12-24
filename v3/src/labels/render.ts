@@ -3,6 +3,9 @@ import { fitText, labelText, layoutFor, placeLabel, WEIGHTS } from "./layout";
 import { HEAD_DOTS, printDots, type Tape } from "./media";
 import { qrMatrix } from "./qr";
 
+/** The printer has only these two: the tape, and a dot burnt on it. */
+const PAPER = "#fff";
+const INK = "#000";
 const FONT = '"Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Segoe UI", sans-serif';
 
 /**
@@ -17,9 +20,9 @@ export function drawLabel(content: LabelContent, tape: Tape, canvas: HTMLCanvasE
   canvas.height = layout.height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("No 2D canvas in this browser.");
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, layout.width, layout.height);
-  ctx.fillStyle = "#000";
+  ctx.fillStyle = INK;
   const { x, y, module } = layout.qr;
   matrix.forEach((row, r) => row.forEach((dark, c) => dark && ctx.fillRect(x + c * module, y + r * module, module, module)));
 
@@ -62,9 +65,9 @@ export function drawText(
   canvas.height = HEAD_DOTS;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("No 2D canvas in this browser.");
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#000";
+  ctx.fillStyle = INK;
   ctx.textBaseline = "alphabetic";
   const { texts, cut } = placeLabel(labelText(big, small), canvas.width, canvas.height, (text, size, weight) => {
     ctx.font = `${weight} ${size}px ${FONT}`;
@@ -114,7 +117,7 @@ export function drawImage(image: CanvasImageSource & { width: number; height: nu
   canvas.height = HEAD_DOTS;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("No 2D canvas in this browser.");
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = false;
   const scale = HEAD_DOTS / image.height;

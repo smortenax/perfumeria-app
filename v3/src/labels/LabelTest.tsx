@@ -156,6 +156,9 @@ export function LabelTest() {
   );
 }
 
+/** The preview's width, twice the label's length in millimetres (labels.css, .label-preview). */
+const previewSize = (tape: Tape) => ({ ["--label-dots" as string]: tape.length * 16 });
+
 /** One label at the printer's dots, shown at twice its size in millimetres, with the size each line came out. */
 function TwoLinePreview({ big, small, tape }: { big: string; small: string; tape: Tape }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -174,7 +177,7 @@ function TwoLinePreview({ big, small, tape }: { big: string; small: string; tape
   const mm = (dots: number) => fixedNumber(dots / 8, 1);
   return (
     <figure>
-      <canvas ref={ref} className="label-preview" style={{ ["--label-dots" as string]: tape.length * 16 }} role="img" aria-label={`${big} · ${small}`} />
+      <canvas ref={ref} className="label-preview" style={previewSize(tape)} role="img" aria-label={`${big} · ${small}`} />
       {sizes && <figcaption className="hint">{sizes.cut ? u.cut : u.sizes(mm(sizes.big), mm(sizes.small))}</figcaption>}
     </figure>
   );
@@ -191,7 +194,7 @@ function ImagePreview({ name, bitmap, tape }: { name: string; bitmap: ImageBitma
   }, [bitmap, tape]);
   return (
     <figure>
-      <canvas ref={ref} className="label-preview" style={{ ["--label-dots" as string]: tape.length * 16 }} role="img" aria-label={name} />
+      <canvas ref={ref} className="label-preview" style={previewSize(tape)} role="img" aria-label={name} />
       <figcaption className="hint">{name}</figcaption>
     </figure>
   );
