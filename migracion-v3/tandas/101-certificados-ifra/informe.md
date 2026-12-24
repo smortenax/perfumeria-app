@@ -1,6 +1,6 @@
-# Tanda 101 · Lo que dicen tres certificados IFRA y la app no tenía (propuesta)
+# Tanda 101 · Lo que dicen tres certificados IFRA y la app no tenía (aprobada)
 
-*Generada por `migracion-v3/tanda-101-certificados-ifra.ts` (2026-12-24). De tu cuenta y **sin aprobar**. Con tu sí: `aprobar.ts --cuenta 101-certificados-ifra "…"`, se añade a `cargar-pendientes.ts` y la cargas desde tu PC.*
+*Generada por `migracion-v3/tanda-101-certificados-ifra.ts` (2026-12-24). De tu cuenta, aprobada el 2026-12-24 en la tarjeta («Aprobar la carga») y añadida a `cargar-pendientes.ts`: la cargas desde tu PC.*
 
 **Por qué:** el usuario, 2026-12-24: «mi teoría es que hay algo que va mal ahora mismo en el panel de infra en detalle».
 
