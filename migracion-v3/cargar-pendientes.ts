@@ -49,6 +49,7 @@ const PENDING = [
   "96-tus-productos-perfumiarz-13-dic", // needs batch 95 (common) published first
   "100-sandalmysore-puro",
   "101-certificados-ifra",
+  "102-cuir-base",
 ];
 
 const email = process.argv[2];
