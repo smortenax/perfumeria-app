@@ -799,6 +799,12 @@ export const texts = {
     example: "Wool Absolute · 10 % Ethanol | CAS 91079-01-5 · 2026-11-24\nOlibanum Oil (Oman) · 5 % DPG | CAS 8016-36-2 · 2026-11-24",
     sizes: (big: string, small: string) => `Big line ${big} mm high · small line ${small} mm`,
     cut: "Does not fit: cut with «…». Use a longer tape or a shorter text.",
+    images: "Or print images",
+    imagesHint: "Pick PNG files already drawn at the printer's dots (96 high; 296 wide for 12 × 40 mm). They print in the order of their file names, each fitted to the tape's height. While images are picked, the typed labels are not printed.",
+    imagesPick: "Choose images",
+    imagesClear: "Back to typed labels",
+    imagesCount: (n: number) => (n === 1 ? "1 image" : `${n} images`),
+    imagesFailed: (name: string) => `Could not read ${name}.`,
   },
   labels: {
     tape: "Tape",

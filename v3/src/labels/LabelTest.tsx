@@ -3,7 +3,7 @@ import type { PrinterAdapter } from "@thermal-label/marklife-web";
 import { texts } from "../i18n/en";
 import { Button } from "../Button";
 import { tapeOf, TAPES, type Tape } from "./media";
-import { drawText, pixelsOf } from "./render";
+import { drawImage, drawText, pixelsOf } from "./render";
 import { canReachPrinter, connectP15, printRun } from "./printer";
 import "./labels.css";
 import { readStored, writeStored } from "../storage";
@@ -42,6 +42,21 @@ export function LabelTest() {
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const rows = useMemo(() => parseRows(text), [text]);
+  const [images, setImages] = useState<{ name: string; bitmap: ImageBitmap }[]>([]);
+  const count = images.length > 0 ? images.length : rows.length;
+  const pickImages = async (files: FileList | null) => {
+    setStatus(null);
+    const sorted = Array.from(files ?? []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const read: { name: string; bitmap: ImageBitmap }[] = [];
+    for (const f of sorted) {
+      try {
+        read.push({ name: f.name, bitmap: await createImageBitmap(f) });
+      } catch {
+        setStatus(u.imagesFailed(f.name));
+      }
+    }
+    setImages(read);
+  };
   useEffect(() => () => void printer?.close(), [printer]);
 
   const connect = async () => {
@@ -54,13 +69,14 @@ export function LabelTest() {
     }
   };
   const print = async () => {
-    if (!printer || rows.length === 0) return;
+    if (!printer || count === 0) return;
     setBusy(true);
+    const labels = images.length > 0 ? images.map((im) => () => pixelsOf(drawImage(im.bitmap, tape))) : rows.map((r) => () => pixelsOf(drawText(r.big, r.small, tape).canvas));
     // One label at a time, each once the one before has come out (printer.ts, printRun).
-    const end = await printRun(printer, rows.map((r) => () => pixelsOf(drawText(r.big, r.small, tape).canvas)), tape, flip, { onLabel: (i) => setStatus(t.printing(i + 1, rows.length)) });
+    const end = await printRun(printer, labels, tape, flip, { onLabel: (i) => setStatus(t.printing(i + 1, count)) });
     setBusy(false);
     if (end.why === "lost") setPrinter(null);
-    setStatus(end.why === "ok" ? t.printed(rows.length) : end.why === "lost" ? t.lost(end.done, rows.length) : t.failed(end.message ?? ""));
+    setStatus(end.why === "ok" ? t.printed(count) : end.why === "lost" ? t.lost(end.done, count) : t.failed(end.message ?? ""));
   };
 
   return (
@@ -74,6 +90,20 @@ export function LabelTest() {
         {u.rows}
         <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
       </label>
+      <section className="label-test-images">
+        <h2>{u.images}</h2>
+        <p className="hint">{u.imagesHint}</p>
+        <label className="label-test-pick">
+          {u.imagesPick}
+          <input type="file" accept="image/png,image/*" multiple onChange={(e) => void pickImages(e.target.files)} />
+        </label>
+        {images.length > 0 && (
+          <>
+            <span className="hint">{u.imagesCount(images.length)}</span>{" "}
+            <Button onClick={() => setImages([])}>{u.imagesClear}</Button>
+          </>
+        )}
+      </section>
       <div className="labels-bar">
         <label className="labels-tape">
           {t.tape}
@@ -96,8 +126,8 @@ export function LabelTest() {
             ) : (
               <Button onClick={() => void connect()}>{t.connect}</Button>
             )}
-            <Button variant="primary" disabled={!printer || busy || rows.length === 0} onClick={() => void print()}>
-              {t.print(rows.length)}
+            <Button variant="primary" disabled={!printer || busy || count === 0} onClick={() => void print()}>
+              {t.print(count)}
             </Button>
           </>
         ) : (
@@ -110,15 +140,24 @@ export function LabelTest() {
         )}
       </div>
       <ul className="label-test-list">
-        {rows.map((r, i) => (
-          <li key={i}>
-            <TwoLinePreview big={r.big} small={r.small} tape={tape} />
-          </li>
-        ))}
+        {images.length > 0
+          ? images.map((im) => (
+              <li key={im.name}>
+                <ImagePreview name={im.name} bitmap={im.bitmap} tape={tape} />
+              </li>
+            ))
+          : rows.map((r, i) => (
+              <li key={i}>
+                <TwoLinePreview big={r.big} small={r.small} tape={tape} />
+              </li>
+            ))}
       </ul>
     </main>
   );
 }
+
+/** The preview's width, twice the label's length in millimetres (labels.css, .label-preview). */
+const previewSize = (tape: Tape) => ({ ["--label-dots" as string]: tape.length * 16 });
 
 /** One label at the printer's dots, shown at twice its size in millimetres, with the size each line came out. */
 function TwoLinePreview({ big, small, tape }: { big: string; small: string; tape: Tape }) {
@@ -138,8 +177,25 @@ function TwoLinePreview({ big, small, tape }: { big: string; small: string; tape
   const mm = (dots: number) => fixedNumber(dots / 8, 1);
   return (
     <figure>
-      <canvas ref={ref} className="label-preview" style={{ ["--label-dots" as string]: tape.length * 16 }} role="img" aria-label={`${big} · ${small}`} />
+      <canvas ref={ref} className="label-preview" style={previewSize(tape)} role="img" aria-label={`${big} · ${small}`} />
       {sizes && <figcaption className="hint">{sizes.cut ? u.cut : u.sizes(mm(sizes.big), mm(sizes.small))}</figcaption>}
+    </figure>
+  );
+}
+
+/** A picked image as it will print: at the printer's dots and already black or white. */
+function ImagePreview({ name, bitmap, tape }: { name: string; bitmap: ImageBitmap; tape: Tape }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    drawImage(bitmap, tape, canvas);
+    pixelsOf(canvas);
+  }, [bitmap, tape]);
+  return (
+    <figure>
+      <canvas ref={ref} className="label-preview" style={previewSize(tape)} role="img" aria-label={name} />
+      <figcaption className="hint">{name}</figcaption>
     </figure>
   );
 }

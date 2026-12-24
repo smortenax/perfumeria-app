@@ -93,6 +93,18 @@
 .label-test-list figure {
   margin: 0;
 }
+.label-test-images {
+  margin-bottom: var(--space-gap, var(--space-16));
+}
+.label-test-images h2 {
+  font-size: 1rem;
+  margin: 0 0 var(--space-6);
+}
+.label-test-pick {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
 
 /* Each batch with its own «Print» (2026-11-24). */
 .labels-batches {
