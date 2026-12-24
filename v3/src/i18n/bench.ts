@@ -177,6 +177,7 @@ export const texts = {
     badDiluent: "That diluent is gone: choose another",
     add: "Add ↵",
     noMaterial: "Choose a material",
+    planBottleGone: "The plan's bottle is not among yours any more: choose which one you pour from",
     badQuantity: "Invalid amount: more than zero, and to the microgram at most",
     badPercent: "Invalid percentage: more than 0 and up to 100",
     /** A mixture of diluents (2026-10-08). */

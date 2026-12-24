@@ -2771,3 +2771,21 @@ El usuario, 2026-12-23, con la base de sándalo importada: «Necesito que se pon
   etanol se hizo a partir de sandal mysore puro de maese lab necesito que me lo des de alta en la app». Son dos compras, y la app tenía una.
 - **Qué cambia:** la importación lo dice en la línea, con cómo arreglarlo: lo comprado puro es otra ficha del material («Make another from this»), y la tabla lo nombra por su nombre o por su tienda (Variante). El frasco propuesto es el mismo.
 - **Qué no cambia:** una fila vacía o «de fábrica» sigue siendo «tal como lo tengo», sin aviso. La segunda ficha la crea el usuario: es de su cuenta.
+
+## V3-148 · Con un plan, su frasco por defecto; y tras cada adición, el paso de abajo (pedida por el usuario el 2026-12-24)
+
+**Literal** (orko kill, 2026-12-24, dictado: «dirección» es dilución y «edición», adición): «que se me ponga la dirección planeada y si un
+caso yo lo cambio […] la regla es que se ponga la dirección última usada, pero para este caso en el que explícitamente estoy siguiendo
+unas pautas, que se me ponga la dirección correcta»; «una vez hecho una edición del material, aunque no sea la edición exacta, me manda
+el material siguiente […] que no me vaya mandando todo el rato al material de arriba».
+
+- **El frasco:** un material del plan entra en la barra con el frasco del plan, se elija como se elija (la lista, el buscador, el dictado,
+  la botonera o la composición). El último usado sigue siendo la regla sin plan y para lo que no está en él. Se cambia a mano como siempre.
+- **Lo que fallaba:** una línea del plan sin frasco («puro») no decía nada a la barra, y esta ponía el último frasco usado; y un material
+  del plan buscado a mano entraba también con el último.
+- **Si el frasco del plan ya no está,** la barra pone el de siempre y lo dice.
+- **El siguiente** (propuesta de la sesión en los detalles): el de debajo de lo último vertido, aunque quedara corto. Lo ya vertido en esta
+  visita no se vuelve a pedir solo; su paso queda sin marcar, con lo que falta, y un clic lo trae. Al llegar abajo, vuelve a los saltados.
+  Verter algo que no está en el plan no lo mueve, y deshacer devuelve el paso. Al reabrir, empieza por el primero sin nada vertido.
+
+El cálculo está en `planner/lines.ts` (`nextStep`) y `bench/padCriteria.ts` (`startingBottle`).

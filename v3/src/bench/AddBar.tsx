@@ -26,10 +26,11 @@ import {
   type DiluentId,
   type MaterialPrefs,
 } from "./prefs";
-import { defaultPour, padBottle } from "./padCriteria";
+import { defaultPour, startingBottle } from "./padCriteria";
 import { dilutionText, initials } from "./format";
 import { MaterialChip } from "../ui/FamilyIcon";
 import { newId } from "./state";
+import type { PlannedPour } from "../lib/planned-pour";
 import { pourKey, type Pour } from "./usage-bar";
 import { type BottleChoice, percentCell } from "./bottles";
 import { BottlePills } from "./BottlePills";
@@ -42,7 +43,7 @@ import { MaterialResultRow } from "../ui/MaterialResultRow";
 import { FailureNote } from "../FailureNote";
 import { Chip, Pill } from "../ui/Chip";
 
-import { isBottle, mixDilution, mixFrom, readMix, restOf, samePercent, Switch, type Extra, type Mix } from "./add-mix";
+import { Cross, isBottle, mixDilution, mixFrom, readMix, restOf, samePercent, Switch, type Extra, type Mix } from "./add-mix";
 const t = texts.addBar;
 
 export interface AddBarHandle {
@@ -116,6 +117,7 @@ export function AddBar(props: {
   orbOf?: (key: string) => ReactNode;
   /** The bottle you weighed last of a material (db/last-bottles.ts): the bar starts from it. */
   lastBottle?: (materialKey: string) => string | undefined;
+  planned?: (materialKey: string) => PlannedPour | undefined; // What the plan pours it from, before the last bottle (V3-148).
   /** Opens a new dilution of the material in Dilutions (V3-73: «un +»); without it, the «+» is off. */
   onNewBottle?: (materialKey: string) => void;
 }) {
@@ -296,7 +298,6 @@ export function AddBar(props: {
 
   const select = (material: Material, preferred?: string | null) => {
     const { prefs: p, weighing, percent: proposed } = defaultPour(material, entryOf.get(material.key));
-    setGoal(null);
     setSelected(material);
     setQuery(material.name);
     setOpen(false);
@@ -313,10 +314,14 @@ export function AddBar(props: {
     const lastMix = knownMix(p.last);
     setMix(lastMix && mixFrom(lastMix));
     setExtras([]);
-    // The bottle you weighed last of it, while you have it (2026-12-10); if none, what came made pours from its factory bottle (V3-112).
-    const mine = props.bottles?.(material.key) ?? [];
-    const last = props.lastBottle?.(material.key);
-    useBottle(padBottle(mine, preferred ?? undefined, last) ?? null);
+    // The plan's bottle (V3-148); without one, the last you weighed of it (2026-12-10), or what came made (V3-112).
+    const plan = props.planned?.(material.key);
+    const from = startingBottle(props.bottles?.(material.key) ?? [], plan?.bottle, preferred ?? undefined, props.lastBottle?.(material.key));
+    useBottle(from.bottle);
+    if (from.neat) (setMix(null), setPercent("100"));
+    if (from.missing) setError(t.planBottleGone);
+    if (plan) planPick.current = material.key; // its bottle is known: the dictation goes on to the scale
+    setGoal(plan?.goalMg ?? null);
     // Only the popup waits for a new bottle. A direct selection keeps focus on quantity.
     pendingBottle.current = null;
     setOtherOpen(null);
@@ -366,7 +371,7 @@ export function AddBar(props: {
     select(material: Material, from) {
       planPick.current = from ? material.key : null;
       select(material, from?.bottle);
-      setGoal(from?.goalMg ?? null);
+      if (from?.goalMg) setGoal(from.goalMg);
       quantityRef.current?.focus();
     },
     focus() {
@@ -650,9 +655,7 @@ export function AddBar(props: {
           )}
           {selected && (
             <button type="button" className="release" aria-label={t.release} title={t.release} onClick={release}>
-              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
-              </svg>
+              <Cross size={12} stroke={1.6} />
             </button>
           )}
         </div>
@@ -786,9 +789,7 @@ export function AddBar(props: {
                           ))}
                         {mix && (
                           <button type="button" className="diluent-remove" aria-label={t.removeDiluent(nameOf(c.id))} title={t.removeDiluent(nameOf(c.id))} onClick={() => removeChip(c.slot)}>
-                            <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                              <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
-                            </svg>
+                            <Cross size={10} stroke={1.8} />
                           </button>
                         )}
                       </span>
@@ -856,7 +857,7 @@ export function AddBar(props: {
             setQuantity(convertMassText(quantity, unit, next));
             setUnit(next);
           }}
-          placeholder={goal ? convertMassText(goal, "mg", unit) : "0"}
+          placeholder={selected && goal ? convertMassText(goal, "mg", unit) : "0"}
           onChange={setQuantity}
           onKeyDown={(e) => {
             // The bottle comes before the mass now (2026-12-10): Enter here adds.

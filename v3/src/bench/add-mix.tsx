@@ -100,6 +100,13 @@ export function isBottle(b: BottleChoice, fraction: Ratio, diluents: readonly { 
   });
 }
 
+/** The × that lets go of the material or takes a diluent away. */
+export const Cross = (props: { size: number; stroke: number }) => (
+  <svg width={props.size} height={props.size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={props.stroke} strokeLinecap="round" aria-hidden="true">
+    <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
+  </svg>
+);
+
 export function Switch(props: { checked: boolean; label: string; title?: string; className?: string; onChange: (checked: boolean) => void }) {
   return (
     <button

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import { type Catalog, type CatalogMaterial, type MaterialFields, NO_EVOLUTION, NO_PHYSICAL } from "../db/catalog";
-import { againstPlan, isWeighedPlan, planLinesOf, planQueue, targetFor } from "./lines";
+import { againstPlan, isWeighedPlan, nextStep, planLinesOf, planQueue, type QueueItem, targetFor } from "./lines";
 
 const FIELDS: MaterialFields = {
   solvent: false, aliases: [], cas: null, otherCas: [], species: null, part: null, process: null, chemotype: null, inci: null,
@@ -108,5 +108,38 @@ describe("a plan weighed on the scale (2026-12-10: «los miligramos en la báscu
 
   it("a plan in drops goes as a queue without amounts", () => {
     expect(planQueue(catalog, [row("Bare", 3)], 1_000_000n, new Map())[0]).toMatchObject({ targetUg: null, pureUg: null });
+  });
+});
+
+describe("the step that comes after a pour (V3-148)", () => {
+  const item = (materialId: string, done = false): QueueItem => ({ materialId, name: materialId, dilutionId: null, targetUg: Ratio.ONE, pureUg: Ratio.ONE, done });
+  const some = (...ids: string[]) => new Map(ids.map((id) => [id, Ratio.ONE] as const));
+  const next = (items: QueueItem[], session: string[], poured: string[] = session) => nextStep(items, session, some(...poured))?.materialId ?? null;
+
+  it("is the one below, though the pour was short, and never goes back up to it", () => {
+    const abcd = ["a", "b", "c", "d"].map((id) => item(id));
+    expect(next(abcd, [])).toBe("a");
+    expect(next(abcd, ["a"])).toBe("b");
+    expect(next([abcd[0], item("b", true), abcd[2], abcd[3]], ["a", "b"])).toBe("c");
+    expect(next(abcd, ["a", "b", "c", "d"])).toBeNull();
+  });
+
+  it("goes on down from one poured out of order, then to the ones skipped above", () => {
+    const abcd = ["a", "b", "c", "d"].map((id) => item(id));
+    expect(next(abcd, ["c"])).toBe("d");
+    expect(next(abcd, ["c", "d"])).toBe("a");
+    expect(next(abcd, ["c", "d", "a"])).toBe("b");
+  });
+
+  it("a pour that is not in the plan does not move it, and one undone comes back", () => {
+    const abc = ["a", "b", "c"].map((id) => item(id));
+    expect(next(abc, ["a", "other"])).toBe("b");
+    expect(next(abc, ["a"])).toBe("b"); // «b» undone: it is no longer among the session's
+  });
+
+  it("opened again half done, starts at the first with nothing in; in the plan's own bottle, at the first not done", () => {
+    const abc = ["a", "b", "c"].map((id) => item(id));
+    expect(next(abc, [], ["a"])).toBe("b");
+    expect(next([item("a", true), item("b"), item("c")], [], ["a", "b", "c"])).toBe("b");
   });
 });
