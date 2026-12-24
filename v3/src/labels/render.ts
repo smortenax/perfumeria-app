@@ -103,3 +103,21 @@ export function blackAndWhite(rgba: Uint8ClampedArray): void {
     rgba[i + 3] = 255;
   }
 }
+
+/**
+ * Draws a ready-made picture as one label, at the printer's dots: scaled to the head's height without
+ * smoothing (a picture already 96 dots high goes dot for dot, so a QR in it stays crisp), from the
+ * left edge, and cut at the tape's length if it is longer.
+ */
+export function drawImage(image: CanvasImageSource & { width: number; height: number }, tape: Tape, canvas: HTMLCanvasElement = document.createElement("canvas")): HTMLCanvasElement {
+  canvas.width = printDots(tape);
+  canvas.height = HEAD_DOTS;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("No 2D canvas in this browser.");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = false;
+  const scale = HEAD_DOTS / image.height;
+  ctx.drawImage(image, 0, 0, Math.round(image.width * scale), HEAD_DOTS);
+  return canvas;
+}
