@@ -45,9 +45,13 @@ IFRA ceilings come only from IFRA's files (`v3/datos/ifra_*.csv`) or from the pr
 | 22 | Mugwort oil (Maese) | **Closed** | IFRA's annex covers it («Armoise vulgaris oil»). Only an archived duplicate stays open | Take it off the list |
 
 Searching the web gave no public IFRA certificate for Dewfruit, Cuir 17500, Pear, hyraceum, the Madagascar
-patchouli, mugwort or Maese's cade. Two leads were seen only in search results and could not be opened from here:
-De Hekserij's [Dewfruit document](https://www.hekserij.nl/wp-content/uploads/2026/03/1Doc-25010-Dewfruit-TEC-Giv-2026-02.pdf)
-and Fraterworks' [hyraceum absolute](https://www.fraterworks.com/products/hyraceum-signature-absolute). They are not evidence.
+patchouli, mugwort or Maese's cade. Two leads:
+
+- **Hyraceum:** Fraterworks gives [its own absolute](https://fraterworks.com/products/hyraceum-signature-absolute) a maximum of 1.28 %
+  (IFRA 51, category 4), «derived from calculated concentrations». It is another maker's product and the page links no
+  certificate, so it does not close Maese's.
+- **Dewfruit:** De Hekserij has [a document](https://www.hekserij.nl/wp-content/uploads/2026/03/1Doc-25010-Dewfruit-TEC-Giv-2026-02.pdf)
+  that its site only serves to a browser. Not read here; opening it by hand may save asking Perfumiarz for it.
 
 ## 2. How much you can use of the four that depend on dose
 
