@@ -2543,6 +2543,19 @@ que no me acaba de cuadrar. Creo que es mejor algo así más discretillo, pero q
   revisa Codex (R-060). Propuesta de la sesión, dentro del brief: el arco usa `segmentsOf` de la ficha, así que sin uso
   habitual pero con límite IFRA conocido conserva el tramo rojo de «pasado el límite», como la barra de la ficha.
 
+## V3-135 · El arco de uso, en una escala relativa al uso habitual de cada material (elegida por el usuario el 2026-12-18 en una tarjeta: «Escala relativa al uso habitual»; el detalle es propuesta de la sesión)
+
+**Literal** (2026-12-18, tras verlo publicado): «no tiene ningún sentido que cada gráfico tenga una barra diferente … en el
+Veraspice es usual utilizarlo hasta el 1 %. Está utilizado al 16 %, pero no parece que esté igual de fuerte que el
+operanide … el edione es normal que se use hasta el 30 % y está el 8 % utilizado. Y parece que los dos estén en el mismo sitio».
+
+- **La causa:** el arco usaba la escala fija de la barra de la ficha (0,001 % a 100 %). En ella, 9 %, 10 % y 16 % caen casi
+  en el mismo punto (0,79, 0,80 y 0,84 del arco), y los tramos cambian de tamaño con cada material.
+- **Propuesta:** el mismo dibujo para todos. El tercio izquierdo queda por debajo del mínimo (dos décadas), el central es el uso
+  habitual (mínimo a máximo) y el derecho va del máximo a diez veces el máximo; más allá, la aguja se queda en el tope. Sin mínimo,
+  el uso habitual empieza en el extremo izquierdo. El `title` dice cuántas veces se pasa del máximo («17× the usual maximum»).
+- La barra de la ficha no cambia. Sin uso habitual, el arco sigue gris punteado, con la aguja en la escala de la ficha.
+
 ## V3-136 · Una botonera de añadir a la izquierda y la composición más grande y centrada (pedida por el usuario el 2026-12-18; plan, sin implementar)
 
 **Literal** (2026-12-18): «hay que hacer como un listado que sean los criterios, y luego ya se irán editando»; «lo de
