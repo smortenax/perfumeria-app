@@ -2789,3 +2789,17 @@ el material siguiente […] que no me vaya mandando todo el rato al material de 
   Verter algo que no está en el plan no lo mueve, y deshacer devuelve el paso. Al reabrir, empieza por el primero sin nada vertido.
 
 El cálculo está en `planner/lines.ts` (`nextStep`) y `bench/padCriteria.ts` (`startingBottle`).
+
+## V3-150 · El GC-MS de tu copia: ajustar una cifra o pegar el tuyo (decidida por el usuario el 2026-12-25; desarrolla V3-70 y V3-79)
+
+*V3-149 está en uso en la PR #203.*
+
+**Pregunta** (tarjeta del hilo): «¿Cómo quieres editar el GC-MS en tu copia de un material?», con tres opciones: ajustar o pegar el
+tuyo, solo ajustar fila a fila, o copiar la tabla entera.
+
+**Respuesta:** el usuario eligió en la tarjeta **«C: ajustar o pegar el tuyo»** (2026-12-25): «Cambias una cifra y heredas el resto, o
+pegas el GC-MS de tu lote y sustituye a la estimación. Lo regulado que no nombre sigue como aproximado.»
+
+**Cómo se aplica:** las reglas, las marcas y las maquetas están en `tareas/2026-12-24-gcms-editable.md`. Sus detalles son propuesta de la
+sesión. Siguen por decidir las preguntas 2 y 4 de su §6 (si una estimación tuya puede bajar el IFRA, y si el % de área vale como
+«dentro»). Sin construir todavía.
