@@ -10,6 +10,7 @@ describe("a mass said aloud (2026-12-10: «sí que simplemente digo los miligram
     expect(spokenMass("0,12 gramos", "mg")).toBe(120_000n);
     expect(spokenMass("1.234", "mg")).toBe(1_234_000n);
     expect(spokenMass("2.5", "mg")).toBe(2_500n);
+    expect(spokenMass("0.120 g", "mg")).toBe(120_000n);
   });
   it("reads words", () => {
     expect(spokenMass("ciento veinte", "mg")).toBe(120_000n);

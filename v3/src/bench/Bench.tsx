@@ -32,7 +32,7 @@ import { ownConcentration } from "../lib/recipe";
 import { GramsCard, IntentionCard, NameCard, NotesCard } from "./Header";
 import { HeadFigures } from "./HeadFigures";
 import { BenchSwitcher } from "./BenchSwitcher";
-import { Dropdown } from "./Dropdown";
+import { HeadActions } from "./HeadActions";
 import { familyShares } from "../families/bar";
 import { bottleSolvents } from "./figures";
 import { coloursOf, familyOf as paletteFamilyOf } from "../families/palette";
@@ -61,11 +61,12 @@ import { MaterialOrb } from "../ui/orb/MaterialOrb";
 import { DilutionPopup } from "../dilution/DilutionPopup";
 import { formulaCsv, formulaFileName } from "../export/formula";
 import { PrintFormula } from "../export/PrintFormula";
-import { AllergenLabelDoor, TrialLabelDoor } from "../labels/TrialLabel";
+import { AllergenLabel, AllergenLabelDoor, TrialLabel, TrialLabelDoor } from "../labels/TrialLabel";
 import { trialOf, weighingOf } from "./printouts";
 import { addToShopping, missingOf, removeFromShopping } from "../db/shopping";
 import { texts as appTexts } from "../i18n/en";
 import "./bench.css";
+import "./narrow.css";
 import { MacerationNote } from "../formulation/MacerationNote";
 import { Button } from "../Button";
 import { maeseKeys } from "../db/maese";
@@ -79,7 +80,7 @@ type Dialog =
   | { kind: "reweigh" }
   | { kind: "removeWeight" } | { kind: "continue" } | { kind: "editReweigh"; id: string; beforeUg: Ratio; leftUg: Ratio }
   | { kind: "useFormula" }
-  | { kind: "note" }
+  | { kind: "note" } | { kind: "trialLabel" } | { kind: "allergenLabel" }
   | { kind: "formulaAsMaterial" }
   | { kind: "saveAs" }
   | { kind: "freeze" }
@@ -676,6 +677,7 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
   );
   // The formula in four big figures over its grams (audit F-15 L2, V3-93); on a phone, under the add bar.
   const figures = <HeadFigures composition={view.composition} totalUg={total} report={view.report} empty={empty} />;
+  const trialInfo = () => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled });
   const weighFold = (
     <section className="weigh-fold" aria-label={texts.grams.showWeights}>
       <button type="button" className="card weigh-toggle" aria-expanded={weighOpen} aria-controls={weighOpen ? weighId : undefined} onClick={() => setWeighOpen(!weighOpen)}>
@@ -717,43 +719,25 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             props.onOpen(id);
           }}
         />
-        {/* What is used often, as buttons beside the path (V3-125); the rest under ☰. */}
-        <div className="head-actions">
-          {props.onPlan && (
-            <button type="button" className="tool plan-door" title={appTexts.planner.open} onClick={props.onPlan}>
-              {appTexts.planner.door}
-            </button>
-          )}
-          <button type="button" className="tool" aria-label={texts.menu.undo} title={`${texts.menu.undo} (Ctrl+Z)`} disabled={formula.history.length === 0} onClick={undo}>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 4L3 8l4 4M3 8h8a4 4 0 0 1 0 8H9" />
-            </svg>
-          </button>
-          <button type="button" className="tool" aria-label={texts.menu.redo} title={`${texts.menu.redo} (Ctrl+Y)`} disabled={!canRedo} onClick={redo}>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M11 4l4 4-4 4M15 8H7a4 4 0 0 0 0 8h2" />
-            </svg>
-          </button>
-          <TrialLabelDoor info={() => ({ ...trialOf(formula), name: shownHeader.name.trim() || texts.bench.untitled })} />
-          {finished && <AllergenLabelDoor formula={formula} name={shownHeader.name} data={props.data} />}
-          <button type="button" className="tool word" title={texts.removeWeight.help} disabled={empty} onClick={() => setDialog({ kind: "removeWeight" })}>
-            {texts.removeWeight.button}
-          </button>
-          <button type="button" className="tool word" title={texts.continueNew.help} disabled={empty} onClick={() => setDialog({ kind: "continue" })}>
-            {texts.continueNew.button}
-          </button>
-          <Dropdown label={texts.menu.export} items={[
+        <HeadActions narrow={narrow} empty={empty} canUndo={formula.history.length > 0} canRedo={canRedo} undo={undo} redo={redo} onPlan={props.onPlan}
+          onRemoveWeight={() => setDialog({ kind: "removeWeight" })} onContinue={() => setDialog({ kind: "continue" })}
+          labelDoors={<><TrialLabelDoor info={trialInfo} />{finished && <AllergenLabelDoor formula={formula} name={shownHeader.name} data={props.data} />}</>}
+          labels={[
+            { label: appTexts.labels.trialDoor, run: () => setDialog({ kind: "trialLabel" }) },
+            ...(finished ? [{ label: appTexts.labels.allergens.door, run: () => setDialog({ kind: "allergenLabel" }) }] : []),
+          ]}
+          exports={[
             { label: texts.bench.exportJson, run: exportJson },
             { label: texts.bench.exportCsv, run: exportCsv, disabled: empty },
             { label: texts.bench.print, run: () => setPrinting(true), disabled: empty },
-          ]} />
-          <Dropdown label={texts.menu.mark} items={[
+          ]}
+          marks={[
             { label: accord ? texts.menu.unmarkAccord : texts.menu.markAccord, run: toggleAccord },
             { label: finished ? texts.menu.unmarkFinished : texts.menu.markFinished, run: () => toggleMarker("finished", !finished, finished ? texts.bench.unmarkedFinished : texts.bench.markedFinished) },
             { label: favorite ? texts.menu.unmarkFavorite : texts.menu.markFavorite, run: () => toggleMarker("favorite", !favorite, favorite ? texts.bench.unmarkedFavorite : texts.bench.markedFavorite) },
             { label: locked ? texts.menu.unlock : texts.menu.lock, run: () => toggleMarker("locked", !locked, locked ? texts.bench.unlocked : texts.bench.lockedNow) },
-          ]} />
-          <Dropdown align="end" className="tool menu-btn" title={texts.menu.options} label={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" /></svg>} items={[
+          ]}
+          more={[
             { label: texts.menu.saveAs, run: () => setDialog({ kind: "saveAs" }) },
             { label: texts.menu.freeze, run: () => setDialog({ kind: "freeze" }), disabled: empty },
             { label: maceration ? appTexts.maceration.stop : appTexts.maceration.start, run: () => write(() => (maceration ? endMaceration(local.db, owner, maceration.id) : startMaceration(local.db, owner, formulaId))) },
@@ -769,8 +753,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
             ...usedIn.map((u) => ({ label: texts.menu.openUse(formulaName(u.id), u.material), run: () => props.onOpen(u.id) })),
             { sep: true },
             { label: texts.menu.delete, run: () => setDialog({ kind: "delete" }), danger: true },
-          ]} />
-        </div>
+          ]}
+        />
         <span className="head-break" aria-hidden="true" />
         <NameCard header={shownHeader} status={status} statusIsError={error !== null} onChange={typeHeader} onDone={doneTyping} />
         <IntentionCard header={shownHeader} onChange={typeHeader} onDone={doneTyping} />
@@ -988,6 +972,8 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
           onClose={() => setDialog(null)}
         />
       )}
+      {dialog?.kind === "trialLabel" && <TrialLabel info={trialInfo()} onClose={() => setDialog(null)} />}
+      {dialog?.kind === "allergenLabel" && <AllergenLabel formula={formula} name={shownHeader.name} data={props.data} onClose={() => setDialog(null)} />}
       {dialog?.kind === "note" && (
         <PromptDialog
           title={texts.dialogs.noteTitle}

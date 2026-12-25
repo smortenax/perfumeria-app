@@ -597,6 +597,8 @@ export const texts = {
     rejected: (n: number) =>
       n === 1 ? "1 change rejected by Supabase, kept here" : `${n} changes rejected by Supabase, kept here`,
     storage: (kind: "opfs" | "indexeddb") => `Stored in: ${kind === "opfs" ? "OPFS (Safari and iPhone)" : "IndexedDB"}`,
+    storageKept: "The browser keeps this copy even if the device runs short of space.",
+    storageNotKept: "The browser may clear this copy if the device runs short of space. Added to the home screen, it is safer.",
     syncError: (message: string) => `Sync error: ${message}`,
   },
   tasting: {

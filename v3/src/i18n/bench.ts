@@ -116,6 +116,16 @@ export const texts = {
     notUnderstood: (field: string, text: string) => `Did not catch the ${field} in «${text}»: say it again or pick it`,
     fieldNames: { material: "material", bottle: "bottle", mass: "mass" } as Record<string, string>,
     added: (name: string, mass: string) => `Added ${mass} of ${name}`,
+    /** The box for the keyboard's own microphone (V3-149). */
+    keyboard: "Use the keyboard",
+    keyboardInstead: (e: string) => `The app cannot listen here (${e}). Use the microphone of your keyboard in the box.`,
+    lineLabel: "Material, bottle and weight, typed or dictated with the keyboard's microphone",
+    linePlaceholder: "Linalool al 10 %, 120 mg",
+    use: "Use",
+    noBottle: (said: string, name: string) => `No bottle of ${name} «${said}»: pick it below, then press «Use» again`,
+    whichBottle: (name: string) => `Which bottle of ${name}? Check the one marked below, or pick another, then press «Use» again`,
+    materialFirst: "Say the material first",
+    chooseIt: (more: boolean) => (more ? "Not sure which one: pick it in the list, then press «Use» again" : "Not sure which one: pick it in the list"),
     commands:
       "Say the material. «material», «frasco», «peso»: back to a field; «siguiente»: let it go; «para»: stop. A name in doubt: «el primero», «la segunda».",
   },

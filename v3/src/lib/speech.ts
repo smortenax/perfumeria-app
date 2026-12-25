@@ -24,6 +24,7 @@ interface Recognition {
   maxAlternatives: number;
   processLocally?: boolean;
   phrases?: unknown[];
+  onstart: (() => void) | null;
   onresult: ((e: ResultEvent) => void) | null;
   onerror: ((e: { readonly error: string }) => void) | null;
   onend: (() => void) | null;
@@ -58,6 +59,8 @@ export async function listen(handlers: {
   /** A finished phrase: the recognizer's best guess, and every guess it offers, best first (lib/vocabulary.ts picks among them). */
   readonly onPhrase: (text: string, alternatives: readonly string[]) => void;
   readonly onHearing?: (text: string) => void;
+  /** It is listening for real: an iPhone's installed app may offer the recognizer and never start it (2026-12-25). */
+  readonly onStart?: () => void;
   readonly onError?: (error: string) => void;
   readonly onEnd?: () => void;
   readonly lang?: string;
@@ -91,6 +94,7 @@ export async function listen(handlers: {
   let stopped = false;
   const start = () => {
     const r = new Class();
+    let begun = false;
     r.lang = lang;
     r.continuous = true;
     r.interimResults = true;
@@ -104,6 +108,10 @@ export async function listen(handlers: {
         weigh = false;
       }
     }
+    r.onstart = () => {
+      begun = true;
+      handlers.onStart?.();
+    };
     r.onresult = (e) => {
       let hearing = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -122,14 +130,19 @@ export async function listen(handlers: {
       // The browser cannot weigh words here: it goes on without them.
       if (e.error === "phrases-not-supported" && weigh) {
         weigh = false;
+        begun = true;
         return;
       }
       stopped = true;
       handlers.onError?.(e.error);
     };
     r.onend = () => {
-      if (stopped) handlers.onEnd?.();
-      else start();
+      if (stopped) return handlers.onEnd?.();
+      if (begun) return start();
+      // It ended without ever starting: starting it again would only go round.
+      stopped = true;
+      handlers.onError?.("not-started");
+      handlers.onEnd?.();
     };
     current = r;
     r.start();

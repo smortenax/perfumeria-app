@@ -2789,3 +2789,20 @@ el material siguiente […] que no me vaya mandando todo el rato al material de 
   Verter algo que no está en el plan no lo mueve, y deshacer devuelve el paso. Al reabrir, empieza por el primero sin nada vertido.
 
 El cálculo está en `planner/lines.ts` (`nextStep`) y `bench/padCriteria.ts` (`startingBottle`).
+
+## V3-149 · En el móvil, la web instalable, con arreglos (elegida por el usuario el 2026-12-24)
+
+El usuario, en la tarjeta «¿Qué camino sigue la app de perfumes en el móvil?»: **«Web instalable, con arreglos»** («Sin tienda ni
+cuota. Las etiquetas del iPhone se imprimen luego en el PC y se dicta con el teclado.»). El informe con las opciones es
+`tareas/2026-12-24-version-movil.md` (PR #197). Los detalles de abajo son propuesta de la sesión (2026-12-25):
+
+- **Barra inferior:** cada pestaña ocupa lo que su palabra; en columnas iguales, «Formulation» y «Evaluations» se partían.
+- **El peso, en la primera pantalla del banco**, con material elegido o sin él. En el móvil junto al nombre quedan deshacer, rehacer y ☰, y el
+  resto de los botones entra en ☰. La ayuda del dictado no sale hasta que escucha, y el peso y «Add» van en la misma línea. **Cambia el orden de
+  V3-73 en el móvil:** el margen y el uso del material van debajo del peso, no encima.
+- **Almacenamiento persistente:** la app lo pide al abrir tu copia. «The data in this browser» dice si el navegador lo ha concedido.
+- **Dictar con el micrófono del teclado:** una casilla que admite todo de una vez («Linalool al diez por ciento, 120 mg»). Sale sola si
+  el dictado de la app falla o no arranca en 4 s, y en ese navegador se queda; también se abre con «Use the keyboard». Se añade igual que con
+  el otro dictado, y se deshace igual. Lo dudoso no se añade: si hay varios materiales, si no tienes ese frasco o si tienes frascos y no dices
+  cuál, lo que falta queda escrito y se sigue con «Use». El peso cuenta con su unidad; un número suelto detrás de un nombre es del nombre.
+- **Fuera de esto:** la cola de etiquetas para el PC, hasta decidir dónde se guarda.

@@ -75,7 +75,8 @@ function decimalsOf(words: readonly string[]): string | null {
 export function spokenNumber(words: readonly string[]): string | null {
   const joined = words.join(" ");
   // A figure in digits: the comma is the decimal mark; a dot before three figures, the thousands (es-ES).
-  const digits = /^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?$|^(\d+)\.(\d{1,2}|\d{4,})$/.exec(joined);
+  // «0.120» is never thousands: a keyboard in English writes the decimals with a dot (2026-12-25).
+  const digits = /^([1-9]\d{0,2}(?:\.\d{3})+|\d+)(?:,(\d+))?$|^(\d+)\.(\d{1,2}|\d{4,}|(?<=^0\.)\d{3})$/.exec(joined);
   if (digits) return digits[3] !== undefined ? `${digits[3]}.${digits[4]}` : digits[1].replace(/\./g, "") + (digits[2] ? `.${digits[2]}` : "");
   const mark = words.findIndex((w) => w === "coma" || w === "punto");
   if (mark < 0) return wholeOf(words);
