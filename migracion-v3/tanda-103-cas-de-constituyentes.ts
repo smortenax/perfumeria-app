@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { parseCsvRecords } from "../src/data/csv.ts";
 import { type Cell, mdCell, writeTable } from "./lib/csv.ts";
 
-const BASE = process.env.BASE ?? "63e9779";
+const BASE = process.env.BASE ?? "91267bd";
 const OUT = "migracion-v3/tandas/103-cas-de-constituyentes";
 type Rec = Record<string, Cell>;
 const show = (path: string) => execSync(`git show ${BASE}:${path}`, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });

@@ -1,6 +1,6 @@
 # Tanda 103 · El CAS de 24 constituyentes que solo tenían nombre
 
-*Generada por `migracion-v3/tanda-103-cas-de-constituyentes.ts` sobre lo común de `63e9779`. Reescribe `material_components.csv`: cambia 24 filas, no añade ni quita ninguna. Común, aprobada el 2026-12-25 en la tarjeta («Aprobar las dos»): se publica al fusionar la PR #200.*
+*Generada por `migracion-v3/tanda-103-cas-de-constituyentes.ts` sobre lo común de `91267bd`. Reescribe `material_components.csv`: cambia 24 filas, no añade ni quita ninguna. Común, aprobada el 2026-12-25 en la tarjeta («Aprobar las dos»): se publica al fusionar la PR #200.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué cargo para cerrar los materiales sin IFRA?»: «B: documentos, CAS y dos specs».
 
