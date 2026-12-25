@@ -1,0 +1,89 @@
+/*
+ * The bench on a phone (2026-12-25): the box of the weight in the first screen, with a material in the bar or without.
+ * Head in rows of one line, the dictation in one line, the weight and «Add» together, and the reading of the material
+ * under them.
+ */
+@media (max-width: 40rem) {
+  .bench-root .formula-head {
+    gap: var(--space-8);
+  }
+  .bench-root .head-actions {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  /* The path takes what the buttons leave, cut if it must; ☰ stays on its row. */
+  .bench-root .formula-head .bench-crumbs {
+    flex: 1 1 0;
+    min-width: 0;
+    order: 0;
+  }
+  .bench-root .crumb svg {
+    flex: none;
+  }
+  .bench-root .crumb {
+    flex-wrap: nowrap;
+    padding: 0 var(--space-4);
+  }
+  .bench-root .formula-head .head-break {
+    order: 2;
+  }
+  .bench-root .formula-head .name-card {
+    order: 3;
+  }
+  .bench-root .formula-head .notes-door {
+    order: 4;
+  }
+  .bench-root .formula-head .intention-card {
+    order: 5;
+  }
+  /* The menu carries the head's buttons too: it scrolls inside the screen. */
+  .bench-root .menu-pop.options {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .bench-root .menu-pop.options > * {
+    flex: none;
+  }
+
+  /* How to dictate is said when it listens. */
+  .dictate-bar:not(.on) .dictate-help {
+    display: none;
+  }
+
+  .bench-root .add-form {
+    padding: var(--space-12);
+    gap: var(--space-8);
+  }
+  /* Where to look is for looking: with a material chosen it steps aside. */
+  .bench-root .material-field.chosen ~ .search-scope {
+    display: none;
+  }
+  .bench-root .add-form .bottle-pick {
+    flex: 1 1 100%;
+  }
+  .bench-root .add-form .quantity {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .bench-root .add-form .add-go {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .bench-root .add-form .add-btn {
+    width: 100%;
+  }
+  /* A plan loaded: its list scrolls above the bar, on the step that comes. */
+  .add-tabs-side .plan-steps-list {
+    max-height: calc(3 * var(--size-target));
+    overflow-y: auto;
+  }
+  /* The reading of the material, right under the weight: it moves as you type. */
+  .bench-root .add-form > .add-insight {
+    order: 3;
+  }
+  /* At 16 px, so that iOS does not zoom the page on touching them. */
+  .bench-root .add-form .material-field input,
+  .bench-root .add-form .mass-box {
+    font-size: var(--size-text-lg);
+  }
+}

@@ -3,7 +3,7 @@ import { PowerSyncDatabase, WASQLiteVFS } from "@powersync/web";
 import { supabase } from "../client";
 import { powerSyncEndpoint, SupabaseConnector } from "../connector";
 import { AppSchema, tables } from "./schema";
-import { browserStorage } from "./storage";
+import { browserStorage, keepStorage } from "./storage";
 
 /**
  * The browser's copy for one user (V3-9): a SQLite file of their own, so two people in the
@@ -22,7 +22,7 @@ function open(userId: string) {
   });
   const db = wrapPowerSyncWithDrizzle(powerSync, { schema: tables });
   void powerSync.connect(new SupabaseConnector(supabase, () => powerSyncEndpoint()));
-  return { userId, powerSync, db, storage };
+  return { userId, powerSync, db, storage, kept: keepStorage() };
 }
 
 export type LocalDatabase = ReturnType<typeof open>;

@@ -305,20 +305,21 @@
   }
 
   .app-nav .app-links {
-    display: grid;
-    /* One column per section, however many there are (the bench floats as a chip and takes none). */
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    display: flex;
     gap: 0;
     overflow: visible;
   }
 
+  /* Each tab as wide as its word, and what is left shared out: in equal columns «Formulation» and
+     «Evaluations» broke in the middle (2026-12-25). */
   .app-nav .app-link {
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: var(--tab-bar-h);
     max-width: none;
     padding: 0 var(--space-2);
     border-radius: 0;
-    font-size: var(--text-sm);
+    font-size: var(--size-text-xs);
     text-align: center;
     /* With large text a long name breaks inside its own tab rather than running into the next. */
     white-space: normal;

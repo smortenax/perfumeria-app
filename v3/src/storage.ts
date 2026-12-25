@@ -32,6 +32,8 @@ export const STORAGE_KEYS = {
   labelsLocker: "perfumeria.labels.locker.v1",
   /** The smallest you can weigh on your scale, in mg, as you wrote it (V3-125, «Make it at» of a plan). */
   scaleMinimum: "perfumeria.scale.minimum.v1",
+  /** «keyboard» when the app's own dictation did not start in this browser: the box for the keyboard's shows at once. */
+  dictation: "perfumeria.dictation.v1",
 } as const;
 
 export type StorageKey = keyof typeof STORAGE_KEYS;

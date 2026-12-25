@@ -9,10 +9,15 @@ import { isSurePick, namedChip, spokenBottleChoice, spokenCommand, spokenForm, s
 import { bestAlternative, snapPhrase, vocabularyOf } from "../lib/vocabulary";
 import { useMassUnit } from "../ui/MassInput";
 import type { DictationTarget as SlotTarget } from "../ui/dictation-slot";
+import { readStored, removeStored, writeStored } from "../storage";
 import { type BottleChoice, spokenBottleIn } from "./bottles";
+import { DictationLine } from "./DictationLine";
 import "./dictation.css";
 
 const t = texts.dictation;
+
+/** How long the browser's dictation may take to start before the keyboard's box is offered beside it. */
+const STARTING_MS = 4000;
 
 type Field = "material" | "bottle" | "mass";
 
@@ -57,6 +62,15 @@ export function DictationBar(props: {
   const [hearing, setHearing] = useState("");
   const [last, setLast] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  /** The box for the keyboard's microphone: where the browser cannot dictate or did not start, or when you ask for it. */
+  const [byKeyboard, setByKeyboard] = useState(() => !canDictate() || readStored("dictation") === "keyboard");
+  const starting = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(starting.current), []);
+  const showKeyboard = (show: boolean) => {
+    setByKeyboard(show);
+    if (show) writeStored("dictation", "keyboard");
+    else removeStored("dictation");
+  };
   /** A name said that has not been taken yet: the next word refines it, or «el primero» picks among it. */
   const doubt = useRef<string | null>(null);
   const now = useRef({ field, unit });
@@ -143,7 +157,7 @@ export function DictationBar(props: {
   const pour = (target: DictationTarget, mass: bigint) => {
     const name = target.selected?.name ?? "";
     target.pour(mass);
-    setNote(t.added(name, massText(mass, now.current.unit)));
+    setNote(t.added(name, `${massText(mass, now.current.unit)} ${now.current.unit}`));
     doubt.current = null;
     // In the plan, the next step is already open: it waits for the scale again.
     setField(target.skipBottle ? "mass" : "material");
@@ -154,56 +168,74 @@ export function DictationBar(props: {
     setLast(null);
     doubt.current = null;
     setField(props.target.current?.selected ? "mass" : "material");
+    // Where it does not even start (an iPhone with the app installed), the keyboard's microphone is offered.
+    const failed = (e: string) => {
+      clearTimeout(starting.current);
+      setNote(t.keyboardInstead(e));
+      setListening(null);
+      showKeyboard(true);
+    };
+    clearTimeout(starting.current);
+    starting.current = setTimeout(() => setByKeyboard(true), STARTING_MS);
     listen({
       phrases,
+      onStart: () => {
+        clearTimeout(starting.current);
+        showKeyboard(false);
+      },
       onPhrase: (text, alternatives) => phrase(text, alternatives),
       onHearing: setHearing,
-      onError: (e) => {
-        setNote(t.error(e));
-        setListening(null);
-      },
+      onError: failed,
       onEnd: () => setListening(null),
-    }).then(setListening, (e: unknown) => setNote(t.error(e instanceof Error ? e.message : String(e))));
+    }).then(setListening, (e: unknown) => failed(e instanceof Error ? e.message : String(e)));
   };
   function stop() {
+    clearTimeout(starting.current);
     listening?.stop();
     setListening(null);
     setHearing("");
   }
 
-  if (!canDictate()) return null;
   const name = props.target.current?.selected?.name ?? null;
   return (
     <div className="add-dictation">
-      <div className={listening ? "dictate-bar on" : "dictate-bar"}>
-        <button type="button" className="dictate-mic" aria-pressed={listening !== null} title={listening ? t.stop : t.dictate} onClick={listening ? stop : start}>
-          <span aria-hidden="true">●</span>
-          <span className="sr-only">{listening ? t.stop : t.dictate}</span>
-        </button>
-        <div className="dictate-text" aria-live="polite">
-          {listening ? (
-            <>
-              <strong>{t.listening[field](name)}</strong>
-              <span className="dictate-heard">{hearing || last || t.commands}</span>
-            </>
-          ) : (
-            <>
-              <strong>{t.dictate}</strong>
-              <span className="muted small">{t.help}</span>
-            </>
+      {canDictate() && (
+        <div className={listening ? "dictate-bar on" : "dictate-bar"}>
+          <button type="button" className="dictate-mic" aria-pressed={listening !== null} title={listening ? t.stop : t.dictate} onClick={listening ? stop : start}>
+            <span aria-hidden="true">●</span>
+            <span className="sr-only">{listening ? t.stop : t.dictate}</span>
+          </button>
+          <div className="dictate-text" aria-live="polite">
+            {listening ? (
+              <>
+                <strong>{t.listening[field](name)}</strong>
+                <span className="dictate-heard">{hearing || last || t.commands}</span>
+              </>
+            ) : (
+              <>
+                <strong>{t.dictate}</strong>
+                <span className="muted small dictate-help">{t.help}</span>
+              </>
+            )}
+          </div>
+          {listening && (
+            <span className="dictate-steps" aria-hidden="true">
+              {(["material", "bottle", "mass"] as const).map((f) => (
+                <span key={f} className={f === field ? "dictate-step on" : "dictate-step"}>
+                  {t.steps[f]}
+                </span>
+              ))}
+            </span>
+          )}
+          {!byKeyboard && !listening && (
+            <button type="button" className="link dictate-keyboard" onClick={() => showKeyboard(true)}>
+              {t.keyboard}
+            </button>
           )}
         </div>
-        {listening && (
-          <span className="dictate-steps" aria-hidden="true">
-            {(["material", "bottle", "mass"] as const).map((f) => (
-              <span key={f} className={f === field ? "dictate-step on" : "dictate-step"}>
-                {t.steps[f]}
-              </span>
-            ))}
-          </span>
-        )}
-      </div>
-      {note && <p className="dictate-note small">{note}</p>}
+      )}
+      {byKeyboard && <DictationLine target={props.target} vocabulary={vocabulary} unit={unit} onNote={setNote} />}
+      {note && <p className="dictate-note small" role="status">{note}</p>}
     </div>
   );
 }

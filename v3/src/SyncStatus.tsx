@@ -36,6 +36,8 @@ export function SyncStatus({ local }: { local: LocalDatabase }) {
   const [syncError, setSyncError] = useState<string | null>(errorOf);
   const [pending, setPending] = useState(0);
   const [rejected, setRejected] = useState(0);
+  const [kept, setKept] = useState<boolean | null>(null);
+  useEffect(() => void local.kept.then(setKept), [local]);
   const [counts, setCounts] = useState<Counts>({ common: 0, own: 0, dataCommit: null });
 
   useEffect(() => {
@@ -99,6 +101,7 @@ export function SyncStatus({ local }: { local: LocalDatabase }) {
       {rejected > 0 && <p className="status error">{t.rejected(rejected)}</p>}
       {/* What to read out when a device shows an empty copy (the iPhone, 2026-10-23). */}
       <p className="status">{t.storage(local.storage)}</p>
+      {kept !== null && <p className="status">{kept ? t.storageKept : t.storageNotKept}</p>}
       {syncError && <p className="status error">{t.syncError(syncError)}</p>}
     </section>
   );

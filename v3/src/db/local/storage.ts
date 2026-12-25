@@ -17,3 +17,17 @@ export function storageFor(userAgent: string, hasOpfs: boolean): Storage {
 export function browserStorage(): Storage {
   return storageFor(navigator.userAgent, typeof navigator.storage?.getDirectory === "function");
 }
+
+/**
+ * Asks the browser not to clear this copy when the device runs short of space (2026-12-25; WebKit grants it more easily
+ * to an app on the home screen). What has synced is in Supabase; what has not gone up yet is only here. True when it is
+ * kept, false when the browser may clear it, null when it does not say.
+ */
+export async function keepStorage(storage: Partial<Pick<StorageManager, "persist" | "persisted">> | undefined = navigator.storage): Promise<boolean | null> {
+  try {
+    if (await storage?.persisted?.()) return true;
+    return (await storage?.persist?.()) ?? null;
+  } catch {
+    return null;
+  }
+}
