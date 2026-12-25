@@ -80,13 +80,14 @@ right in general, but here the names are ordinary terpenes:
 - **Both patchoulis:** alpha-patchoulene, alpha-guaiene, patchoulol, seychellene, «pinenes», alpha-bulnesene.
 - **Galbanum:** «PINENE – III/371».
 
-With a CAS on each name, all three close in the test. The numbers used there come from general knowledge, except
-alpha-guaiene (3691-12-1, in Olfatorium's patchouli SDS). **They still have to be checked against PubChem**, which answered «server busy» on 2026-12-24 and 25.
+With a CAS on each name, all three close in the test. On 2026-12-25 the numbers were read one by one in the
+[NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) or in IFRA's transparency list (batch 103), because PubChem kept answering «server busy».
 
 ## 4. What the list does not say yet
 
 - **Tobacco, osmanthus and Bulgarian geranium are open** for the same reason: the approximate GC-MS of batches 93 and
-  94 added names without a CAS («Phytyl acetate», «Linoleic acid», 17 in the geranium). With a CAS on each name they close.
+  94 added names without a CAS («Phytyl acetate», «Linoleic acid», 17 in the geranium). Batch 103 closes
+  tobacco and osmanthus. The geranium stays open: no CAS was found for three of its names.
 - **Eight products of the December 13 order are open.** Vetacetex, vetiveryl acetate, hay, costus and bran have an IFRA
   certificate linked on their Perfumiarz page, not read here. Labrador tea has only an SDS and allergens. For Cedarnat I found no
   document. Cuir Base (batch 102) is open over its isophorone, which IFRA limits only inside naturals.
@@ -183,6 +184,13 @@ B is one batch for the common data (CAS numbers, also for tobacco, osmanthus and
 1. **A, B or C.** I recommend B.
 2. **Whether you send the three emails.** I recommend all three, Maese's first because of the cade: without proof
    that it is rectified, IFRA's standard does not allow it at any dose.
+
+## 9. After the decision (2026-12-25)
+
+The user chose on the card: «B: documentos, CAS y dos specs». It is prepared in two batches, **not approved and not loaded**:
+[103](../../migracion-v3/tandas/103-cas-de-constituyentes/informe.md), common, 24 CAS numbers, and
+[104](../../migracion-v3/tandas/104-documentos-ifra/informe.md), for the account, 39 constituents and 3 statements. With both, the audit of §6
+goes from 29 open materials to 20 at 0.1 %, and from 31 to 20 at 1.5 %. Of the 22, 10 stay open: the ones that need the supplier.
 
 [hm]: https://perfumiarz.com/cdn/shop/files/PRX067651_IFRA_Certificate_-_51th_Amd..PDF
 [dw]: https://perfumiarz.com/cdn/shop/files/Karta_charakterystyki_Dewfruit_ENG_wersja_1_0_z_08_11_2024.pdf
