@@ -2433,6 +2433,17 @@ Por ejemplo, la del cacao es porque es una dilución en realidad».
   sus adiciones de antes se leen así.
 
 
+## V3-130 · La app traduce las lecturas de SHRPA a lo suyo y guarda las dos formas (pedida por el usuario el 2026-12-16; el cómo es propuesta de la sesión)
+
+**Literal** (2026-12-16, en el hilo de SHRPA sobre perfil y composiciones; S-39 en S-RPA): «los datos de la repo son como se van escribiendo y se van quedando quietos, y luego lo que habrá que hacer es unos métodos, ¿no?, para que la app traduzca los datos de la repo a datos suyos. […] aunque luego los descriptores aromáticos los transformemos en los descriptores de la app, yo creo que aún así me parece razonable que sigan estando los descriptores aromáticos concretos como la manera precisa de escribirlo versus la manera adaptada de escribir, que la adaptada sería la de la app. […] puedes empezar a diseñarlo ya».
+
+- **Decidido por el usuario:** SHRPA guarda lo que dice cada fuente en bruto; la app lo traduce con un método propio y guarda la forma precisa y la adaptada.
+- **Decidido por el usuario (2026-12-17, en la tarjeta «¿Cómo paso cada momento de una fuente a los tramos de la app?»):** «Un tramo por momento»: la hora que da la fuente, o el punto medio del intervalo de la tabla de momentos, cae en un solo tramo de V3-42, marcado como dicho por la fuente o extrapolado, con su regla.
+- **Decidido por el usuario (2026-12-17, en la tarjeta «¿Dónde guardo en la app lo traducido junto a lo original?»):** «Tablas nuevas»: `reading_sources`, `material_readings` y `material_reading_terms`, con las dos formas lado a lado.
+- **Decidido por el usuario (2026-12-17, en la tarjeta «¿Cómo guardo un informe de composición que trae varios análisis?»):** «Rango mínimo–máximo»: una fila por constituyente en `material_components`, con el mínimo y el máximo de los análisis y la nota «n análisis».
+- **Decidido por el usuario (2026-12-17, en la tarjeta «¿Añado a la composición una columna con la base de cada cifra?»):** «Sí, en la misma migración»: `material_components.basis` (% del cromatograma, fracción en masa o declarado).
+- **Propuesta de la sesión, sin confirmar:** el resto del diseño de `docs-v3/tareas/2026-12-16-traductor-lecturas.md` (T-9100): un momento de la fuente cae en un tramo de V3-42, marcado `stated` o `extrapolated` con su regla; cada palabra, con su descriptor del FIG (V3-117) al lado; tablas nuevas `reading_sources`, `material_readings` y `material_reading_terms`; las cifras siguen llegando elegidas desde la ficha de SHRPA; LinkML, no.
+
 ## V3-131 · Lo que quedaba de las familias de lo común (el usuario, 2026-12-18, de una en una en el hilo; tanda 90; desarrolla V3-117 a V3-120)
 
 *V3-130 lo usa la PR #155 (borrador del traductor de lecturas); por eso esta es la 131.*
