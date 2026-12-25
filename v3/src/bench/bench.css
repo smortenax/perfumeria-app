@@ -1712,10 +1712,6 @@
     gap: var(--space-6);
   }
 
-  .evaporation-unknown {
-    color: var(--amber);
-  }
-
   /* The formula summed up (F6, V3-89), under the IFRA verdict. */
   .summary-card {
     display: flex;
@@ -1747,11 +1743,6 @@
     margin: 0;
     padding-left: 1.1rem;
     color: var(--muted);
-  }
-
-  /* Low confidence says so in words and in the amber of «unknown»; never green when it is high. */
-  .summary-confidence.confidence-low strong {
-    color: var(--amber);
   }
 
   .ifra-summary {

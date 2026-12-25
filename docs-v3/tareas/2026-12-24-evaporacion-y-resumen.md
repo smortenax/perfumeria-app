@@ -3,6 +3,12 @@
 *Investigación 13 de la lista del 2026-12-24. Es una propuesta de la sesión: no cambia código ni datos.
 Parte de F5 y F6 de [`plan-funciones-restantes.md`](../plan-funciones-restantes.md).*
 
+> **Decidido el 2026-12-25: la opción B** (V3-151), hecha en la misma PR. Dos cambios frente a lo de abajo: lo que
+> es «al menos» se lee de la cita de cada cifra, sin campo nuevo ni tanda, y el resumen dice «Heaviest note, base»
+> en vez de «Most of the weight is base», que sería falso cuando el fondo pesa más que las otras sin llegar a la mitad.
+> Cómo queda, a [1280](2026-12-24-evaporacion-capturas/hecho-1280.png) y
+> [375 px](2026-12-24-evaporacion-capturas/hecho-375.png). Lo que sigue es el informe tal como se escribió.
+
 ## En corto
 
 - **F5 y F6 ya están en la app.** El plan las da por pendientes, pero se hicieron el 2026-10-31

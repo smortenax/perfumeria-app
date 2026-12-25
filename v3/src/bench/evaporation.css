@@ -1,0 +1,64 @@
+/* The states of the evaporation card (V3-151). Patterns as well as greys: never by colour alone. */
+.blotter-bar {
+  display: flex;
+  gap: var(--space-2);
+  height: var(--space-16);
+}
+.blotter-bar i {
+  flex: var(--share) 0 0;
+  min-width: var(--space-4);
+}
+.blotter-bar i,
+.blotter-swatch {
+  box-sizing: border-box;
+  border: 1px solid var(--border-control);
+  border-radius: var(--space-4);
+}
+.blotter-swatch {
+  flex: none;
+  width: var(--space-14);
+  height: var(--space-14);
+  margin-top: var(--space-2);
+}
+.blotter-there {
+  background: var(--chart-on);
+}
+.blotter-fading {
+  background: repeating-linear-gradient(135deg, var(--chart-on) 0 3px, var(--surface-raised) 3px 6px);
+}
+.blotter-unsure {
+  background: repeating-linear-gradient(90deg, var(--border-control) 0 2px, var(--surface-raised) 2px 5px);
+}
+.blotter-gone {
+  background: var(--border-subtle);
+}
+.blotter-none {
+  background: var(--surface-raised);
+}
+.blotter-group {
+  display: flex;
+  gap: var(--space-8);
+  font-size: var(--size-text-sm);
+}
+.blotter-group > div {
+  min-width: 0;
+}
+.blotter-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blotter-group li {
+  overflow-wrap: anywhere;
+}
+.blotter-dot {
+  display: inline-block;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin-right: var(--space-4);
+  border-radius: 50%;
+  background: var(--dot, var(--family-none));
+}

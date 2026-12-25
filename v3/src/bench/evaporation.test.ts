@@ -1,67 +1,65 @@
 import { describe, expect, it } from "vitest";
 import { Ratio } from "../core/arith/ratio";
 import type { Part } from "../core/compose";
-import type { Family } from "../db/catalog";
-import { evaporation, STOPS } from "./evaporation";
+import type { Catalog, Family } from "../db/catalog";
+import { texts } from "../i18n/bench";
+import { blotterHoursOf, isMinimum, type BlotterHours } from "./blotter-hours";
+import { evaporation, STOPS, stateAt } from "./evaporation";
 
-/** What is left on the blotter (F5, V3-90): by hours on a blotter, an orientation. */
+/** What is left on the blotter (F5, V3-90), by states (V3-151): an orientation. */
 
 const part = (key: string, mg: number, solvent = false): Part => ({ material: { key, name: key, solvent } as Part["material"], massUg: Ratio.of(mg * 1000) });
-const HOURS: Record<string, number> = { bergamot: 1, lavender: 1.5, iris: 48, cedar: 300 };
-const FAMILY: Record<string, Family> = { bergamot: "citrus", lavender: "green", iris: "floral" };
-const hoursOf = (key: string) => (key in HOURS ? Ratio.fromDecimal(String(HOURS[key])) : null);
-const familyOf = (key: string) => FAMILY[key] ?? null;
-const formula = [part("bergamot", 200), part("lavender", 100), part("iris", 300), part("cedar", 300), part("fondo", 100), part("dpg", 500, true)];
+const known = (hours: number, atLeast = false): BlotterHours => ({ hours: Ratio.of(hours), atLeast, disputed: false });
+const HOURS: Record<string, BlotterHours> = { bergamot: known(4), lavender: known(3), iris: known(48), musk: known(172, true) };
+const FAMILY: Record<string, Family> = { bergamot: "citrus", iris: "floral" };
+const at = (h: number) => evaporation(formula, Ratio.of(h), (k) => HOURS[k] ?? null, (k) => FAMILY[k] ?? null)!;
+const formula = [part("bergamot", 200), part("lavender", 100), part("iris", 300), part("musk", 300), part("fondo", 100), part("dpg", 500, true)];
+const read = (h: number) => at(h).map((g) => [g.state, g.share.toFixed(2), g.materials.map((m) => m.key).join(" ")]);
 
 describe("what is left on the blotter (F5)", () => {
-  it("just applied, everything with hours is there; what has none is said apart, never taken as there", () => {
-    const e = evaporation(formula, STOPS[0], hoursOf, familyOf)!;
-    expect(e.total).toBe(5);
-    expect(e.left.map((l) => l.key)).toEqual(["cedar", "iris", "bergamot", "lavender"]);
-    expect(e.unknown.map((u) => [u.key, u.share.toFixed(2)])).toEqual([["fondo", "0.10"]]);
-    expect(e.leftShare.toFixed(2)).toBe("0.90");
+  it("just applied, all that has hours is there; what has none is apart, never taken as there", () => {
+    expect(read(0)).toEqual([["there", "0.90", "iris musk bergamot lavender"], ["none", "0.10", "fondo"]]);
   });
 
-  it("at 2 h the top notes are gone, the first to go first, and the families are read over what is left", () => {
-    const e = evaporation(formula, Ratio.of(2), hoursOf, familyOf)!;
-    expect(e.gone.map((g) => g.key)).toEqual(["bergamot", "lavender"]);
-    expect(e.left.map((l) => l.key)).toEqual(["cedar", "iris"]);
-    expect(e.leftShare.eq(Ratio.of(6, 10))).toBe(true);
-    // Iris 300 mg of 600 left: floral half; cedar has no family, its own slice, last.
-    expect(e.families.map((f) => [f.family, f.share.toFixed(2)])).toEqual([["floral", "0.50"], [null, "0.50"]]);
+  it("fades from half its hours to double them, then is probably gone, the first to go first", () => {
+    expect(stateAt(known(48), Ratio.of(23))).toBe("there");
+    expect(stateAt(known(48), Ratio.of(24))).toBe("fading");
+    expect(stateAt(known(48), Ratio.of(95))).toBe("fading");
+    expect(stateAt(known(48), Ratio.of(96))).toBe("gone");
+    expect(read(24)).toEqual([["there", "0.30", "musk"], ["fading", "0.30", "iris"], ["gone", "0.30", "lavender bergamot"], ["none", "0.10", "fondo"]]);
   });
 
-  it("at exactly its hours a material is gone", () => {
-    expect(evaporation(formula, Ratio.of(48), hoursOf, familyOf)!.gone.map((g) => g.key)).toContain("iris");
+  it("never calls gone what its source only gives a minimum for: past it, it is not known", () => {
+    expect(stateAt(known(172, true), Ratio.of(171))).toBe("there");
+    expect(stateAt(known(172, true), Ratio.of(172))).toBe("unsure");
+    expect(read(336)).toEqual([["unsure", "0.30", "musk"], ["gone", "0.60", "lavender bergamot iris"], ["none", "0.10", "fondo"]]);
   });
 
-  it("at the end, only what has no hours is unsaid: nothing is left, no family is drawn", () => {
-    const e = evaporation(formula, STOPS[STOPS.length - 1], hoursOf, familyOf)!;
-    expect(e.left).toEqual([]);
-    expect(e.leftShare.isZero()).toBe(true);
-    expect(e.families).toEqual([]);
-    expect(e.unknown.length).toBe(1);
-  });
-
-  it("has nothing to evaporate with nothing aromatic, and its stops grow from just applied to 600 h", () => {
-    expect(evaporation([part("dpg", 1, true)], STOPS[0], hoursOf, familyOf)).toBeNull();
+  it("every stop adds up to the whole aromatic matter, and has its words", () => {
+    for (const s of STOPS) expect(Ratio.sum(evaporation(formula, s, (k) => HOURS[k] ?? null, () => null)!.map((g) => g.share)).eq(Ratio.ONE)).toBe(true);
     expect(STOPS.every((s, i) => i === 0 || STOPS[i - 1].lt(s))).toBe(true);
-    expect(STOPS[STOPS.length - 1].eq(Ratio.of(600))).toBe(true);
+    expect(texts.evaporation.stops.length).toBe(STOPS.length);
+  });
+
+  it("has nothing to evaporate with nothing aromatic", () => {
+    expect(evaporation([part("dpg", 1, true)], STOPS[0], () => null, () => null)).toBeNull();
   });
 });
 
-describe("a time on the slider, to read (F5)", () => {
-  it("just applied, minutes, hours and days beside them from two days", async () => {
-    const { timeText } = await import("./EvaporationCard");
-    expect([Ratio.ZERO, Ratio.of(1, 4), Ratio.of(3, 2), Ratio.of(24), Ratio.of(72), Ratio.of(300), Ratio.of(600)].map((h) => timeText(h))).toEqual([
-      "Just applied",
-      "15 min",
-      "1.5 h",
-      "24 h",
-      "72 h (3 days)",
-      "300 h (12.5 days)",
-      "600 h (25 days)",
-    ]);
-    expect(timeText(Ratio.of(48), true)).toBe("48 h");
+describe("hours that are a minimum (V3-151)", () => {
+  it("reads it in the source's words, or in the top of the TGSC scale", () => {
+    const h = Ratio.of(172);
+    expect(isMinimum(h, "Fraterworks, https://x.com/a: «Lasts > 172 hours on a smelling strip», by batch 46")).toBe(true);
+    expect(isMinimum(h, "Fraterworks: «Over 200 hours on a smelling strip»")).toBe(true);
+    expect(isMinimum(h, "TGSC, https://x.com/a?b=>9: «Substantivity: 172 hour(s) at 100.00 %»")).toBe(false);
+    expect(isMinimum(h, null)).toBe(false);
+    expect(isMinimum(Ratio.of(400), "lab: hours on a smelling strip, neat material, TGSC scale")).toBe(true);
+  });
+
+  it("takes a version's hours, or those of the common material it is based on, with their dispute", () => {
+    const row = (o: object) => ({ tenacityHours: null, tenacitySource: null, disputedFields: [], basedOnId: null, ...o });
+    const catalog = { materials: new Map([["mine", row({ basedOnId: "common" })], ["common", row({ tenacityHours: Ratio.of(400), disputedFields: ["tenacity_hours"] })], ["bare", row({})]]) } as unknown as Catalog;
+    expect(blotterHoursOf(catalog, "mine")).toMatchObject({ atLeast: true, disputed: true });
+    expect(blotterHoursOf(catalog, "bare")).toBeNull();
   });
 });

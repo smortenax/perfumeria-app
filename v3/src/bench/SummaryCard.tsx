@@ -6,12 +6,12 @@ import { texts } from "../i18n/bench";
 
 const t = texts.summary;
 const pct = wholeShareText;
-/** The materials named under the confidence; the rest, counted. */
+/** The materials named in each line; the rest, counted. */
 const NAMED = 4;
 
 /**
- * The formula summed up (F6, V3-89), under the IFRA verdict: its families, which note leads, and how far
- * to trust that, with the materials that lack the data named. Computed, never written by a model.
+ * The formula summed up (F6, V3-89), under the IFRA verdict: its families, which note leads, what a
+ * day on a blotter does, and what that rests on, with the materials that lack the data named. Computed, never written by a model.
  */
 export function SummaryCard({ summary }: { summary: FormulaSummary | null }) {
   if (!summary) {
@@ -36,7 +36,10 @@ export function SummaryCard({ summary }: { summary: FormulaSummary | null }) {
     ...(["top", "heart", "base"] as const).filter((n) => !s.notes[n].isZero()).map((n) => `${t.note[n]} ${pct(s.notes[n])}`),
     ...(noNote.isZero() ? [] : [t.noNote(pct(noNote))]),
   ];
-  const lacks = (l: readonly string[]) => (l.length === 2 ? t.lacks.both : t.lacks[l[0]]);
+  const lacks = (l: readonly string[]) => l.map((x) => t.lacks[x]).join(", ");
+  const named = (names: readonly string[]) => names.slice(0, NAMED).join(", ") + (names.length > NAMED ? ` ${t.andMore(names.length - NAMED)}` : "");
+  const { gone, fading } = s.afterADay;
+  const day = [...(gone.length > 0 ? [t.dayGone(named(gone))] : []), ...(fading.length > 0 ? [t.dayFading(named(fading))] : [])];
   return (
     <section className="card summary-card" aria-label={t.title}>
       <span className="chart-title">{t.title}</span>
@@ -44,12 +47,18 @@ export function SummaryCard({ summary }: { summary: FormulaSummary | null }) {
       <p className="summary-line">
         <strong>{s.lead ? t.lead[s.lead] : t.noLead}</strong>: {notes.join(" · ")}
       </p>
+      {!s.coverage.hours.isZero() && (
+        <p className="summary-line">
+          <strong>{t.afterADay}</strong>: {day.length > 0 ? day.join(" · ") : t.dayNothing}
+        </p>
+      )}
       <p className="muted small">{t.base}</p>
-      <div className={`summary-confidence confidence-${s.confidence}`}>
-        <strong>{t.confidence[s.confidence]}</strong>
+      <div className="summary-confidence">
+        <strong>{t.restsOn}</strong>
         <ul>
           <li>{t.familyKnown(pct(s.coverage.family))}</li>
           <li>{t.noteKnown(pct(s.coverage.note))}</li>
+          <li>{s.coverage.hoursDisputed.isZero() ? t.hoursKnown(pct(s.coverage.hours)) : t.hoursDisputed(pct(s.coverage.hours), pct(s.coverage.hoursDisputed))}</li>
           {s.missing.length > 0 && (
             <li>
               {t.missing(s.missing.length)}{" "}
@@ -61,7 +70,6 @@ export function SummaryCard({ summary }: { summary: FormulaSummary | null }) {
             </li>
           )}
         </ul>
-        <p className="muted small">{t.rule}</p>
       </div>
     </section>
   );

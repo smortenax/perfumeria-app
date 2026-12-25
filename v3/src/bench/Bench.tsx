@@ -21,6 +21,7 @@ import { EvaporationCard } from "./EvaporationCard";
 import { AgainstPlanCard, PlanSteps, usePlanOnBench } from "../planner/AgainstPlanCard";
 import { AddTabs, MaterialPad } from "./AddTabs";
 import { continueInNewFormula } from "../db/continue";
+import { blotterHoursOf } from "./blotter-hours";
 import { evaporation } from "./evaporation";
 import { ifraOfLines } from "./composition-ifra";
 import { CompositionCard } from "./CompositionList";
@@ -350,36 +351,26 @@ function BenchScreen(props: BenchProps & { readonly formula: Formula; readonly r
     const m = props.data.catalog.materials.get(key);
     return m?.tier ?? (m?.basedOnId ? props.data.catalog.materials.get(m.basedOnId)?.tier : null) ?? null;
   };
+  const paletteOf = (key: string) => {
+    const m = props.data.catalog.materials.get(key);
+    return m ? paletteFamilyOf(props.data.catalog, m) : null;
+  };
+  const hoursOf = (key: string) => blotterHoursOf(props.data.catalog, key);
   // The formula summed up (F6, V3-89): by the palette's families, as the family bar, and by its notes.
   const summary = useMemo(
     () =>
       formulaSummary(
         view.composition?.aromaticParts ?? [],
-        (key) => {
-          const m = props.data.catalog.materials.get(key);
-          return m ? paletteFamilyOf(props.data.catalog, m) : null;
-        },
+        paletteOf,
         tierOf,
+        hoursOf,
       ),
-    // tierOf reads the catalogue only.
+    // These three read the catalogue only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [view.composition, props.data],
   );
-  // What is left on the blotter at a time (F5, V3-90): by each material's hours on a blotter, or those of
-  // the common material it is based on (V3-5), as the orb reads them.
-  const hoursOf = (key: string) => {
-    let m = props.data.catalog.materials.get(key);
-    for (let i = 0; m && i < 10; i++) {
-      if (m.tenacityHours) return m.tenacityHours;
-      m = m.basedOnId ? props.data.catalog.materials.get(m.basedOnId) : undefined;
-    }
-    return null;
-  };
-  const evaporationAt = (hours: Ratio) =>
-    evaporation(view.composition?.aromaticParts ?? [], hours, hoursOf, (key) => {
-      const m = props.data.catalog.materials.get(key);
-      return m ? paletteFamilyOf(props.data.catalog, m) : null;
-    });
+  // What is left on the blotter at a time (F5, V3-90).
+  const evaporationAt = (hours: Ratio) => evaporation(view.composition?.aromaticParts ?? [], hours, hoursOf, paletteOf);
   // The plan, against what is weighed (V3-98), and its queue over the add bar (2026-12-10).
   const weighedParts = useMemo(() => (view.composition?.parts ?? []).map((p) => ({ key: p.material.key, name: p.material.name, massUg: p.massUg, solvent: p.material.solvent === true })), [view.composition]);
   const { plan, against, poured, done: stepsDone, lastBottles, pending: toWeigh, rest, planned, session: poursNow } = usePlanOnBench(local, formulaId, props.data.catalog, weighedParts, view.current, props.record.workBatchUg);
