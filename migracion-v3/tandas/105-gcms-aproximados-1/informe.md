@@ -1,6 +1,6 @@
-# Tanda 103 · Composiciones aproximadas, primera de dos
+# Tanda 105 · Composiciones aproximadas, primera de dos
 
-*Generada por `migracion-v3/tanda-103-gcms-aproximados-1.ts` sobre lo común de `801d99e`. Reescribe `material_components.csv`: añade 162 filas y quita 21. Común: se aprueba sin `--cuenta`. Sin aprobar.*
+*Generada por `migracion-v3/tanda-105-gcms-aproximados-1.ts` sobre lo común de `801d99e`. Reescribe `material_components.csv`: añade 162 filas y quita 21. Común: se aprueba sin `--cuenta`. Sin aprobar.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué composiciones aproximadas cargo en los materiales?»: «A: en dos tandas». Antes, 2026-12-19: «tener un GSMC aproximado de los materiales que voy a usar va a ser mejor que no tener nada en absoluto».
 

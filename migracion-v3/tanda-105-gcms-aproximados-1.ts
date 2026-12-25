@@ -1,5 +1,5 @@
 /**
- * Batch 103 (2026-12-25), common: the composition of eleven naturals and bases, first of the two batches the user
+ * Batch 105 (2026-12-25), common: the composition of eleven naturals and bases, first of the two batches the user
  * chose («A: en dos tandas», 2026-12-25, on the card «¿Qué composiciones aproximadas cargo en los materiales?»).
  *
  * The figures are SHRPA's (S-26, S-50), PR #187: fifteen CMP- tables, copied unchanged into
@@ -12,7 +12,7 @@
  * Authority `literature`: bounded in IFRA, never within (V3-7). What a material already has wins, except the rows
  * of DROP, which this batch takes out on purpose.
  *
- *   node migracion-v3/tanda-103-gcms-aproximados-1.ts
+ *   node migracion-v3/tanda-105-gcms-aproximados-1.ts
  */
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,7 +22,7 @@ import { type Cell, mdCell, writeTable } from "./lib/csv.ts";
 import { uuidFor } from "./lib/ids.ts";
 
 const BASE = process.env.BASE ?? "801d99e";
-const OUT = "migracion-v3/tandas/103-gcms-aproximados-1";
+const OUT = "migracion-v3/tandas/105-gcms-aproximados-1";
 const IN = "migracion-v3/web/gcms-aproximados-1";
 type Rec = Record<string, Cell>;
 const show = (path: string) => execSync(`git show ${BASE}:${path}`, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -172,7 +172,7 @@ for (const m of MATERIALS) {
     if (was) { kept.push(`| ${m.name} | ${mdCell(name)} ${amount(cells as Rec)} | ${amount(was)}, de ${mdCell(String(was.source).split(",")[0])} |`); return; }
     if (mine.some((r) => (cas && r.component_cas === cas) || r.component_name === name)) throw new Error(`${m.name} · ${name}: dos veces`);
     mine.push({
-      id: uuidFor(`comp:tanda103:${m.id}:${cas ?? name}`), material_id: m.id, component_id: null, component_cas: cas, component_name: name,
+      id: uuidFor(`comp:tanda105:${m.id}:${cas ?? name}`), material_id: m.id, component_id: null, component_cas: cas, component_name: name,
       amount_kind: null, value: null, min: null, max: null, ...cells, authority: "literature", source,
     });
   };
@@ -193,7 +193,7 @@ for (const m of MATERIALS) {
         const band = String(r.note ?? "").match(/^printed ([\d.]+)-([\d.]+) %/);
         if (band && Math.abs(Number(band[1]) / 100 - Number(r.fraction)) > 1e-9) throw new Error(`${m.name} · ${name}: la banda no cuadra`);
         const cells = band ? { amount_kind: "range", min: text(Number(band[1]) / 100), max: text(Number(band[2]) / 100) } : { amount_kind: "exact", value: text(Number(r.fraction)) };
-        push(r.cas ? String(r.cas) : null, name, cells, `${s.cite}; ${band ? `band printed: ${band[1]}-${band[2]} %` : `printed: ${text(Number(r.fraction) * 100)} %`}; the house's figure for the product, not an analysis of the bottle; SHRPA ${s.cmp} (PR #187); batch 103`);
+        push(r.cas ? String(r.cas) : null, name, cells, `${s.cite}; ${band ? `band printed: ${band[1]}-${band[2]} %` : `printed: ${text(Number(r.fraction) * 100)} %`}; the house's figure for the product, not an analysis of the bottle; SHRPA ${s.cmp} (PR #187); batch 105`);
       }
     }
   } else {
@@ -201,7 +201,7 @@ for (const m of MATERIALS) {
       const rows = read(join(IN, `${s.cmp}.csv`));
       return [...new Set(rows.map((r) => String(r.analysis)))].map((a) => ({ label: a, rows: new Map(rows.filter((r) => r.analysis === a).map((r) => [String(r.constituent), r])) }));
     });
-    const cite = `APPROXIMATE: ${m.from.map((s) => s.cite).join("; ")}; ${analyses.length === 1 ? "one analysis" : `${analyses.length} analyses, lowest to highest (0: one does not report it)`}, not the bottle bought; SHRPA ${m.from.map((s) => s.cmp).join(" and ")} (PR #187); batch 103`;
+    const cite = `APPROXIMATE: ${m.from.map((s) => s.cite).join("; ")}; ${analyses.length === 1 ? "one analysis" : `${analyses.length} analyses, lowest to highest (0: one does not report it)`}, not the bottle bought; SHRPA ${m.from.map((s) => s.cmp).join(" and ")} (PR #187); batch 105`;
     const range = (v: readonly number[]) => ({ amount_kind: "range", min: text(Math.min(...v)), max: text(Math.max(...v)) });
     for (const j of JOINED[m.name] ?? []) {
       const v = analyses.map((a) => (j.peaks[a.label] ?? []).reduce((sum, p) => {
@@ -236,9 +236,9 @@ mkdirSync(OUT, { recursive: true });
 writeTable(join(OUT, "material_components.csv"), header, [...stays, ...added]);
 writeFileSync(
   join(OUT, "informe.md"),
-  `# Tanda 103 · Composiciones aproximadas, primera de dos
+  `# Tanda 105 · Composiciones aproximadas, primera de dos
 
-*Generada por \`migracion-v3/tanda-103-gcms-aproximados-1.ts\` sobre lo común de \`${BASE}\`. Reescribe \`material_components.csv\`: añade ${added.length} filas y quita ${dropped.length}. Común: se aprueba sin \`--cuenta\`. Sin aprobar.*
+*Generada por \`migracion-v3/tanda-105-gcms-aproximados-1.ts\` sobre lo común de \`${BASE}\`. Reescribe \`material_components.csv\`: añade ${added.length} filas y quita ${dropped.length}. Común: se aprueba sin \`--cuenta\`. Sin aprobar.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué composiciones aproximadas cargo en los materiales?»: «A: en dos tandas». Antes, 2026-12-19: «tener un GSMC aproximado de los materiales que voy a usar va a ser mejor que no tener nada en absoluto».
 
