@@ -2806,4 +2806,5 @@ sesión. Sin construir todavía.
 **Una cifra tuya sin documento no baja el IFRA.** A «¿Una cifra tuya sin documento puede bajar el IFRA?» eligió **«No, cuenta la
 mayor»** (2026-12-25): «Tu cifra se ve en la ficha, pero IFRA y alérgenos usan la mayor entre la tuya y la estimación del común.»
 
-**Por decidir:** si el % de área de tu lote vale como «dentro» (§6, pregunta 4).
+**El % de área de tu lote vale como «dentro», con aviso.** A «¿Vale como «dentro» un GC-MS de tu lote dado en % de área?» eligió
+**«Sí, con aviso»** (2026-12-25): «Da «dentro» y enseña «% of area», con un aviso si pasa de la mitad del límite.»
