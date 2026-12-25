@@ -2789,3 +2789,21 @@ el material siguiente […] que no me vaya mandando todo el rato al material de 
   Verter algo que no está en el plan no lo mueve, y deshacer devuelve el paso. Al reabrir, empieza por el primero sin nada vertido.
 
 El cálculo está en `planner/lines.ts` (`nextStep`) y `bench/padCriteria.ts` (`startingBottle`).
+
+## V3-151 · El deslizador de evaporación, por estados (elegida por el usuario el 2026-12-25; el cómo es propuesta de la sesión)
+
+**Respuesta** (2026-12-25, en la tarjeta «¿Cómo quieres que el deslizador de evaporación diga lo que queda?», entre
+«Por estados (opción B)», «Solo corregir lo falso (opción A)» y «Quitar el deslizador (opción D)»):
+
+> Por estados (opción B)
+
+La tarjeta decía: «Sigue, se apaga, no se sabe, ido o sin datos; 8 paradas hasta 2 semanas. El resumen usa lo mismo y
+cambia «Confidence».» El informe, con lo medido: `tareas/2026-12-24-evaporacion-y-resumen.md`.
+
+- **Cambia V3-90 y V3-92:** un material ya no se va de golpe a su hora. Sigue hasta la mitad de sus horas, se apaga hasta
+  el doble y después está probablemente ido. Las paradas: recién puesto, 1 h, 4 h, 12 h, 1 día, 3 días, 1 semana y 2 semanas.
+- **Unas horas que son un mínimo** («> 172 hours», o las 400 h donde TGSC corta su escala) nunca dan «ido»: desde ahí, no se sabe.
+- **Cambia V3-89 y V3-92:** el resumen deja la confianza alta, media o baja y dice en qué se apoya, también cuánto peso
+  tiene horas en disputa. Gana una línea, «After a day», con los mismos estados.
+- **(Propuesta de la sesión)** El mínimo se lee de la cita que ya acompaña a las horas (`bench/blotter-hours.ts`), no de un
+  campo nuevo: sin migración, sin tanda y sin tocar PowerSync.
