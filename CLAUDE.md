@@ -168,7 +168,8 @@ producto**: nada debe cerrar esa puerta.
 - **Núcleo primero:** TypeScript puro, con pruebas, antes que ninguna pantalla. Interfaz con
   React y Vite, dentro de Tauri 2.
 - **Código, identificadores y comentarios, en inglés.** **La interfaz, en español**, desde un
-  archivo de textos. **La documentación, en español.**
+  archivo de textos. **The documentation, in English** for new text
+  (S-52 in SHRPA; what is still in Spanish stays until T-9148; the user's own words, as said).
 - **Aritmética exacta:** masas en enteros y proporciones exactas; se redondea solo al
   mostrar. **Todo número lleva su base** (decisiones §1.1). **Lo desconocido nunca vale
   cero ni se pinta en verde** (§1.2, §5.5).

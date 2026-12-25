@@ -168,7 +168,7 @@ git status                                   # repasa la lista antes de confirma
 git commit -F mensaje.txt                    # en Windows, el mensaje desde un archivo (tildes, «»)
 ```
 
-Un commit por paso terminado, con un mensaje que diga qué y por qué, en español.
+Un commit por paso terminado, con un mensaje que diga qué y por qué, en inglés (R-066 de SHRPA).
 
 ### 4.4. Subir y abrir la PR
 

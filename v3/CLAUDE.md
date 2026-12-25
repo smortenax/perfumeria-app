@@ -56,7 +56,8 @@ Where they clash, this repo rules for its own work and SHRPA for what is common.
 ## Cómo se trabaja
 
 - **Código, identificadores, comentarios, la interfaz y los datos, en inglés** (V3-71: un solo
-  idioma estándar). La interfaz lee sus textos de `src/i18n/`. La documentación, en español.
+  idioma estándar). La interfaz lee sus textos de `src/i18n/`. The documentation, in
+  English for new text (S-52 in SHRPA; the user's own words, as said).
 - **Comandos, dentro de `v3/`:** `npm run dev`, `npm run build`, `npm test`.
 - **Commit y push por cada paso terminado**, con su «Hecho cuando» comprobado. En Windows:
   mensaje a un archivo y `git commit -F`; archivos en UTF-8 y con finales de línea LF.
