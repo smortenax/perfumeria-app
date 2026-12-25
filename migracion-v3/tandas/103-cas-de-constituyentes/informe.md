@@ -1,6 +1,6 @@
 # Tanda 103 · El CAS de 24 constituyentes que solo tenían nombre
 
-*Generada por `migracion-v3/tanda-103-cas-de-constituyentes.ts` sobre lo común de `801d99e`. Reescribe `material_components.csv`: cambia 24 filas, no añade ni quita ninguna. Común: se aprueba sin `--cuenta`. Sin aprobar.*
+*Generada por `migracion-v3/tanda-103-cas-de-constituyentes.ts` sobre lo común de `63e9779`. Reescribe `material_components.csv`: cambia 24 filas, no añade ni quita ninguna. Común, aprobada el 2026-12-25 en la tarjeta («Aprobar las dos»): se publica al fusionar la PR #200.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué cargo para cerrar los materiales sin IFRA?»: «B: documentos, CAS y dos specs».
 
@@ -33,9 +33,9 @@
 | Geranium macrorrhizum (leaf), absolute | Germacrene D-4-ol | 198991-79-6 | [NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C198991796) |
 | Geranium macrorrhizum (leaf), absolute | trans-Carveyl acetate | 1134-95-8 | [NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1134958) |
 
-**Para mirar antes de aprobar:**
+**Para tener en cuenta:**
 
-- **Pinenos del pachulí y del gálbano:** la fila es la suma de los pinenos. Va con el CAS del pineno sin isómero (1330-16-1). El alfa y el beta del gálbano ya tienen su fila aparte, y no cambian.
+- **Pinenos del pachulí y del gálbano:** la fila es la suma de los pinenos. Va con el CAS del pineno sin isómero (1330-16-1). 
 - **Ionona del osmanto:** su fuente no dice cuál es. Va con el CAS de la ionona sin isómero.
 - **El geranio búlgaro sigue abierto:** no encontré CAS para «Eudesm-7(11)-en-4-ol acetate», «Eudesm-11-en-4α,6α-diol», «7-epi-α-Eudesmol». Se quedan con su nombre.
 - **PubChem no respondía** («server busy», 24 y 25 de diciembre): los números salen del NIST y de IFRA.

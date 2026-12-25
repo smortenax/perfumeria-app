@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { parseCsvRecords } from "../src/data/csv.ts";
 import { type Cell, mdCell, writeTable } from "./lib/csv.ts";
 
-const BASE = process.env.BASE ?? "801d99e";
+const BASE = process.env.BASE ?? "63e9779";
 const OUT = "migracion-v3/tandas/103-cas-de-constituyentes";
 type Rec = Record<string, Cell>;
 const show = (path: string) => execSync(`git show ${BASE}:${path}`, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -94,7 +94,7 @@ writeFileSync(
   join(OUT, "informe.md"),
   `# Tanda 103 · El CAS de ${NUMBERS.length} constituyentes que solo tenían nombre
 
-*Generada por \`migracion-v3/tanda-103-cas-de-constituyentes.ts\` sobre lo común de \`${BASE}\`. Reescribe \`material_components.csv\`: cambia ${NUMBERS.length} filas, no añade ni quita ninguna. Común: se aprueba sin \`--cuenta\`. Sin aprobar.*
+*Generada por \`migracion-v3/tanda-103-cas-de-constituyentes.ts\` sobre lo común de \`${BASE}\`. Reescribe \`material_components.csv\`: cambia ${NUMBERS.length} filas, no añade ni quita ninguna. Común, aprobada el 2026-12-25 en la tarjeta («Aprobar las dos»): se publica al fusionar la PR #200.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué cargo para cerrar los materiales sin IFRA?»: «B: documentos, CAS y dos specs».
 
@@ -104,9 +104,9 @@ writeFileSync(
 |---|---|---|---|
 ${report.join("\n")}
 
-**Para mirar antes de aprobar:**
+**Para tener en cuenta:**
 
-- **Pinenos del pachulí y del gálbano:** la fila es la suma de los pinenos. Va con el CAS del pineno sin isómero (1330-16-1). El alfa y el beta del gálbano ya tienen su fila aparte, y no cambian.
+- **Pinenos del pachulí y del gálbano:** la fila es la suma de los pinenos. Va con el CAS del pineno sin isómero (1330-16-1). 
 - **Ionona del osmanto:** su fuente no dice cuál es. Va con el CAS de la ionona sin isómero.
 - **El geranio búlgaro sigue abierto:** no encontré CAS para ${left.map((n) => `«${n}»`).join(", ")}. Se quedan con su nombre.
 - **PubChem no respondía** («server busy», 24 y 25 de diciembre): los números salen del NIST y de IFRA.

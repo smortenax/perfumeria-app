@@ -187,7 +187,8 @@ B is one batch for the common data (CAS numbers, also for tobacco, osmanthus and
 
 ## 9. After the decision (2026-12-25)
 
-The user chose on the card: «B: documentos, CAS y dos specs». It is prepared in two batches, **not approved and not loaded**:
+The user chose on the card: «B: documentos, CAS y dos specs». It is prepared in two batches, approved the same day on the card («Aprobar las dos»).
+The first is published when PR #200 is merged; the second is loaded by the user from the PC:
 [103](../../migracion-v3/tandas/103-cas-de-constituyentes/informe.md), common, 24 CAS numbers, and
 [104](../../migracion-v3/tandas/104-documentos-ifra/informe.md), for the account, 39 constituents and 3 statements. With both, the audit of §6
 goes from 29 open materials to 20 at 0.1 %, and from 31 to 20 at 1.5 %. Of the 22, 10 stay open at 0.1 %, the ones that need the supplier; at 1.5 %, also Cuir 17500 and Meta Cresol, by dose (§2).

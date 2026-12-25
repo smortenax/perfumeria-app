@@ -50,6 +50,7 @@ const PENDING = [
   "100-sandalmysore-puro",
   "101-certificados-ifra",
   "102-cuir-base",
+  "104-documentos-ifra",
 ];
 
 const email = process.argv[2];

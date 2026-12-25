@@ -97,9 +97,9 @@ writeTable(join(OUT, "material_components.csv"), ["id", "material_id", "owner_id
 writeTable(join(OUT, "regulations.csv"), ["id", "material_id", "owner_id", "regime", "category", "kind", "max_value", "group_key", "requirement", "authority", "source"], regulations);
 writeFileSync(
   join(OUT, "informe.md"),
-  `# Tanda 104 · Lo que dicen de IFRA los documentos de siete de tus productos (propuesta)
+  `# Tanda 104 · Lo que dicen de IFRA los documentos de siete de tus productos (aprobada)
 
-*Generada por \`migracion-v3/tanda-104-documentos-ifra.ts\` (2026-12-25). De tu cuenta y **sin aprobar**. Con tu sí: \`aprobar.ts --cuenta 104-documentos-ifra "…"\`, se añade a \`cargar-pendientes.ts\` y la cargas desde tu PC.*
+*Generada por \`migracion-v3/tanda-104-documentos-ifra.ts\` (2026-12-25). De tu cuenta, aprobada el 2026-12-25 en la tarjeta («Aprobar las dos») y añadida a \`cargar-pendientes.ts\`: la cargas desde tu PC.*
 
 **Por qué:** el usuario, 2026-12-25, en la tarjeta «¿Qué cargo para cerrar los materiales sin IFRA?»: «B: documentos, CAS y dos specs».
 
@@ -115,7 +115,7 @@ Máximo en el perfume acabado, categoría 4, contando solo ese material. Sale de
 | **Gamma methyl ionone (Maese)** | abierto | 30 %, «supuesto» | declaración de IFF sobre el suyo |
 | **Allyl Amyl Glycolate (Olfatorium)** | abierto | sin tope, «supuesto» | ficha de Olfatorium: alcohol alílico, máximo 0,1000 % |
 
-**Para mirar antes de aprobar:**
+**Para tener en cuenta:**
 
 - **Allyl Amyl Glycolate está en el borde:** IFRA pide menos de 0,1 % y la ficha admite hasta 0,1000 %. Va como «supuesto» hasta que Olfatorium dé el análisis.
 - **Gamma methyl ionone:** no se sabe quién fabrica el de Maese. La declaración es de IFF.
