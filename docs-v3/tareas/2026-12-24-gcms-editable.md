@@ -13,7 +13,7 @@ nombre: eso sigue contando como aproximado hasta que digas «no detectado».
 Lo aproximado se marca siempre igual: `≈`, barra rayada y borde discontinuo. Lo medido va sin `≈`, con
 barra llena y el lote escrito.
 
-**Decidido:** el usuario eligió la C el 2026-12-25 (V3-150). Quedan dos preguntas (§6).
+**Decidido:** el usuario eligió la C el 2026-12-25 (V3-150). Queda una pregunta (§6).
 
 ## 1. Lo que pediste
 
@@ -152,8 +152,8 @@ contrastar (PubChem no respondía).*
 ## 6. Lo que hay que decidir
 
 1. **¿A, B o C?** Decidido: **C** (V3-150, 2026-12-25).
-2. **¿Una estimación tuya, sin documento, puede bajar el IFRA?** Recomendado: **no**, cuenta la mayor. Si
-   dices que sí, un número escrito a ojo puede esconder un exceso.
+2. **¿Una estimación tuya, sin documento, puede bajar el IFRA?** Decidido: **no**, cuenta la mayor
+   (V3-150, 2026-12-25). Si no, un número escrito a ojo puede esconder un exceso.
 3. **¿Lo que tu GC-MS no nombra sigue contando si está regulado?** Decidido con la C: **sí**, hasta «no
    detectado». Si no, un informe corto daría un IFRA mejor que uno completo.
 4. **¿El % de área de tu lote vale como «dentro»?** Recomendado: **sí, con aviso**: «% of area» a la vista

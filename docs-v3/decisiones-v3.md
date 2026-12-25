@@ -2801,5 +2801,9 @@ tuyo, solo ajustar fila a fila, o copiar la tabla entera.
 pegas el GC-MS de tu lote y sustituye a la estimación. Lo regulado que no nombre sigue como aproximado.»
 
 **Cómo se aplica:** las reglas, las marcas y las maquetas están en `tareas/2026-12-24-gcms-editable.md`. Sus detalles son propuesta de la
-sesión. Siguen por decidir las preguntas 2 y 4 de su §6 (si una estimación tuya puede bajar el IFRA, y si el % de área vale como
-«dentro»). Sin construir todavía.
+sesión. Sin construir todavía.
+
+**Una cifra tuya sin documento no baja el IFRA.** A «¿Una cifra tuya sin documento puede bajar el IFRA?» eligió **«No, cuenta la
+mayor»** (2026-12-25): «Tu cifra se ve en la ficha, pero IFRA y alérgenos usan la mayor entre la tuya y la estimación del común.»
+
+**Por decidir:** si el % de área de tu lote vale como «dentro» (§6, pregunta 4).
